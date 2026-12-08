@@ -5,19 +5,26 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: Keenable mode (smoke uses at most 12 credits)
+        description: Free-tier provider mode (smoke uses minimal credits; Reserve 20k Keenable locked)
         type: choice
-        options: [smoke, daily]
+        options: [smoke, daily, weekly, disabled]
         default: smoke
+      profile:
+        description: Runner reachability profile
+        type: choice
+        options: [ci-global, ru-local, kz-relay]
+        default: ci-global
   push:
     branches: [main]
     paths:
-      - 'radar.py'
-      - 'keenable_provider.py'
-      - 'scoring.py'
-      - 'notify.py'
+      - '*.py'
+      - '**/*.py'
       - 'sources.json'
       - 'requirements.txt'
+      - 'docs/index.html'
+      - 'go/**'
+      - 'providers/**'
+      - 'extractor/**'
       - 'tests/**'
       - '.github/workflows/radar.yml'
 permissions:
@@ -31,22 +38,58 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go/go.mod
+          cache-dependency-path: go/go.sum
+      - name: Test & build Go concurrent fetcher
+        working-directory: go
+        run: |
+          go vet ./...
+          go test ./...
+          go test -race ./...
+          mkdir -p bin
+          CGO_ENABLED=0 go build -trimpath -ldflags='-s -w' -o bin/radar-fetcher ./cmd/radar-fetcher
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+          cache: 'pip'
       - run: pip install -r requirements.txt
-      - run: python -m unittest discover -s tests -v
-      - run: python radar.py
+      - name: Run Python unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Refresh hackathon catalogue
+        run: python radar.py --profile "${{ github.event.inputs.profile || 'ci-global' }}"
         env:
           KEENABLE_API_KEY: ${{ github.event_name != 'push' && secrets.KEENABLE_API_KEY || '' }}
           KEENABLE_MODE: ${{ github.event_name == 'schedule' && 'daily' || github.event.inputs.mode || 'disabled' }}
-      - name: Publish catalogue
+          PROVIDER_MODE: ${{ github.event_name == 'schedule' && 'daily' || github.event.inputs.mode || 'disabled' }}
+          TAVILY_API_KEY: ${{ github.event_name != 'push' && secrets.TAVILY_API_KEY || '' }}
+          EXA_API_KEY: ${{ github.event_name != 'push' && secrets.EXA_API_KEY || '' }}
+          FIRECRAWL_API_KEY: ${{ github.event_name != 'push' && secrets.FIRECRAWL_API_KEY || '' }}
+          SERPER_API_KEY: ${{ github.event_name != 'push' && secrets.SERPER_API_KEY || '' }}
+      - name: Generate digest and send smart alerts
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ github.event_name != 'push' && secrets.TELEGRAM_BOT_TOKEN || '' }}
+          TELEGRAM_CHAT_ID: ${{ github.event_name != 'push' && secrets.TELEGRAM_CHAT_ID || '' }}
+          RADAR_SITE_URL: ${{ vars.RADAR_SITE_URL || '' }}
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then
+            python notify.py --dry-run --digest docs/digest.md --state state/notify_state.json
+          else
+            python notify.py --digest docs/digest.md --state state/notify_state.json --non-fatal
+          fi
+      - name: Publish catalogue and digest
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add docs/catalog.json docs/history.json docs/health.json
+          git add docs/catalog.json docs/history.json docs/health.json docs/digest.md
+          for opt in state/notify_state.json docs/quota_state.json; do
+            if [ -f "$opt" ]; then
+              git add "$opt"
+            fi
+          done
           if ! git diff --cached --quiet; then
-            git commit -m 'Update public hackathon catalogue'
+            git commit -m 'Update public hackathon catalogue and digest'
             git push origin HEAD:main
           fi
       - name: Prepare Pages publication
@@ -54,18 +97,15 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: docs
-      - name: Notify on changes (optional)
-        env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python notify.py
       - name: Preserve diagnostics
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: radar-health-${{ github.run_id }}
-          path: docs/health.json
-          retention-days: 7
+          path: |
+            docs/health.json
+            docs/digest.md
+          retention-days: 14
           if-no-files-found: ignore
   pages:
     if: vars.ENABLE_PAGES == 'true'

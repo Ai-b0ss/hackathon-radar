@@ -1,15 +1,210 @@
 {
-  "domains": ["mai.ru","fa.ru","mephi.ru","mipt.ru","hse.ru","itmo.ru","innopolis.ru","mirea.ru","bmstu.ru","mtuci.ru","rea.ru","cu.ru","misis.ru","tusur.ru","msu.ru","spbu.ru","spbstu.ru","etu.ru","nsu.ru","urfu.ru","kpfu.ru","sfedu.ru","sfu-kras.ru","tpu.ru","tsu.ru","dvfu.ru","ssau.ru","nntu.ru","unn.ru","vsu.ru","volgatech.net","istu.edu","omgtu.ru","susu.ru","petrsu.ru","sevsu.ru","bfu.ru","kstu.ru","rgsu.net","t1.ru","psbank.ru","rosatom.ru","sber.ru","yandex.ru","vk.company","avito.tech","ozon.tech","tbank.ru","vtb.ru","mts.ru","megafon.ru","rt.ru","yadro.com","kaspersky.ru","1c.ru","ntechlab.com","digital.gov.ru","ac.gov.ru","minobrnauki.gov.ru"],
-  "direct": [
-    {"kind":"hacklist","url":"https://hacklist.ru/"},
-    {"kind":"codenrock","url":"https://codenrock.com/"},
-    {"kind":"links","url":"https://codenrock.com/blog/category/dajdzhesty-it-meropriyatij/"},
-    {"kind":"telegram","url":"https://t.me/s/hackathons"},
-    {"kind":"telegram","url":"https://t.me/s/codenrock"},
-    {"kind":"telegram","url":"https://t.me/s/rtumirea_official"},
-    {"kind":"telegram","url":"https://t.me/s/mintsifry"},
-    {"kind":"links","url":"https://news.itmo.ru/ru/"},
-    {"kind":"links","url":"https://icis.mephi.ru/top-sectors/1-center-for-educational-programs-top-it"}
+  "domains": [
+    "mai.ru", "fa.ru", "mephi.ru", "mipt.ru", "hse.ru", "itmo.ru", "innopolis.ru",
+    "mirea.ru", "bmstu.ru", "mtuci.ru", "rea.ru", "cu.ru", "misis.ru", "tusur.ru",
+    "msu.ru", "spbu.ru", "spbstu.ru", "etu.ru", "nsu.ru", "urfu.ru", "kpfu.ru",
+    "sfedu.ru", "sfu-kras.ru", "tpu.ru", "tsu.ru", "dvfu.ru", "ssau.ru", "nntu.ru",
+    "unn.ru", "vsu.ru", "volgatech.net", "istu.edu", "omgtu.ru", "susu.ru",
+    "petrsu.ru", "sevsu.ru", "kantiana.ru", "kstu.ru", "rgsu.net",
+    "t1.ru", "psbank.ru", "rosatom.ru", "sber.ru", "yandex.ru", "vk.company",
+    "avito.tech", "ozon.tech", "tbank.ru", "vtb.ru", "mts.ru", "megafon.ru",
+    "rt.ru", "yadro.com", "kaspersky.ru", "1c.ru", "ntechlab.com",
+    "digital.gov.ru", "ac.gov.ru", "minobrnauki.gov.ru"
   ],
-  "grant_sources": ["https://digital.gov.ru/news/bolee-20-rossijskih-vuzov-budut-gotovit-top-speczialistov-v-sfere-ii-k-2030-godu","https://digital.gov.ru/news/v-rossijskih-vuzah-startuet-podgotovka-prodvinutyh-it-razrabotchikov","https://rfi.mnr.gov.ru/news/news-rfi/opredeleny-pobediteli-2-y-volny-konkursnogo-otbora-v-proekte-top-it"]
+  "direct": [
+    {"kind": "hacklist", "url": "https://hacklist.ru/"},
+    {"kind": "codenrock", "url": "https://codenrock.com/"},
+    {"kind": "rss", "url": "https://codenrock.com/blog/category/dajdzhesty-it-meropriyatij/feed/"},
+    {"kind": "rss", "url": "https://habr.com/ru/rss/hubs/hackathons/articles/?fl=ru"},
+    {"kind": "rss", "url": "https://mephi.ru/rss.xml"},
+    {"kind": "links", "url": "https://news.itmo.ru/ru/"},
+    {"kind": "links", "url": "https://icis.mephi.ru/top-sectors/1-center-for-educational-programs-top-it"}
+  ],
+  "structured_sources": [
+    {
+      "id": "codenrock_api_active",
+      "kind": "codenrock_api",
+      "tier": 1,
+      "enabled": true,
+      "url": "https://codenrock.com/api/contests?status=active",
+      "has_live_counters": true
+    },
+    {
+      "id": "leaderid_api_type88",
+      "kind": "leaderid_api",
+      "tier": 1,
+      "enabled": true,
+      "url": "https://leader-id.ru/api/v4/events/search?typeId=88&dateFrom={today}&paginationSize=50",
+      "has_live_counters": true
+    },
+    {
+      "id": "leaderid_api_query",
+      "kind": "leaderid_api",
+      "tier": 1,
+      "enabled": true,
+      "url": "https://leader-id.ru/api/v4/events/search?query=%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD&dateFrom={today}&paginationSize=50",
+      "has_live_counters": true
+    },
+    {
+      "id": "ods_competitions",
+      "kind": "ods_nextdata",
+      "tier": 1,
+      "enabled": true,
+      "url": "https://ods.ai/competitions",
+      "has_live_counters": true
+    },
+    {
+      "id": "devpost_open_upcoming",
+      "kind": "devpost_api",
+      "tier": 1,
+      "enabled": true,
+      "url": "https://devpost.com/api/hackathons?per_page=25&page=1&status[]=open&status[]=upcoming&order_by=prize-amount",
+      "has_live_counters": true
+    },
+    {
+      "id": "kaggle_active_rpc",
+      "kind": "kaggle_rpc",
+      "tier": 1,
+      "enabled": true,
+      "method": "POST",
+      "url": "https://www.kaggle.com/api/i/competitions.CompetitionService/ListCompetitions",
+      "prefetch_url": "https://www.kaggle.com/competitions",
+      "body": "{\"selector\":{\"competitionGroup\":\"COMPETITION_GROUP_GENERAL\",\"sortBy\":\"COMPETITION_SORT_BY_RECENTLY_CREATED\",\"listOption\":\"LIST_OPTION_ACTIVE\"},\"pageSize\":25}",
+      "has_live_counters": true
+    },
+    {
+      "id": "ctftime_upcoming_90d",
+      "kind": "ctftime_api",
+      "tier": 1,
+      "enabled": true,
+      "url": "https://ctftime.org/api/v1/events/?limit=50&start={unix_now}&finish={unix_plus_90d}",
+      "has_live_counters": true
+    },
+    {
+      "id": "zindi_open_ml",
+      "kind": "zindi_api",
+      "tier": 1,
+      "enabled": true,
+      "url": "https://api.zindi.africa/v1/competitions?page=0&per_page=20",
+      "has_live_counters": true
+    },
+    {
+      "id": "cups_online_page1",
+      "kind": "cups_api",
+      "tier": 2,
+      "enabled": true,
+      "url": "https://cups.online/api_v2/contests/?page=1",
+      "has_live_counters": false
+    },
+    {
+      "id": "cups_online_page2",
+      "kind": "cups_api",
+      "tier": 2,
+      "enabled": true,
+      "url": "https://cups.online/api_v2/contests/?page=2",
+      "has_live_counters": false
+    },
+    {
+      "id": "hacklist_sitemap",
+      "kind": "hacklist_sitemap",
+      "tier": 2,
+      "enabled": true,
+      "url": "https://hacklist.ru/sitemap.xml",
+      "has_live_counters": false
+    },
+    {
+      "id": "ict_moscow_events",
+      "kind": "ict_nextdata",
+      "tier": 2,
+      "enabled": true,
+      "url": "https://ict.moscow/events/",
+      "has_live_counters": false
+    },
+    {
+      "id": "mlh_season_current",
+      "kind": "mlh_microdata",
+      "tier": 2,
+      "enabled": true,
+      "url": "https://www.mlh.com/seasons/{year}/events",
+      "has_live_counters": false
+    },
+    {
+      "id": "mlh_season_next",
+      "kind": "mlh_microdata",
+      "tier": 2,
+      "enabled": true,
+      "url": "https://www.mlh.com/seasons/{next_year}/events",
+      "has_live_counters": false
+    },
+    {
+      "id": "hackathons_lotva_ru",
+      "kind": "lotva_api",
+      "tier": 2,
+      "enabled": false,
+      "site": "https://hackathons.lotva.ru/",
+      "url": "https://hackathons.sabirov.tech/hackathons",
+      "has_live_counters": true,
+      "disabled_reason": "R02 live audit 2026-12-08: HTTP 500 (hackathons.sabirov.tech TLS EOF); OpenAPI HackathonFull connector ready when upstream recovers"
+    }
+  ],
+  "telegram_channels": [
+    {"handle": "hackathonsrus", "tier": 1, "category": "hackathon", "mode": "stream", "max_pages": 3, "poll_hours": 6, "digest_explode": true, "trust": 0.95},
+    {"handle": "RussianHackers_Channel", "tier": 1, "category": "hackathon", "mode": "stream", "max_pages": 2, "poll_hours": 6, "digest_explode": true, "parse_ics": true, "trust": 0.98},
+    {"handle": "ctfnews", "tier": 1, "category": "ctf", "mode": "stream", "max_pages": 2, "poll_hours": 12, "digest_explode": true, "trust": 0.92},
+    {"handle": "itatmisis", "tier": 1, "category": "uni_sno", "mode": "stream", "max_pages": 2, "poll_hours": 12, "allow_bot_reg": true, "trust": 0.90},
+    {"handle": "hackathons", "tier": 1, "category": "hackathon", "mode": "stream", "max_pages": 1, "poll_hours": 12, "strict_ad_filter": true, "aliases": ["hackathonlist"], "trust": 0.80},
+    {"handle": "changellenge", "tier": 1, "category": "hackathon", "mode": "stream", "max_pages": 3, "poll_hours": 12, "digest_explode": true, "trust": 0.82},
+    {"handle": "fcs_hse", "tier": 1, "category": "uni_sno", "mode": "stream", "max_pages": 3, "poll_hours": 24, "exclude_seminar_digests": true, "trust": 0.85},
+    {"handle": "iteventsru", "tier": 1, "category": "hackathon", "mode": "stream", "max_pages": 1, "poll_hours": 12, "trust": 0.85},
+    {"handle": "t_central_university", "tier": 1, "category": "uni_sno", "mode": "stream", "max_pages": 2, "poll_hours": 24, "tag_school_only": true, "trust": 0.80},
+    {"handle": "codenrock", "tier": 1, "category": "hackathon", "mode": "stream", "max_pages": 1, "poll_hours": 12, "trust": 0.92},
+
+    {"handle": "opendatascience", "tier": 2, "category": "ml_ds", "mode": "stream", "max_pages": 1, "poll_hours": 24, "trust": 0.90},
+    {"handle": "datafest", "tier": 2, "category": "ml_ds", "mode": "stream", "max_pages": 1, "poll_hours": 24, "trust": 0.92},
+    {"handle": "education_yandex", "tier": 2, "category": "ml_ds", "mode": "stream", "max_pages": 1, "poll_hours": 24, "trust": 0.90},
+    {"handle": "vkeducation_about", "tier": 2, "category": "ml_ds", "mode": "stream", "max_pages": 2, "poll_hours": 24, "trust": 0.88},
+    {"handle": "school21sber", "tier": 2, "category": "hackathon", "mode": "stream", "max_pages": 2, "poll_hours": 24, "trust": 0.85},
+    {"handle": "universityinnopolis", "tier": 2, "category": "uni_sno", "mode": "query", "queries": ["хакатон", "challenge"], "poll_hours": 24, "trust": 0.85},
+    {"handle": "aitalenthubnews", "tier": 2, "category": "uni_sno", "mode": "stream", "max_pages": 1, "poll_hours": 24, "trust": 0.88},
+    {"handle": "vibecoding_tg", "tier": 2, "category": "ai_llm_mcp", "mode": "query", "queries": ["хакатон", "hackathon"], "poll_hours": 24, "trust": 0.78},
+    {"handle": "data_secrets", "tier": 2, "category": "ml_ds", "mode": "query", "queries": ["хакатон", "соревнован"], "poll_hours": 24, "trust": 0.80},
+    {"handle": "fsprussia", "tier": 2, "category": "hackathon", "mode": "stream", "max_pages": 2, "poll_hours": 24, "strict_recap_filter": true, "trust": 0.82},
+    {"handle": "rucodefestival", "tier": 2, "category": "hackathon", "mode": "stream", "max_pages": 2, "poll_hours": 24, "strict_recap_filter": true, "trust": 0.85},
+    {"handle": "avitotech", "tier": 2, "category": "ml_ds", "mode": "query", "queries": ["cup", "хакатон"], "poll_hours": 24, "trust": 0.88},
+
+    {"handle": "SberAIScience", "tier": 3, "category": "ai_llm_mcp", "mode": "query", "queries": ["хакатон", "contest"], "poll_hours": 48, "trust": 0.85},
+    {"handle": "leaders_hack", "tier": 3, "category": "hackathon", "mode": "stream", "max_pages": 1, "poll_hours": 48, "strict_recap_filter": true, "trust": 0.85},
+    {"handle": "spbctfnews", "tier": 3, "category": "ctf", "mode": "stream", "max_pages": 1, "poll_hours": 168, "trust": 0.88},
+    {"handle": "mephihack", "tier": 3, "category": "uni_sno", "mode": "stream", "max_pages": 1, "poll_hours": 168, "trust": 0.85},
+    {"handle": "ozon_tech", "tier": 3, "category": "corp_mirror", "mode": "query", "queries": ["хакатон"], "poll_hours": 48, "trust": 0.80},
+    {"handle": "sber_developers", "tier": 3, "category": "corp_mirror", "mode": "query", "queries": ["хакатон"], "poll_hours": 48, "trust": 0.82},
+    {"handle": "vtb_career", "tier": 3, "category": "corp_mirror", "mode": "query", "queries": ["хакатон"], "poll_hours": 48, "trust": 0.80}
+  ],
+  "vk_publics": [
+    {"slug": "hackathonsrus", "tier": 3, "category": "hackathon", "mode": "vk_ssr", "poll_hours": 24, "mirror_of_tg": "hackathonsrus", "trust": 0.90},
+    {"slug": "yandex_education", "tier": 3, "category": "ml_ds", "mode": "vk_ssr", "poll_hours": 24, "mirror_of_tg": "education_yandex", "trust": 0.88},
+    {"slug": "odsai", "tier": 3, "category": "ml_ds", "mode": "vk_ssr", "poll_hours": 48, "mirror_of_tg": "opendatascience", "trust": 0.88},
+    {"slug": "ctfnews", "tier": 3, "category": "ctf", "mode": "vk_ssr", "poll_hours": 48, "mirror_of_tg": "ctfnews", "trust": 0.88}
+  ],
+  "domain_policies": {
+    "gnews_batch_size_high_vol": 4,
+    "gnews_batch_size_low_vol": 7,
+    "high_vol_domains": ["hse.ru", "spbstu.ru", "mirea.ru", "mai.ru", "mephi.ru", "mipt.ru", "msu.ru", "urfu.ru", "sfedu.ru"],
+    "prefer_jina_tier2": ["volgatech.net", "istu.edu", "rgsu.net", "yadro.com", "developers.sber.ru", "ozon.tech", "t1.ru", "cups.online", "psbank.ru"],
+    "require_ru_local": ["kstu.ru", "geekbattle.online", "digital.gov.ru"],
+    "skip_detail_noise": ["bezformata.com"],
+    "per_host_delay_ms": {
+      "news.google.com": 2000,
+      "r.jina.ai": 3200,
+      "codenrock.com": 1200,
+      "ods.ai": 1200,
+      "mirea.ru": 1000,
+      "tpu.ru": 1000
+    }
+  },
+  "grant_sources": [
+    "https://digital.gov.ru/news/bolee-20-rossijskih-vuzov-budut-gotovit-top-speczialistov-v-sfere-ii-k-2030-godu",
+    "https://digital.gov.ru/news/v-rossijskih-vuzah-startuet-podgotovka-prodvinutyh-it-razrabotchikov",
+    "https://rfi.mnr.gov.ru/news/news-rfi/opredeleny-pobediteli-2-y-volny-konkursnogo-otbora-v-proekte-top-it"
+  ]
 }

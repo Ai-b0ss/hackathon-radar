@@ -1,79 +1,3116 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Hackathon Radar</title><style>
-:root{color-scheme:light dark;font:15px/1.5 system-ui,-apple-system,sans-serif;--accent:#346bd1}
-body{max-width:1040px;margin:32px auto;padding:0 20px}
-h1{letter-spacing:-.04em;font-size:2.3rem;margin:0 0 6px}
-small,summary{opacity:.8}
-article{border:1px solid #8884;border-radius:12px;padding:16px 18px;margin:12px 0}
-h2{font-size:1.12rem;margin:0 0 8px}
-a{color:#5787dc;text-decoration:none}a:hover{text-decoration:underline}
-input,select{padding:8px 10px;border:1px solid #8886;border-radius:8px;font:inherit}
-header{margin-bottom:20px}#stats{font-size:1.02rem;margin:6px 0 14px}
-details{margin:14px 0}p{margin:8px 0}
-.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.controls label{display:flex;align-items:center;gap:6px;font-size:.92rem;cursor:pointer}
-.badges{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}
-.b{font-size:.78rem;padding:2px 8px;border-radius:999px;border:1px solid #8885;font-weight:600}
-.b-roi{background:#2563eb22;border-color:#3b82f688;color:#3b82f6}
-.b-prize{background:#16a34a22;border-color:#22c55e88;color:#16a34a}
-.b-low{background:#0ea5e922;border-color:#0ea5e988;color:#0ea5e9}
-.b-med{background:#eab30822;border-color:#eab30888;color:#ca8a04}
-.b-high{background:#ef444422;border-color:#ef444488;color:#dc2626}
-.b-tag{font-weight:500;opacity:.85}
-</style></head><body><header><h1>Hackathon Radar</h1><p>Открытый каталог IT/AI-соревнований России с оценкой ROI (приз / конкуренция), хайпа и актуальных дедлайнов.</p><p id="stats">Загрузка каталога…</p><div class="controls"><input id="q" placeholder="Поиск по названию, тегам и условиям" aria-label="Поиск"><select id="sort" aria-label="Сортировка"><option value="roi">Сначала высокий ROI</option><option value="deadline">По ближайшему дедлайну</option><option value="prize">По призовому фонду</option><option value="low_comp">Сначала низкая конкуренция</option><option value="hype">По хайпу</option></select><select id="comp" aria-label="Конкуренция"><option value="all">Любая конкуренция</option><option value="low">Низкая конкуренция</option><option value="medium">Средняя конкуренция</option><option value="high">Высокая конкуренция</option></select><label><input type="checkbox" id="dlOnly"> Только с дедлайном</label></div></header><details><summary>Покрытие и ошибки источников</summary><div id="health"></div></details><main id="results"></main><script>
-const el=(tag,s,cls)=>{const e=document.createElement(tag);if(s!=null)e.textContent=s;if(cls)e.className=cls;return e};
-let data;
-const COMP_LABEL={low:'Конкуренция: низкая',medium:'Конкуренция: средняя',high:'Конкуренция: высокая'};
-const COMP_CLS={low:'b b-low',medium:'b b-med',high:'b b-high'};
-function link(url,label){const a=el('a',label);try{const u=new URL(url);if(['http:','https:'].includes(u.protocol))a.href=u.href}catch{}a.target='_blank';a.rel='noopener noreferrer';return a}
-function render(){
- const root=document.querySelector('#results');root.replaceChildren();
- const q=document.querySelector('#q').value.toLowerCase();
- const sortBy=document.querySelector('#sort').value;
- const compF=document.querySelector('#comp').value;
- const dlOnly=document.querySelector('#dlOnly').checked;
- let items=data.review.filter(x=>{
-  if(dlOnly&&!x.deadline)return false;
-  if(compF!=='all'&&(x.competition_level||'medium')!==compF)return false;
-  const hay=(x.title+' '+x.evidence_excerpt+' '+(x.tags||[]).join(' ')).toLowerCase();
-  return hay.includes(q);
- });
- items=[...items].sort((a,b)=>{
-  if(sortBy==='deadline')return (a.deadline||'9999').localeCompare(b.deadline||'9999')||((b.roi_score||0)-(a.roi_score||0));
-  if(sortBy==='prize')return (b.prize_rub||0)-(a.prize_rub||0)||((b.roi_score||0)-(a.roi_score||0));
-  if(sortBy==='low_comp')return (a.competition_score||50)-(b.competition_score||50)||((b.profit_score||0)-(a.profit_score||0));
-  if(sortBy==='hype')return (b.hype_score||0)-(a.hype_score||0)||((b.roi_score||0)-(a.roi_score||0));
-  return (b.roi_score||0)-(a.roi_score||0)||(a.deadline||'9999').localeCompare(b.deadline||'9999');
- });
- for(const x of items){
-  const c=el('article');
-  c.append(el('h2',x.title));
-  const badges=el('div',null,'badges');
-  if(x.roi_score!=null)badges.append(el('span','ROI '+x.roi_score,'b b-roi'));
-  if(x.prize_display)badges.append(el('span','Приз: '+x.prize_display,'b b-prize'));
-  if(x.competition_level)badges.append(el('span',COMP_LABEL[x.competition_level]||x.competition_level,COMP_CLS[x.competition_level]||'b'));
-  if(x.hype_score!=null)badges.append(el('span','Хайп '+x.hype_score,'b'));
-  for(const t of (x.tags||[]))badges.append(el('span',t,'b b-tag'));
-  c.append(badges);
-  c.append(el('small','Дедлайн: '+(x.deadline||'не подтверждён')+(x.published?' · опубликован '+x.published:'')+(x.detail_error?' · первоисточник не прочитан':'')));
-  c.append(el('p',x.evidence_excerpt));
-  c.append(link(x.url,'Источник'));
-  for(const u of (x.registration_links||[])){c.append(document.createTextNode(' · '),link(u,'Регистрация'))}
-  root.append(c);
- }
- if(!items.length)root.append(el('p','Нет кандидатов по этому фильтру.'));
-}
-async function start(){
- try{
-  const response=await fetch('catalog.json',{cache:'no-store'});if(!response.ok)throw Error();
-  data=await response.json();
-  const withDl=data.review.filter(x=>x.deadline).length;
-  document.querySelector('#stats').textContent=`${data.date} · ${data.review_count} кандидатов (${withDl} с дедлайном) · ${data.status==='partial'?'частичное покрытие':'все источники проверены'}`;
-  const h=document.querySelector('#health');
-  for(const x of data.checks){const row=el('p',`${x.kind}: ${x.error||x.count+' ссылок'} — `);row.append(link(x.url,'запрос'));h.append(row)}
-  for(const id of ['q','sort','comp','dlOnly'])document.querySelector('#'+id).oninput=render;
-  document.querySelector('#sort').onchange=render;document.querySelector('#comp').onchange=render;document.querySelector('#dlOnly').onchange=render;
-  render();
- }catch{document.querySelector('#stats').textContent='Каталог ещё не опубликован или недоступен.'}
-}
-start();
-</script></body></html>
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self';">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const s=localStorage.getItem('hr_color_scheme');if(s==='light'||s==='dark')document.querySelector('meta[name="color-scheme"]').content=s;}catch{}</script>
+  <title>Hackathon Radar — Аналитический дашборд ROI и дедлайнов</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --surface-3: #e2e8f0;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --accent: #1d4ed8;
+      --accent-bg: #eff6ff;
+      --accent-bd: #93c5fd;
+      --tier-s: #047857;
+      --tier-s-bg: #ecfdf5;
+      --tier-s-bd: #10b981;
+      --tier-a: #1d4ed8;
+      --tier-a-bg: #eff6ff;
+      --tier-a-bd: #3b82f6;
+      --tier-b: #6d28d9;
+      --tier-b-bg: #f5f3ff;
+      --tier-b-bd: #8b5cf6;
+      --tier-c: #475569;
+      --tier-c-bg: #f1f5f9;
+      --tier-c-bd: #94a3b8;
+      --urgent: #b91c1c;
+      --urgent-bg: #fef2f2;
+      --urgent-bd: #ef4444;
+      --warn: #b45309;
+      --warn-bg: #fffbeb;
+      --warn-bd: #f59e0b;
+      --shadow: 0 1px 2px rgb(15 23 42 / 0.06), 0 4px 14px rgb(15 23 42 / 0.05);
+      --radius: 12px;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      font-size: 15px;
+      line-height: 1.48;
+    }
+
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) {
+      color-scheme: dark;
+      --bg: #0b101b;
+      --surface: #111827;
+      --surface-2: #1a2335;
+      --surface-3: #243045;
+      --border: #243045;
+      --border-strong: #384863;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #60a5fa;
+      --accent-bg: rgb(30 58 138 / 0.42);
+      --accent-bd: #3b82f6;
+      --tier-s: #34d399;
+      --tier-s-bg: rgb(6 78 59 / 0.42);
+      --tier-s-bd: #10b981;
+      --tier-a: #60a5fa;
+      --tier-a-bg: rgb(30 58 138 / 0.42);
+      --tier-a-bd: #3b82f6;
+      --tier-b: #a78bfa;
+      --tier-b-bg: rgb(76 29 149 / 0.42);
+      --tier-b-bd: #8b5cf6;
+      --tier-c: #94a3b8;
+      --tier-c-bg: #1e293b;
+      --tier-c-bd: #475569;
+      --urgent: #f87171;
+      --urgent-bg: rgb(127 29 29 / 0.42);
+      --urgent-bd: #ef4444;
+      --warn: #fbbf24;
+      --warn-bg: rgb(120 53 15 / 0.42);
+      --warn-bd: #f59e0b;
+      --shadow: 0 2px 10px rgb(0 0 0 / 0.35);
+    }
+
+    :root:has(> head > meta[name="color-scheme"][content="light"]) {
+      color-scheme: light;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not(:has(> head > meta[name="color-scheme"][content="light"])) {
+        --bg: #0b101b;
+        --surface: #111827;
+        --surface-2: #1a2335;
+        --surface-3: #243045;
+        --border: #243045;
+        --border-strong: #384863;
+        --text: #f1f5f9;
+        --text-muted: #94a3b8;
+        --accent: #60a5fa;
+        --accent-bg: rgb(30 58 138 / 0.42);
+        --accent-bd: #3b82f6;
+        --tier-s: #34d399;
+        --tier-s-bg: rgb(6 78 59 / 0.42);
+        --tier-s-bd: #10b981;
+        --tier-a: #60a5fa;
+        --tier-a-bg: rgb(30 58 138 / 0.42);
+        --tier-a-bd: #3b82f6;
+        --tier-b: #a78bfa;
+        --tier-b-bg: rgb(76 29 149 / 0.42);
+        --tier-b-bd: #8b5cf6;
+        --tier-c: #94a3b8;
+        --tier-c-bg: #1e293b;
+        --tier-c-bd: #475569;
+        --urgent: #f87171;
+        --urgent-bg: rgb(127 29 29 / 0.42);
+        --urgent-bd: #ef4444;
+        --warn: #fbbf24;
+        --warn-bg: rgb(120 53 15 / 0.42);
+        --warn-bd: #f59e0b;
+        --shadow: 0 2px 10px rgb(0 0 0 / 0.35);
+      }
+    }
+
+    /* Theme toggle icon/label branching without JS desync */
+    .theme-opt-light { display: none; }
+    .theme-opt-dark { display: inline-flex; align-items: center; gap: 6px; }
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-opt-dark { display: none; }
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-opt-light { display: inline-flex; align-items: center; gap: 6px; }
+    @media (prefers-color-scheme: dark) {
+      :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-opt-dark { display: none; }
+      :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-opt-light { display: inline-flex; align-items: center; gap: 6px; }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+
+    .skip-link:focus {
+      position: fixed;
+      top: 10px;
+      left: 10px;
+      z-index: 999;
+      background: var(--accent);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    :where(a:any-link, button, input, select, summary, [tabindex="0"]):focus-visible {
+      outline: 2.5px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .num { font-variant-numeric: tabular-nums; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 16px 20px 44px;
+    }
+
+    /* Header */
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 16px 20px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .topbar-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.55rem;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+    .meta-pill {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-weight: 500;
+    }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-block-size: 32px;
+      min-inline-size: 32px;
+      padding: 5px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .btn:hover { background: var(--surface-2); text-decoration: none; }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover { filter: brightness(1.08); background: var(--accent); }
+    .btn-sm { min-block-size: 28px; padding: 3px 9px; font-size: 0.8rem; }
+    .btn-ghost { border-color: transparent; background: transparent; color: var(--text-muted); }
+    .btn-ghost:hover { background: var(--surface-2); color: var(--text); }
+
+    @media (pointer: coarse) {
+      .btn, .chip-btn, .tab-btn { min-block-size: 38px; }
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+    }
+    .kpi-btn {
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      font: inherit;
+      min-block-size: 56px;
+    }
+    .kpi-btn:hover { border-color: var(--border-strong); }
+    .kpi-label { font-size: 0.78rem; color: var(--text-muted); font-weight: 500; }
+    .kpi-value { font-size: 1.25rem; font-weight: 700; line-height: 1.2; }
+    .kpi-s .kpi-value { color: var(--tier-s); }
+    .kpi-u .kpi-value { color: var(--urgent); }
+    .kpi-a .kpi-value { color: var(--accent); }
+
+    /* Quadrant Card */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .panel-head h2 {
+      margin: 0;
+      font-size: 1.04rem;
+      letter-spacing: -0.01em;
+    }
+    .segmented {
+      display: inline-flex;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 2px;
+      gap: 2px;
+      flex-wrap: wrap;
+    }
+    .seg-btn {
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 4px 10px;
+      border-radius: 7px;
+      font: inherit;
+      font-size: 0.81rem;
+      font-weight: 600;
+      cursor: pointer;
+      min-block-size: 28px;
+    }
+    .seg-btn[aria-pressed="true"] {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 2px rgb(0 0 0 / 0.12);
+    }
+
+    .chart-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .chip-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      min-block-size: 28px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .chip-btn:hover { background: var(--surface-2); }
+    .chip-btn[aria-pressed="true"] {
+      background: var(--accent-bg);
+      border-color: var(--accent-bd);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .chip-btn.quad-golden[aria-pressed="true"] {
+      background: var(--tier-s-bg);
+      border-color: var(--tier-s-bd);
+      color: var(--tier-s);
+    }
+    .toggle-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .chart-figure { margin: 0; position: relative; }
+    .chart-wrap {
+      position: relative;
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    #quadChart {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 430px;
+      user-select: none;
+    }
+    .svg-dot { cursor: pointer; transition: opacity 0.15s ease; }
+    .svg-dot:focus-visible { outline: none; stroke: var(--text) !important; stroke-width: 3px !important; }
+    .svg-zone-label { font-size: 11px; font-weight: 700; cursor: pointer; }
+    .svg-axis-label { font-size: 11px; fill: var(--text-muted); }
+    .svg-iso-label { font-size: 10px; fill: var(--text-muted); font-style: italic; }
+    .svg-node-label { font-size: 10.5px; font-weight: 600; fill: var(--text); pointer-events: none; }
+
+    .chart-tooltip {
+      position: absolute;
+      z-index: 25;
+      pointer-events: none;
+      max-width: 290px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 10px 12px;
+      box-shadow: 0 10px 28px rgb(0 0 0 / 0.2);
+      font-size: 0.82rem;
+      color: var(--text);
+    }
+    .chart-tooltip[hidden] { display: none; }
+    .tt-title { font-weight: 700; margin-bottom: 4px; line-height: 1.3; }
+    .tt-grid { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; color: var(--text-muted); font-size: 0.78rem; }
+    .tt-grid strong { color: var(--text); font-weight: 600; }
+
+    .chart-inspector {
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: var(--surface-2);
+      border: 1px solid var(--accent-bd);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.84rem;
+    }
+    .chart-inspector[hidden] { display: none; }
+
+    .chart-legend {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .leg-item { display: inline-flex; align-items: center; gap: 5px; }
+    .leg-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    .leg-dot-solid { background: var(--tier-s); border: 1.5px solid var(--tier-s-bd); }
+    .leg-dot-prior { background: transparent; border: 2px dashed var(--tier-a); }
+    .leg-dot-urgent { background: var(--tier-a); box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--urgent); }
+
+    /* Strategy & Tabs bar */
+    .toolbar-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .strategy-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .strategy-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+    .tablist {
+      display: flex;
+      overflow-x: auto;
+      border-bottom: 1px solid var(--border);
+      gap: 4px;
+      scrollbar-width: thin;
+    }
+    .tab-btn {
+      position: relative;
+      flex: none;
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 9px 14px 11px;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-block-size: 38px;
+    }
+    .tab-btn:hover { color: var(--text); }
+    .tab-btn[aria-selected="true"] {
+      color: var(--accent);
+    }
+    .tab-btn[aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      inset: auto 4px 0;
+      border-block-end: 3px solid var(--accent);
+    }
+    .tab-count {
+      font-size: 0.75rem;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+    .tab-btn[aria-selected="true"] .tab-count {
+      background: var(--accent-bg);
+      border-color: var(--accent-bd);
+      color: var(--accent);
+    }
+
+    /* Main 2-column workspace */
+    .workspace {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+    .filters-aside {
+      position: sticky;
+      top: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+    .filters-mobile-toggle { display: none; }
+    .filter-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .filter-head h2 { margin: 0; font-size: 0.95rem; }
+    .filter-group {
+      margin-bottom: 12px;
+      padding-bottom: 11px;
+      border-bottom: 1px solid var(--border);
+    }
+    .filter-group:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: 0; }
+    .filter-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .input, .select {
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.88rem;
+    }
+    .range-row { display: flex; flex-direction: column; gap: 6px; }
+    .range-row input[type="range"] { width: 100%; accent-color: var(--accent); }
+    .check-stack { display: flex; flex-direction: column; gap: 7px; }
+    .check-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+    .check-label input { width: 16px; height: 16px; accent-color: var(--accent); }
+    .tag-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      max-height: 185px;
+      overflow-y: auto;
+    }
+
+    @media (max-width: 1119px) {
+      .workspace { grid-template-columns: 1fr; }
+      .filters-aside { position: static; padding: 0; background: transparent; border: 0; box-shadow: none; }
+      .filters-mobile-toggle { display: block; }
+      .filters-desktop-body { padding: 12px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); margin-top: 8px; }
+    }
+
+    /* Results column */
+    .results-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .results-head h2 { margin: 0; font-size: 0.96rem; color: var(--text-muted); font-weight: 600; }
+    .active-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .active-pills:empty { display: none; }
+
+    .cards-list { display: flex; flex-direction: column; gap: 12px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card-deferred {
+      content-visibility: auto;
+      contain-intrinsic-size: auto none auto 210px;
+    }
+    .card.is-highlighted {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-bg), var(--shadow);
+    }
+
+    .card-top {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: 12px;
+      align-items: start;
+    }
+    @media (max-width: 640px) {
+      .card-top { grid-template-columns: minmax(0, 1fr) auto; }
+      .score-box { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    }
+
+    .score-box {
+      min-width: 112px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .score-head { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; }
+    .tier-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 6px;
+      border: 1px solid;
+      letter-spacing: 0.02em;
+    }
+    .tier-S { color: var(--tier-s); background: var(--tier-s-bg); border-color: var(--tier-s-bd); }
+    .tier-A { color: var(--tier-a); background: var(--tier-a-bg); border-color: var(--tier-a-bd); }
+    .tier-B { color: var(--tier-b); background: var(--tier-b-bg); border-color: var(--tier-b-bd); }
+    .tier-C { color: var(--tier-c); background: var(--tier-c-bg); border-color: var(--tier-c-bd); }
+    .tier-filtered_noise { color: var(--urgent); background: var(--urgent-bg); border-color: var(--urgent-bd); }
+
+    .score-main { font-size: 1.32rem; font-weight: 800; line-height: 1.1; }
+    .ci-track {
+      position: relative;
+      height: 6px;
+      width: 96px;
+      border-radius: 999px;
+      background: var(--surface-3);
+      margin: 6px 0 4px;
+    }
+    .ci-span {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      border-radius: 999px;
+      background: var(--accent-bd);
+      opacity: 0.55;
+    }
+    .ci-lcb {
+      position: absolute;
+      top: -2px;
+      width: 2.5px;
+      height: 10px;
+      border-radius: 2px;
+      background: var(--text);
+    }
+    .ci-med {
+      position: absolute;
+      top: -1px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      transform: translateX(-50%);
+    }
+    .conf-line { font-size: 0.74rem; color: var(--text-muted); }
+    .conf-low { color: var(--warn); font-weight: 600; }
+
+    .card-title-wrap { min-width: 0; }
+    .card-title {
+      margin: 0 0 6px;
+      font-size: 1.05rem;
+      line-height: 1.32;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      overflow-wrap: anywhere;
+    }
+    .card-title a { color: var(--text); }
+    .card-title a:hover { color: var(--accent); }
+
+    .card-quick-actions { display: flex; gap: 4px; }
+    .icon-btn {
+      min-inline-size: 30px;
+      min-block-size: 30px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.92rem;
+    }
+    .icon-btn:hover { background: var(--surface-2); color: var(--text); }
+    .icon-btn[aria-pressed="true"] { color: #d97706; border-color: var(--warn-bd); background: var(--warn-bg); }
+
+    .conflict-banner {
+      margin: 6px 0;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: var(--urgent-bg);
+      border: 1px solid var(--urgent-bd);
+      color: var(--urgent);
+      font-size: 0.81rem;
+      font-weight: 600;
+    }
+
+    .econ-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 6px 0;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      font-size: 0.79rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+    .pill-prize { background: var(--tier-s-bg); border-color: var(--tier-s-bd); color: var(--tier-s); font-weight: 600; }
+    .pill-ev { background: var(--accent-bg); border-color: var(--accent-bd); color: var(--accent); font-weight: 600; }
+    .pill-urgent { background: var(--urgent-bg); border-color: var(--urgent-bd); color: var(--urgent); font-weight: 700; }
+    .pill-warn { background: var(--warn-bg); border-color: var(--warn-bd); color: var(--warn); font-weight: 600; }
+    .pill-muted { color: var(--text-muted); }
+    .pill-link-btn {
+      cursor: pointer;
+      font: inherit;
+      font-size: 0.79rem;
+      font-weight: 600;
+    }
+    .pill-link-btn:hover { border-color: var(--accent-bd); color: var(--accent); }
+
+    .summary-line {
+      margin: 6px 0 8px;
+      font-size: 0.87rem;
+      color: var(--text-muted);
+    }
+    .tags-and-cta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .tag-list { display: flex; flex-wrap: wrap; gap: 5px; }
+    .tag {
+      font-size: 0.74rem;
+      padding: 1px 7px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+    /* Accordion / Details (modern-web-guidance: custom ::before chevron + progressive ::details-content slide) */
+    details {
+      margin-top: 10px;
+      border-top: 1px solid var(--border);
+      padding-top: 8px;
+    }
+    summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent);
+      min-block-size: 28px;
+      user-select: none;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::before {
+      content: "▾";
+      display: inline-block;
+      font-size: 0.9em;
+      rotate: -90deg;
+      flex-shrink: 0;
+    }
+    details[open] > summary::before { rotate: 0deg; }
+    @media (prefers-reduced-motion: no-preference) {
+      summary::before { transition: rotate 0.2s ease; }
+      details::details-content {
+        transition: block-size 0.25s ease, content-visibility 0.25s ease, display 0.25s ease;
+        transition-behavior: allow-discrete;
+      }
+    }
+    details::details-content {
+      interpolate-size: allow-keywords;
+      overflow: clip;
+      contain: layout;
+    }
+    details:not([open])::details-content { block-size: 0; }
+
+    /* Breakdown sections */
+    .bd-body {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 0.84rem;
+    }
+    .bd-section {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 12px;
+    }
+    .bd-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin: 0 0 8px;
+    }
+    .q-scale {
+      position: relative;
+      height: 22px;
+      background: var(--surface-3);
+      border-radius: 999px;
+      margin: 6px 0;
+    }
+    .q-ci-bar {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      border-radius: 999px;
+      background: var(--accent-bd);
+      opacity: 0.45;
+    }
+    .q-marker {
+      position: absolute;
+      top: 2px;
+      bottom: 2px;
+      width: 3px;
+      border-radius: 2px;
+      transform: translateX(-50%);
+    }
+    .q-lcb { background: var(--tier-s); width: 4px; }
+    .q-med { background: var(--accent); }
+    .q-ucb { background: var(--tier-b); }
+    .q-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .bars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 8px;
+    }
+    .bar-item { display: flex; flex-direction: column; gap: 3px; }
+    .bar-head { display: flex; justify-content: space-between; font-size: 0.78rem; }
+    .bar-track { height: 7px; border-radius: 999px; background: var(--surface-3); overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; background: var(--accent); }
+    .bar-fill.ok { background: var(--tier-s); }
+    .bar-fill.warn { background: var(--warn); }
+    .bar-fill.bad { background: var(--urgent); }
+
+    .audit-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 8px;
+    }
+    .audit-cell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+    .audit-k { font-size: 0.75rem; color: var(--text-muted); margin-bottom: 2px; }
+    .audit-v { font-size: 0.86rem; font-weight: 600; }
+
+    .factors-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+    .reason-list, .warn-list, .source-list {
+      margin: 0;
+      padding-left: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .reason-list li { color: var(--tier-s); }
+    .warn-list li { color: var(--warn); }
+    .source-list { list-style: none; padding-left: 0; }
+    .source-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 8px;
+      border-radius: 7px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+    }
+    .src-kind {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: var(--accent-bg);
+      color: var(--accent);
+      border: 1px solid var(--accent-bd);
+      text-transform: uppercase;
+    }
+
+    .pager {
+      margin-top: 14px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    /* Health Panel & Tables */
+    .health-section {
+      margin-top: 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+    }
+    .health-section > details { margin-top: 0; border-top: 0; padding-top: 0; }
+    .quota-bar-wrap { position: relative; height: 14px; border-radius: 999px; background: var(--surface-3); overflow: hidden; margin: 6px 0; }
+    .quota-spent { height: 100%; background: var(--accent); }
+    .quota-reserve {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      right: 0;
+      width: 20%;
+      background: repeating-linear-gradient(45deg, rgb(239 68 68 / 0.25), rgb(239 68 68 / 0.25) 5px, rgb(239 68 68 / 0.45) 5px, rgb(239 68 68 / 0.45) 10px);
+      border-left: 2px solid var(--urgent);
+    }
+
+    .table-scroll { overflow-x: auto; margin-top: 10px; }
+    table.diag-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.81rem;
+    }
+    table.diag-table caption {
+      text-align: left;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    table.diag-table th, table.diag-table td {
+      padding: 7px 9px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    table.diag-table th {
+      background: var(--surface-2);
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .status-ok { color: var(--tier-s); font-weight: 600; }
+    .status-err { color: var(--urgent); font-weight: 600; }
+
+    .empty-state {
+      padding: 32px 18px;
+      text-align: center;
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+      color: var(--text-muted);
+    }
+
+    footer {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 20px 28px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Перейти к каталогу событий</a>
+  <div id="liveStatus" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-row">
+        <div class="brand">
+          <h1>Hackathon Radar</h1>
+          <span id="metaStatus" class="meta-pill">Загрузка каталога…</span>
+          <span id="modelPill" class="meta-pill">Модель: …</span>
+        </div>
+        <div class="top-actions">
+          <a class="btn" href="digest.md" target="_blank" rel="noopener noreferrer">📄 Дайджест</a>
+          <button type="button" id="batchIcsBtn" class="btn" title="Экспортировать избранные или срочные события в .ics">📅 .ics (<span id="icsCount" class="num">0</span>)</button>
+          <button type="button" id="themeToggle" class="btn">
+            <span class="theme-opt-dark"><span aria-hidden="true">🌙</span><span>Тёмная</span><span class="visually-hidden"> — переключить на тёмную тему</span></span>
+            <span class="theme-opt-light"><span aria-hidden="true">☀️</span><span>Светлая</span><span class="visually-hidden"> — переключить на светлую тему</span></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="kpi-grid" aria-label="Сводные показатели каталога">
+        <button type="button" class="kpi-btn kpi-s" data-kpi="golden">
+          <span class="kpi-label">★ Золотые жилы</span>
+          <span id="kpiGolden" class="kpi-value num">—</span>
+        </button>
+        <button type="button" class="kpi-btn kpi-u" data-kpi="urgent3d">
+          <span class="kpi-label">🔥 Дедлайн ≤ 3 дн.</span>
+          <span id="kpiUrgent" class="kpi-value num">—</span>
+        </button>
+        <button type="button" class="kpi-btn kpi-a" data-kpi="active">
+          <span class="kpi-label">Актуальные события</span>
+          <span id="kpiActive" class="kpi-value num">—</span>
+        </button>
+        <button type="button" class="kpi-btn" data-kpi="noise">
+          <span class="kpi-label">Отфильтровано шума / архива</span>
+          <span id="kpiNoise" class="kpi-value num">—</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container" tabindex="-1">
+    <section class="panel" aria-labelledby="chartTitle">
+      <div class="panel-head">
+        <h2 id="chartTitle">Матрица возможностей: Приз vs Конкуренция</h2>
+        <div class="segmented" role="group" aria-label="Пресет осей графика">
+          <button type="button" class="seg-btn" data-preset="prize_comp" aria-pressed="true">Приз/трек vs Команды</button>
+          <button type="button" class="seg-btn" data-preset="ev_win" aria-pressed="false">EV/час vs Шанс топ-3</button>
+          <button type="button" class="seg-btn" data-preset="roi_conf" aria-pressed="false">ROI LCB vs Уверенность</button>
+        </div>
+      </div>
+
+      <div class="chart-controls">
+        <div class="chip-row" role="group" aria-label="Фильтр по квадранту">
+          <button type="button" class="chip-btn" data-quad="all" aria-pressed="true">Все зоны</button>
+          <button type="button" class="chip-btn quad-golden" data-quad="golden_vein" aria-pressed="false">★ Золотые жилы</button>
+          <button type="button" class="chip-btn" data-quad="fast_win" aria-pressed="false">⚡ Быстрый выигрыш</button>
+          <button type="button" class="chip-btn" data-quad="mega_prestige" aria-pressed="false">🏆 Мега-бренды</button>
+          <button type="button" class="chip-btn" data-quad="tail_prior" aria-pressed="false">🌫 Хвост / Приор</button>
+        </div>
+        <label class="toggle-inline">
+          <input type="checkbox" id="showTierC">
+          <span>Показать Tier C без приза (<span id="tierCCount" class="num">0</span>)</span>
+        </label>
+      </div>
+
+      <figure class="chart-figure">
+        <div id="chartWrap" class="chart-wrap">
+          <svg id="quadChart" viewBox="0 0 880 420" role="img" aria-labelledby="chartTitle chartDesc">
+            <desc id="chartDesc">Интерактивная диаграмма рассеяния хакатонов по призу, конкуренции, ожидаемой доходности в час и уверенности оценки. Ниже расположена полная фильтруемая лента карточек как доступная текстовая альтернатива.</desc>
+          </svg>
+          <div id="chartTooltip" class="chart-tooltip" hidden></div>
+        </div>
+        <div id="chartInspector" class="chart-inspector" hidden></div>
+        <figcaption class="chart-legend">
+          <span class="leg-item"><span class="leg-dot leg-dot-solid" aria-hidden="true"></span> Подтверждённый приз</span>
+          <span class="leg-item"><span class="leg-dot leg-dot-prior" aria-hidden="true"></span> Байесовский приор (приз не указан)</span>
+          <span class="leg-item"><span class="leg-dot leg-dot-urgent" aria-hidden="true"></span> Срочный дедлайн ≤ 3 дн.</span>
+          <span class="leg-item">Размер = ROI · Пунктир = изолинии EV/ч · Клик по точке раскрывает разбор формулы</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <div class="toolbar-stack">
+      <div class="strategy-bar" role="group" aria-label="Стратегия сортировки">
+        <span class="strategy-label">Стратегия:</span>
+        <button type="button" class="chip-btn" data-sort="lcb" aria-pressed="true">🛡 Надёжный ROI (LCB)</button>
+        <button type="button" class="chip-btn" data-sort="median" aria-pressed="false">⚖️ Баланс</button>
+        <button type="button" class="chip-btn" data-sort="ucb" aria-pressed="false">🔭 Апсайд (UCB)</button>
+        <button type="button" class="chip-btn" data-sort="evh" aria-pressed="false">⚡ ₽/час</button>
+        <button type="button" class="chip-btn" data-sort="winprob" aria-pressed="false">🎯 Топ-3%</button>
+        <button type="button" class="chip-btn" data-sort="deadline" aria-pressed="false">⏳ Дедлайн</button>
+        <button type="button" class="chip-btn" data-sort="prize" aria-pressed="false">💰 Приз/трек</button>
+        <button type="button" class="chip-btn" data-sort="fresh" aria-pressed="false">🆕 Свежие</button>
+      </div>
+
+      <div class="tablist" role="tablist" aria-label="Разделы каталога" id="mainTabs">
+        <button type="button" class="tab-btn" role="tab" id="tab-active" data-tab="active" aria-selected="true" tabindex="0">
+          Актуальные <span id="cnt-active" class="tab-count num">0</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" id="tab-golden" data-tab="golden" aria-selected="false" tabindex="-1">
+          ★ Золотые жилы <span id="cnt-golden" class="tab-count num">0</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" id="tab-saved" data-tab="saved" aria-selected="false" tabindex="-1">
+          ⭐ Избранное <span id="cnt-saved" class="tab-count num">0</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" id="tab-noise" data-tab="noise" aria-selected="false" tabindex="-1">
+          🗑 Шум / архив <span id="cnt-noise" class="tab-count num">0</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="workspace">
+      <aside class="filters-aside" aria-label="Фильтры каталога">
+        <details id="mobileFilterWrap" open>
+          <summary class="filters-mobile-toggle">Фильтры и теги (<span id="activeFilterBadge" class="num">0</span>)</summary>
+          <div class="filters-desktop-body">
+            <div class="filter-head">
+              <h2>Фильтры</h2>
+              <button type="button" id="resetFiltersBtn" class="btn btn-sm btn-ghost">Сбросить</button>
+            </div>
+
+            <div class="filter-group">
+              <label class="filter-label" for="q"><span>Поиск (клавиша /)</span></label>
+              <input id="q" class="input" type="search" placeholder="Название, теги, домен, условия…">
+            </div>
+
+            <div class="filter-group">
+              <span class="filter-label">Тир рейтинга (HGB-LCB)</span>
+              <div class="chip-row" id="tierChips" role="group" aria-label="Фильтр по тиру">
+                <button type="button" class="chip-btn" data-tier="S" aria-pressed="false">S</button>
+                <button type="button" class="chip-btn" data-tier="A" aria-pressed="false">A</button>
+                <button type="button" class="chip-btn" data-tier="B" aria-pressed="false">B</button>
+                <button type="button" class="chip-btn" data-tier="C" aria-pressed="false">C</button>
+              </div>
+            </div>
+
+            <div class="filter-group">
+              <label class="filter-label" for="dlFilter">Дедлайн</label>
+              <select id="dlFilter" class="select">
+                <option value="all">Любой</option>
+                <option value="3d">Срочный ≤ 3 дней</option>
+                <option value="7d">Ближайшие ≤ 7 дней</option>
+                <option value="30d">В пределах ≤ 30 дней</option>
+                <option value="confirmed">Только подтверждённый (без 2027?)</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label class="filter-label" for="compFilter">Конкуренция</label>
+              <select id="compFilter" class="select">
+                <option value="all">Любая</option>
+                <option value="low">Низкая (≤ 35 команд)</option>
+                <option value="medium">Средняя (36–120 команд)</option>
+                <option value="high">Высокая (&gt; 120 команд)</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label class="filter-label" for="confRange">
+                <span>Мин. уверенность</span>
+                <strong id="confOut" class="num">0%</strong>
+              </label>
+              <div class="range-row">
+                <input id="confRange" type="range" min="0" max="95" step="5" value="0">
+                <div class="chip-row">
+                  <button type="button" class="btn btn-sm" data-conf-preset="0">Все</button>
+                  <button type="button" class="btn btn-sm" data-conf-preset="50">≥50%</button>
+                  <button type="button" class="btn btn-sm" data-conf-preset="70">≥70%</button>
+                  <button type="button" class="btn btn-sm" data-conf-preset="80">≥80%</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="filter-group">
+              <label class="filter-label" for="fmtFilter">Формат проведения</label>
+              <select id="fmtFilter" class="select">
+                <option value="all">Любой формат</option>
+                <option value="online">Онлайн</option>
+                <option value="offline">Очно</option>
+                <option value="hybrid">Гибрид</option>
+                <option value="unknown">Не указан</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label class="filter-label" for="prizeFilter">Призовой фонд</label>
+              <select id="prizeFilter" class="select">
+                <option value="all">Любой</option>
+                <option value="confirmed">Только подтверждённый приз</option>
+                <option value="250k">От 250 тыс. ₽</option>
+                <option value="1m">От 1 млн ₽</option>
+                <option value="cash">Только денежный (cash)</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <span class="filter-label">Подтверждение и кластер</span>
+              <div class="check-stack">
+                <label class="check-label"><input type="checkbox" id="multiOnly"> <span>≥ 2 независимых источников</span></label>
+                <label class="check-label"><input type="checkbox" id="regOnly"> <span>Есть прямая регистрация</span></label>
+                <label class="check-label"><input type="checkbox" id="showDismissed"> <span>Показать скрытые (<span id="dismissedCount" class="num">0</span>)</span></label>
+              </div>
+            </div>
+
+            <div class="filter-group">
+              <span class="filter-label">Теги (мультивыбор)</span>
+              <div id="tagCloud" class="tag-cloud" role="group" aria-label="Фильтр по тегам"></div>
+            </div>
+          </div>
+        </details>
+      </aside>
+
+      <section id="resultsPanel" role="tabpanel" aria-labelledby="tab-active">
+        <div class="results-head">
+          <h2 id="resultsHeading">Загрузка событий…</h2>
+          <button type="button" id="clearClusterBtn" class="btn btn-sm" hidden>✕ Снять фильтр кластера графика</button>
+        </div>
+        <div id="activePills" class="active-pills"></div>
+        <div id="results" class="cards-list"></div>
+        <div id="pager" class="pager"></div>
+      </section>
+    </div>
+
+    <section class="health-section" aria-labelledby="healthHeading">
+      <h2 id="healthHeading" class="visually-hidden">Диагностика покрытия источников и квот API</h2>
+      <details id="healthPanel">
+        <summary>Покрытие источников, гео-блоки и квоты API (docs/health.json)</summary>
+        <div id="healthBody" class="bd-body"></div>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <span>Hackathon Radar · Zero-CDN статический аналитический дашборд · Evidence-first</span>
+    <span>Клавиши: <code>/</code> поиск · <code>←/→</code> точки графика · <code>Esc</code> сброс выделения</span>
+  </footer>
+
+  <script type="module">
+    const SVG_NS = 'http://www.w3.org/2000/svg';
+    const PAGE_SIZE = 50;
+    const LS_THEME = 'hr_color_scheme';
+    const LS_SAVED = 'hr_saved_v1';
+    const LS_DISMISSED = 'hr_dismissed_v1';
+    const DISMISS_TTL_MS = 30 * 24 * 3600 * 1000;
+
+    const RETRO_NOISE_RE = /(?:подводим\s+итоги|подведены\s+итоги|итоги\s+(?:хакатона|конкурса|соревнования)|церемони[яи]\s+награждения|стали\s+(?:победителями|приз[её]рами)|серебряные\s+приз[её]ры|золотые\s+приз[её]ры|мероприятие\s+завершено|хакатон\s+завершился|финал\s+(?:состоялся|прош[её]л)|решения\s+вышли\s+на\s+проектную|фотогалерея|\/photo\b)/i;
+
+    const FMT_LABEL = { online: 'Онлайн', offline: 'Очно', hybrid: 'Гибрид', unknown: 'Не указан' };
+    const PRIZE_KIND_LABEL = {
+      cash: 'денежный',
+      in_kind_gadgets: 'гаджеты',
+      cloud_or_edu_grant: 'грант/облако',
+      trading_credit: 'торг. лимит'
+    };
+    const TIER_COLORS = {
+      S: 'var(--tier-s)',
+      A: 'var(--tier-a)',
+      B: 'var(--tier-b)',
+      C: 'var(--tier-c)',
+      filtered_noise: 'var(--urgent)'
+    };
+
+    const state = {
+      catalog: null,
+      health: null,
+      healthLoaded: false,
+      items: [],
+      byId: new Map(),
+      tab: 'active',
+      sort: 'lcb',
+      preset: 'prize_comp',
+      quad: 'all',
+      showTierC: false,
+      q: '',
+      tiers: new Set(),
+      dl: 'all',
+      comp: 'all',
+      conf: 0,
+      fmt: 'all',
+      prize: 'all',
+      multi: false,
+      reg: false,
+      showDismissed: false,
+      tags: new Set(),
+      clusterIds: null,
+      selectedId: null,
+      visibleCount: PAGE_SIZE,
+      saved: new Set(),
+      dismissed: new Map(),
+      healthOnlyErrors: false
+    };
+
+    function el(tag, text, cls) {
+      const node = document.createElement(tag);
+      if (text != null) node.textContent = String(text);
+      if (cls) node.className = cls;
+      return node;
+    }
+
+    function svgEl(tag, attrs = {}, text = null) {
+      const node = document.createElementNS(SVG_NS, tag);
+      for (const [k, v] of Object.entries(attrs)) {
+        if (v != null) node.setAttribute(k, String(v));
+      }
+      if (text != null) node.textContent = String(text);
+      return node;
+    }
+
+    function safeUrl(raw) {
+      if (typeof raw !== 'string') return null;
+      const trimmed = raw.trim();
+      if (!trimmed) return null;
+      try {
+        const u = new URL(trimmed);
+        if (u.protocol === 'http:' || u.protocol === 'https:') return u.href;
+      } catch {}
+      return null;
+    }
+
+    function extLink(url, label, cls) {
+      const valid = safeUrl(url);
+      if (!valid) return el('span', label, cls);
+      const a = el('a', label, cls);
+      a.href = valid;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      return a;
+    }
+
+    function hostOf(url) {
+      try {
+        return new URL(url).hostname.replace(/^www\./, '').toLowerCase();
+      } catch {
+        return '';
+      }
+    }
+
+    function fmtRub(val) {
+      if (val == null || !Number.isFinite(val) || val <= 0) return 'Приор';
+      if (val >= 1e6) return `${(val / 1e6).toFixed(1).replace(/\.0$/, '')} млн ₽`;
+      if (val >= 1e3) return `${val >= 1e5 ? Math.round(val / 1e3) : (val / 1e3).toFixed(1).replace(/\.0$/, '')} тыс. ₽`;
+      return `${Math.round(val)} ₽`;
+    }
+
+    function parseIsoDate(s) {
+      if (typeof s !== 'string' || s.length < 10) return null;
+      const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s.trim());
+      if (!m) return null;
+      const d = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])));
+      return Number.isNaN(d.getTime()) ? null : d;
+    }
+
+    function diffDays(a, b) {
+      return Math.round((a.getTime() - b.getTime()) / 86400000);
+    }
+
+    function inferFormatMode(raw) {
+      if (['online', 'offline', 'hybrid', 'unknown'].includes(raw.format_mode)) return raw.format_mode;
+      const tags = (raw.tags || []).map(t => String(t).toLowerCase());
+      const on = tags.some(t => t.includes('онлайн') || t.includes('online'));
+      const off = tags.some(t => t.includes('очн') || t.includes('offline'));
+      const hyb = tags.some(t => t.includes('гибрид') || t.includes('hybrid'));
+      if (hyb || (on && off)) return 'hybrid';
+      if (on) return 'online';
+      if (off) return 'offline';
+      return 'unknown';
+    }
+
+    function classifyQuadrant(item) {
+      if (item.tier === 'filtered_noise') return 'tail_prior';
+      if (item.isV2) {
+        if (
+          ['S', 'A', 'B'].includes(item.tier) &&
+          item.vGate >= 0.55 &&
+          item.confidence >= 0.60 &&
+          item.estTeams <= 80 &&
+          ((item.evRiskAdj != null && item.evRiskAdj >= 120) || (item.prizeRawRub != null && item.prizePerTrackRub >= 250000))
+        ) return 'golden_vein';
+        if (item.prizeRawRub != null && item.prizePerTrackRub >= 250000 && item.estTeams > 80) return 'mega_prestige';
+        if (item.estTeams <= 60 && (['S', 'A', 'B'].includes(item.tier) || (item.prizeRawRub != null && item.prizePerTrackRub >= 100000))) return 'fast_win';
+        return 'tail_prior';
+      }
+      if (item.vGate >= 0.55 && item.compScore <= 50 && item.profitScore >= 45) return 'golden_vein';
+      if (item.compScore > 50 && item.profitScore >= 45) return 'mega_prestige';
+      if (item.compScore <= 42 && item.rankScore >= 38) return 'fast_win';
+      return 'tail_prior';
+    }
+
+    function normalizeItem(raw, todayDate, idx) {
+      const exp = raw && typeof raw.explanation === 'object' && raw.explanation ? raw.explanation : null;
+      const isV2 = Boolean(raw.model_version && exp);
+      const gate = exp && exp.gate ? exp.gate : {};
+      const econ = exp && exp.economics ? exp.economics : {};
+      const pillars = exp && exp.pillars ? exp.pillars : {};
+      const unc = exp && exp.uncertainty ? exp.uncertainty : {};
+
+      const url = safeUrl(raw.url) || '';
+      const title = String(raw.title || 'Без названия').replace(/\s+/g, ' ').trim();
+      const excerpt = String(raw.evidence_excerpt || raw.evidence || '').replace(/\s+/g, ' ').trim();
+      const dlDate = parseIsoDate(raw.deadline);
+      const daysLeft = dlDate && todayDate ? diffDays(dlDate, todayDate) : null;
+
+      let rolloverRisk = false;
+      if (typeof raw.rollover_risk === 'boolean') {
+        rolloverRisk = raw.rollover_risk;
+      } else if (dlDate && todayDate && dlDate.getUTCFullYear() > todayDate.getUTCFullYear() && daysLeft > 75) {
+        rolloverRisk = !`${title} ${excerpt}`.includes(String(dlDate.getUTCFullYear()));
+      }
+
+      const regLinks = (raw.registration_links || []).map(safeUrl).filter(Boolean);
+      const regChecks = Array.isArray(raw.registration_checks) ? raw.registration_checks : [];
+      const icsRaw = [...(raw.ics_links || [])];
+      if (raw.ics_metadata && raw.ics_metadata.source_url) icsRaw.push(raw.ics_metadata.source_url);
+      const icsLinks = [...new Set(icsRaw.map(safeUrl).filter(Boolean))];
+      const tags = (raw.tags || []).map(t => String(t).trim()).filter(Boolean);
+
+      const compScore = Number(raw.competition_score ?? 50);
+      const profitScore = Number(raw.profit_score ?? 0);
+      const hypeScore = Number(raw.hype_score ?? 0);
+
+      let rankScore, scoreMedian, scoreUcb, ciLow, ciHigh, confidence, tier, vGate;
+      let prizeRawRub, prizePerTrackRub, prizeKind, nTracks, cashMult, nonCashCareer;
+      let teamSize, effortHours, estTeams, teamsObserved, winProbTop3, evPoint, evRiskAdj;
+
+      if (isV2) {
+        rankScore = Number(raw.rank_score ?? raw.roi_score ?? 0);
+        scoreMedian = Number(raw.score_median ?? rankScore);
+        scoreUcb = Number(raw.score_ucb ?? rankScore);
+        ciLow = Number(raw.score_ci_low ?? Math.max(0, rankScore - 10));
+        ciHigh = Number(raw.score_ci_high ?? Math.min(100, rankScore + 10));
+        confidence = Number(raw.confidence ?? 0.5);
+        vGate = Number(gate.v_gate ?? (raw.tier === 'filtered_noise' ? 0.1 : 0.75));
+        tier = String(raw.tier || (vGate < 0.25 ? 'filtered_noise' : 'C'));
+
+        prizeRawRub = econ.prize_raw_rub != null ? Number(econ.prize_raw_rub) : (raw.prize_rub != null ? Number(raw.prize_rub) : null);
+        prizePerTrackRub = Number(econ.prize_per_track_rub ?? prizeRawRub ?? 120000);
+        prizeKind = String(econ.prize_kind || 'cash');
+        nTracks = Number(econ.n_tracks ?? 1);
+        cashMult = Number(econ.cash_multiplier ?? 1.0);
+        nonCashCareer = Number(econ.non_cash_career_rub ?? 0);
+        teamSize = Number(econ.team_size ?? 3.0);
+        effortHours = Number(econ.effort_hours ?? 36.0);
+        estTeams = Math.max(4, Number(econ.est_teams_per_track ?? 60));
+        teamsObserved = Boolean(econ.teams_observed);
+        winProbTop3 = Number(econ.win_prob_top3 ?? Math.min(0.85, 3 / Math.max(4, estTeams)));
+        evPoint = econ.ev_point_rub_per_hour != null ? Number(econ.ev_point_rub_per_hour) : null;
+        evRiskAdj = econ.ev_risk_adj_rub_per_hour != null ? Number(econ.ev_risk_adj_rub_per_hour) : null;
+      } else {
+        rankScore = Number(raw.roi_score ?? 0);
+        scoreMedian = rankScore;
+        scoreUcb = Math.min(100, rankScore + 12);
+        ciLow = Math.max(0, rankScore - 15);
+        ciHigh = Math.min(100, rankScore + 15);
+        prizeRawRub = raw.prize_rub != null ? Number(raw.prize_rub) : null;
+        prizePerTrackRub = prizeRawRub != null ? prizeRawRub : (compScore > 60 ? 220000 : compScore < 38 ? 75000 : 140000);
+        prizeKind = 'cash';
+        nTracks = 1;
+        cashMult = 1.0;
+        nonCashCareer = 0;
+        teamSize = 3.0;
+        effortHours = 36.0;
+        estTeams = Math.max(6, Math.round(8 * Math.pow(1.055, compScore)));
+        teamsObserved = false;
+        winProbTop3 = Math.min(0.85, 3 / Math.max(4, estTeams));
+        evPoint = null;
+        evRiskAdj = null;
+
+        let c = 0.35 + (dlDate && !rolloverRisk ? 0.25 : 0) + (prizeRawRub != null ? 0.20 : 0) + (regLinks.length ? 0.10 : 0) - (raw.detail_error ? 0.15 : 0);
+        confidence = Math.max(0.10, Math.min(0.95, Number(c.toFixed(3))));
+        const isRetro = RETRO_NOISE_RE.test(`${title} ${excerpt} ${url}`) && (daysLeft == null || daysLeft < 0);
+        if (isRetro) {
+          vGate = 0.20;
+          tier = 'filtered_noise';
+        } else {
+          vGate = raw.detail_error ? 0.50 : 0.75;
+          tier = rankScore >= 55 ? 'S' : rankScore >= 48 ? 'A' : rankScore >= 35 ? 'B' : 'C';
+        }
+      }
+
+      const rawSources = Array.isArray(raw.sources) && raw.sources.length ? raw.sources : [{
+        url,
+        kind: (raw.source_kinds && raw.source_kinds[0]) || 'web',
+        domain: hostOf(url),
+        source_family: hostOf(url),
+        published: raw.published || null,
+        deadline: raw.deadline || null,
+        title,
+        contributed: []
+      }];
+      const uniqFam = new Set(rawSources.map(s => s.source_family || s.domain || hostOf(s.url || '')).filter(Boolean));
+      const sourceCount = Number(raw.independent_sources_count ?? unc.corroborating_sources ?? Math.max(1, uniqFam.size, (raw.source_kinds || []).length));
+
+      const id = String(raw.cluster_id || url || `item_${idx}`);
+      const item = {
+        id,
+        idx,
+        isV2,
+        modelVersion: String(raw.model_version || 'legacy-v1'),
+        clusterId: raw.cluster_id || null,
+        url,
+        title,
+        excerpt,
+        published: raw.published || null,
+        firstSeen: raw.first_seen || raw.published || '',
+        deadline: dlDate ? raw.deadline.slice(0, 10) : null,
+        daysLeft,
+        rolloverRisk,
+        hasConflictEnded: Boolean(raw.has_conflict_ended),
+        detailError: raw.detail_error || null,
+        regLinks,
+        regChecks,
+        icsLinks,
+        tags,
+        formatMode: inferFormatMode(raw),
+        rankScore,
+        scoreMedian,
+        scoreUcb,
+        ciLow,
+        ciHigh,
+        confidence,
+        tier,
+        vGate,
+        gate,
+        pillars,
+        unc,
+        reasons: Array.isArray(exp && exp.reasons) ? exp.reasons : [],
+        warnings: Array.isArray(exp && exp.warnings) ? exp.warnings : [],
+        summaryRu: String((exp && exp.summary_ru) || ''),
+        prizeRawRub,
+        prizePerTrackRub,
+        prizeDisplay: String(raw.prize_display || (prizeRawRub != null ? fmtRub(prizeRawRub) : 'Приор')),
+        prizeKind,
+        nTracks,
+        cashMult,
+        nonCashCareer,
+        teamSize,
+        effortHours,
+        estTeams,
+        teamsObserved,
+        teamsOrigin: (raw.roi_breakdown && raw.roi_breakdown.data_origin && raw.roi_breakdown.data_origin.teams) || null,
+        competitionMetrics: raw.competition_metrics || null,
+        tierUsed: raw.tier_used || null,
+        winProbTop3,
+        evPoint,
+        evRiskAdj,
+        compScore,
+        compLevel: String(raw.competition_level || (estTeams <= 35 ? 'low' : estTeams <= 120 ? 'medium' : 'high')),
+        profitScore,
+        hypeScore,
+        credibilityScore: raw.credibility_score != null ? Number(raw.credibility_score) : null,
+        multisourceHypeScore: raw.multisource_hype_score != null ? Number(raw.multisource_hype_score) : null,
+        sources: rawSources,
+        sourceCount
+      };
+      item.quadrant = classifyQuadrant(item);
+      const domainsStr = rawSources.map(s => s.domain || hostOf(s.url || '')).join(' ');
+      item._searchHay = `${title} ${tags.join(' ')} ${domainsStr} ${item.summaryRu} ${excerpt}`.toLowerCase();
+      return item;
+    }
+
+    function halton(index, base) {
+      let f = 1, r = 0, i = index;
+      while (i > 0) {
+        f /= base;
+        r += f * (i % base);
+        i = Math.floor(i / base);
+      }
+      return r;
+    }
+
+    function separatePoints(nodes, bounds, minDist = 14, maxShift = 26, passes = 20) {
+      for (let p = 0; p < passes; p++) {
+        for (let i = 0; i < nodes.length; i++) {
+          for (let j = i + 1; j < nodes.length; j++) {
+            const a = nodes[i], b = nodes[j];
+            let dx = b.x - a.x;
+            let dy = b.y - a.y;
+            let d = Math.hypot(dx, dy);
+            const target = Math.max(minDist, (a.r + b.r) * 0.92 + 2);
+            if (d < target) {
+              if (d < 0.01) {
+                dx = Math.cos(i * 1.7 + j);
+                dy = Math.sin(i * 1.7 + j);
+                d = 1;
+              }
+              const push = (target - d) * 0.52;
+              const ux = (dx / d) * push;
+              const uy = (dy / d) * push;
+              a.x -= ux; a.y -= uy;
+              b.x += ux; b.y += uy;
+            }
+          }
+        }
+        for (const n of nodes) {
+          const sx = n.x - n.ox, sy = n.y - n.oy;
+          const sd = Math.hypot(sx, sy);
+          if (sd > maxShift) {
+            n.x = n.ox + (sx / sd) * maxShift;
+            n.y = n.oy + (sy / sd) * maxShift;
+          }
+          n.x = Math.max(bounds.x0 + n.r + 2, Math.min(bounds.x1 - n.r - 2, n.x));
+          n.y = Math.max(bounds.y0 + n.r + 2, Math.min(bounds.y1 - n.r - 2, n.y));
+        }
+      }
+    }
+
+    function getSortMetric(item, sortKey) {
+      if (sortKey === 'median') return item.scoreMedian;
+      if (sortKey === 'ucb') return item.scoreUcb;
+      if (sortKey === 'evh') return item.evRiskAdj != null ? item.evRiskAdj : -1;
+      if (sortKey === 'winprob') return item.winProbTop3 * 100;
+      return item.rankScore;
+    }
+
+    function sortItems(list, sortKey) {
+      return [...list].sort((a, b) => {
+        if (sortKey === 'median') return (b.scoreMedian - a.scoreMedian) || (b.rankScore - a.rankScore);
+        if (sortKey === 'ucb') return (b.scoreUcb - a.scoreUcb) || ((b.evRiskAdj ?? -1) - (a.evRiskAdj ?? -1));
+        if (sortKey === 'evh') return ((b.evRiskAdj ?? -1) - (a.evRiskAdj ?? -1)) || (b.rankScore - a.rankScore);
+        if (sortKey === 'winprob') return (b.winProbTop3 - a.winProbTop3) || (b.rankScore - a.rankScore);
+        if (sortKey === 'deadline') {
+          const da = (a.deadline && !a.rolloverRisk && a.daysLeft != null && a.daysLeft >= 0) ? a.daysLeft : 99999;
+          const db = (b.deadline && !b.rolloverRisk && b.daysLeft != null && b.daysLeft >= 0) ? b.daysLeft : 99999;
+          return (da - db) || (b.rankScore - a.rankScore);
+        }
+        if (sortKey === 'prize') {
+          const pa = a.prizeRawRub != null ? a.prizePerTrackRub : -1;
+          const pb = b.prizeRawRub != null ? b.prizePerTrackRub : -1;
+          return (pb - pa) || (b.rankScore - a.rankScore);
+        }
+        if (sortKey === 'fresh') {
+          return String(b.firstSeen || '').localeCompare(String(a.firstSeen || '')) ||
+            String(b.published || '').localeCompare(String(a.published || '')) ||
+            (b.rankScore - a.rankScore);
+        }
+        return (b.rankScore - a.rankScore) || (b.confidence - a.confidence) || ((a.daysLeft ?? 9999) - (b.daysLeft ?? 9999));
+      });
+    }
+
+    function matchesFilters(item, ignoreTags = false) {
+      if (state.tab === 'noise') {
+        if (item.tier !== 'filtered_noise') return false;
+      } else if (state.tab === 'saved') {
+        if (!state.saved.has(item.id)) return false;
+      } else if (state.tab === 'golden') {
+        if (item.tier === 'filtered_noise' || item.quadrant !== 'golden_vein') return false;
+      } else {
+        if (item.tier === 'filtered_noise') return false;
+      }
+
+      if (!state.showDismissed && state.tab !== 'saved' && state.dismissed.has(item.id)) return false;
+      if (state.clusterIds && !state.clusterIds.has(item.id)) return false;
+      if (state.quad !== 'all' && state.tab !== 'noise' && item.quadrant !== state.quad) return false;
+      if (state.tiers.size && !state.tiers.has(item.tier)) return false;
+      if (state.fmt !== 'all' && item.formatMode !== state.fmt) return false;
+
+      if (state.dl !== 'all') {
+        if (!item.deadline || item.rolloverRisk || item.daysLeft == null || item.daysLeft < 0) return false;
+        if (state.dl === '3d' && item.daysLeft > 3) return false;
+        if (state.dl === '7d' && item.daysLeft > 7) return false;
+        if (state.dl === '30d' && item.daysLeft > 30) return false;
+      }
+
+      if (state.conf > 0 && Math.round(item.confidence * 100) < state.conf) return false;
+
+      if (state.comp !== 'all') {
+        if (item.isV2) {
+          if (state.comp === 'low' && item.estTeams > 35) return false;
+          if (state.comp === 'medium' && (item.estTeams <= 35 || item.estTeams > 120)) return false;
+          if (state.comp === 'high' && item.estTeams <= 120) return false;
+        } else if (item.compLevel !== state.comp) {
+          return false;
+        }
+      }
+
+      if (state.prize === 'confirmed' && item.prizeRawRub == null) return false;
+      if (state.prize === '250k' && (item.prizeRawRub == null || item.prizePerTrackRub < 250000)) return false;
+      if (state.prize === '1m' && (item.prizeRawRub == null || item.prizePerTrackRub < 1000000)) return false;
+      if (state.prize === 'cash' && (item.prizeRawRub == null || item.prizeKind !== 'cash')) return false;
+
+      if (state.multi && item.sourceCount < 2) return false;
+      if (state.reg && item.regLinks.length === 0) return false;
+
+      if (!ignoreTags && state.tags.size) {
+        if (!item.tags.some(t => state.tags.has(t))) return false;
+      }
+
+      if (state.q) {
+        if (!item._searchHay.includes(state.q)) return false;
+      }
+      return true;
+    }
+
+    function plackettLuceIsoPrize(nTeams, targetEvh) {
+      const s = 3, T = 36, alpha = Math.pow(2.4, 1.1);
+      const n = Math.max(3, nTeams);
+      const p1 = alpha / (alpha + Math.max(1, n - 1));
+      const p2 = (1 - p1) * (alpha / (alpha + Math.max(1, n - 2)));
+      const p3 = Math.max(0, 1 - p1 - p2) * (alpha / (alpha + Math.max(1, n - 3)));
+      const share = 0.5 * p1 + 0.3 * p2 + 0.2 * p3;
+      return share > 1e-6 ? (targetEvh * s * T) / share : 1e9;
+    }
+
+    function renderQuadrant(baseItems) {
+      const svg = document.getElementById('quadChart');
+      svg.replaceChildren(svgEl('desc', { id: 'chartDesc' }, 'Интерактивная диаграмма рассеяния хакатонов по призу, конкуренции, EV/час и уверенности.'));
+
+      const W = 880, H = 420;
+      const pad = { l: 64, r: 22, t: 22, b: 44 };
+      const x0 = pad.l, x1 = W - pad.r, y0 = pad.t, y1 = H - pad.b;
+      const pw = x1 - x0, ph = y1 - y0;
+
+      const chartPool = baseItems.filter(it => it.tier !== 'filtered_noise');
+      const primary = [];
+      const tierCPriors = [];
+      for (const it of chartPool) {
+        if (it.prizeRawRub != null || ['S', 'A', 'B'].includes(it.tier)) primary.push(it);
+        else tierCPriors.push(it);
+      }
+      document.getElementById('tierCCount').textContent = String(tierCPriors.length);
+
+      let mapX, mapY, xTicks, yTicks, xAxisLabel, yAxisLabel;
+      if (state.preset === 'ev_win') {
+        const minX = 0, maxX = 80;
+        const minY = Math.log10(20), maxY = Math.log10(600);
+        mapX = it => x0 + (Math.max(minX, Math.min(maxX, it.winProbTop3 * 100)) / maxX) * pw;
+        mapY = it => {
+          const val = it.evRiskAdj != null ? Math.max(20, Math.min(600, it.evRiskAdj)) : Math.max(20, Math.min(600, 20 + it.profitScore * 4.5));
+          return y1 - ((Math.log10(val) - minY) / (maxY - minY)) * ph;
+        };
+        xTicks = [0, 10, 20, 35, 50, 70].map(v => ({ pos: x0 + (v / maxX) * pw, label: `${v}%` }));
+        yTicks = [25, 50, 100, 200, 400].map(v => ({ pos: y1 - ((Math.log10(v) - minY) / (maxY - minY)) * ph, label: `${v} ₽/ч` }));
+        xAxisLabel = 'Вероятность топ-3 (%) →';
+        yAxisLabel = 'EV / час (₽, log)';
+      } else if (state.preset === 'roi_conf') {
+        mapX = it => x0 + Math.max(0.05, Math.min(1, it.confidence)) * pw;
+        mapY = it => y1 - (Math.max(0, Math.min(100, it.rankScore)) / 100) * ph;
+        xTicks = [20, 40, 60, 80, 100].map(v => ({ pos: x0 + (v / 100) * pw, label: `${v}%` }));
+        yTicks = [0, 25, 50, 75, 100].map(v => ({ pos: y1 - (v / 100) * ph, label: String(v) }));
+        xAxisLabel = 'Уверенность модели (%) →';
+        yAxisLabel = 'ROI-скор (LCB)';
+      } else {
+        const minX = Math.log10(5), maxX = Math.log10(1500);
+        const minY = Math.log10(30000), maxY = Math.log10(10000000);
+        mapX = it => {
+          const n = Math.max(5, Math.min(1500, it.estTeams));
+          return x0 + ((Math.log10(n) - minX) / (maxX - minX)) * pw;
+        };
+        mapY = it => {
+          const p = Math.max(30000, Math.min(10000000, it.prizePerTrackRub || 80000));
+          return y1 - ((Math.log10(p) - minY) / (maxY - minY)) * ph;
+        };
+        xTicks = [5, 15, 40, 80, 200, 500, 1500].map(v => ({ pos: x0 + ((Math.log10(v) - minX) / (maxX - minX)) * pw, label: String(v) }));
+        yTicks = [
+          [50000, '50k'], [150000, '150k'], [300000, '300k'],
+          [600000, '600k'], [1500000, '1.5M'], [5000000, '5M'], [10000000, '10M']
+        ].map(([v, label]) => ({ pos: y1 - ((Math.log10(v) - minY) / (maxY - minY)) * ph, label }));
+        xAxisLabel = 'Конкуренция: команд / трек (log₁₀, меньше = лучше) →';
+        yAxisLabel = 'Приз / трек (₽, log₁₀)';
+
+        // Quadrant backdrop zones for default Prize vs Competition view
+        const splitX = x0 + ((Math.log10(80) - minX) / (maxX - minX)) * pw;
+        const splitY = y1 - ((Math.log10(250000) - minY) / (maxY - minY)) * ph;
+        const zones = [
+          { id: 'golden_vein', x: x0, y: y0, w: splitX - x0, h: splitY - y0, fill: 'rgba(16,185,129,0.09)', stroke: 'var(--tier-s-bd)', dash: '5 4', label: '★ ЗОЛОТЫЕ ЖИЛЫ', lx: x0 + 10, ly: y0 + 18, color: 'var(--tier-s)' },
+          { id: 'mega_prestige', x: splitX, y: y0, w: x1 - splitX, h: splitY - y0, fill: 'rgba(59,130,246,0.05)', stroke: 'none', dash: null, label: '🏆 МЕГА-БРЕНДЫ / ЛОТЕРЕИ', lx: x1 - 10, ly: y0 + 18, anchor: 'end', color: 'var(--tier-a)' },
+          { id: 'fast_win', x: x0, y: splitY, w: splitX - x0, h: y1 - splitY, fill: 'rgba(139,92,246,0.05)', stroke: 'none', dash: null, label: '⚡ БЫСТРЫЙ ВЫИГРЫШ', lx: x0 + 10, ly: y1 - 10, color: 'var(--tier-b)' },
+          { id: 'tail_prior', x: splitX, y: splitY, w: x1 - splitX, h: y1 - splitY, fill: 'transparent', stroke: 'none', dash: null, label: '🌫 ХВОСТ / ПРИОР', lx: x1 - 10, ly: y1 - 10, anchor: 'end', color: 'var(--text-muted)' }
+        ];
+        for (const z of zones) {
+          svg.append(svgEl('rect', {
+            x: z.x, y: z.y, width: z.w, height: z.h,
+            fill: z.fill, stroke: z.stroke, 'stroke-width': z.stroke !== 'none' ? 1.5 : 0,
+            'stroke-dasharray': z.dash
+          }));
+          const txt = svgEl('text', {
+            x: z.lx, y: z.ly, class: 'svg-zone-label',
+            fill: z.color, 'text-anchor': z.anchor || 'start'
+          }, z.label);
+          txt.addEventListener('click', () => {
+            state.quad = state.quad === z.id ? 'all' : z.id;
+            syncControlsAndRender();
+          });
+          svg.append(txt);
+        }
+
+        // Iso-EV/hour contours (50, 150, 400 RUB/h)
+        for (const evTarget of [50, 150, 400]) {
+          const pts = [];
+          for (let step = 0; step <= 28; step++) {
+            const n = Math.pow(10, minX + (step / 28) * (maxX - minX));
+            const p = plackettLuceIsoPrize(n, evTarget);
+            if (p >= 30000 && p <= 10000000) {
+              const px = x0 + ((Math.log10(n) - minX) / (maxX - minX)) * pw;
+              const py = y1 - ((Math.log10(p) - minY) / (maxY - minY)) * ph;
+              pts.push([px, py]);
+            }
+          }
+          if (pts.length >= 2) {
+            const d = pts.map((pt, i) => `${i === 0 ? 'M' : 'L'}${pt[0].toFixed(1)},${pt[1].toFixed(1)}`).join(' ');
+            svg.append(svgEl('path', {
+              d, fill: 'none', stroke: 'var(--border-strong)',
+              'stroke-width': 1, 'stroke-dasharray': '4 4', opacity: 0.85
+            }));
+            const mid = pts[Math.floor(pts.length * 0.65)];
+            svg.append(svgEl('text', {
+              x: Math.min(x1 - 54, mid[0] + 4), y: Math.max(y0 + 28, mid[1] - 4),
+              class: 'svg-iso-label'
+            }, `${evTarget} ₽/ч`));
+          }
+        }
+      }
+
+      // Grid lines and axis ticks
+      for (const t of xTicks) {
+        svg.append(svgEl('line', { x1: t.pos, y1: y0, x2: t.pos, y2: y1, stroke: 'var(--border)', 'stroke-width': 1 }));
+        svg.append(svgEl('text', { x: t.pos, y: y1 + 16, 'text-anchor': 'middle', class: 'svg-axis-label' }, t.label));
+      }
+      for (const t of yTicks) {
+        svg.append(svgEl('line', { x1: x0, y1: t.pos, x2: x1, y2: t.pos, stroke: 'var(--border)', 'stroke-width': 1 }));
+        svg.append(svgEl('text', { x: x0 - 8, y: t.pos + 4, 'text-anchor': 'end', class: 'svg-axis-label' }, t.label));
+      }
+      svg.append(svgEl('rect', { x: x0, y: y0, width: pw, height: ph, fill: 'none', stroke: 'var(--border-strong)', 'stroke-width': 1 }));
+      svg.append(svgEl('text', { x: x0 + pw / 2, y: H - 8, 'text-anchor': 'middle', class: 'svg-axis-label' }, xAxisLabel));
+      svg.append(svgEl('text', {
+        x: 16, y: y0 + ph / 2, 'text-anchor': 'middle', class: 'svg-axis-label',
+        transform: `rotate(-90 16 ${y0 + ph / 2})`
+      }, yAxisLabel));
+
+      // Build nodes: Primary Layer + optional Grid-Clustered Tier C Priors
+      const nodes = [];
+      primary.forEach((it, idx) => {
+        const ox = mapX(it) + (halton(idx + 1, 2) - 0.5) * 6;
+        const oy = mapY(it) + (halton(idx + 1, 3) - 0.5) * 6;
+        const r = 5 + 8 * (Math.max(0, Math.min(100, it.rankScore)) / 100);
+        nodes.push({ kind: 'item', item: it, ox, oy, x: ox, y: oy, r });
+      });
+
+      if (state.showTierC && tierCPriors.length) {
+        const cell = 28;
+        const buckets = new Map();
+        for (const it of tierCPriors) {
+          const px = mapX(it), py = mapY(it);
+          const key = `${Math.floor(px / cell)}:${Math.floor(py / cell)}`;
+          if (!buckets.has(key)) buckets.set(key, { items: [], sx: 0, sy: 0 });
+          const b = buckets.get(key);
+          b.items.push(it);
+          b.sx += px;
+          b.sy += py;
+        }
+        for (const b of buckets.values()) {
+          const ox = b.sx / b.items.length;
+          const oy = b.sy / b.items.length;
+          const r = Math.min(15, 7 + Math.sqrt(b.items.length) * 1.4);
+          nodes.push({ kind: 'cluster', items: b.items, ox, oy, x: ox, y: oy, r });
+        }
+      }
+
+      separatePoints(nodes, { x0, x1, y0, y1 }, 14, 26, 20);
+      nodes.sort((a, b) => (a.kind === 'cluster' ? -1 : 1) || ((a.item ? a.item.rankScore : 0) - (b.item ? b.item.rankScore : 0)));
+
+      const itemNodeEls = [];
+      for (const n of nodes) {
+        if (n.kind === 'cluster') {
+          const g = svgEl('g', {
+            class: 'svg-dot', role: 'button', tabindex: '0',
+            'aria-label': `Кластер из ${n.items.length} событий Tier C без указанного приза. Нажмите, чтобы отфильтровать.`
+          });
+          g.append(svgEl('circle', {
+            cx: n.x.toFixed(1), cy: n.y.toFixed(1), r: n.r.toFixed(1),
+            fill: 'var(--surface-2)', stroke: 'var(--tier-c-bd)', 'stroke-width': 1.5, 'stroke-dasharray': '3 2'
+          }));
+          g.append(svgEl('text', {
+            x: n.x.toFixed(1), y: (n.y + 3.5).toFixed(1), 'text-anchor': 'middle',
+            'font-size': '9.5', 'font-weight': '700', fill: 'var(--text-muted)'
+          }, `+${n.items.length}`));
+          const activateCluster = () => {
+            state.clusterIds = new Set(n.items.map(i => i.id));
+            state.visibleCount = PAGE_SIZE;
+            renderCards();
+            updateFilterBadges();
+          };
+          g.addEventListener('click', activateCluster);
+          g.addEventListener('keydown', e => {
+            if (e.key === 'Enter') activateCluster();
+            if (e.key === ' ') e.preventDefault();
+          });
+          g.addEventListener('keyup', e => { if (e.key === ' ') activateCluster(); });
+          svg.append(g);
+          continue;
+        }
+
+        const it = n.item;
+        const dimmed = state.quad !== 'all' && it.quadrant !== state.quad;
+        const selected = state.selectedId === it.id;
+        const color = TIER_COLORS[it.tier] || 'var(--tier-c)';
+        const urgent = it.daysLeft != null && it.daysLeft >= 0 && it.daysLeft <= 3 && !it.rolloverRisk;
+
+        const g = svgEl('g', {
+          class: 'svg-dot',
+          role: 'button',
+          tabindex: '0',
+          'data-id': it.id,
+          opacity: dimmed ? '0.16' : '1',
+          'aria-label': `${it.title}. Тир ${it.tier}, скор ${it.rankScore.toFixed(1)}, приз ${it.prizeDisplay}, ~${Math.round(it.estTeams)} команд`
+        });
+
+        if (urgent) {
+          g.append(svgEl('circle', {
+            cx: n.x.toFixed(1), cy: n.y.toFixed(1), r: (n.r + 3.5).toFixed(1),
+            fill: 'none', stroke: 'var(--urgent)', 'stroke-width': it.daysLeft <= 1 ? 2.4 : 1.7
+          }));
+        }
+        if (selected) {
+          g.append(svgEl('circle', {
+            cx: n.x.toFixed(1), cy: n.y.toFixed(1), r: (n.r + 6).toFixed(1),
+            fill: 'none', stroke: 'var(--text)', 'stroke-width': 2
+          }));
+        }
+
+        const hasPrize = it.prizeRawRub != null;
+        g.append(svgEl('circle', {
+          cx: n.x.toFixed(1),
+          cy: n.y.toFixed(1),
+          r: n.r.toFixed(1),
+          fill: hasPrize ? color : 'var(--surface)',
+          'fill-opacity': hasPrize ? (0.35 + 0.65 * it.confidence).toFixed(2) : '0.92',
+          stroke: color,
+          'stroke-width': hasPrize ? 1.6 : 2.1,
+          'stroke-dasharray': hasPrize ? null : '3 2'
+        }));
+
+        g.addEventListener('pointerenter', () => showTooltip(it, n.x, n.y));
+        g.addEventListener('focus', () => showTooltip(it, n.x, n.y));
+        g.addEventListener('pointerleave', hideTooltip);
+        g.addEventListener('blur', hideTooltip);
+        g.addEventListener('pointerdown', e => {
+          if (e.pointerType === 'touch') showInspector(it);
+        });
+        g.addEventListener('click', () => selectItemFromChart(it));
+        g.addEventListener('keydown', e => {
+          if (e.key === 'Enter') { selectItemFromChart(it); return; }
+          if (e.key === ' ') { e.preventDefault(); return; }
+          if (e.key === 'Escape') { clearChartSelection(); return; }
+          if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+            e.preventDefault();
+            const pos = itemNodeEls.indexOf(g);
+            if (pos >= 0 && itemNodeEls.length > 1) {
+              const next = itemNodeEls[(pos + (e.key === 'ArrowRight' ? 1 : -1) + itemNodeEls.length) % itemNodeEls.length];
+              next.focus();
+            }
+          }
+        });
+        g.addEventListener('keyup', e => { if (e.key === ' ') selectItemFromChart(it); });
+        svg.append(g);
+        itemNodeEls.push(g);
+      }
+
+      // Smart Auto-Labels for TOP-6 visible items with bbox collision avoidance
+      const topNodes = nodes
+        .filter(n => n.kind === 'item' && (state.quad === 'all' || n.item.quadrant === state.quad))
+        .sort((a, b) => b.item.rankScore - a.item.rankScore)
+        .slice(0, 6);
+      const boxes = [];
+      for (const n of topNodes) {
+        const shortName = n.item.title.length > 22 ? n.item.title.slice(0, 21).trimEnd() + '…' : n.item.title;
+        const estW = shortName.length * 6.2 + 8;
+        const estH = 14;
+        const candidates = [
+          [n.x + n.r + 5, n.y + 4, 'start'],
+          [n.x - n.r - 5, n.y + 4, 'end'],
+          [n.x, n.y - n.r - 6, 'middle'],
+          [n.x, n.y + n.r + 14, 'middle']
+        ];
+        for (const [lx, ly, anchor] of candidates) {
+          const left = anchor === 'start' ? lx : anchor === 'end' ? lx - estW : lx - estW / 2;
+          const top = ly - estH + 3;
+          if (left < x0 + 2 || left + estW > x1 - 2 || top < y0 + 2 || top + estH > y1 - 2) continue;
+          const clash = boxes.some(b => !(left + estW < b.l || left > b.r || top + estH < b.t || top > b.b));
+          if (!clash) {
+            boxes.push({ l: left, r: left + estW, t: top, b: top + estH });
+            svg.append(svgEl('text', { x: lx.toFixed(1), y: ly.toFixed(1), 'text-anchor': anchor, class: 'svg-node-label' }, shortName));
+            break;
+          }
+        }
+      }
+    }
+
+    function showTooltip(item, svgX, svgY) {
+      const tip = document.getElementById('chartTooltip');
+      const wrap = document.getElementById('chartWrap');
+      tip.replaceChildren();
+      tip.append(el('div', item.title.length > 88 ? item.title.slice(0, 87) + '…' : item.title, 'tt-title'));
+      const grid = el('div', null, 'tt-grid');
+      const rows = [
+        ['Рейтинг:', `${item.tier} · ${item.rankScore.toFixed(1)} (ДИ ${item.ciLow.toFixed(0)}–${item.ciHigh.toFixed(0)})`],
+        ['Приз/трек:', item.prizeRawRub != null ? `${fmtRub(item.prizePerTrackRub)}${item.nTracks > 1 ? ` (${item.nTracks} тр.)` : ''}` : 'Приор (не указан)'],
+        ['EV / час:', item.evRiskAdj != null ? `~${Math.round(item.evRiskAdj)} ₽/ч` : `профит ${item.profitScore}/100`],
+        ['Конкуренция:', `~${Math.round(item.estTeams)} ком. (топ-3: ${(item.winProbTop3 * 100).toFixed(1)}%)`],
+        ['Дедлайн:', item.deadline ? `${item.deadline}${item.daysLeft != null && !item.rolloverRisk ? ` (${item.daysLeft} дн.)` : ''}` : 'не подтверждён'],
+        ['Уверенность:', `${Math.round(item.confidence * 100)}% · ${item.sourceCount} источн.`]
+      ];
+      for (const [k, v] of rows) {
+        grid.append(el('span', k), el('strong', v, 'num'));
+      }
+      tip.append(grid);
+      tip.hidden = false;
+
+      const rect = wrap.getBoundingClientRect();
+      const px = (svgX / 880) * rect.width;
+      const py = (svgY / 420) * rect.height;
+      const tw = tip.offsetWidth || 260;
+      const th = tip.offsetHeight || 135;
+      const left = Math.max(8, Math.min(rect.width - tw - 8, px + 14 > rect.width - tw ? px - tw - 14 : px + 14));
+      const top = Math.max(8, Math.min(rect.height - th - 8, py - th / 2));
+      tip.style.left = `${left}px`;
+      tip.style.top = `${top}px`;
+    }
+
+    function hideTooltip() {
+      document.getElementById('chartTooltip').hidden = true;
+    }
+
+    function showInspector(item) {
+      const box = document.getElementById('chartInspector');
+      box.replaceChildren();
+      const left = el('div');
+      left.append(
+        el('strong', `[${item.tier} · ${item.rankScore.toFixed(1)}] ${item.title}`),
+        el('div', `Приз: ${item.prizeDisplay} · ~${Math.round(item.estTeams)} ком. (топ-3: ${(item.winProbTop3 * 100).toFixed(1)}%) · Дедлайн: ${item.deadline || 'н/д'}`, 'conf-line num')
+      );
+      const right = el('div', null, 'cta-row');
+      const jump = el('button', 'К карточке и разбору ↓', 'btn btn-sm btn-primary');
+      jump.type = 'button';
+      jump.addEventListener('click', () => scrollToAndOpenCard(item.id));
+      const close = el('button', '✕', 'btn btn-sm');
+      close.type = 'button';
+      close.setAttribute('aria-label', 'Закрыть инспектор точки');
+      close.addEventListener('click', clearChartSelection);
+      right.append(jump, close);
+      box.append(left, right);
+      box.hidden = false;
+    }
+
+    function clearChartSelection() {
+      state.selectedId = null;
+      hideTooltip();
+      document.getElementById('chartInspector').hidden = true;
+      renderAll();
+    }
+
+    function selectItemFromChart(item) {
+      state.selectedId = item.id;
+      showInspector(item);
+      scrollToAndOpenCard(item.id);
+    }
+
+    function scrollToAndOpenCard(id, focusSources = false) {
+      let card = document.querySelector(`article[data-id="${CSS.escape(id)}"]`);
+      if (!card) {
+        const filtered = sortItems(state.items.filter(it => matchesFilters(it)), state.sort);
+        const pos = filtered.findIndex(it => it.id === id);
+        if (pos >= 0 && pos >= state.visibleCount) {
+          state.visibleCount = pos + 10;
+          renderCards();
+          card = document.querySelector(`article[data-id="${CSS.escape(id)}"]`);
+        }
+      }
+      if (!card) return;
+      card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      card.classList.add('is-highlighted');
+      window.setTimeout(() => card.classList.remove('is-highlighted'), 2500);
+      const det = card.querySelector('details.breakdown');
+      if (det) {
+        det.open = true;
+        hydrateBreakdown(det, state.byId.get(id));
+        if (focusSources) {
+          const srcSec = det.querySelector('.cluster-sources-sec');
+          if (srcSec) srcSec.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      }
+    }
+
+    function makeBar(label, val01, valueText, tone = '') {
+      const box = el('div', null, 'bar-item');
+      const head = el('div', null, 'bar-head');
+      head.append(el('span', label), el('strong', valueText, 'num'));
+      const track = el('div', null, 'bar-track');
+      const fill = el('div', null, `bar-fill ${tone}`.trim());
+      fill.style.width = `${Math.max(2, Math.min(100, val01 * 100)).toFixed(1)}%`;
+      track.append(fill);
+      box.append(head, track);
+      return box;
+    }
+
+    function hydrateBreakdown(det, item) {
+      if (!det || !item || det.dataset.hydrated === '1') return;
+      det.dataset.hydrated = '1';
+      const body = det.querySelector('.bd-body');
+      body.replaceChildren();
+
+      if (item.isV2) {
+        // 1. Quantile scale (Theorem 2: ci_low < rank_score < score_median < score_ucb < ci_high)
+        const sec1 = el('div', null, 'bd-section');
+        sec1.append(el('h4', '1. Шкала квантилей HGB-LCB v2.0 (90% доверительный интервал)', 'bd-title'));
+        const scale = el('div', null, 'q-scale');
+        const span = el('div', null, 'q-ci-bar');
+        span.style.left = `${Math.max(0, Math.min(100, item.ciLow))}%`;
+        span.style.width = `${Math.max(2, Math.min(100, item.ciHigh) - Math.max(0, item.ciLow))}%`;
+        const mLcb = el('div', null, 'q-marker q-lcb'); mLcb.style.left = `${Math.max(0, Math.min(100, item.rankScore))}%`;
+        const mMed = el('div', null, 'q-marker q-med'); mMed.style.left = `${Math.max(0, Math.min(100, item.scoreMedian))}%`;
+        const mUcb = el('div', null, 'q-marker q-ucb'); mUcb.style.left = `${Math.max(0, Math.min(100, item.scoreUcb))}%`;
+        scale.append(span, mLcb, mMed, mUcb);
+        const leg = el('div', null, 'q-legend num');
+        leg.append(
+          el('span', `5% пессим.: ${item.ciLow.toFixed(1)}`),
+          el('strong', `LCB (ранжир.): ${item.rankScore.toFixed(1)}`),
+          el('span', `Медиана: ${item.scoreMedian.toFixed(1)}`),
+          el('span', `UCB (апсайд): ${item.scoreUcb.toFixed(1)}`),
+          el('span', `95% оптим.: ${item.ciHigh.toFixed(1)}`),
+          el('span', `s_ln=${Number(item.unc.s_lognormal ?? 0).toFixed(3)} · Уверенность ${Math.round(item.confidence * 100)}%`)
+        );
+        sec1.append(scale, leg);
+        body.append(sec1);
+
+        // 2. Validity Gate
+        const sec2 = el('div', null, 'bd-section');
+        const passed = item.vGate >= 0.25;
+        sec2.append(el('h4', `2. Гейт валидности: v_gate = ${item.vGate.toFixed(3)} (${passed ? '✓ Прошёл порог ≥ 0.25' : '✕ Отфильтрован как шум'})`, 'bd-title'));
+        const gGrid = el('div', null, 'bars-grid');
+        const pEv = Number(item.gate.p_event ?? item.vGate);
+        const pAct = Number(item.gate.p_active ?? item.vGate);
+        const pFit = Number(item.gate.p_fit ?? item.vGate);
+        gGrid.append(
+          makeBar('Событие (p_event)', pEv, pEv.toFixed(2), pEv >= 0.7 ? 'ok' : pEv >= 0.4 ? 'warn' : 'bad'),
+          makeBar('Актуальность (p_active)', pAct, pAct.toFixed(2), pAct >= 0.7 ? 'ok' : pAct >= 0.4 ? 'warn' : 'bad'),
+          makeBar('IT/AI профиль (p_fit)', pFit, pFit.toFixed(2), pFit >= 0.7 ? 'ok' : pFit >= 0.4 ? 'warn' : 'bad')
+        );
+        sec2.append(gGrid);
+        body.append(sec2);
+
+        // 3. Pillars
+        const sec3 = el('div', null, 'bd-section');
+        sec3.append(el('h4', '3. Вклад 3 столпов ядра (μ_core)', 'bd-title'));
+        const pGrid = el('div', null, 'bars-grid');
+        const pDefs = [
+          ['econ', 'Экономика', 0.44],
+          ['act', 'Тайминг / дедлайн', 0.30],
+          ['fit', 'Технический профиль', 0.26]
+        ];
+        for (const [k, lbl, defW] of pDefs) {
+          const p = item.pillars[k] || {};
+          const v = Number(p.value ?? 0);
+          const w = Number(p.weight ?? defW);
+          const s = Number(p.sigma ?? 0);
+          pGrid.append(makeBar(`${lbl} (${Math.round(w * 100)}%)`, v, `${v.toFixed(2)} ± ${s.toFixed(2)}`));
+        }
+        sec3.append(pGrid);
+        body.append(sec3);
+
+        // 4. Unit Economics Audit Grid
+        const sec4 = el('div', null, 'bd-section');
+        sec4.append(el('h4', '4. Юнит-экономика (Tullock / Plackett-Luce + CRRA + Sharpe)', 'bd-title'));
+        const aGrid = el('div', null, 'audit-grid num');
+        const cells = [
+          ['Приз на 1 трек', item.prizeRawRub != null
+            ? `${fmtRub(item.prizeRawRub)} × ${item.cashMult.toFixed(2)} (${PRIZE_KIND_LABEL[item.prizeKind] || item.prizeKind}) ÷ ${item.nTracks}^0.85 = ${fmtRub(item.prizePerTrackRub)}`
+            : `Не указан → байесовский приор ~${fmtRub(item.prizePerTrackRub)}`],
+          ['Трудозатраты команды', `${item.teamSize.toFixed(1)} чел. × ${item.effortHours.toFixed(0)} ч = ${(item.teamSize * item.effortHours).toFixed(0)} чел.-ч${item.nonCashCareer > 0 ? ` (+карьера ~${fmtRub(item.nonCashCareer)})` : ''}`],
+          ['Конкуренция и Plackett-Luce', `~${item.estTeams.toFixed(1)} ком./трек (${item.teamsOrigin === 'api_observed' ? '✓ live API счётчик' : (item.teamsObserved ? '✓ наблюдено в тексте' : 'байес + Tullock')}) → шанс топ-3: ${(item.winProbTop3 * 100).toFixed(1)}%`],
+          ['Риск-скорр. EV / час', `Точечная: ${item.evPoint != null ? `${item.evPoint.toFixed(1)} ₽/ч` : '—'} → CRRA/Sharpe: ${item.evRiskAdj != null ? `${item.evRiskAdj.toFixed(1)} ₽/ч` : '—'}`]
+        ];
+        for (const [k, v] of cells) {
+          const cell = el('div', null, 'audit-cell');
+          cell.append(el('div', k, 'audit-k'), el('div', v, 'audit-v'));
+          aGrid.append(cell);
+        }
+        sec4.append(aGrid);
+        body.append(sec4);
+      } else {
+        // Legacy v1 breakdown fallback
+        const secLeg = el('div', null, 'bd-section');
+        secLeg.append(el('h4', 'Разбор формулы (Legacy scoring v1 — ожидает слияния HGB-LCB v2.0)', 'bd-title'));
+        const g = el('div', null, 'bars-grid');
+        g.append(
+          makeBar('Профит / приз (38%)', item.profitScore / 100, `${item.profitScore}/100`),
+          makeBar('Анти-конкуренция (24%)', (100 - item.compScore) / 100, `${100 - item.compScore}/100`),
+          makeBar('Хайп / охват (16%)', item.hypeScore / 100, `${item.hypeScore}/100`),
+          makeBar('Оценка ROI итого', item.rankScore / 100, `${item.rankScore.toFixed(1)}/100`, 'ok')
+        );
+        secLeg.append(g);
+        body.append(secLeg);
+      }
+
+      // 5. Factors, Warnings, Missing Fields & Cluster Provenance (R08)
+      const sec5 = el('div', null, 'bd-section cluster-sources-sec');
+      sec5.append(el('h4', `5. Факторы, риски и источники кластера (${item.sources.length})`, 'bd-title'));
+
+      if (item.reasons.length || item.warnings.length) {
+        const fg = el('div', null, 'factors-grid');
+        if (item.reasons.length) {
+          const ul = el('ul', null, 'reason-list');
+          for (const r of item.reasons) ul.append(el('li', r));
+          fg.append(ul);
+        }
+        if (item.warnings.length) {
+          const ul = el('ul', null, 'warn-list');
+          for (const w of item.warnings) ul.append(el('li', w));
+          fg.append(ul);
+        }
+        sec5.append(fg);
+      }
+
+      const missing = Array.isArray(item.unc.missing_fields) ? item.unc.missing_fields : [];
+      if (missing.length) {
+        sec5.append(el('p', `Пропущенные поля данных: ${missing.join(', ')}`, 'conf-line'));
+      }
+
+      if (item.clusterId || item.credibilityScore != null || item.multisourceHypeScore != null) {
+        const metaParts = [];
+        if (item.clusterId) metaParts.push(`ID кластера: ${item.clusterId}`);
+        if (item.credibilityScore != null) metaParts.push(`Достоверность: ${item.credibilityScore}/100`);
+        if (item.multisourceHypeScore != null) metaParts.push(`Мульти-хайп: ${item.multisourceHypeScore}/100`);
+        sec5.append(el('p', metaParts.join(' · '), 'conf-line num'));
+      }
+
+      const srcList = el('ul', null, 'source-list');
+      for (const s of item.sources) {
+        const li = el('li', null, 'source-item');
+        li.append(el('span', s.kind || 'web', 'src-kind'));
+        const dom = s.domain || hostOf(s.url || '') || 'источник';
+        li.append(extLink(s.url, dom));
+        if (s.published) li.append(el('span', `· ${s.published}`, 'conf-line num'));
+        if (s.deadline) li.append(el('span', `· дл ${s.deadline}`, 'conf-line num'));
+        if (Array.isArray(s.contributed) && s.contributed.length) {
+          li.append(el('span', `вклад: ${s.contributed.join(', ')}`, 'pill pill-muted'));
+        }
+        srcList.append(li);
+      }
+      sec5.append(srcList);
+
+      if (item.regChecks.length) {
+        const rcTitle = el('p', 'Проверка страниц регистрации:', 'conf-line');
+        rcTitle.style.marginTop = '8px';
+        sec5.append(rcTitle);
+        const rcList = el('ul', null, 'source-list');
+        for (const rc of item.regChecks) {
+          const li = el('li', null, 'source-item');
+          const stText = rc.error ? `✕ Ошибка: ${rc.error}` : rc.status === 'read' ? '✓ Прочитано' : `⚠️ ${rc.status || 'проверено'}`;
+          li.append(el('span', stText, rc.error ? 'status-err' : 'status-ok'));
+          li.append(extLink(rc.url, rc.title || hostOf(rc.url || '') || 'ссылка'));
+          rcList.append(li);
+        }
+        sec5.append(rcList);
+      }
+
+      if (item.excerpt) {
+        const rawDet = el('details');
+        rawDet.append(el('summary', 'Показать исходный фрагмент текста (evidence_excerpt)'));
+        rawDet.append(el('p', item.excerpt, 'summary-line'));
+        sec5.append(rawDet);
+      }
+      body.append(sec5);
+    }
+
+    function escapeIcs(str) {
+      return String(str || '').replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/,/g, '\\,').replace(/;/g, '\\;');
+    }
+
+    function buildIcsContent(itemsList) {
+      const lines = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Hackathon Radar//v2//RU',
+        'CALSCALE:GREGORIAN'
+      ];
+      const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z');
+      for (const it of itemsList) {
+        if (!it.deadline) continue;
+        const ymd = it.deadline.replace(/-/g, '');
+        const dEnd = parseIsoDate(it.deadline);
+        dEnd.setUTCDate(dEnd.getUTCDate() + 1);
+        const ymdEnd = dEnd.toISOString().slice(0, 10).replace(/-/g, '');
+        lines.push(
+          'BEGIN:VEVENT',
+          `UID:${escapeIcs(it.id)}@hackathon-radar`,
+          `DTSTAMP:${stamp}`,
+          `DTSTART;VALUE=DATE:${ymd}`,
+          `DTEND;VALUE=DATE:${ymdEnd}`,
+          `SUMMARY:${escapeIcs(`[${it.tier}] ${it.title}`)}`,
+          `DESCRIPTION:${escapeIcs(it.summaryRu || `Приз: ${it.prizeDisplay}. ${it.url}`)}`,
+          `URL:${it.regLinks[0] || it.url}`,
+          'BEGIN:VALARM',
+          'TRIGGER:-P1D',
+          'ACTION:DISPLAY',
+          `DESCRIPTION:Дедлайн завтра: ${escapeIcs(it.title)}`,
+          'END:VALARM',
+          'END:VEVENT'
+        );
+      }
+      lines.push('END:VCALENDAR');
+      return lines.join('\r\n') + '\r\n';
+    }
+
+    function downloadIcs(itemsList, filename) {
+      const content = buildIcsContent(itemsList);
+      const blob = new Blob([content], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.append(a);
+      a.click();
+      a.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function createCardElement(item, index) {
+      const card = el('article', null, index >= 6 ? 'card card-deferred' : 'card');
+      card.dataset.id = item.id;
+      if (state.selectedId === item.id) card.classList.add('is-highlighted');
+
+      const top = el('div', null, 'card-top');
+
+      // Left score block
+      const sBox = el('div', null, 'score-box');
+      const sHead = el('div', null, 'score-head');
+      const tierLabel = item.tier === 'filtered_noise' ? 'ШУМ' : `Tier ${item.tier}`;
+      sHead.append(el('span', tierLabel, `tier-badge tier-${item.tier}`));
+      const displayVal = state.sort === 'evh' && item.evRiskAdj != null
+        ? `${Math.round(item.evRiskAdj)}₽`
+        : state.sort === 'winprob'
+          ? `${(item.winProbTop3 * 100).toFixed(0)}%`
+          : getSortMetric(item, state.sort).toFixed(1);
+      sHead.append(el('span', displayVal, 'score-main num'));
+      sBox.append(sHead);
+
+      const ciTrack = el('div', null, 'ci-track');
+      ciTrack.setAttribute('aria-label', `90% доверительный интервал от ${item.ciLow.toFixed(0)} до ${item.ciHigh.toFixed(0)}`);
+      const ciSpan = el('div', null, 'ci-span');
+      ciSpan.style.left = `${Math.max(0, Math.min(100, item.ciLow))}%`;
+      ciSpan.style.width = `${Math.max(4, Math.min(100, item.ciHigh) - Math.max(0, item.ciLow))}%`;
+      const ciLcb = el('div', null, 'ci-lcb');
+      ciLcb.style.left = `${Math.max(0, Math.min(100, item.rankScore))}%`;
+      const ciMed = el('div', null, 'ci-med');
+      ciMed.style.left = `${Math.max(0, Math.min(100, item.scoreMedian))}%`;
+      ciTrack.append(ciSpan, ciLcb, ciMed);
+      sBox.append(ciTrack);
+
+      const confPct = Math.round(item.confidence * 100);
+      sBox.append(el('div', `Увер. ${confPct}% · [${item.ciLow.toFixed(0)}–${item.ciHigh.toFixed(0)}]`, `conf-line num${confPct < 60 ? ' conf-low' : ''}`));
+
+      // Center title & chips
+      const mid = el('div', null, 'card-title-wrap');
+      const h3 = el('h3', null, 'card-title');
+      const titleLink = extLink(item.url, item.title);
+      titleLink.title = item.title;
+      h3.append(titleLink);
+      mid.append(h3);
+
+      if (item.hasConflictEnded) {
+        mid.append(el('div', '⚠️ Конфликт источников: более свежий источник сообщает о завершении события', 'conflict-banner'));
+      }
+
+      const econRow = el('div', null, 'econ-row num');
+      if (item.prizeRawRub != null) {
+        const trackNote = item.nTracks > 1 ? ` · ${item.nTracks} тр. → ${fmtRub(item.prizePerTrackRub)}/тр.` : '';
+        const kindNote = item.prizeKind !== 'cash' ? ` (${PRIZE_KIND_LABEL[item.prizeKind] || item.prizeKind})` : '';
+        econRow.append(el('span', `💰 ${item.prizeDisplay}${kindNote}${trackNote}`, 'pill pill-prize'));
+      } else {
+        econRow.append(el('span', '💰 Приз не указан (приор)', 'pill pill-muted'));
+      }
+
+      if (item.evRiskAdj != null) {
+        econRow.append(el('span', `⚡ ~${Math.round(item.evRiskAdj)} ₽/ч`, 'pill pill-ev'));
+      }
+
+      econRow.append(el('span', `👥 ~${Math.round(item.estTeams)} ком.${item.teamsObserved ? ' ✓' : ''} · топ-3: ${(item.winProbTop3 * 100).toFixed(1)}%`, 'pill'));
+
+      if (item.deadline) {
+        let dlCls = 'pill';
+        let dlText = `📅 ${item.deadline}`;
+        if (item.rolloverRisk) {
+          dlCls = 'pill pill-warn';
+          dlText = `⚠️ ${item.deadline} (дата не подтверждена)`;
+        } else if (item.daysLeft != null) {
+          dlText += item.daysLeft === 0 ? ' (сегодня!)' : item.daysLeft > 0 ? ` (через ${item.daysLeft} дн.)` : ' (прошёл)';
+          if (item.daysLeft <= 1) dlCls = 'pill pill-urgent';
+          else if (item.daysLeft <= 3) dlCls = 'pill pill-warn';
+        }
+        econRow.append(el('span', dlText, dlCls));
+      } else {
+        econRow.append(el('span', '📅 Дедлайн не подтверждён', 'pill pill-muted'));
+      }
+
+      econRow.append(el('span', `🌐 ${FMT_LABEL[item.formatMode] || 'Не указан'}`, 'pill'));
+
+      const srcBtn = el('button', `🔗 ${item.sourceCount} ${item.sourceCount === 1 ? 'источник' : item.sourceCount < 5 ? 'источника' : 'источников'}`, 'pill pill-link-btn');
+      srcBtn.type = 'button';
+      srcBtn.addEventListener('click', () => scrollToAndOpenCard(item.id, true));
+      econRow.append(srcBtn);
+
+      if (item.detailError) {
+        econRow.append(el('span', '⚠️ Первоисточник не прочитан', 'pill pill-warn'));
+      }
+      mid.append(econRow);
+
+      // Right bookmark + dismiss buttons
+      const qActs = el('div', null, 'card-quick-actions');
+      const isSaved = state.saved.has(item.id);
+      const saveBtn = el('button', isSaved ? '★' : '☆', 'icon-btn');
+      saveBtn.type = 'button';
+      saveBtn.setAttribute('aria-pressed', String(isSaved));
+      saveBtn.setAttribute('aria-label', `${isSaved ? 'Убрать из избранного' : 'В избранное'}: ${item.title}`);
+      saveBtn.addEventListener('click', () => toggleSaved(item.id));
+
+      const isDis = state.dismissed.has(item.id);
+      const disBtn = el('button', isDis ? '↺' : '✕', 'icon-btn');
+      disBtn.type = 'button';
+      disBtn.setAttribute('aria-label', `${isDis ? 'Вернуть карточку' : 'Скрыть на 30 дней'}: ${item.title}`);
+      disBtn.addEventListener('click', () => toggleDismissed(item.id));
+      qActs.append(saveBtn, disBtn);
+
+      top.append(sBox, mid, qActs);
+      card.append(top);
+
+      if (item.summaryRu) {
+        card.append(el('p', item.summaryRu, 'summary-line'));
+      } else if (item.excerpt) {
+        card.append(el('p', item.excerpt.length > 200 ? item.excerpt.slice(0, 199) + '…' : item.excerpt, 'summary-line'));
+      }
+
+      const bottom = el('div', null, 'tags-and-cta');
+      const tagList = el('div', null, 'tag-list');
+      for (const t of item.tags) tagList.append(el('span', t, 'tag'));
+      const ctaRow = el('div', null, 'cta-row');
+      if (item.regLinks.length) {
+        ctaRow.append(extLink(item.regLinks[0], 'Регистрация ↗', 'btn btn-sm btn-primary'));
+      }
+      ctaRow.append(extLink(item.url, 'Первоисточник ↗', 'btn btn-sm'));
+      if (item.icsLinks.length) {
+        ctaRow.append(extLink(item.icsLinks[0], '📅 .ics', 'btn btn-sm'));
+      } else if (item.deadline && !item.rolloverRisk) {
+        const icsBtn = el('button', '📅 .ics', 'btn btn-sm');
+        icsBtn.type = 'button';
+        icsBtn.addEventListener('click', () => downloadIcs([item], `hackathon-${item.deadline}.ics`));
+        ctaRow.append(icsBtn);
+      }
+      bottom.append(tagList, ctaRow);
+      card.append(bottom);
+
+      // Lazy-hydrated breakdown disclosure
+      const det = el('details', null, 'breakdown');
+      det.dataset.itemId = item.id;
+      det.append(el('summary', '📊 Разбор формулы ROI / EV и источников кластера'));
+      det.append(el('div', null, 'bd-body'));
+      card.append(det);
+
+      return card;
+    }
+
+    function updateTagCloud() {
+      const container = document.getElementById('tagCloud');
+      container.replaceChildren();
+      const base = state.items.filter(it => matchesFilters(it, true));
+      const counts = new Map();
+      for (const it of base) {
+        for (const t of it.tags) counts.set(t, (counts.get(t) || 0) + 1);
+      }
+      for (const selectedTag of state.tags) {
+        if (!counts.has(selectedTag)) counts.set(selectedTag, 0);
+      }
+      const sorted = [...counts.entries()].sort((a, b) => (b[1] - a[1]) || a[0].localeCompare(b[0]));
+      for (const [tag, cnt] of sorted) {
+        const btn = el('button', `${tag} (${cnt})`, 'chip-btn num');
+        btn.type = 'button';
+        btn.setAttribute('aria-pressed', String(state.tags.has(tag)));
+        btn.addEventListener('click', () => {
+          if (state.tags.has(tag)) state.tags.delete(tag);
+          else state.tags.add(tag);
+          state.visibleCount = PAGE_SIZE;
+          syncControlsAndRender();
+        });
+        container.append(btn);
+      }
+    }
+
+    function updateCountsAndKpis() {
+      const activeItems = state.items.filter(it => it.tier !== 'filtered_noise');
+      const goldenItems = activeItems.filter(it => it.quadrant === 'golden_vein');
+      const urgentItems = activeItems.filter(it => it.daysLeft != null && it.daysLeft >= 0 && it.daysLeft <= 3 && !it.rolloverRisk);
+      const noiseItems = state.items.filter(it => it.tier === 'filtered_noise');
+      const savedItems = state.items.filter(it => state.saved.has(it.id));
+
+      document.getElementById('kpiGolden').textContent = String(goldenItems.length);
+      document.getElementById('kpiUrgent').textContent = String(urgentItems.length);
+      document.getElementById('kpiActive').textContent = String(activeItems.length);
+      document.getElementById('kpiNoise').textContent = String(noiseItems.length);
+
+      document.getElementById('cnt-active').textContent = String(activeItems.length);
+      document.getElementById('cnt-golden').textContent = String(goldenItems.length);
+      document.getElementById('cnt-saved').textContent = String(savedItems.length);
+      document.getElementById('cnt-noise').textContent = String(noiseItems.length);
+      document.getElementById('dismissedCount').textContent = String(state.dismissed.size);
+
+      const batchCandidates = getBatchIcsItems();
+      document.getElementById('icsCount').textContent = String(batchCandidates.length);
+    }
+
+    function getBatchIcsItems() {
+      const savedWithDl = state.items.filter(it => state.saved.has(it.id) && it.deadline && !it.rolloverRisk);
+      if (savedWithDl.length) return savedWithDl;
+      return state.items.filter(it => it.tier !== 'filtered_noise' && it.deadline && !it.rolloverRisk && it.daysLeft != null && it.daysLeft >= 0 && it.daysLeft <= 14);
+    }
+
+    function updateFilterBadges() {
+      const pills = [];
+      if (state.q) pills.push([`Поиск: "${state.q}"`, () => { state.q = ''; }]);
+      if (state.quad !== 'all') {
+        const qNames = { golden_vein: '★ Золотые жилы', fast_win: '⚡ Быстрый выигрыш', mega_prestige: '🏆 Мега-бренды', tail_prior: '🌫 Хвост / Приор' };
+        pills.push([`Зона: ${qNames[state.quad] || state.quad}`, () => { state.quad = 'all'; }]);
+      }
+      if (state.tiers.size) pills.push([`Тиры: ${[...state.tiers].join(', ')}`, () => state.tiers.clear()]);
+      if (state.dl !== 'all') pills.push([`Дедлайн: ${state.dl}`, () => { state.dl = 'all'; }]);
+      if (state.comp !== 'all') pills.push([`Конкуренция: ${state.comp}`, () => { state.comp = 'all'; }]);
+      if (state.conf > 0) pills.push([`Уверенность ≥ ${state.conf}%`, () => { state.conf = 0; }]);
+      if (state.fmt !== 'all') pills.push([`Формат: ${FMT_LABEL[state.fmt] || state.fmt}`, () => { state.fmt = 'all'; }]);
+      if (state.prize !== 'all') pills.push([`Приз: ${state.prize}`, () => { state.prize = 'all'; }]);
+      if (state.multi) pills.push(['≥ 2 источников', () => { state.multi = false; }]);
+      if (state.reg) pills.push(['С прямой регистрацией', () => { state.reg = false; }]);
+      for (const t of state.tags) pills.push([`Тег: ${t}`, () => state.tags.delete(t)]);
+      if (state.clusterIds) pills.push([`Кластер графика (${state.clusterIds.size})`, () => { state.clusterIds = null; }]);
+
+      document.getElementById('activeFilterBadge').textContent = String(pills.length);
+      document.getElementById('clearClusterBtn').hidden = !state.clusterIds;
+
+      const box = document.getElementById('activePills');
+      box.replaceChildren();
+      for (const [label, clearFn] of pills) {
+        const b = el('button', `${label} ✕`, 'chip-btn');
+        b.type = 'button';
+        b.setAttribute('aria-pressed', 'true');
+        b.setAttribute('aria-label', `Убрать фильтр: ${label}`);
+        b.addEventListener('click', () => {
+          clearFn();
+          state.visibleCount = PAGE_SIZE;
+          syncControlsAndRender();
+        });
+        box.append(b);
+      }
+    }
+
+    let announceTimer = null;
+    function announcePolite(msg) {
+      window.clearTimeout(announceTimer);
+      announceTimer = window.setTimeout(() => {
+        document.getElementById('liveStatus').textContent = msg;
+      }, 300);
+    }
+
+    function renderCards() {
+      const filtered = sortItems(state.items.filter(it => matchesFilters(it)), state.sort);
+      const shown = filtered.slice(0, state.visibleCount);
+      const root = document.getElementById('results');
+      const frag = document.createDocumentFragment();
+
+      shown.forEach((it, idx) => frag.append(createCardElement(it, idx)));
+      if (!shown.length) {
+        const empty = el('div', null, 'empty-state');
+        empty.append(el('p', 'Нет событий по заданным фильтрам.'));
+        const btn = el('button', 'Сбросить фильтры', 'btn btn-sm');
+        btn.type = 'button';
+        btn.addEventListener('click', resetFilters);
+        empty.append(btn);
+        frag.append(empty);
+      }
+      root.replaceChildren(frag);
+
+      const heading = document.getElementById('resultsHeading');
+      heading.textContent = filtered.length
+        ? `Показано 1–${shown.length} из ${filtered.length} событий`
+        : 'Найдено 0 событий';
+      announcePolite(`Найдено ${filtered.length} событий`);
+
+      const pager = document.getElementById('pager');
+      pager.replaceChildren();
+      if (filtered.length > shown.length) {
+        const rem = filtered.length - shown.length;
+        const more = el('button', `Показать ещё ${Math.min(PAGE_SIZE, rem)} (осталось ${rem})`, 'btn');
+        more.type = 'button';
+        more.addEventListener('click', () => {
+          state.visibleCount += PAGE_SIZE;
+          renderCards();
+        });
+        pager.append(more);
+      }
+    }
+
+    function renderAll() {
+      updateCountsAndKpis();
+      updateTagCloud();
+      updateFilterBadges();
+      const chartPool = state.items.filter(it => {
+        const prevQuad = state.quad;
+        state.quad = 'all';
+        const ok = matchesFilters(it);
+        state.quad = prevQuad;
+        return ok;
+      });
+      renderQuadrant(chartPool);
+      renderCards();
+    }
+
+    function syncUrlFromState() {
+      const p = new URLSearchParams();
+      if (state.tab !== 'active') p.set('tab', state.tab);
+      if (state.sort !== 'lcb') p.set('sort', state.sort);
+      if (state.preset !== 'prize_comp') p.set('preset', state.preset);
+      if (state.quad !== 'all') p.set('quad', state.quad);
+      if (state.q) p.set('q', state.q);
+      if (state.tiers.size) p.set('tier', [...state.tiers].join(','));
+      if (state.dl !== 'all') p.set('dl', state.dl);
+      if (state.comp !== 'all') p.set('comp', state.comp);
+      if (state.conf > 0) p.set('conf', String(state.conf));
+      if (state.fmt !== 'all') p.set('fmt', state.fmt);
+      if (state.prize !== 'all') p.set('prize', state.prize);
+      if (state.multi) p.set('multi', '1');
+      if (state.reg) p.set('reg', '1');
+      if (state.tags.size) p.set('tags', [...state.tags].join(','));
+      const qs = p.toString();
+      const nextUrl = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
+      try { window.history.replaceState(null, '', nextUrl); } catch {}
+    }
+
+    function readStateFromUrl() {
+      const p = new URLSearchParams(window.location.search);
+      if (['active', 'golden', 'saved', 'noise'].includes(p.get('tab'))) state.tab = p.get('tab');
+      if (['lcb', 'median', 'ucb', 'evh', 'winprob', 'deadline', 'prize', 'fresh'].includes(p.get('sort'))) state.sort = p.get('sort');
+      if (['prize_comp', 'ev_win', 'roi_conf'].includes(p.get('preset'))) state.preset = p.get('preset');
+      if (['all', 'golden_vein', 'fast_win', 'mega_prestige', 'tail_prior'].includes(p.get('quad'))) state.quad = p.get('quad');
+      if (p.get('q')) state.q = p.get('q').trim().toLowerCase();
+      if (p.get('tier')) p.get('tier').split(',').filter(t => ['S', 'A', 'B', 'C'].includes(t)).forEach(t => state.tiers.add(t));
+      if (['all', '3d', '7d', '30d', 'confirmed'].includes(p.get('dl'))) state.dl = p.get('dl');
+      if (['all', 'low', 'medium', 'high'].includes(p.get('comp'))) state.comp = p.get('comp');
+      const cf = Number(p.get('conf'));
+      if (Number.isFinite(cf) && cf >= 0 && cf <= 95) state.conf = cf;
+      if (['all', 'online', 'offline', 'hybrid', 'unknown'].includes(p.get('fmt'))) state.fmt = p.get('fmt');
+      if (['all', 'confirmed', '250k', '1m', 'cash'].includes(p.get('prize'))) state.prize = p.get('prize');
+      state.multi = p.get('multi') === '1';
+      state.reg = p.get('reg') === '1';
+      if (p.get('tags')) p.get('tags').split(',').filter(Boolean).forEach(t => state.tags.add(t));
+    }
+
+    function syncControlDom() {
+      document.querySelectorAll('[data-preset]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.preset === state.preset)));
+      document.querySelectorAll('[data-quad]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.quad === state.quad)));
+      document.querySelectorAll('[data-sort]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.sort === state.sort)));
+      document.querySelectorAll('[data-tab]').forEach(b => {
+        const sel = b.dataset.tab === state.tab;
+        b.setAttribute('aria-selected', String(sel));
+        b.tabIndex = sel ? 0 : -1;
+        if (sel) {
+          document.getElementById('resultsPanel').setAttribute('aria-labelledby', b.id);
+          try { b.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch {}
+        }
+      });
+      document.querySelectorAll('[data-tier]').forEach(b => b.setAttribute('aria-pressed', String(state.tiers.has(b.dataset.tier))));
+      document.getElementById('q').value = state.q;
+      document.getElementById('dlFilter').value = state.dl;
+      document.getElementById('compFilter').value = state.comp;
+      document.getElementById('confRange').value = String(state.conf);
+      document.getElementById('confOut').textContent = `${state.conf}%`;
+      document.getElementById('fmtFilter').value = state.fmt;
+      document.getElementById('prizeFilter').value = state.prize;
+      document.getElementById('multiOnly').checked = state.multi;
+      document.getElementById('regOnly').checked = state.reg;
+      document.getElementById('showDismissed').checked = state.showDismissed;
+      document.getElementById('showTierC').checked = state.showTierC;
+    }
+
+    function syncControlsAndRender() {
+      syncControlDom();
+      syncUrlFromState();
+      renderAll();
+    }
+
+    function resetFilters() {
+      state.q = '';
+      state.quad = 'all';
+      state.tiers.clear();
+      state.dl = 'all';
+      state.comp = 'all';
+      state.conf = 0;
+      state.fmt = 'all';
+      state.prize = 'all';
+      state.multi = false;
+      state.reg = false;
+      state.tags.clear();
+      state.clusterIds = null;
+      state.visibleCount = PAGE_SIZE;
+      syncControlsAndRender();
+    }
+
+    function loadLocalState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(LS_SAVED) || '[]');
+        if (Array.isArray(saved)) saved.forEach(id => state.saved.add(String(id)));
+      } catch {}
+      try {
+        const dis = JSON.parse(localStorage.getItem(LS_DISMISSED) || '{}');
+        const now = Date.now();
+        if (dis && typeof dis === 'object') {
+          for (const [k, ts] of Object.entries(dis)) {
+            if (typeof ts === 'number' && now - ts < DISMISS_TTL_MS) state.dismissed.set(k, ts);
+          }
+        }
+      } catch {}
+    }
+
+    function toggleSaved(id) {
+      if (state.saved.has(id)) state.saved.delete(id);
+      else state.saved.add(id);
+      try { localStorage.setItem(LS_SAVED, JSON.stringify([...state.saved])); } catch {}
+      renderAll();
+    }
+
+    function toggleDismissed(id) {
+      if (state.dismissed.has(id)) state.dismissed.delete(id);
+      else state.dismissed.set(id, Date.now());
+      try { localStorage.setItem(LS_DISMISSED, JSON.stringify(Object.fromEntries(state.dismissed))); } catch {}
+      renderAll();
+    }
+
+    // Theme toggle following dark-mode-toggle two-state guidance
+    function setupThemeToggle() {
+      const meta = document.querySelector('meta[name="color-scheme"]');
+      const btn = document.getElementById('themeToggle');
+      const mql = window.matchMedia('(prefers-color-scheme: dark)');
+
+      function currentRendered() {
+        if (meta.content === 'dark' || meta.content === 'light') return meta.content;
+        return mql.matches ? 'dark' : 'light';
+      }
+
+      btn.addEventListener('click', () => {
+        const system = mql.matches ? 'dark' : 'light';
+        const target = currentRendered() === 'dark' ? 'light' : 'dark';
+        if (target === system) {
+          try { localStorage.removeItem(LS_THEME); } catch {}
+          meta.content = 'light dark';
+        } else {
+          try { localStorage.setItem(LS_THEME, target); } catch {}
+          meta.content = target;
+        }
+      });
+
+      window.addEventListener('storage', e => {
+        if (e.key === LS_THEME) {
+          meta.content = (e.newValue === 'light' || e.newValue === 'dark') ? e.newValue : 'light dark';
+        }
+      });
+    }
+
+    async function loadHealthPanel() {
+      const body = document.getElementById('healthBody');
+      if (!state.healthLoaded) {
+        state.healthLoaded = true;
+        body.replaceChildren(el('p', 'Загрузка health.json…', 'conf-line'));
+        try {
+          const res = await fetch('health.json', { cache: 'no-store' });
+          if (res.ok) state.health = await res.json();
+        } catch {}
+      }
+      const h = state.health || state.catalog || {};
+      body.replaceChildren();
+
+      // 1. Runner & Reachability summary
+      const checks = Array.isArray(h.checks) ? h.checks : [];
+      const errChecks = checks.filter(c => c && c.error);
+      const sec1 = el('div', null, 'bd-section');
+      sec1.append(el('h3', 'Сводка прогона и RU-доступности', 'bd-title'));
+      const metaBits = [
+        `Дата: ${h.date || '—'}`,
+        `Статус: ${h.status === 'partial' ? 'частичное покрытие' : 'ок'}`,
+        `Источников: ${checks.length} (ошибок: ${errChecks.length})`,
+        `Обнаружено: ${h.discovered ?? '—'}`,
+        `Проверено страниц: ${h.detail_attempted ?? '—'} (ошибок: ${h.detail_errors ?? 0})`
+      ];
+      if (h.runner) {
+        const rProfile = h.runner.profile || (typeof h.runner === 'string' ? h.runner : '—');
+        const rEngine = h.runner.engine ? ` (${h.runner.engine})` : '';
+        metaBits.push(`Раннер: ${rProfile}${rEngine}`);
+      }
+      const overlayAge = (h.runner && h.runner.ru_local_overlay_age_hours != null)
+        ? h.runner.ru_local_overlay_age_hours
+        : (h.reachability_summary ? h.reachability_summary.ru_local_overlay_age_hours : null);
+      if (overlayAge != null) {
+        metaBits.push(`RU-оверлей: ${overlayAge}ч`);
+      }
+      if (h.dedup_stats && h.dedup_stats.raw_records_in_history != null) {
+        metaBits.push(`Дедуп: ${h.dedup_stats.raw_records_in_history} → ${h.dedup_stats.total_canonical_clusters} класт. (−${h.dedup_stats.duplicates_collapsed})`);
+      }
+      sec1.append(el('p', metaBits.join(' · '), 'conf-line num'));
+      body.append(sec1);
+
+      // 2. API Quotas (Keenable reserve 20,000 protected)
+      const sec2 = el('div', null, 'bd-section');
+      sec2.append(el('h3', 'Квоты бесплатных API (read-only, 0 секретов)', 'bd-title'));
+      const keen = h.keenable || {};
+      const spent = Number(keen.spent_total ?? keen.spent ?? keen.account_used_estimate ?? 0);
+      const targetCap = 80000;
+      const totalPool = 100000;
+      const pctSpent = Math.max(0, Math.min(80, (spent / totalPool) * 100));
+      sec2.append(el('div', `Keenable: статус ${keen.status || 'disabled'} · израсходовано ${spent.toLocaleString('ru-RU')} / ${targetCap.toLocaleString('ru-RU')} · 🔒 Резерв Зизы 20 000 защищён`, 'conf-line num'));
+      const qWrap = el('div', null, 'quota-bar-wrap');
+      const qSpent = el('div', null, 'quota-spent');
+      qSpent.style.width = `${pctSpent.toFixed(1)}%`;
+      qWrap.append(qSpent, el('div', null, 'quota-reserve'));
+      sec2.append(qWrap);
+      if (Array.isArray(h.providers) && h.providers.length) {
+        const pRow = el('div', null, 'econ-row num');
+        for (const pr of h.providers) {
+          pRow.append(el('span', `${pr.name}: ${pr.status || 'ok'}${pr.remaining != null ? ` (ост. ${pr.remaining})` : ''}`, 'pill'));
+        }
+        sec2.append(pRow);
+      } else if (h.providers && typeof h.providers === 'object') {
+        const pRow = el('div', null, 'econ-row num');
+        for (const group of ['search', 'fetch']) {
+          const map = h.providers[group];
+          if (map && typeof map === 'object') {
+            for (const [name, info] of Object.entries(map)) {
+              const st = (info && typeof info === 'object') ? (info.status || 'ok') : String(info);
+              const rem = (info && info.remaining != null) ? ` (ост. ${info.remaining})` : '';
+              pRow.append(el('span', `${name}: ${st}${rem}`, 'pill'));
+            }
+          }
+        }
+        if (pRow.childNodes.length) sec2.append(pRow);
+      }
+      body.append(sec2);
+
+      // 3. Checks table (errors first)
+      const sec3 = el('div', null, 'bd-section');
+      const bar = el('div', null, 'panel-head');
+      bar.append(el('h3', `Проверки источников (${checks.length})`, 'bd-title'));
+      const onlyErrBtn = el('button', `Только ошибки (${errChecks.length})`, 'chip-btn num');
+      onlyErrBtn.type = 'button';
+      onlyErrBtn.setAttribute('aria-pressed', String(state.healthOnlyErrors));
+      onlyErrBtn.addEventListener('click', () => {
+        state.healthOnlyErrors = !state.healthOnlyErrors;
+        loadHealthPanel();
+      });
+      bar.append(onlyErrBtn);
+      sec3.append(bar);
+
+      const list = [...checks]
+        .filter(c => !state.healthOnlyErrors || Boolean(c && c.error))
+        .sort((a, b) => (b.error ? 1 : 0) - (a.error ? 1 : 0));
+
+      const tblWrap = el('div', null, 'table-scroll');
+      const tbl = el('table', null, 'diag-table');
+      tbl.append(el('caption', 'Результаты обхода источников данных'));
+      const thead = el('thead');
+      const hr = el('tr');
+      for (const col of ['Тип', 'Статус / ошибка', 'Ссылок', 'URL']) {
+        const th = el('th', col);
+        th.scope = 'col';
+        hr.append(th);
+      }
+      thead.append(hr);
+      tbl.append(thead);
+
+      const tbody = el('tbody');
+      for (const c of list) {
+        const tr = el('tr');
+        tr.append(
+          el('td', c.kind || '—'),
+          el('td', c.error ? String(c.error) : (c.error_class || 'OK'), c.error ? 'status-err' : 'status-ok'),
+          el('td', String(c.count ?? 0), 'num')
+        );
+        const tdUrl = el('td');
+        tdUrl.append(extLink(c.url, hostOf(c.url || '') || c.url || 'ссылка'));
+        tr.append(tdUrl);
+        tbody.append(tr);
+      }
+      tbl.append(tbody);
+      tblWrap.append(tbl);
+      sec3.append(tblWrap);
+      body.append(sec3);
+    }
+
+    function wireEvents() {
+      setupThemeToggle();
+
+      // Axis presets
+      document.querySelectorAll('[data-preset]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.preset = btn.dataset.preset;
+          syncControlsAndRender();
+        });
+      });
+
+      // Quadrant filter chips
+      document.querySelectorAll('[data-quad]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.quad = btn.dataset.quad;
+          state.visibleCount = PAGE_SIZE;
+          syncControlsAndRender();
+        });
+      });
+
+      // Strategy buttons
+      document.querySelectorAll('[data-sort]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.sort = btn.dataset.sort;
+          state.visibleCount = PAGE_SIZE;
+          syncControlsAndRender();
+        });
+      });
+
+      // Tabs with keyboard ArrowLeft/ArrowRight/Home/End
+      const tabs = [...document.querySelectorAll('#mainTabs [role="tab"]')];
+      tabs.forEach((tab, idx) => {
+        tab.addEventListener('click', () => {
+          state.tab = tab.dataset.tab;
+          state.clusterIds = null;
+          state.visibleCount = PAGE_SIZE;
+          syncControlsAndRender();
+        });
+        tab.addEventListener('keydown', e => {
+          let nextIdx = null;
+          if (e.key === 'ArrowRight') nextIdx = (idx + 1) % tabs.length;
+          else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + tabs.length) % tabs.length;
+          else if (e.key === 'Home') nextIdx = 0;
+          else if (e.key === 'End') nextIdx = tabs.length - 1;
+          if (nextIdx != null) {
+            e.preventDefault();
+            tabs[nextIdx].focus();
+            tabs[nextIdx].click();
+          }
+        });
+      });
+
+      // KPI shortcuts
+      document.querySelectorAll('[data-kpi]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const k = btn.dataset.kpi;
+          state.clusterIds = null;
+          state.visibleCount = PAGE_SIZE;
+          if (k === 'golden') { state.tab = 'golden'; state.dl = 'all'; }
+          else if (k === 'urgent3d') { state.tab = 'active'; state.dl = '3d'; state.sort = 'deadline'; }
+          else if (k === 'active') { state.tab = 'active'; state.dl = 'all'; }
+          else if (k === 'noise') { state.tab = 'noise'; }
+          syncControlsAndRender();
+        });
+      });
+
+      // Tier chips
+      document.querySelectorAll('[data-tier]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const t = btn.dataset.tier;
+          if (state.tiers.has(t)) state.tiers.delete(t);
+          else state.tiers.add(t);
+          state.visibleCount = PAGE_SIZE;
+          syncControlsAndRender();
+        });
+      });
+
+      // Search with 120ms debounce + '/' shortcut
+      let searchTimer = null;
+      document.getElementById('q').addEventListener('input', e => {
+        window.clearTimeout(searchTimer);
+        const val = e.target.value.trim().toLowerCase();
+        searchTimer = window.setTimeout(() => {
+          state.q = val;
+          state.visibleCount = PAGE_SIZE;
+          syncUrlFromState();
+          renderAll();
+        }, 120);
+      });
+
+      document.addEventListener('keydown', e => {
+        if (e.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) {
+          e.preventDefault();
+          document.getElementById('q').focus();
+        } else if (e.key === 'Escape' && state.selectedId) {
+          clearChartSelection();
+        }
+      });
+
+      document.getElementById('dlFilter').addEventListener('change', e => { state.dl = e.target.value; state.visibleCount = PAGE_SIZE; syncControlsAndRender(); });
+      document.getElementById('compFilter').addEventListener('change', e => { state.comp = e.target.value; state.visibleCount = PAGE_SIZE; syncControlsAndRender(); });
+      document.getElementById('fmtFilter').addEventListener('change', e => { state.fmt = e.target.value; state.visibleCount = PAGE_SIZE; syncControlsAndRender(); });
+      document.getElementById('prizeFilter').addEventListener('change', e => { state.prize = e.target.value; state.visibleCount = PAGE_SIZE; syncControlsAndRender(); });
+      document.getElementById('confRange').addEventListener('input', e => {
+        state.conf = Number(e.target.value);
+        document.getElementById('confOut').textContent = `${state.conf}%`;
+        state.visibleCount = PAGE_SIZE;
+        syncUrlFromState();
+        renderAll();
+      });
+      document.querySelectorAll('[data-conf-preset]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.conf = Number(btn.dataset.confPreset);
+          state.visibleCount = PAGE_SIZE;
+          syncControlsAndRender();
+        });
+      });
+      document.getElementById('multiOnly').addEventListener('change', e => { state.multi = e.target.checked; state.visibleCount = PAGE_SIZE; syncControlsAndRender(); });
+      document.getElementById('regOnly').addEventListener('change', e => { state.reg = e.target.checked; state.visibleCount = PAGE_SIZE; syncControlsAndRender(); });
+      document.getElementById('showDismissed').addEventListener('change', e => { state.showDismissed = e.target.checked; state.visibleCount = PAGE_SIZE; renderAll(); });
+      document.getElementById('showTierC').addEventListener('change', e => { state.showTierC = e.target.checked; renderAll(); });
+      document.getElementById('resetFiltersBtn').addEventListener('click', resetFilters);
+      document.getElementById('clearClusterBtn').addEventListener('click', () => { state.clusterIds = null; renderAll(); });
+
+      document.getElementById('batchIcsBtn').addEventListener('click', () => {
+        const list = getBatchIcsItems();
+        if (!list.length) return;
+        downloadIcs(list, `hackathon-radar-${(state.catalog && state.catalog.date) || 'events'}.ics`);
+      });
+
+      // Capturing toggle listener for lazy breakdown hydration (toggle does not bubble!)
+      document.getElementById('results').addEventListener('toggle', e => {
+        const det = e.target;
+        if (det instanceof HTMLDetailsElement && det.classList.contains('breakdown') && det.open) {
+          hydrateBreakdown(det, state.byId.get(det.dataset.itemId));
+        }
+      }, { capture: true });
+
+      // Lazy load health.json on first open
+      document.getElementById('healthPanel').addEventListener('toggle', e => {
+        if (e.target.open) loadHealthPanel();
+      });
+
+      // Collapse mobile filters by default on narrow viewports
+      if (window.matchMedia('(max-width: 1119px)').matches) {
+        document.getElementById('mobileFilterWrap').open = false;
+      }
+    }
+
+    async function init() {
+      loadLocalState();
+      readStateFromUrl();
+      wireEvents();
+      try {
+        const res = await fetch('catalog.json', { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        state.catalog = data;
+        const todayDate = parseIsoDate(data.date) || new Date();
+        const rawReview = Array.isArray(data.review) ? data.review : [];
+        const seenKeys = new Set(rawReview.map(r => String(r && (r.cluster_id || r.url || ''))).filter(Boolean));
+        const rawNoise = Array.isArray(data.filtered_noise)
+          ? data.filtered_noise
+              .filter(r => r && !seenKeys.has(String(r.cluster_id || r.url || '')))
+              .map(r => ({ ...r, tier: 'filtered_noise' }))
+          : [];
+        const rawList = [...rawReview, ...rawNoise];
+        state.items = rawList.map((r, i) => normalizeItem(r, todayDate, i));
+        state.byId = new Map(state.items.map(it => [it.id, it]));
+
+        const isV2 = state.items.some(it => it.isV2);
+        document.getElementById('metaStatus').textContent =
+          `${data.date || '—'} · ${data.status === 'partial' ? 'частичное покрытие' : 'все источники проверены'}`;
+        document.getElementById('modelPill').textContent =
+          `Модель: ${isV2 ? 'HGB-LCB v2.0' : 'Legacy ROI v1'}`;
+        syncControlsAndRender();
+      } catch {
+        document.getElementById('metaStatus').textContent = 'Каталог недоступен';
+        document.getElementById('resultsHeading').textContent = 'Каталог ещё не опубликован или не удалось загрузить catalog.json.';
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>

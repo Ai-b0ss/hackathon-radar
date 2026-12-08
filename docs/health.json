@@ -1,6 +1,12 @@
 {
+  "schema_version": "2.0",
   "date": "2026-12-08",
   "status": "partial",
+  "model_version": "hgb-lcb-v2.0",
+  "discovered": 98,
+  "detail_attempted": 98,
+  "detail_errors": 0,
+  "registration_pages_checked": 5,
   "checks": [
     {
       "kind": "hacklist",
@@ -451,9 +457,15 @@
     "status": "disabled",
     "reason": "key_missing_or_mode_disabled"
   },
-  "discovered": 98,
-  "detail_attempted": 98,
-  "detail_errors": 0,
-  "registration_pages_checked": 5,
-  "review_count": 274
+  "dedup_stats": {
+    "raw_records_in_history": 819,
+    "total_canonical_clusters": 537,
+    "duplicates_collapsed": 282,
+    "multi_source_clusters_total": 64,
+    "review_clusters": 25,
+    "review_multi_source_clusters": 3,
+    "filtered_noise_clusters": 33
+  },
+  "review_count": 25,
+  "filtered_noise_count": 33
 }

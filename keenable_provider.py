@@ -21,8 +21,15 @@ FREE = 100_000
 RESERVE = FREE - TARGET
 RESET_DAY = 29
 DAILY_MAX = 4000
+FETCH_BATCH_SIZE = 5
 UNIT = Decimal("0.004")
-TOPIC = re.compile(r"хакатон|hackathon|геймтон|ml\s*cup|кейс[- ]чемпионат|соревновани.{0,30}(?:программирован|машинн|разработ)|(?:ai|ии)[- ]челлендж", re.I)
+TOPIC = re.compile(
+    r"хакатон|hackathon|геймтон|геймджем|game\s*jam|ml\s*cup|дататон|datathon|"
+    r"кейс[- ]чемпионат|хак[- ]контест|киберчемпионат|кибербитв|лига\s+цтф|"
+    r"(?:^|[^a-zа-яё0-9_])ctf(?:$|[^a-zа-яё0-9_])|kaggle|каггл|"
+    r"соревновани.{0,30}(?:программирован|машинн|разработ|ml|ai|ии)|(?:ai|ии)[- ]челлендж",
+    re.I,
+)
 SIGNAL = re.compile(r"регистрац|при[её]м заяв|дедлайн|призов|₽|рубл|участник|команд|финал|студент|register|deadline|prize", re.I)
 PAST = re.compile(
     r"подвели итоги|итоги хакатона|наградили победителей|хакатон (?:уже )?завершил(?:ся| работу)|"
@@ -123,7 +130,14 @@ def plan(billing,usage,today,mode="daily"):
         raise ValueError("billing_usage_mismatch")
     days=max(1,(end-today).days)
     daily=math.ceil(max(Decimal(0),TARGET-spent+today_spent)/days)
-    permitted=max(0,min(DAILY_MAX,daily-math.ceil(today_spent),
+    env_cap=DAILY_MAX
+    raw_cap=os.environ.get("KEENABLE_DAILY_MAX","").strip()
+    if raw_cap:
+        try:
+            env_cap=max(0,min(DAILY_MAX,int(raw_cap)))
+        except ValueError:
+            env_cap=DAILY_MAX
+    permitted=max(0,min(env_cap,daily-math.ceil(today_spent),
                         TARGET-math.ceil(spent),math.floor(balance)-RESERVE-100))
     if mode=="smoke":
         permitted=min(permitted,12)
@@ -173,10 +187,11 @@ class Client:
             if delay:time.sleep(delay)
             self.next_at=time.monotonic()+0.25
         try:
+            read_timeout=45 if endpoint=="/fetch" else 25
             with requests.Session() as session:
                 session.trust_env=False
                 r=session.post(BASE+endpoint,json=payload,headers={"X-API-Key":self.key},
-                               timeout=(5,25),allow_redirects=False)
+                               timeout=(5,read_timeout),allow_redirects=False)
             if r.status_code!=200:
                 status=r.status_code
                 self.error("HTTP_"+str(status),status in (400,401,402,403))
@@ -198,7 +213,7 @@ class Client:
                     self.error("missing_balance",True);return None
                 if remaining<=RESERVE+100:
                     self.error("reserve_reached",True);return None
-            with self.lock:self.successful+=units
+            with self.lock:self.successful+=len(billed)
             return obj["results"]
         except (requests.RequestException,ValueError,TypeError,KeyError,ArithmeticError):
             self.error("network_or_schema_error");return None
@@ -219,10 +234,13 @@ def read_free_api(key,path,params=None):
         if r.status_code!=200:raise ValueError("account_api_http_"+str(r.status_code))
         return r.json()
 
-def collect(config,today,mode,canonical):
+def collect(config,today,mode,canonical,*,client_sink=None):
     key=os.environ.get("KEENABLE_API_KEY","").strip()
     if not key or mode not in ("daily","smoke"):
-        return [],{"status":"disabled","reason":"key_missing_or_mode_disabled"},[]
+        stats={"status":"disabled","reason":"key_missing_or_mode_disabled"}
+        if isinstance(client_sink,dict):
+            client_sink.update({"client":None,"budget":{},"stats":stats,"mode":mode})
+        return [],stats,[]
     # Quota accounting follows UTC, not the catalogue's Moscow date.
     utc_today=dt.datetime.now(dt.timezone.utc).date()
     start,_=period(utc_today)
@@ -231,10 +249,16 @@ def collect(config,today,mode,canonical):
         usage=read_free_api(key,"/usage",{"from":str(start),"to":str(utc_today)})
         budget=plan(billing,usage,utc_today,mode)
     except Exception as e:
-        return [],{"status":"blocked","reason":"billing_or_usage_unverified","error_type":type(e).__name__},[]
+        stats={"status":"blocked","reason":"billing_or_usage_unverified","error_type":type(e).__name__}
+        if isinstance(client_sink,dict):
+            client_sink.update({"client":None,"budget":{},"stats":stats,"mode":mode,"utc_today":str(utc_today)})
+        return [],stats,[]
     client=Client(key,budget["daily_budget"])
     if not client.budget:
-        return [],{"status":"budget_exhausted",**budget,**client.report()},[]
+        stats={"status":"budget_exhausted",**budget,**client.report()}
+        if isinstance(client_sink,dict):
+            client_sink.update({"client":client,"budget":budget,"stats":stats,"mode":mode,"utc_today":str(utc_today)})
+        return [],stats,[]
     # Leave about half of the budget for unique source pages.
     searches=jobs(config,today)[:max(1,client.budget//2)]
     rows={}
@@ -263,7 +287,7 @@ def collect(config,today,mode,canonical):
     ordered=sorted(rows.values(),key=rank,reverse=True)
     fetch_count=max(0,client.budget-client.attempted)
     selected=ordered[:fetch_count]
-    chunks=[[x["url"] for x in selected[i:i+10]] for i in range(0,len(selected),10)]
+    chunks=[[x["url"] for x in selected[i:i+FETCH_BATCH_SIZE]] for i in range(0,len(selected),FETCH_BATCH_SIZE)]
     with cf.ThreadPoolExecutor(max_workers=4) as pool:
         for pages in pool.map(client.fetch,chunks):
             for page in pages:
@@ -275,6 +299,8 @@ def collect(config,today,mode,canonical):
     stats={"status":"partial" if client.errors or client.stopped else "checked",
            **budget,**client.report(),"search_queries_planned":len(searches),
            "unique_candidates":len(rows),"pages_with_content":sum("keenable_content" in x for x in rows.values())}
+    if isinstance(client_sink,dict):
+        client_sink.update({"client":client,"budget":budget,"stats":stats,"mode":mode,"utc_today":str(utc_today)})
     check={"kind":"keenable","url":BASE+"/search","count":len(rows),
            "error":client.stopped or ("provider_errors" if client.errors else None)}
     return ordered,stats,[check]
