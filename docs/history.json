@@ -20,7 +20,7 @@
     "url": "https://t.me/hackathons/960",
     "title": "Геймтон DatsEscape от DatsTeam 11-12 декабря!",
     "published": "2026-12-03",
-    "deadline": null,
+    "deadline": "2026-12-12",
     "state": "review",
     "source_kinds": [
       "telegram"
@@ -31,7 +31,7 @@
     "evidence_excerpt": "❤️‍🔥 Геймтон DatsEscape от DatsTeam 11-12 декабря! Геймтон - это игра для программистов. Найди свою стратегию победы и преврати её в работающий код! ПОДРОБНЕЕ НА ЛЕНДЕ ⚡️ Призы для каждого участника команды-победителя: 1 место – Sony PlayStation 5 Slim 2 место – наушники Sony 3 место – ридер Kindle Paperwhite 4 место - клавиатура Keychron 5 место - колонка JBL Flip 7 ⚫️ онлайн ⚫️ команда 1-3 участника ⚫️ от 18 лет ⚫️ любые технологии ⚫️ участие б",
     "detail_error": null,
     "priority": "normal",
-    "fingerprint": "9e342fe4c2323748d2d582379b2faf7c012bb9c76d6226978415a603703690b2",
+    "fingerprint": "7d6acbde8113643b15b45194ef37ad1dbdd5886e4a340e53c6a697ee45fdcb6d",
     "registration_checks": [
       {
         "url": "https://gamethon.datsteam.dev/datsescape",
@@ -107,8 +107,8 @@
     "url": "https://t.me/codenrock/1597",
     "title": "Календарь хакатонов и ИТ-событий · 6–19 ноября",
     "published": "2026-11-06",
-    "deadline": null,
-    "state": "restricted",
+    "deadline": "2026-11-11",
+    "state": "closed",
     "source_kinds": [
       "telegram"
     ],
@@ -116,7 +116,7 @@
     "evidence_excerpt": "Календарь хакатонов и ИТ-событий · 6–19 ноября Веб-разработка и ИИ на Hack&Change, робототехника и сети на «Коде города», рекомендательные системы на AvitoTech ML CUP. Для школьников — «Хахатон в 3D» и PROD в Новосибирске. 12 ноября в 18:00 МСК на бесплатном онлайн-митапе IT_ONE «Между кодом и продом» покажут, как запустить ИИ локально и проверять Helm-чарты до релиза. Успей зарегистрироваться до 11 ноября! Все события и дедлайны → https://codenr",
     "detail_error": null,
     "priority": "normal",
-    "fingerprint": "ed556eccf452c340d43b3dfbb5301faffdd2475575852ef6327c9182e0177d13",
+    "fingerprint": "97f249d6919c510cb62def9adc95d1c57abd8765f491d8edc49f00860c8f2fb7",
     "first_seen": "2026-12-08",
     "last_seen": "2026-12-08"
   },
@@ -125,7 +125,7 @@
     "title": "Бросить завод в 30 лет, возглавить команду на первом же хакатоне и войти в топ-10",
     "published": "2026-11-02",
     "deadline": null,
-    "state": "review",
+    "state": "old",
     "source_kinds": [
       "telegram"
     ],
@@ -133,7 +133,7 @@
     "evidence_excerpt": "🔥 Бросить завод в 30 лет, возглавить команду на первом же хакатоне и войти в топ-10 Герой нашей новой авторской колонки — Алексей Юдин, NLP-инженер, создатель коммерческих RAG-ботов и регулярный участник IT-соревнований . Пять лет он работал на производстве, пока не упёрся в карьерный потолок — и перешёл в Data Science и ML. В своей статье Алексей рассказывает, как разбилась его иллюзия «идеального обучения» и почему именно хакатоны стали главным",
     "detail_error": null,
     "priority": "normal",
-    "fingerprint": "7555817778b1328c481bcabb2deb117f0c41ef778c6a8974d8c6d501d2d4d1bf",
+    "fingerprint": "975ed961256a2da621070ec6e99d320a8a3405cd48eb68cf6b6028f7bd6f9ea1",
     "first_seen": "2026-12-08",
     "last_seen": "2026-12-08"
   },
@@ -142,7 +142,7 @@
     "title": "Студенческий хакатон MAX — итоги и 5 млн рублей призовых",
     "published": "2026-10-30",
     "deadline": null,
-    "state": "closed",
+    "state": "old",
     "source_kinds": [
       "telegram"
     ],
@@ -150,7 +150,7 @@
     "evidence_excerpt": "Студенческий хакатон MAX — итоги и 5 млн рублей призовых MAX и Минобрнауки подвели итоги хакатона по разработке сервисов и ботов для национального мессенджера 🤖 Защита прошла на Kazan Digital Week: 💎 4,6+ тыс. зарегистрированных студентов со всей страны 💎 442 готовых прототипа — от умного города и досуга до образования и бизнеса 💎 15 команд-победителей, которые разделили призовой фонд в 5 млн рублей В числе команд, занявших первые места, «norfly»",
     "detail_error": null,
     "priority": "high",
-    "fingerprint": "c19ecc3a9ce7f889db7ee13dbdbd45be4ff090d28d9a0a9eaacf56793728f778",
+    "fingerprint": "f730e3cc1cbbd3e533ce17867bf37ac3447285f1a2403ed1e3c887bc906e811a",
     "first_seen": "2026-12-08",
     "last_seen": "2026-12-08"
   },
@@ -175,8 +175,8 @@
     "url": "https://t.me/hackathons/933",
     "title": "И-хакатоне «Точка сборки»",
     "published": "2026-09-30",
-    "deadline": null,
-    "state": "old",
+    "deadline": "2026-10-11",
+    "state": "closed",
     "source_kinds": [
       "telegram"
     ],
@@ -186,7 +186,7 @@
     "evidence_excerpt": "Создай решение для М.Видео, DBI или GigaCowork На продуктовом И И-хакатоне «Точка сборки» от Академии цифрового развития тебя ждут три реальных бизнес-кейса: • GigaCowork — ИИ-помощник для создания образовательных программ; • DBI — голосовой помощник для записи в клинику; • М.Видео — ИИ-решение для автоматического заполнения характеристик товаров. Собирай команду от 2 до 4 человек и бери задачу в работу. А если команды пока нет, мы поможем её най",
     "detail_error": null,
     "priority": "normal",
-    "fingerprint": "fd439f389e560cabe9286e0df9369cc09b70f8730c68af6a910f6e194ee98e1e",
+    "fingerprint": "ba2cc0e6a5c5ea45b419348c5ed6c191746ffe2777506005067fbe86ed0a9e70",
     "first_seen": "2026-12-08",
     "last_seen": "2026-12-08"
   },
@@ -211,8 +211,8 @@
     "url": "https://t.me/hackathons/927",
     "title": "Сегодня последний день регистрации на КосмоХакатон",
     "published": "2026-09-18",
-    "deadline": null,
-    "state": "old",
+    "deadline": "2026-09-20",
+    "state": "closed",
     "source_kinds": [
       "telegram"
     ],
@@ -222,7 +222,7 @@
     "evidence_excerpt": "Сегодня последний день регистрации на КосмоХакатон 18–20 сентября, Петербург, Красноярск или онлайн из любой точки страны. Четыре задачи на выбор: снабжение орбитального топливного узла и безопасность космонавта в открытом космосе в Петербурге (фонд 1,2 млн ₽), мониторинг лесных пожаров и верификация углеродных кредитов по спутниковым снимкам в Красноярске (600 тыс. ₽). Есть и для тех, кто про данные и ML, и для тех, кто про стратегию и экономику",
     "detail_error": null,
     "priority": "high",
-    "fingerprint": "cf844febb7e296a77743cbec9c9eaab49bef52bcae1ad9fd8baaf60402916127",
+    "fingerprint": "ac5c07aa6de201c2e43c700964b79a9dbc7973bc85a55858fe585d931b89ea50",
     "first_seen": "2026-12-08",
     "last_seen": "2026-12-08"
   },
@@ -230,8 +230,8 @@
     "url": "https://t.me/hackathons/928",
     "title": "Успей зарегистрироваться на Хакатон* Московского транспорта с призовым фондом 4 000 000 ₽",
     "published": "2026-09-18",
-    "deadline": null,
-    "state": "old",
+    "deadline": "2026-09-22",
+    "state": "closed",
     "source_kinds": [
       "telegram"
     ],
@@ -239,7 +239,7 @@
     "evidence_excerpt": "Успей зарегистрироваться на Хакатон* Московского транспорта с призовым фондом 4 000 000 ₽ Хакатон Московского транспорта — соревнование для тех, кто готов решать реальные задачи для движения мегаполиса! • 25 сентября – 3 октября • Онлайн с финалом в Москве • 4 трека • Команды от 3 до 5 человек • Призовой фонд 4 000 000 ₽ Выбери свой трек из 4 актуальных задач Транспортного комплекса столицы: ✦ Резервная одометрия по модели . Разработайте адаптивн",
     "detail_error": null,
     "priority": "high",
-    "fingerprint": "c26446d99b841437e502dbaad9b375214998570a1741e5efbee6bf0e15def01e",
+    "fingerprint": "02a041c34e55ba528af55ab1d2124339a4625770054047a6db7db33a8c26e4f3",
     "first_seen": "2026-12-08",
     "last_seen": "2026-12-08"
   },
@@ -539,7 +539,7 @@
     "title": "Семь кейсов, 27 победителей и задачи на полмиллиона: как прошёл авиахакатон «ИИ вызовы», организованный при участии МАИ - МАИ",
     "published": "2026-12-08",
     "deadline": null,
-    "state": "review",
+    "state": "closed",
     "source_kinds": [
       "google_news"
     ],
@@ -547,7 +547,7 @@
     "evidence_excerpt": "Семь кейсов, 27 победителей и задачи на полмиллиона: как прошёл авиахакатон «ИИ вызовы», организованный при участии МАИ МАИ",
     "detail_error": null,
     "priority": "normal",
-    "fingerprint": "e67683ebd64c33db996eda4358e5df8382e17df74e754ceb1c0e6b562fb44c08",
+    "fingerprint": "99c5a2c9fde0ffb0ab7b7aaeaf5612968ce4709bff24f13ca9a09cc64382cfb0",
     "first_seen": "2026-12-08",
     "last_seen": "2026-12-08"
   },
@@ -607,7 +607,7 @@
     "title": "Пресс-центр: В ЮФУ прошёл марафон программирования Хакатон «IT СТАРТ - Южный федеральный университет",
     "published": "2026-12-03",
     "deadline": null,
-    "state": "review",
+    "state": "closed",
     "source_kinds": [
       "google_news"
     ],
@@ -615,7 +615,7 @@
     "evidence_excerpt": "Пресс-центр: В ЮФУ прошёл марафон программирования Хакатон «IT СТАРТ Южный федеральный университет",
     "detail_error": null,
     "priority": "normal",
-    "fingerprint": "18d41b36662ec6cffc9399ba36b1a207eae75fec2d88cd8d7333a742c2765162",
+    "fingerprint": "9504f906f8a7656e656fc234ff06781f21f06620a5271928fbaf3a956a1e7b56",
     "first_seen": "2026-12-08",
     "last_seen": "2026-12-08"
   },
@@ -641,7 +641,7 @@
     "title": "В ИРИП прошёл хакатон «Фотонный контур» - МИРЭА - Российский технологический университет",
     "published": "2026-12-01",
     "deadline": null,
-    "state": "review",
+    "state": "closed",
     "source_kinds": [
       "google_news"
     ],
@@ -947,7 +947,7 @@
     "title": "Первый лицейский хакатон прошел в Минске - CTV.by",
     "published": "2026-11-09",
     "deadline": null,
-    "state": "review",
+    "state": "closed",
     "source_kinds": [
       "google_news"
     ],
@@ -955,7 +955,7 @@
     "evidence_excerpt": "Первый лицейский хакатон прошел в Минске CTV.by",
     "detail_error": null,
     "priority": "normal",
-    "fingerprint": "06023d383ff0848e2f22453fc5d9139375f9c0d5f8cd44f8501340b3da3a7159",
+    "fingerprint": "627cdb14389f2fd82ceb7ff92fda4ca35571602aa1fa72a5adc953c96a894f83",
     "first_seen": "2026-12-08",
     "last_seen": "2026-12-08"
   },
@@ -998,7 +998,7 @@
     "title": "Студентов Волгатеха приглашают принять участие в ИИ-хакатоне от компании RWB - Поволжский государственный технологический университет",
     "published": "2026-11-06",
     "deadline": null,
-    "state": "review",
+    "state": "old",
     "source_kinds": [
       "google_news"
     ],
@@ -1006,7 +1006,7 @@
     "evidence_excerpt": "Студентов Волгатеха приглашают принять участие в ИИ-хакатоне от компании RWB Поволжский государственный технологический университет",
     "detail_error": null,
     "priority": "normal",
-    "fingerprint": "76daf49f829ad36364ada1554d04a7bfaa5bb003347b03d0045c2e65948a1237",
+    "fingerprint": "eba97f36763f000cccb670d9a7197f67e5ec914d3493bfe0400c04402f5457b5",
     "first_seen": "2026-12-08",
     "last_seen": "2026-12-08"
   },
@@ -1015,7 +1015,7 @@
     "title": "Студенты РТУ МИРЭА стали победителями всероссийского хакатона по разработке сервисов для национального мессенджера MAX - МИРЭА - Российский технологический университет",
     "published": "2026-11-06",
     "deadline": null,
-    "state": "review",
+    "state": "old",
     "source_kinds": [
       "google_news"
     ],
@@ -1032,7 +1032,7 @@
     "title": "Приглашаем к участию во Втором межвузовском промпт-хакатоне MGIMO AI Challenge - НИЯУ МИФИ",
     "published": "2026-11-05",
     "deadline": null,
-    "state": "review",
+    "state": "old",
     "source_kinds": [
       "google_news"
     ],
@@ -1049,7 +1049,7 @@
     "title": "Студенты НИУ РАНХиГС — среди победителей хакатона от мессенджера MAX - НИА «Нижний Новгород",
     "published": "2026-11-03",
     "deadline": null,
-    "state": "review",
+    "state": "old",
     "source_kinds": [
       "google_news"
     ],
@@ -1066,7 +1066,7 @@
     "title": "Студенты из Адыгеи выиграли миллион рублей на хакатоне по цифровой трансформации на приз мэра Москвы - Советская Адыгея",
     "published": "2026-11-02",
     "deadline": null,
-    "state": "review",
+    "state": "old",
     "source_kinds": [
       "google_news"
     ],
@@ -1074,7 +1074,7 @@
     "evidence_excerpt": "Студенты из Адыгеи выиграли миллион рублей на хакатоне по цифровой трансформации на приз мэра Москвы Советская Адыгея",
     "detail_error": null,
     "priority": "normal",
-    "fingerprint": "bd8ab589649fcddae549a1c419e9107412e634a87aa0874afcd214f6d8b6e6cb",
+    "fingerprint": "47f87db1f0bc5adf4a5b598e543eec2a0b9de9bef38d624c97aa46ef87d7e661",
     "first_seen": "2026-12-08",
     "last_seen": "2026-12-08"
   },
@@ -1083,7 +1083,7 @@
     "title": "Пресс-центр: Брось вызов реальному рынку: стартует хакатон «Я в деле - Южный федеральный университет",
     "published": "2026-11-02",
     "deadline": null,
-    "state": "review",
+    "state": "old",
     "source_kinds": [
       "google_news"
     ],
@@ -1100,7 +1100,7 @@
     "title": "Студентка Колледжа программирования и кибербезопасности — победитель хакатона ИТ КоР 5.0 - МИРЭА - Российский технологический университет",
     "published": "2026-11-02",
     "deadline": null,
-    "state": "review",
+    "state": "old",
     "source_kinds": [
       "google_news"
     ],
@@ -1117,7 +1117,7 @@
     "title": "SibКод — первый продуктовый хакатон от Сбера — приглашаем студенческие команды к участию! - Новосибирский Государственный Университет (НГУ)",
     "published": "2026-10-31",
     "deadline": null,
-    "state": "review",
+    "state": "old",
     "source_kinds": [
       "google_news"
     ],
@@ -1125,7 +1125,7 @@
     "evidence_excerpt": "SibКод — первый продуктовый хакатон от Сбера — приглашаем студенческие команды к участию! Новосибирский Государственный Университет (НГУ)",
     "detail_error": null,
     "priority": "normal",
-    "fingerprint": "e67471ce038613afa4eb4f80def78d8f1cb8c5443bd772c17595ecceca9538c2",
+    "fingerprint": "5c727af8d2e06e6714e4d4aca98456a7bd82d9259d8e230fb1aee5fa2f8acc93",
     "first_seen": "2026-12-08",
     "last_seen": "2026-12-08"
   },
@@ -1134,7 +1134,7 @@
     "title": "Кейс-чемпионат в Уральском федеральном - УрФУ",
     "published": "2026-10-31",
     "deadline": null,
-    "state": "review",
+    "state": "old",
     "source_kinds": [
       "google_news"
     ],
@@ -1142,7 +1142,7 @@
     "evidence_excerpt": "Кейс-чемпионат в Уральском федеральном УрФУ",
     "detail_error": null,
     "priority": "normal",
-    "fingerprint": "68de003c804aa3ceed84cf3d5f21544a65aa3044460a617ddb09283a41d54b60",
+    "fingerprint": "14bedf13f5b8663b00c4c6d0ee661ef49bfaec0c32e502d1e7c2d40e23ace9c6",
     "first_seen": "2026-12-08",
     "last_seen": "2026-12-08"
   },
@@ -1151,7 +1151,7 @@
     "title": "Студенты создали более 400 цифровых решений на хакатоне MAX - vk.company",
     "published": "2026-10-30",
     "deadline": null,
-    "state": "review",
+    "state": "old",
     "source_kinds": [
       "google_news"
     ],
@@ -1159,7 +1159,7 @@
     "evidence_excerpt": "Студенты создали более 400 цифровых решений на хакатоне MAX vk.company",
     "detail_error": null,
     "priority": "normal",
-    "fingerprint": "0fb6a656682982a793debf432e2733d03758d30b7837c353b30556ce93842db5",
+    "fingerprint": "8dcff74a5857c0227bf4296b9c199802256047934d665e939e59601885cff929",
     "first_seen": "2026-12-08",
     "last_seen": "2026-12-08"
   },
@@ -1168,7 +1168,7 @@
     "title": "Более 400 цифровых решений создали студенты на хакатоне платформы \"Макс\" - РАПСИ",
     "published": "2026-10-30",
     "deadline": null,
-    "state": "review",
+    "state": "old",
     "source_kinds": [
       "google_news"
     ],
@@ -1185,7 +1185,7 @@
     "title": "Студенты на хакатоне создали более 400 цифровых решений для «Макс» - Digital Russia",
     "published": "2026-10-30",
     "deadline": null,
-    "state": "review",
+    "state": "old",
     "source_kinds": [
       "google_news"
     ],
@@ -1202,7 +1202,7 @@
     "title": "Т-Инвестиции: MCP и API — ИИ-агенты, торговля и хакатон - VASILEV.INVEST - Т‑Банк",
     "published": "2026-10-30",
     "deadline": null,
-    "state": "review",
+    "state": "old",
     "source_kinds": [
       "google_news"
     ],
@@ -1210,7 +1210,7 @@
     "evidence_excerpt": "Т-Инвестиции: MCP и API — ИИ-агенты, торговля и хакатон - VASILEV.INVEST Т‑Банк",
     "detail_error": null,
     "priority": "normal",
-    "fingerprint": "1932a6a7e8a74989de6071ce0148682debbfc1289623a43a5d04e97cefaeb26d",
+    "fingerprint": "47a8430e3a408ec3b928ac91ecaed375a9190846360cc0ebf314bfc9075997ce",
     "first_seen": "2026-12-08",
     "last_seen": "2026-12-08"
   },
@@ -1219,7 +1219,7 @@
     "title": "Хакатон RWB — Мероприятие - ИИКС",
     "published": "2026-10-29",
     "deadline": null,
-    "state": "review",
+    "state": "old",
     "source_kinds": [
       "google_news"
     ],
@@ -1236,7 +1236,7 @@
     "title": "Кейс-чемпионат: «15 миллионов из Малайзии». Командная заявка - Высшая школа экономики",
     "published": "2026-10-28",
     "deadline": null,
-    "state": "review",
+    "state": "old",
     "source_kinds": [
       "google_news"
     ],
@@ -1244,7 +1244,7 @@
     "evidence_excerpt": "Кейс-чемпионат: «15 миллионов из Малайзии». Командная заявка Высшая школа экономики",
     "detail_error": null,
     "priority": "normal",
-    "fingerprint": "ace2fec6154dffa7a31366b21814e2a4baf7df8ad228cff4d0e9136a5204199a",
+    "fingerprint": "31bf5e0c7ab888c9ebb365de86e8888722214349fd6247cd77f0b839050b6e60",
     "first_seen": "2026-12-08",
     "last_seen": "2026-12-08"
   },
@@ -1253,7 +1253,7 @@
     "title": "Кейс-чемпионат: «15 миллионов из Малайзии» (для участников без команд) - Высшая школа экономики",
     "published": "2026-10-28",
     "deadline": null,
-    "state": "review",
+    "state": "old",
     "source_kinds": [
       "google_news"
     ],
@@ -1261,7 +1261,7 @@
     "evidence_excerpt": "Кейс-чемпионат: «15 миллионов из Малайзии» (для участников без команд) Высшая школа экономики",
     "detail_error": null,
     "priority": "normal",
-    "fingerprint": "fafb7b43f7aad6e427071f18d9d13f5b2789ee45a908b65727aea6a796959947",
+    "fingerprint": "b9c1f6d208a227f5f6ede616ac6e393a978873ae77dab0119fd17057c7c4b22f",
     "first_seen": "2026-12-08",
     "last_seen": "2026-12-08"
   },
@@ -1270,7 +1270,7 @@
     "title": "«Научная орбита» в ЦУ | Хакатон с задачами на стыке естественных наук и технологий - Центральный университет",
     "published": "2026-10-28",
     "deadline": null,
-    "state": "review",
+    "state": "old",
     "source_kinds": [
       "google_news"
     ],
@@ -1278,7 +1278,7 @@
     "evidence_excerpt": "«Научная орбита» в ЦУ | Хакатон с задачами на стыке естественных наук и технологий Центральный университет",
     "detail_error": null,
     "priority": "normal",
-    "fingerprint": "fceaada8cc2ff0fb353d7e0693cbe43de53b1502771b83d1e45ec42fa3df5b5b",
+    "fingerprint": "0d0bfd7f0c3122d264727136916bef423ba21304be2e430712f1d5add12b01d1",
     "first_seen": "2026-12-08",
     "last_seen": "2026-12-08"
   },
@@ -1287,7 +1287,7 @@
     "title": "Команда студентов Института информационных технологий заняла первое место в треке хакатона «Открой#Моспром» — Новости — РТУ МИРЭА - МИРЭА - Российский технологический университет",
     "published": "2026-10-27",
     "deadline": null,
-    "state": "review",
+    "state": "old",
     "source_kinds": [
       "google_news"
     ],
@@ -1304,7 +1304,7 @@
     "title": "Хакатон «Ночь кода» - Ноябрь 2026 | Конкурсы, олимпиады - Университет науки и технологий МИСИС",
     "published": "2026-10-26",
     "deadline": null,
-    "state": "review",
+    "state": "old",
     "source_kinds": [
       "google_news"
     ],
@@ -1321,7 +1321,7 @@
     "title": "Команда СКБ «Орбита» МАИ заняла первое место на инженерном ракетном хакатоне - МАИ",
     "published": "2026-10-26",
     "deadline": null,
-    "state": "review",
+    "state": "old",
     "source_kinds": [
       "google_news"
     ],
@@ -1329,7 +1329,7 @@
     "evidence_excerpt": "Команда СКБ «Орбита» МАИ заняла первое место на инженерном ракетном хакатоне МАИ",
     "detail_error": null,
     "priority": "normal",
-    "fingerprint": "4d356fb8ac40d0e670abf7cf2ab229955a5349832cc29954dda5f4374b6f897e",
+    "fingerprint": "fde85337e177f70be5759ff7eaf566d2156be08906c32115827581cd25ee8dce",
     "first_seen": "2026-12-08",
     "last_seen": "2026-12-08"
   },
@@ -1338,7 +1338,7 @@
     "title": "Норвежский ИИ-стартап Jenz привлек €540 тысяч спустя четыре месяца после победы на хакатоне - iXBT.com",
     "published": "2026-10-25",
     "deadline": null,
-    "state": "review",
+    "state": "old",
     "source_kinds": [
       "google_news"
     ],
@@ -1346,7 +1346,7 @@
     "evidence_excerpt": "Норвежский ИИ-стартап Jenz привлек €540 тысяч спустя четыре месяца после победы на хакатоне iXBT.com",
     "detail_error": null,
     "priority": "normal",
-    "fingerprint": "8dc0d443d5eb79e70d1f19391c9d8a88ff662afb2cb9956e819bef849340ef56",
+    "fingerprint": "7df1adbe78ba5703ce3e2437ced24ab049e14ce7753b2d0a1bf1a61e4d8b6c75",
     "first_seen": "2026-12-08",
     "last_seen": "2026-12-08"
   },
@@ -1405,8 +1405,8 @@
     "url": "https://codenrock.com/blog/kalendar-hakatonov-1-15-oktyabrya-2026-goda/",
     "title": "Календарь хакатонов 1–15 октября 2026 года",
     "published": null,
-    "deadline": null,
-    "state": "review",
+    "deadline": "2026-10-16",
+    "state": "closed",
     "source_kinds": [
       "links"
     ],
@@ -1418,15 +1418,7 @@
     "evidence_excerpt": "В календаре на 1–15 октября — медицинские ИИ-решения, финтех, анализ данных и радиосвязь. А для любителей кибербезопасности добавили CTF. Все события собраны в каталоге Codenrock. Когда: 23–30 октября Формат: Онлайн Призовой фонд: 1 000 000 ₽ Описание. Переизобрети опыт бронирования отелей или создай AI-агента для путешествий. На соревновании два трека, участвовать можно командой до пяти человек. Регистрация до 16 октября, 23:59 мск → Когда: Октя",
     "detail_error": null,
     "priority": "high",
-    "fingerprint": "d5de73c70c9b446010796b1b4b981db3d36183cbf53a826028e3a5f2f05caacb",
-    "registration_checks": [
-      {
-        "url": "https://codenrock.com/contests/o-khakaton",
-        "status": "no_event_evidence",
-        "title": "О! Хакатон | Codenrock",
-        "evidence": []
-      }
-    ],
+    "fingerprint": "d1c9d31b938d44e9c3270a2df54a6fe5994a69bca0b4f421a0b1c8de04935c73",
     "first_seen": "2026-12-08",
     "last_seen": "2026-12-08"
   },
@@ -1434,8 +1426,8 @@
     "url": "https://codenrock.com/blog/kalendar-hakatonov-16-30-oktyabrya-2026-goda/",
     "title": "Календарь хакатонов 16–30 октября 2026 года",
     "published": null,
-    "deadline": null,
-    "state": "restricted",
+    "deadline": "2026-11-18",
+    "state": "closed",
     "source_kinds": [
       "links"
     ],
@@ -1447,7 +1439,7 @@
     "evidence_excerpt": "Не пропусти: регистрация закрывается в ближайшие дни Игры для управления бионическими протезами, цифровые продукты для промышленности и задачи по кибербезопасности — собрали 8 событий с главной Codenrock. Ближайший дедлайн регистрации — 16 октября. Когда: 28 октября — 18 ноября Формат: Онлайн Призы: 1 000 000 ₽, мерч и возможность пройти стажировку Регистрация: до 27 октября, 23:59 МСК Приходи на онлайн-геймджем от ГК «Моторика» и Фонда «Сколково",
     "detail_error": null,
     "priority": "high",
-    "fingerprint": "3281927da9eeec80d5713297bec7877f9d42b5cddc73c5c7888126a09e2fe5f7",
+    "fingerprint": "1deb0eb87d7c199206bf903bebde766a96b8eaa7df8e3f4e39028fb5dfdf4a13",
     "first_seen": "2026-12-08",
     "last_seen": "2026-12-08"
   },
@@ -1456,7 +1448,7 @@
     "title": "Календарь хакатонов 17 апреля — 1 мая 2026 года",
     "published": null,
     "deadline": null,
-    "state": "review",
+    "state": "old",
     "source_kinds": [
       "links"
     ],
@@ -1468,15 +1460,7 @@
     "evidence_excerpt": "Когда: 13–26 апреля. Формат: гибридный. Описание . Реши реальные бизнес-задачи по направлению «Цифровые стратегии» — пройди отборочный этап и попади на финал в Москве. Тебя ждёт возможность проявить креативность, стратегическое мышление и аналитику. Когда: 25–26 апреля. Формат: офлайн. Описание. 24-часовой офлайн-хакатон в арт-резиденции «Каменка» с олимпиадной системой на выбывание. Участники решают реальные задачи компаний, проходят чекпоинты и",
     "detail_error": null,
     "priority": "normal",
-    "fingerprint": "b4a0d5d13301cd38cc303b4ac17d4c8bcd8e73f80e27fc387248d0701e6166df",
-    "registration_checks": [
-      {
-        "url": "https://codenrock.com/contests/best-idea-2026-keys-chempionat",
-        "status": "no_event_evidence",
-        "title": "BEST IDEA'26 | Кейс-чемпионат | Codenrock",
-        "evidence": []
-      }
-    ],
+    "fingerprint": "3d8d431b7391d372006c833c0f102bbe445210bd216a62dfd3ac68561c84018a",
     "first_seen": "2026-12-08",
     "last_seen": "2026-12-08"
   },
@@ -1485,7 +1469,7 @@
     "title": "Календарь хакатонов 20 марта — 3 апреля 2026 года",
     "published": null,
     "deadline": null,
-    "state": "review",
+    "state": "old",
     "source_kinds": [
       "links"
     ],
@@ -1497,15 +1481,7 @@
     "evidence_excerpt": "Когда: 10-24 апреля. Формат: онлайн, офлайн финал в Москве Призовой фонд: 1 500 000 рублей. Инженер данных, разработчик или системный аналитик — это про тебя? Тогда подключайся: победители разделят 1 500 000 рублей за разработку демоверсии ИИ-продукта. Справишься лучше всех — сможешь пройти в финал в Москве и получить приглашение на стажировку. Когда: 9 февраля — 30 марта. Формат: онлайн, награждение в Москве Призовой фонд: 3 000 000 рублей. Опис",
     "detail_error": null,
     "priority": "normal",
-    "fingerprint": "0b11da03948b47c00e89eea3fefd064640a413b9e319da8e6a003c9bb56c7854",
-    "registration_checks": [
-      {
-        "url": "https://truetecharena.ru/contests/true-tech-hack2026",
-        "status": "no_event_evidence",
-        "title": "МТС True Tech Hack 2026 | True Tech Arena",
-        "evidence": []
-      }
-    ],
+    "fingerprint": "6604b4fc99ef2dfd14e8dfb5b223663b61444c6a21d92263f8f1d8ddee01cb9f",
     "first_seen": "2026-12-08",
     "last_seen": "2026-12-08"
   },
@@ -1514,7 +1490,7 @@
     "title": "Календарь хакатонов 21 августа — 4 сентября 2026 года",
     "published": null,
     "deadline": null,
-    "state": "review",
+    "state": "old",
     "source_kinds": [
       "links"
     ],
@@ -1526,15 +1502,7 @@
     "evidence_excerpt": "Когда: 8 июля — 22 октября. Формат: всероссийский IT-чемпионат. Призовой фонд: 10 250 000 рублей Описание. Приглашаем тебя на четвертый сезон True Tech Champ — один из крупнейших ИТ-чемпионатов в России для разработчиков, студентов и школьников со всей страны. Выбери свой трек, дойди до грандиозного шоу-финала и стань победителем! Алгоритмический. Решай задачи разного уровня: от базовых до продвинутых, где важна скорость мышления и оптимизация ко",
     "detail_error": null,
     "priority": "normal",
-    "fingerprint": "5a7f791460af462d1d83be7e96b07337919f9bdba81b5bb2b1f67279412f26ef",
-    "registration_checks": [
-      {
-        "url": "https://truetecharena.ru/contests/truetechchamp2026-track-1",
-        "status": "no_event_evidence",
-        "title": "True Tech Champ 2026. Трек 1: Алгоритмический | True Tech Arena",
-        "evidence": []
-      }
-    ],
+    "fingerprint": "49ef99e0cce8e2e145a5a19aa8ca8bbb0633a3e401b31ed0bf8eb79b5916a9c0",
     "first_seen": "2026-12-08",
     "last_seen": "2026-12-08"
   },
@@ -1543,7 +1511,7 @@
     "title": "Календарь хакатонов 29 мая — 12 июня 2026 года",
     "published": null,
     "deadline": null,
-    "state": "review",
+    "state": "old",
     "source_kinds": [
       "links"
     ],
@@ -1555,21 +1523,7 @@
     "evidence_excerpt": "Когда: 18 июня. Формат: онлайн. Когда: 31 мая — 13 июня. Формат: гибридный. Описание. Всероссийский проект, где команды решают ИТ-задачи от партнеров. Участников ждут поддержка экспертов, денежные призы, карьерные возможности и нетворкинг со всей страны. Когда: 21 мая — 25 июня. Описание. Индивидуальное соревнование по машинному обучению и искусственному интеллекту. Участники решают задачи по классическому ML и нейросетям, борясь за главный приз ",
     "detail_error": null,
     "priority": "high",
-    "fingerprint": "5f6c9c00d34bc5649b3925eddefdbf0da54305c72a4d45f358573ee34e80581f",
-    "registration_checks": [
-      {
-        "url": "https://analystmeetup.codenrock.com/",
-        "status": "read",
-        "title": "IT_ONE Analyst Meetup",
-        "evidence": [
-          "Анкета участника",
-          "Прошел 18 июня 2026 года",
-          "На IT_ONE Analyst Meetup участники синхронизировали теорию с практикой и получили концентрированный опыт экспертов",
-          "Каждый участник IT_ONE Analyst Meetup получил:",
-          "Организатор митапа"
-        ]
-      }
-    ],
+    "fingerprint": "415b0c12aced32748bfed4276036444ba7cc15de0fa4e02773bf6e2dab39c993",
     "first_seen": "2026-12-08",
     "last_seen": "2026-12-08"
   },
@@ -1577,7 +1531,7 @@
     "url": "https://codenrock.com/blog/kalendar-hakatonov-3-17-aprelya-2026-goda/",
     "title": "Календарь хакатонов 3-17 апреля 2026 года",
     "published": null,
-    "deadline": null,
+    "deadline": "2027-04-10",
     "state": "restricted",
     "source_kinds": [
       "links"
@@ -1590,7 +1544,7 @@
     "evidence_excerpt": "Когда: 10-24 апреля. Формат: онлайн, офлайн финал в Москве Призовой фонд: 1 500 000 рублей. Описание. Залетай на хакатон и выиграй деньги. Остались считанные дни до окончания регистрации — призовой фонд 1 500 000 рублей. За лучшие решения — возможность попасть на стажировку. Для всех финалистов — закрытая вечеринка с диджеем в Москве на видовой площадке. Регистрация закроется утром 10 апреля — торопись! Когда: 4–5 апреля. Формат : офлайн. Описани",
     "detail_error": null,
     "priority": "normal",
-    "fingerprint": "853763f584263362f6dbf1bd9e9f8872f1586d386e25dba58358382a7a858dea",
+    "fingerprint": "54ad3d48dfeb7a152303ae9c36bdad23685c5858ab6ac560efa04c413c45d2b1",
     "first_seen": "2026-12-08",
     "last_seen": "2026-12-08"
   },
@@ -1598,8 +1552,8 @@
     "url": "https://codenrock.com/blog/kalendar-hakatonov-3-18-sentyabrya-2026-goda/",
     "title": "Календарь хакатонов 3-17 сентября 2026 года",
     "published": null,
-    "deadline": null,
-    "state": "review",
+    "deadline": "2026-10-23",
+    "state": "closed",
     "source_kinds": [
       "links"
     ],
@@ -1611,15 +1565,7 @@
     "evidence_excerpt": "Когда: 8 июля — 22 октября. Формат: всероссийский IT-чемпионат. Призовой фонд: 10 250 000 рублей Описание. Приглашаем тебя на четвертый сезон True Tech Champ — один из крупнейших ИТ-чемпионатов в России для разработчиков, студентов и школьников со всей страны. Выбери свой трек, дойди до грандиозного шоу-финала и стань победителем! Алгоритмический. Решай задачи разного уровня: от базовых до продвинутых, где важна скорость мышления и оптимизация ко",
     "detail_error": null,
     "priority": "normal",
-    "fingerprint": "9935b6850ea7dc68fa0c588cf52eb6e4a71b87e6129fb36f594de51d167e5225",
-    "registration_checks": [
-      {
-        "url": "https://truetecharena.ru/contests/truetechchamp2026-track-1",
-        "status": "no_event_evidence",
-        "title": "True Tech Champ 2026. Трек 1: Алгоритмический | True Tech Arena",
-        "evidence": []
-      }
-    ],
+    "fingerprint": "3e603a803d4d1542484daedcb27ae656028a0e8a1a7c4ef40e1b5eae8b85d8bd",
     "first_seen": "2026-12-08",
     "last_seen": "2026-12-08"
   },
@@ -1628,7 +1574,7 @@
     "title": "Календарь хакатонов 31 июля — 14 августа 2026 года",
     "published": null,
     "deadline": null,
-    "state": "review",
+    "state": "old",
     "source_kinds": [
       "links"
     ],
@@ -1640,15 +1586,7 @@
     "evidence_excerpt": "Обновлено: 21 августа 2026 Искали повод собрать старую команду? Август — лучшая пора встряхнуться от рабочей рутины и размяться с проверенными ребятами перед большим осенним сезоном. Собрали хакатоны, которые напомнят под конец лета, каково это — проектировать, презентовать и побеждать. Когда: 8 июля — 22 октября. Формат: всероссийский IT-чемпионат. Призовой фонд: 10 250 000 рублей Описание. Приглашаем тебя на четвертый сезон True Tech Champ — од",
     "detail_error": null,
     "priority": "normal",
-    "fingerprint": "2b84102e955e1c3262c7f05c1634c1a05166fe371d7a7e41f8136b1735bbf352",
-    "registration_checks": [
-      {
-        "url": "https://truetecharena.ru/contests/truetechchamp2026-track-1",
-        "status": "no_event_evidence",
-        "title": "True Tech Champ 2026. Трек 1: Алгоритмический | True Tech Arena",
-        "evidence": []
-      }
-    ],
+    "fingerprint": "4745a4875740fd46f94a41a1620e9f3ca4bd42799981168be8243c4a75cf1d40",
     "first_seen": "2026-12-08",
     "last_seen": "2026-12-08"
   },
@@ -1656,7 +1594,7 @@
     "url": "https://codenrock.com/blog/kalendar-hakatonov-6-19-noyabrya-2026/",
     "title": "Календарь хакатонов и ИТ-событий на 6–19 ноября 2026 года",
     "published": null,
-    "deadline": "2026-11-12",
+    "deadline": "2026-11-08",
     "state": "closed",
     "source_kinds": [
       "links"
@@ -1669,7 +1607,7 @@
     "evidence_excerpt": "Ближайшие дедлайны В подборке шесть событий из каталога Codenrock, на которые можно подать заявку. Ближайший дедлайн — 8 ноября. Два хакатона для школьников вынесли в отдельный блок. 12 ноября 2026, 18:00 МСК Формат: Регистрация: до 11 ноября Всем зарегистрированным участникам после митапа отправим презентации спикеров и другие полезные материалы. Мы ценим тех, кто помогает расти нашему IT-комьюнити: трое участников, которые позовут больше всего ",
     "detail_error": null,
     "priority": "normal",
-    "fingerprint": "891e739a6d0e95a23a049ffcc5250f10e39f71226150c08a01aa0da662ce66d9",
+    "fingerprint": "ac208e065b89b6a504bff9c5f9be81d5e40421421203fa7ee953c8377bd3b3cc",
     "first_seen": "2026-12-08",
     "last_seen": "2026-12-08"
   },
@@ -1678,7 +1616,7 @@
     "title": "Календарь хакатонов 6-20 марта 2026 года",
     "published": null,
     "deadline": null,
-    "state": "review",
+    "state": "old",
     "source_kinds": [
       "links"
     ],
@@ -1690,15 +1628,7 @@
     "evidence_excerpt": "Календарь Codenrock уже расцвёл новыми хакатонами. К 8 Марта дарим не тюльпаны, а кое-что полезнее для ИТ-карьеры: свежий дайджест соревнований. Забирай идеи для вдохновляющего старта весны. Когда: 10-24 апреля. Формат: онлайн, офлайн финал в Москве Призовой фонд: 1 500 000 рублей. Инженер данных, разработчик или системный аналитик — это про тебя? Тогда подключайся: победители разделят 1 500 000 рублей за разработку демоверсии ИИ-продукта. Справи",
     "detail_error": null,
     "priority": "normal",
-    "fingerprint": "b01fb437fa8a5a3ac1503e22cebe44f99cd5d8a0a566ef29a15cb27276ae49e3",
-    "registration_checks": [
-      {
-        "url": "https://truetecharena.ru/contests/true-tech-hack2026",
-        "status": "no_event_evidence",
-        "title": "МТС True Tech Hack 2026 | True Tech Arena",
-        "evidence": []
-      }
-    ],
+    "fingerprint": "44452ba13ce99208929c712ad94deaa222a1cb48318f98941441dd148f3f92e6",
     "first_seen": "2026-12-08",
     "last_seen": "2026-12-08"
   },
@@ -1707,7 +1637,7 @@
     "title": "Календарь хакатонов 8-22 мая 2026 года",
     "published": null,
     "deadline": null,
-    "state": "review",
+    "state": "old",
     "source_kinds": [
       "links"
     ],
@@ -1719,15 +1649,7 @@
     "evidence_excerpt": "Когда: 19-22 мая. Формат: соревнование в Томске для команд 2-6 человек. Половина может участвовать онлайн. Описание. Создай навигатор самообразования на «Система Хак: Томск 2026» — помоги студентам и школьникам реализовать себя. Благотворительный фонд «Система» совместно с МТС запускает ИТ-соревнование для тех, кто увлечен ИИ, данными, кодом или дизайном. На кону — 375 000 рублей, которые разделят победители. С твоим навигатором тысячи студентов ",
     "detail_error": null,
     "priority": "normal",
-    "fingerprint": "72fcd405b1ae475f26603eb99d3ea9a1784532108879a1c5ae9a5e5967962f7e",
-    "registration_checks": [
-      {
-        "url": "https://truetecharena.ru/contests/system-hack-tomsk-2026",
-        "status": "no_event_evidence",
-        "title": "Система Хак: Томск 2026 | True Tech Arena",
-        "evidence": []
-      }
-    ],
+    "fingerprint": "0b42159dbbd1a8200ff42e1456da4522cd11fd317b9d8eadc5c9748e5c3404b1",
     "first_seen": "2026-12-08",
     "last_seen": "2026-12-08"
   },
@@ -1937,7 +1859,7 @@
     "title": "Хакатоны по машинному обучению 2026 — актуальные соревнования",
     "published": "2026-12-08",
     "deadline": null,
-    "state": "review",
+    "state": "not_competition",
     "source_kinds": [
       "keenable"
     ],
@@ -1988,7 +1910,7 @@
     "title": "ГК Softline выбирает финалистов хакатона «ИИкузница»: 195 команд представили ИИ-решения",
     "published": "2026-12-05",
     "deadline": null,
-    "state": "review",
+    "state": "closed",
     "source_kinds": [
       "keenable"
     ],
@@ -2022,7 +1944,7 @@
     "title": "В Омском политехе провели первый хакатон по цифровым технологиям",
     "published": "2026-12-04",
     "deadline": null,
-    "state": "review",
+    "state": "closed",
     "source_kinds": [
       "keenable"
     ],
@@ -2039,7 +1961,7 @@
     "title": "В Омском политехе провели первый хакатон по цифровым технологиям",
     "published": "2026-12-04",
     "deadline": null,
-    "state": "review",
+    "state": "closed",
     "source_kinds": [
       "keenable"
     ],
@@ -2056,7 +1978,7 @@
     "title": "ГК Softline выбирает финалистов хакатона «ИИкузница»: 195 команд представили ИИ-решения",
     "published": "2026-12-03",
     "deadline": null,
-    "state": "review",
+    "state": "closed",
     "source_kinds": [
       "keenable"
     ],
@@ -2141,7 +2063,7 @@
     "title": "ГК Softline выбирает финалистов хакатона «ИИкузница»: 195 команд представили ИИ-решения",
     "published": "2026-12-02",
     "deadline": null,
-    "state": "review",
+    "state": "closed",
     "source_kinds": [
       "keenable"
     ],
@@ -2158,7 +2080,7 @@
     "title": "ГК Softline выбирает финалистов хакатона «ИИкузница»: 195 команд представили ИИ-решения",
     "published": "2026-12-02",
     "deadline": null,
-    "state": "review",
+    "state": "closed",
     "source_kinds": [
       "keenable"
     ],
@@ -2261,8 +2183,8 @@
     "url": "https://ict.moscow/event/iikuznitsa-okonchanie-priema-zaiavok",
     "title": "ИИкузница. Окончание приема заявок",
     "published": "2026-11-28",
-    "deadline": null,
-    "state": "review",
+    "deadline": "2026-12-02",
+    "state": "closed",
     "source_kinds": [
       "keenable"
     ],
@@ -2295,8 +2217,8 @@
     "url": "https://softline.ru/about/news/gk-softline-obyavlyaet-o-prodolzhenii-priema-zayavok-na-khakaton-iikuznitsa-do-15-noyabrya",
     "title": "ГК Softline объявляет о продолжении приема заявок на хакатон «ИИкузница» до 15 ноября",
     "published": "2026-11-28",
-    "deadline": null,
-    "state": "review",
+    "deadline": "2026-11-15",
+    "state": "closed",
     "source_kinds": [
       "keenable"
     ],
@@ -2313,7 +2235,7 @@
     "title": "О! Хакатон 2026. Окончание регистрации",
     "published": "2026-11-27",
     "deadline": null,
-    "state": "review",
+    "state": "closed",
     "source_kinds": [
       "keenable"
     ],
@@ -2414,8 +2336,8 @@
     "url": "https://it-cube64.ru/2026/11/25/s-26-nojabrja-po-10-dekabrja-distancionnyj-hakaton-po-razrabotke-igr",
     "title": "С 26 НОЯБРЯ ПО 10 ДЕКАБРЯ - ДИСТАНЦИОННЫЙ ХАКАТОН ПО РАЗРАБОТКЕ ИГР",
     "published": "2026-11-25",
-    "deadline": null,
-    "state": "review",
+    "deadline": "2026-11-26",
+    "state": "closed",
     "source_kinds": [
       "keenable"
     ],
@@ -2432,7 +2354,7 @@
     "title": "Всероссийский хакатон в рамках «Топ-ИТ» прошел в НГТУ НЭТИ",
     "published": "2026-11-25",
     "deadline": null,
-    "state": "review",
+    "state": "closed",
     "source_kinds": [
       "keenable"
     ],
@@ -2466,7 +2388,7 @@
     "title": "Всероссийский хакатон в рамках «Топ-ИТ» прошел в НГТУ НЭТИ",
     "published": "2026-11-25",
     "deadline": null,
-    "state": "review",
+    "state": "closed",
     "source_kinds": [
       "keenable"
     ],
@@ -2533,8 +2455,8 @@
     "url": "https://immit.spbstu.ru/print/events/hakaton_politeh_geoskan.pdf",
     "title": "Хакатон «Политех × Геоскан»",
     "published": "2026-11-23",
-    "deadline": null,
-    "state": "review",
+    "deadline": "2026-11-25",
+    "state": "closed",
     "source_kinds": [
       "keenable"
     ],
@@ -2704,7 +2626,7 @@
     "title": "От идей к решениям: как прошёл хакатон REcathon в Башне Политех",
     "published": "2026-11-12",
     "deadline": null,
-    "state": "review",
+    "state": "closed",
     "source_kinds": [
       "keenable"
     ],
@@ -2720,8 +2642,8 @@
     "url": "https://kazan.fulledu.ru/vuzi/universitet-innopolis/news/615",
     "title": "Университет Иннополис и Почтатех открыли регистрацию на хакатон по ИИ с призовым фондом 1,8 млн рублей",
     "published": "2026-11-12",
-    "deadline": null,
-    "state": "review",
+    "deadline": "2026-11-23",
+    "state": "closed",
     "source_kinds": [
       "keenable"
     ],
@@ -2771,8 +2693,8 @@
     "url": "https://ict-online.ru/news/GK-Softline-ob-yavlyayet-o-prodolzhenii-priyema-zayavok-na-khakaton-IIkuznitsa-do-15-noyabrya-335197",
     "title": "ГК Softline объявляет о продолжении приема заявок на хакатон «ИИкузница» до 15 ноября",
     "published": "2026-11-05",
-    "deadline": null,
-    "state": "review",
+    "deadline": "2026-11-15",
+    "state": "closed",
     "source_kinds": [
       "keenable"
     ],
@@ -2788,8 +2710,8 @@
     "url": "https://ict-yug.ru/news/GK-Softline-ob-yavlyayet-o-prodolzhenii-priyema-zayavok-na-khakaton-IIkuznitsa-do-15-noyabrya-335197",
     "title": "ГК Softline объявляет о продолжении приема заявок на хакатон «ИИкузница» до 15 ноября",
     "published": "2026-11-05",
-    "deadline": null,
-    "state": "review",
+    "deadline": "2026-11-15",
+    "state": "closed",
     "source_kinds": [
       "keenable"
     ],
@@ -2805,8 +2727,8 @@
     "url": "https://spbit.ru/news/GK-Softline-ob-yavlyayet-o-prodolzhenii-priyema-zayavok-na-khakaton-IIkuznitsa-do-15-noyabrya-335197",
     "title": "ГК Softline объявляет о продолжении приема заявок на хакатон «ИИкузница» до 15 ноября",
     "published": "2026-11-05",
-    "deadline": null,
-    "state": "review",
+    "deadline": "2026-11-15",
+    "state": "closed",
     "source_kinds": [
       "keenable"
     ],
@@ -2908,7 +2830,7 @@
     "title": "molochnoe.ru/upload/medialibrary/85c/i1jbhlzmchvgupbz8akdl2wtncm3guqi/kak-zareg-AI-xakaton.pdf",
     "published": "2026-10-26",
     "deadline": null,
-    "state": "review",
+    "state": "old",
     "source_kinds": [
       "keenable"
     ],
@@ -2925,7 +2847,7 @@
     "title": "В донской столице стартовал «Хакатон Осень 2026»",
     "published": "2026-10-25",
     "deadline": null,
-    "state": "review",
+    "state": "old",
     "source_kinds": [
       "keenable"
     ],
@@ -3352,7 +3274,7 @@
     "title": "Названы победители первого регионального хакатона по искусственному интеллекту",
     "published": "2026-12-07",
     "deadline": null,
-    "state": "review",
+    "state": "closed",
     "source_kinds": [
       "keenable"
     ],
@@ -3422,7 +3344,7 @@
     "title": "Хакатоны с открытой регистрацией | infatium",
     "published": "2026-12-06",
     "deadline": null,
-    "state": "review",
+    "state": "not_competition",
     "source_kinds": [
       "keenable"
     ],
@@ -3458,7 +3380,7 @@
     "title": "Новости и объявления",
     "published": "2026-12-05",
     "deadline": null,
-    "state": "review",
+    "state": "not_competition",
     "source_kinds": [
       "keenable"
     ],
@@ -3475,7 +3397,7 @@
     "title": "Хакатоны: ИИ-агенты 2026 — актуальные соревнования",
     "published": "2026-12-05",
     "deadline": null,
-    "state": "review",
+    "state": "not_competition",
     "source_kinds": [
       "keenable"
     ],
@@ -3492,7 +3414,7 @@
     "title": "Поступающим в НИТУ «МИСиС». Объявления приемной комиссии",
     "published": "2026-12-05",
     "deadline": null,
-    "state": "review",
+    "state": "not_competition",
     "source_kinds": [
       "keenable"
     ],
@@ -3560,7 +3482,7 @@
     "title": "Хакатоны для студентов 2026 — актуальные соревнования",
     "published": "2026-12-03",
     "deadline": null,
-    "state": "review",
+    "state": "not_competition",
     "source_kinds": [
       "keenable"
     ],
@@ -3611,7 +3533,7 @@
     "title": "Нижний Новгород, 15 февраля 2025 г. в 12:00 GMT+3",
     "published": "2026-12-03",
     "deadline": null,
-    "state": "review",
+    "state": "old",
     "source_kinds": [
       "keenable"
     ],
@@ -3645,7 +3567,7 @@
     "title": "Томск, 21 мая 2025 г. в 14:00 GMT+7",
     "published": "2026-12-03",
     "deadline": null,
-    "state": "review",
+    "state": "old",
     "source_kinds": [
       "keenable"
     ],
@@ -3662,7 +3584,7 @@
     "title": "Новосибирск», 14 ноября 2025 г. в 10:00 GMT+3",
     "published": "2026-12-03",
     "deadline": null,
-    "state": "review",
+    "state": "old",
     "source_kinds": [
       "keenable"
     ],
@@ -3713,7 +3635,7 @@
     "title": "Tender Hack",
     "published": "2026-12-03",
     "deadline": null,
-    "state": "review",
+    "state": "old",
     "source_kinds": [
       "keenable"
     ],
@@ -3747,7 +3669,7 @@
     "title": "В Уфе определили победителей двух направлений FinTech-хакатона «Точка взлома» - Лента новостей Башкирии",
     "published": "2026-12-02",
     "deadline": null,
-    "state": "review",
+    "state": "closed",
     "source_kinds": [
       "keenable"
     ],
@@ -3763,7 +3685,7 @@
     "url": "https://kemerovo-news.net/society/2026/12/02/240715.html",
     "title": "Приглашаем школьников и студентов на Первый хакатон «Код Кузбасса»",
     "published": "2026-12-02",
-    "deadline": null,
+    "deadline": "2026-12-08",
     "state": "review",
     "source_kinds": [
       "keenable"
@@ -3798,7 +3720,7 @@
     "title": "Ночной агент, CJM за полтора часа и конструктор интерфейса из живых компонентов — что придумали на AI-хакатоне Авито",
     "published": "2026-12-01",
     "deadline": null,
-    "state": "review",
+    "state": "closed",
     "source_kinds": [
       "keenable"
     ],
@@ -3934,7 +3856,7 @@
     "title": "ODS Events",
     "published": "2026-11-29",
     "deadline": null,
-    "state": "review",
+    "state": "not_competition",
     "source_kinds": [
       "keenable"
     ],
@@ -3984,8 +3906,8 @@
     "url": "https://ekaterinburg.bezformata.com/listnews/olimpiade/166345362",
     "title": "Свердловских школьников приглашают к участию в международной олимпиаде по промышленной разработке",
     "published": "2026-11-27",
-    "deadline": null,
-    "state": "review",
+    "deadline": "2026-12-01",
+    "state": "closed",
     "source_kinds": [
       "keenable"
     ],
@@ -4019,7 +3941,7 @@
     "title": "Воспитанники красноярского «IT-куба» — призёры Международной олимпиады по промышленной разработке PROD-2026 - Лента новостей Красноярска",
     "published": "2026-11-27",
     "deadline": null,
-    "state": "review",
+    "state": "closed",
     "source_kinds": [
       "keenable"
     ],
@@ -4070,7 +3992,7 @@
     "title": "Роевой интеллект и автономная навигация — в Политехе тестируют технологии умной доставки",
     "published": "2026-11-27",
     "deadline": null,
-    "state": "review",
+    "state": "closed",
     "source_kinds": [
       "keenable"
     ],
@@ -4086,7 +4008,7 @@
     "url": "https://t.me/s/arcadium_26/125",
     "title": "Аркадиум🎮",
     "published": "2026-11-27",
-    "deadline": null,
+    "deadline": "2026-12-08",
     "state": "review",
     "source_kinds": [
       "keenable"
@@ -4104,7 +4026,7 @@
     "title": "С 6 по 12 октября 2026 года состоится заочный этап VII Всероссийского юридического кейс-чемпионата MGIMO Law Championship 2026",
     "published": "2026-11-27",
     "deadline": null,
-    "state": "review",
+    "state": "closed",
     "source_kinds": [
       "keenable"
     ],
@@ -4223,7 +4145,7 @@
     "title": "Хакатоны: МГТС 2026 — актуальные соревнования",
     "published": "2026-11-26",
     "deadline": null,
-    "state": "review",
+    "state": "not_competition",
     "source_kinds": [
       "keenable"
     ],
@@ -4257,7 +4179,7 @@
     "title": "Хакатоны: Студенты 2026 — актуальные соревнования",
     "published": "2026-11-26",
     "deadline": null,
-    "state": "review",
+    "state": "not_competition",
     "source_kinds": [
       "keenable"
     ],
@@ -4274,7 +4196,7 @@
     "title": "Хакатоны: Телеком 2026 — актуальные соревнования",
     "published": "2026-11-26",
     "deadline": null,
-    "state": "review",
+    "state": "not_competition",
     "source_kinds": [
       "keenable"
     ],
@@ -4342,7 +4264,7 @@
     "title": "Куда сходить 26 ноября 2026 в Ростове-на-Дону — афиша на день",
     "published": "2026-11-26",
     "deadline": null,
-    "state": "review",
+    "state": "old",
     "source_kinds": [
       "keenable"
     ],
@@ -4375,8 +4297,8 @@
     "url": "https://networkly.app/ru/event/turbokhakaton-ot-pao-inter-rao-08-10-2024_4388",
     "title": "ТурбоХакатон от ПАО «Интер РАО»",
     "published": "2026-11-26",
-    "deadline": null,
-    "state": "review",
+    "deadline": "2026-11-26",
+    "state": "closed",
     "source_kinds": [
       "keenable"
     ],
@@ -4393,7 +4315,7 @@
     "title": "Хакатон Cyber Garden в Таганроге собрал около 400 участников — что известно сейчас | Ростовская область",
     "published": "2026-11-26",
     "deadline": null,
-    "state": "review",
+    "state": "closed",
     "source_kinds": [
       "keenable"
     ],
@@ -4461,7 +4383,7 @@
     "title": "В Красноярске состоялся Всероссийский хакатон по нанотехнологиям | Национальные проекты РФ",
     "published": "2026-11-26",
     "deadline": null,
-    "state": "review",
+    "state": "closed",
     "source_kinds": [
       "keenable"
     ],
@@ -4511,8 +4433,8 @@
     "url": "https://infatium.ru/ocean/hackathon-radar/post/2ec48ce2-823b-4b54-8faf-b77dd9693968",
     "title": "Контур проводит хакатон Keep-Alive по выживанию продакшена",
     "published": "2026-11-25",
-    "deadline": null,
-    "state": "review",
+    "deadline": "2026-12-01",
+    "state": "closed",
     "source_kinds": [
       "keenable"
     ],
@@ -4529,7 +4451,7 @@
     "title": "Куда сходить 25 ноября 2026 в Ростове-на-Дону — афиша на день",
     "published": "2026-11-25",
     "deadline": null,
-    "state": "review",
+    "state": "old",
     "source_kinds": [
       "keenable"
     ],
@@ -4563,7 +4485,7 @@
     "title": "Cyber Garden",
     "published": "2026-11-25",
     "deadline": null,
-    "state": "review",
+    "state": "not_competition",
     "source_kinds": [
       "keenable"
     ],
@@ -4682,7 +4604,7 @@
     "title": "12 студенческих команд получили 3 млн рублей за разработку решений для российских ИТ-компаний",
     "published": "2026-11-24",
     "deadline": null,
-    "state": "review",
+    "state": "closed",
     "source_kinds": [
       "keenable"
     ],
@@ -4823,8 +4745,8 @@
     "url": "https://news.mail.ru/society/73206143",
     "title": "В Нижнем Новгороде завершился студенческий хакатон «GORKYCODE 2026»",
     "published": "2026-11-23",
-    "deadline": null,
-    "state": "review",
+    "deadline": "2026-11-22",
+    "state": "closed",
     "source_kinds": [
       "keenable"
     ],
@@ -4976,8 +4898,8 @@
     "url": "https://t.me/s/hackathonsrus",
     "title": "хакатоны.рус / хакатоны / it-соревнования / ctf",
     "published": "2026-11-23",
-    "deadline": null,
-    "state": "review",
+    "deadline": "2026-12-04",
+    "state": "not_competition",
     "source_kinds": [
       "keenable"
     ],
@@ -5054,8 +4976,8 @@
     "url": "https://chulymgazeta.ru/v-novosibirskoj-oblasti-startovali-sorevnovanija-shkolnikov-po-programmirovaniju",
     "title": "В Новосибирской области стартовали соревнования школьников по программированию",
     "published": "2026-11-22",
-    "deadline": null,
-    "state": "review",
+    "deadline": "2026-11-22",
+    "state": "closed",
     "source_kinds": [
       "keenable"
     ],
@@ -5116,7 +5038,7 @@
     "title": "От алгоритмов к реальным продуктам: призовые места хакатона «Сбера» — у команд СПбГУ",
     "published": "2026-11-21",
     "deadline": null,
-    "state": "review",
+    "state": "closed",
     "source_kinds": [
       "keenable"
     ],
@@ -5149,8 +5071,8 @@
     "url": "https://t.me/s/RussianHackers_Channel?before=1940",
     "title": "Russian Hackers | Хакатоны",
     "published": "2026-11-21",
-    "deadline": null,
-    "state": "review",
+    "deadline": "2026-12-07",
+    "state": "not_competition",
     "source_kinds": [
       "keenable"
     ],
@@ -5167,7 +5089,7 @@
     "title": "Факультет КНиИТ | СГУ",
     "published": "2026-11-21",
     "deadline": null,
-    "state": "review",
+    "state": "not_competition",
     "source_kinds": [
       "keenable"
     ],
@@ -5203,7 +5125,7 @@
     "title": "В Буинском районе прошел межрегиональный хакатон, объединивший будущих инженеров России",
     "published": "2026-11-20",
     "deadline": null,
-    "state": "review",
+    "state": "closed",
     "source_kinds": [
       "keenable"
     ],
@@ -5328,7 +5250,7 @@
     "title": "МФТИ 28 июня проведёт онлайн-чемпионат «РуКод»",
     "published": "2026-11-19",
     "deadline": null,
-    "state": "review",
+    "state": "closed",
     "source_kinds": [
       "keenable"
     ],
@@ -5364,7 +5286,7 @@
     "title": "19.11.2026 ~ Хакатон GORKYCODE",
     "published": "2026-11-19",
     "deadline": null,
-    "state": "review",
+    "state": "closed",
     "source_kinds": [
       "keenable"
     ],
@@ -5414,8 +5336,8 @@
     "url": "https://t.me/s/sprint_1t",
     "title": "Курсы 1Т",
     "published": "2026-11-19",
-    "deadline": null,
-    "state": "review",
+    "deadline": "2026-11-20",
+    "state": "not_competition",
     "source_kinds": [
       "keenable"
     ],
@@ -5448,8 +5370,8 @@
     "url": "https://appadmin.mipt.ru/news/view/16977",
     "title": "Навигационная система МФТИ",
     "published": "2026-11-18",
-    "deadline": null,
-    "state": "review",
+    "deadline": "2026-07-06",
+    "state": "closed",
     "source_kinds": [
       "keenable"
     ],
@@ -5466,7 +5388,7 @@
     "title": "Дайджест ЛФИ Сентябрь 2026",
     "published": "2026-11-18",
     "deadline": null,
-    "state": "review",
+    "state": "closed",
     "source_kinds": [
       "keenable"
     ],
@@ -5483,7 +5405,7 @@
     "title": "Акселератор ИТМО",
     "published": "2026-11-18",
     "deadline": null,
-    "state": "review",
+    "state": "not_competition",
     "source_kinds": [
       "keenable"
     ],
@@ -5500,7 +5422,7 @@
     "title": "«Бронза» хакатона ARCTIC LEGAL HACK 2026 – у студентов-политологов СПбГУ",
     "published": "2026-11-17",
     "deadline": null,
-    "state": "review",
+    "state": "closed",
     "source_kinds": [
       "keenable"
     ],
@@ -5534,7 +5456,7 @@
     "title": "ФЭН НИУ ВШЭ",
     "published": "2026-11-17",
     "deadline": null,
-    "state": "review",
+    "state": "not_competition",
     "source_kinds": [
       "keenable"
     ],
@@ -5584,7 +5506,7 @@
     "title": "IT Events RU",
     "published": "2026-11-17",
     "deadline": null,
-    "state": "review",
+    "state": "not_competition",
     "source_kinds": [
       "keenable"
     ],
@@ -5601,7 +5523,7 @@
     "title": "Школа 21",
     "published": "2026-11-17",
     "deadline": null,
-    "state": "review",
+    "state": "not_competition",
     "source_kinds": [
       "keenable"
     ],
@@ -5618,7 +5540,7 @@
     "title": "Школа 21",
     "published": "2026-11-17",
     "deadline": null,
-    "state": "review",
+    "state": "not_competition",
     "source_kinds": [
       "keenable"
     ],
@@ -5651,8 +5573,8 @@
     "url": "https://bashkiriya-news.ru/society/2026/11/16/104127.html",
     "title": "FinTech-хакатон: Точка взлома — готов принять технологический вызов? - Лента новостей Башкирии",
     "published": "2026-11-16",
-    "deadline": null,
-    "state": "review",
+    "deadline": "2026-11-18",
+    "state": "closed",
     "source_kinds": [
       "keenable"
     ],
@@ -5686,7 +5608,7 @@
     "title": "«Реформаторы Севера» победили в Арктическом правовом хакатоне",
     "published": "2026-11-16",
     "deadline": null,
-    "state": "review",
+    "state": "closed",
     "source_kinds": [
       "keenable"
     ],
@@ -5703,7 +5625,7 @@
     "title": "Афиша Вышки",
     "published": "2026-11-16",
     "deadline": null,
-    "state": "review",
+    "state": "not_competition",
     "source_kinds": [
       "keenable"
     ],
@@ -5774,8 +5696,8 @@
     "url": "https://t.me/s/Portfolio_Lab?before=531",
     "title": "Portfolio Lab🧪",
     "published": "2026-11-15",
-    "deadline": null,
-    "state": "review",
+    "deadline": "2026-11-18",
+    "state": "not_competition",
     "source_kinds": [
       "keenable"
     ],
@@ -5809,7 +5731,7 @@
     "title": "УГНТУ | Уфимский государственный нефтяной технический университет",
     "published": "2026-11-14",
     "deadline": null,
-    "state": "review",
+    "state": "not_competition",
     "source_kinds": [
       "keenable"
     ],
@@ -5852,8 +5774,8 @@
     "url": "https://infatium.ru/ocean/hackathon-radar/post/44cfe187-efa6-41bd-b8ee-2cffd6e4d092",
     "title": "ЮKassa разыгрывает 2 000 000₽ на хакатоне по MCP",
     "published": "2026-11-13",
-    "deadline": null,
-    "state": "review",
+    "deadline": "2026-12-04",
+    "state": "closed",
     "source_kinds": [
       "keenable"
     ],
@@ -5917,7 +5839,7 @@
     "title": "Нейросети от Хомяка",
     "published": "2026-11-13",
     "deadline": null,
-    "state": "review",
+    "state": "not_competition",
     "source_kinds": [
       "keenable"
     ],
@@ -5954,7 +5876,7 @@
     "title": "IT мероприятия Санкт - Петербург",
     "published": "2026-11-13",
     "deadline": null,
-    "state": "review",
+    "state": "not_competition",
     "source_kinds": [
       "keenable"
     ],
@@ -6011,7 +5933,7 @@
     "title": "Product Management & AI",
     "published": "2026-11-13",
     "deadline": null,
-    "state": "review",
+    "state": "not_competition",
     "source_kinds": [
       "keenable"
     ],
@@ -6028,7 +5950,7 @@
     "title": "Искусственный интеллект. Высокие технологии",
     "published": "2026-11-13",
     "deadline": null,
-    "state": "review",
+    "state": "not_competition",
     "source_kinds": [
       "keenable"
     ],
@@ -6062,7 +5984,7 @@
     "title": "12 ноября 2026",
     "published": "2026-11-12",
     "deadline": null,
-    "state": "review",
+    "state": "closed",
     "source_kinds": [
       "keenable"
     ],
@@ -6096,7 +6018,7 @@
     "title": "12 ноября 2026",
     "published": "2026-11-12",
     "deadline": null,
-    "state": "review",
+    "state": "closed",
     "source_kinds": [
       "keenable"
     ],
@@ -6113,7 +6035,7 @@
     "title": "Luxms BI 2026 — хакатон по визуальной аналитике — Санкт-Петербург",
     "published": "2026-11-12",
     "deadline": null,
-    "state": "review",
+    "state": "closed",
     "source_kinds": [
       "keenable"
     ],
@@ -6147,7 +6069,7 @@
     "title": "GPTunneL",
     "published": "2026-11-12",
     "deadline": null,
-    "state": "review",
+    "state": "not_competition",
     "source_kinds": [
       "keenable"
     ],
@@ -6164,7 +6086,7 @@
     "title": "MWS AI",
     "published": "2026-11-12",
     "deadline": null,
-    "state": "review",
+    "state": "not_competition",
     "source_kinds": [
       "keenable"
     ],
@@ -6258,8 +6180,8 @@
     "url": "https://olymp.hse.ru/mirror/pubs/share/1217451874.pdf",
     "title": "Приложение 3",
     "published": "2026-11-11",
-    "deadline": null,
-    "state": "review",
+    "deadline": "2026-12-06",
+    "state": "closed",
     "source_kinds": [
       "keenable"
     ],
@@ -6292,8 +6214,8 @@
     "url": "https://t.me/s/biomolecula/5449",
     "title": "Биомолекула",
     "published": "2026-11-11",
-    "deadline": null,
-    "state": "review",
+    "deadline": "2026-11-15",
+    "state": "closed",
     "source_kinds": [
       "keenable"
     ],
@@ -6327,7 +6249,7 @@
     "title": "Итоги ядерного и не только хакатона Nuclear IT hack",
     "published": "2026-11-10",
     "deadline": null,
-    "state": "review",
+    "state": "closed",
     "source_kinds": [
       "keenable"
     ],
@@ -6451,7 +6373,7 @@
     "title": "Центр карьеры ИТМО",
     "published": "2026-11-10",
     "deadline": null,
-    "state": "review",
+    "state": "not_competition",
     "source_kinds": [
       "keenable"
     ],
@@ -6485,7 +6407,7 @@
     "title": "HackConf",
     "published": "2026-11-10",
     "deadline": null,
-    "state": "review",
+    "state": "not_competition",
     "source_kinds": [
       "keenable"
     ],
@@ -6502,7 +6424,7 @@
     "title": "хакатоны.рус / хакатоны / it-соревнования / ctf",
     "published": "2026-11-10",
     "deadline": null,
-    "state": "review",
+    "state": "not_competition",
     "source_kinds": [
       "keenable"
     ],
@@ -6596,7 +6518,7 @@
     "title": "ДИТ: Технологии Москвы",
     "published": "2026-11-08",
     "deadline": null,
-    "state": "review",
+    "state": "not_competition",
     "source_kinds": [
       "keenable"
     ],
@@ -6646,8 +6568,8 @@
     "url": "https://infatium.ru/ocean/hackathon-radar/post/b053d285-4ee4-41b7-ad50-31f926164b70",
     "title": "КИБЕР 102: всероссийский хакатон в Уфе и онлайн",
     "published": "2026-11-07",
-    "deadline": null,
-    "state": "review",
+    "deadline": "2026-11-13",
+    "state": "closed",
     "source_kinds": [
       "keenable"
     ],
@@ -6664,7 +6586,7 @@
     "title": "Стройнадзор Москвы",
     "published": "2026-11-06",
     "deadline": null,
-    "state": "review",
+    "state": "old",
     "source_kinds": [
       "keenable"
     ],
@@ -6681,7 +6603,7 @@
     "title": "НИЯУ МИФИ проведет юбилейную олимпиаду ПОНИ для школьников 5–7 классов",
     "published": "2026-11-05",
     "deadline": null,
-    "state": "review",
+    "state": "old",
     "source_kinds": [
       "keenable"
     ],
@@ -6714,8 +6636,8 @@
     "url": "https://ict-dv.ru/news/GK-Softline-ob-yavlyayet-o-prodolzhenii-priyema-zayavok-na-khakaton-IIkuznitsa-do-15-noyabrya-335197",
     "title": "ГК Softline объявляет о продолжении приема заявок на хакатон «ИИкузница» до 15 ноября",
     "published": "2026-11-05",
-    "deadline": null,
-    "state": "review",
+    "deadline": "2026-11-15",
+    "state": "closed",
     "source_kinds": [
       "keenable"
     ],
@@ -6731,8 +6653,8 @@
     "url": "https://ict-ekb.ru/news/GK-Softline-ob-yavlyayet-o-prodolzhenii-priyema-zayavok-na-khakaton-IIkuznitsa-do-15-noyabrya-335197",
     "title": "ГК Softline объявляет о продолжении приема заявок на хакатон «ИИкузница» до 15 ноября",
     "published": "2026-11-05",
-    "deadline": null,
-    "state": "review",
+    "deadline": "2026-11-15",
+    "state": "closed",
     "source_kinds": [
       "keenable"
     ],
@@ -6748,8 +6670,8 @@
     "url": "https://ict-nn.ru/news/GK-Softline-ob-yavlyayet-o-prodolzhenii-priyema-zayavok-na-khakaton-IIkuznitsa-do-15-noyabrya-335197",
     "title": "ГК Softline объявляет о продолжении приема заявок на хакатон «ИИкузница» до 15 ноября",
     "published": "2026-11-05",
-    "deadline": null,
-    "state": "review",
+    "deadline": "2026-11-15",
+    "state": "closed",
     "source_kinds": [
       "keenable"
     ],
@@ -6765,8 +6687,8 @@
     "url": "https://ict-sib.ru/news/GK-Softline-ob-yavlyayet-o-prodolzhenii-priyema-zayavok-na-khakaton-IIkuznitsa-do-15-noyabrya-335197",
     "title": "ГК Softline объявляет о продолжении приема заявок на хакатон «ИИкузница» до 15 ноября",
     "published": "2026-11-05",
-    "deadline": null,
-    "state": "review",
+    "deadline": "2026-11-27",
+    "state": "closed",
     "source_kinds": [
       "keenable"
     ],
@@ -6782,8 +6704,8 @@
     "url": "https://ict-sk.ru/news/GK-Softline-ob-yavlyayet-o-prodolzhenii-priyema-zayavok-na-khakaton-IIkuznitsa-do-15-noyabrya-335197",
     "title": "ГК Softline объявляет о продолжении приема заявок на хакатон «ИИкузница» до 15 ноября",
     "published": "2026-11-05",
-    "deadline": null,
-    "state": "review",
+    "deadline": "2026-11-15",
+    "state": "closed",
     "source_kinds": [
       "keenable"
     ],
@@ -6800,7 +6722,7 @@
     "title": "Хакатон Интер РАО 2026",
     "published": "2026-11-05",
     "deadline": null,
-    "state": "review",
+    "state": "not_competition",
     "source_kinds": [
       "keenable"
     ],
@@ -6853,7 +6775,7 @@
     "title": "Студенты ФИТ ТГУ одержали серию побед на масштабных инженерных соревнованиях",
     "published": "2026-11-04",
     "deadline": null,
-    "state": "review",
+    "state": "old",
     "source_kinds": [
       "keenable"
     ],
@@ -6870,7 +6792,7 @@
     "title": "Первокурсники ТОП-ИИ посетили с экскурсией офис ПАО «Сбербанк»",
     "published": "2026-11-04",
     "deadline": null,
-    "state": "review",
+    "state": "old",
     "source_kinds": [
       "keenable"
     ],
@@ -6887,7 +6809,7 @@
     "title": "Цифровая кафедра Пироговского университета",
     "published": "2026-11-04",
     "deadline": null,
-    "state": "review",
+    "state": "not_competition",
     "source_kinds": [
       "keenable"
     ],
@@ -6924,7 +6846,7 @@
     "title": "Softline — ИТ-решения для бизнеса",
     "published": "2026-11-03",
     "deadline": null,
-    "state": "review",
+    "state": "not_competition",
     "source_kinds": [
       "keenable"
     ],
@@ -6941,7 +6863,7 @@
     "title": "Aéza",
     "published": "2026-11-02",
     "deadline": null,
-    "state": "review",
+    "state": "old",
     "source_kinds": [
       "keenable"
     ],
@@ -6978,7 +6900,7 @@
     "title": "ИИ-хакатон по вайбкодингу в Санкт-Петербурге",
     "published": "2026-10-30",
     "deadline": null,
-    "state": "review",
+    "state": "old",
     "source_kinds": [
       "keenable"
     ],
@@ -6995,7 +6917,7 @@
     "title": "Хакатон Осень 2026",
     "published": "2026-10-30",
     "deadline": null,
-    "state": "review",
+    "state": "old",
     "source_kinds": [
       "keenable"
     ],
@@ -7012,7 +6934,7 @@
     "title": "Навигатор решений: «Ростелеком» выступил партнером «Хакатона Осень 2026» в Ростове-на-Дону",
     "published": "2026-10-30",
     "deadline": null,
-    "state": "review",
+    "state": "old",
     "source_kinds": [
       "keenable"
     ],
@@ -7046,7 +6968,7 @@
     "title": "Более 400 цифровых решений создали студенты на хакатоне платформы \"Макс\"",
     "published": "2026-10-30",
     "deadline": null,
-    "state": "review",
+    "state": "old",
     "source_kinds": [
       "keenable"
     ],
@@ -7063,7 +6985,7 @@
     "title": "НИУ МИЭТ",
     "published": "2026-10-30",
     "deadline": "2027-02-10",
-    "state": "review",
+    "state": "not_competition",
     "source_kinds": [
       "keenable"
     ],
@@ -7097,7 +7019,7 @@
     "title": "Итоги студенческого хакатона по разработке сервисов для мессенджера МАКС подвели в Казани",
     "published": "2026-10-30",
     "deadline": null,
-    "state": "review",
+    "state": "old",
     "source_kinds": [
       "keenable"
     ],
@@ -7114,7 +7036,7 @@
     "title": "Курсанты Ушаковки заняли 2 призовых места на IT-хакатоне в Ростове-на-Дону",
     "published": "2026-10-29",
     "deadline": null,
-    "state": "review",
+    "state": "old",
     "source_kinds": [
       "keenable"
     ],
@@ -7148,7 +7070,7 @@
     "title": "Рифкат Минниханов: бизнес приходит на KDW за измеримым результатом",
     "published": "2026-10-28",
     "deadline": null,
-    "state": "review",
+    "state": "old",
     "source_kinds": [
       "keenable"
     ],
@@ -7165,7 +7087,7 @@
     "title": "rusengineer.bmstu.ru/smink/published/get_file",
     "published": "2026-10-28",
     "deadline": null,
-    "state": "review",
+    "state": "old",
     "source_kinds": [
       "keenable"
     ],
@@ -7182,7 +7104,7 @@
     "title": "rusengineer.bmstu.ru/smink/published/get_file",
     "published": "2026-10-28",
     "deadline": null,
-    "state": "review",
+    "state": "old",
     "source_kinds": [
       "keenable"
     ],
@@ -7199,7 +7121,7 @@
     "title": "Kazan Digital Week – 2026 соберет более 19 тысяч участников из 76 стран",
     "published": "2026-10-27",
     "deadline": null,
-    "state": "review",
+    "state": "old",
     "source_kinds": [
       "keenable"
     ],
@@ -7233,7 +7155,7 @@
     "title": "В Ростове-на-Дону началась осенняя серия ИТ-мероприятий Южного ИТ-форума 2026 - Лента новостей Ростова-на-Дону",
     "published": "2026-10-27",
     "deadline": null,
-    "state": "review",
+    "state": "old",
     "source_kinds": [
       "keenable"
     ],
@@ -7250,7 +7172,7 @@
     "title": "В Челябинске прошёл третий Межрегиональный хакатон «Умные города и дома» - Лента новостей Челябинска",
     "published": "2026-10-26",
     "deadline": null,
-    "state": "review",
+    "state": "old",
     "source_kinds": [
       "keenable"
     ],
@@ -7267,7 +7189,7 @@
     "title": "В Челябинске прошёл третий Межрегиональный хакатон «Умные города и дома» - Лента новостей Челябинска",
     "published": "2026-10-26",
     "deadline": null,
-    "state": "review",
+    "state": "old",
     "source_kinds": [
       "keenable"
     ],
@@ -7284,7 +7206,7 @@
     "title": "Более тысячи программистов из России и зарубежья участвуют в хакатоне в Ростове - DONTR.RU - Лента новостей Ростова-на-Дону",
     "published": "2026-10-26",
     "deadline": null,
-    "state": "review",
+    "state": "old",
     "source_kinds": [
       "keenable"
     ],
@@ -7301,7 +7223,7 @@
     "title": "rusengineer.bmstu.ru/smink/published/get_file",
     "published": "2026-10-26",
     "deadline": null,
-    "state": "review",
+    "state": "old",
     "source_kinds": [
       "keenable"
     ],
@@ -7335,7 +7257,7 @@
     "title": "Победа студенческой сборной по информационной безопасности",
     "published": "2026-10-25",
     "deadline": null,
-    "state": "review",
+    "state": "old",
     "source_kinds": [
       "keenable"
     ],
@@ -7352,7 +7274,7 @@
     "title": "Победа на первом туристическом хакатоне",
     "published": "2026-10-25",
     "deadline": null,
-    "state": "review",
+    "state": "old",
     "source_kinds": [
       "keenable"
     ],
@@ -7386,7 +7308,7 @@
     "title": "rusengineer.bmstu.ru/smink/published/get_file",
     "published": "2026-10-25",
     "deadline": null,
-    "state": "review",
+    "state": "old",
     "source_kinds": [
       "keenable"
     ],
@@ -7403,7 +7325,7 @@
     "title": "В Красноярске прошли соревнования для юных IT-специалистов",
     "published": "2026-10-24",
     "deadline": null,
-    "state": "review",
+    "state": "old",
     "source_kinds": [
       "keenable"
     ],
@@ -8333,7 +8255,7 @@
     "url": "http://dvizhok.ssau.ru/hakaton_dvizh",
     "title": "Всероссийский хакатон «ДвижОК»",
     "published": null,
-    "deadline": null,
+    "deadline": "2026-12-19",
     "state": "review",
     "source_kinds": [
       "keenable"
@@ -8367,8 +8289,8 @@
     "url": "http://icmim.sfu-kras.ru/node/4003",
     "title": "Приглашаем студентов к участию в Хакатоне «Инженерный вызов»",
     "published": null,
-    "deadline": null,
-    "state": "review",
+    "deadline": "2024-04-15",
+    "state": "closed",
     "source_kinds": [
       "keenable"
     ],
@@ -8384,7 +8306,7 @@
     "url": "http://konkurs.tusur.ru/radio-hackathon",
     "title": "Радио-хакатон",
     "published": null,
-    "deadline": null,
+    "deadline": "2027-06-01",
     "state": "review",
     "source_kinds": [
       "keenable"
@@ -8419,7 +8341,7 @@
     "title": "2030.dvfu.ru/wp-content/uploads/2024/02/otchet_o_rezultatah_realizaczii_programmy_razvitiya_za_2022_god.pdf",
     "published": null,
     "deadline": null,
-    "state": "review",
+    "state": "not_competition",
     "source_kinds": [
       "keenable"
     ],
@@ -8470,7 +8392,7 @@
     "title": "Студенты ЛЭТИ стали победителями хакатона VK Tech, разработав ИИ-ассистента для врачей-профпатологов",
     "published": null,
     "deadline": null,
-    "state": "review",
+    "state": "closed",
     "source_kinds": [
       "keenable"
     ],
@@ -8504,7 +8426,7 @@
     "title": "Новости | Бакалавриат ЮФУ по искусственному интеллекту",
     "published": null,
     "deadline": null,
-    "state": "review",
+    "state": "not_competition",
     "source_kinds": [
       "keenable"
     ],
@@ -8520,8 +8442,8 @@
     "url": "https://apihack.vtb.ru/",
     "title": "VTB API hackathon 2025",
     "published": null,
-    "deadline": null,
-    "state": "review",
+    "deadline": "2026-11-22",
+    "state": "closed",
     "source_kinds": [
       "keenable"
     ],
@@ -8571,8 +8493,8 @@
     "url": "https://architechhack.vtb.ru/test505695",
     "title": "VTB API hackathon 2023",
     "published": null,
-    "deadline": null,
-    "state": "review",
+    "deadline": "2026-10-01",
+    "state": "closed",
     "source_kinds": [
       "keenable"
     ],
@@ -8676,7 +8598,7 @@
     "title": "Состоялся второй вайбкодинг-хакатон Клуба хакатонщиков ФКН",
     "published": null,
     "deadline": null,
-    "state": "review",
+    "state": "closed",
     "source_kinds": [
       "keenable"
     ],
@@ -8777,7 +8699,7 @@
     "url": "https://developers.sber.ru/kak-v-sbere/events/sberlab_2026",
     "title": "Региональный студенческий IT‑хакатон СБЕРЛАБ АГЕНТ",
     "published": null,
-    "deadline": null,
+    "deadline": "2027-05-15",
     "state": "review",
     "source_kinds": [
       "keenable"
@@ -8829,7 +8751,7 @@
     "title": "IT‑хакатон SpbTechRun",
     "published": null,
     "deadline": null,
-    "state": "review",
+    "state": "old",
     "source_kinds": [
       "keenable"
     ],
@@ -8998,8 +8920,8 @@
     "url": "https://education.vk.company/news/startuet-novyij-sezon-hakatona-po-razrabotke-servisov-dlya-max",
     "title": "Стартует новый сезон хакатона по разработке сервисов для MAX",
     "published": null,
-    "deadline": null,
-    "state": "review",
+    "deadline": "2026-09-13",
+    "state": "closed",
     "source_kinds": [
       "keenable"
     ],
@@ -9049,7 +8971,7 @@
     "url": "https://education.vk.company/news/vk-education-i-uchiru-zapuskayut-gejmdzhem-po-sozdaniyu-veb-igr-s-prizovyim-fondom-26-mln-rublej",
     "title": "VK Education и Учи.ру запускают геймджем по созданию веб-игр с призовым фондом 2,6 млн рублей",
     "published": null,
-    "deadline": null,
+    "deadline": "2027-05-04",
     "state": "review",
     "source_kinds": [
       "keenable"
@@ -9136,8 +9058,8 @@
     "url": "https://etu.ru/ru/fakultety/fakultet-elektrotehniki-i-avtomatiki/novosti/gadzet-budutschego-ot-studentov-leti",
     "title": "Гаджет будущего от студентов ЛЭТИ",
     "published": null,
-    "deadline": null,
-    "state": "review",
+    "deadline": "2026-09-29",
+    "state": "closed",
     "source_kinds": [
       "keenable"
     ],
@@ -9154,7 +9076,7 @@
     "title": "Студенты ЛЭТИ – победители и призеры хакатона по применению нейронных сетей в видеопроизводстве hackMOVIE 2025",
     "published": null,
     "deadline": null,
-    "state": "review",
+    "state": "old",
     "source_kinds": [
       "keenable"
     ],
@@ -9188,7 +9110,7 @@
     "title": "В ЛЭТИ пройдет хакатон по применению нейронных сетей в видеопроизводстве «hackMOVIE 2024»",
     "published": null,
     "deadline": null,
-    "state": "review",
+    "state": "old",
     "source_kinds": [
       "keenable"
     ],
@@ -9306,8 +9228,8 @@
     "url": "https://etu.ru/ru/fakultety/fkti/sostav/kafedra-moevm/news/onlajn-hakaton-students-vs-climate-change",
     "title": "Приглашаем студентов кафедры МО ЭВМ принять участие в онлайн-хакатоне Students vs Climate Change от IBM",
     "published": null,
-    "deadline": null,
-    "state": "review",
+    "deadline": "2026-11-05",
+    "state": "closed",
     "source_kinds": [
       "keenable"
     ],
@@ -9334,7 +9256,7 @@
     "title": "Конкурс инновационных проектов в области городской аэромобильности Sky.Tech",
     "published": null,
     "deadline": null,
-    "state": "review",
+    "state": "closed",
     "source_kinds": [
       "keenable"
     ],
@@ -9368,7 +9290,7 @@
     "title": "Петербургский ЛЭТИ и Mobile Inform Group будут реализовывать проекты, направленные на развитие компетенций и конкурентоспособности инженеров-разработчиков",
     "published": null,
     "deadline": null,
-    "state": "review",
+    "state": "closed",
     "source_kinds": [
       "keenable"
     ],
@@ -9402,7 +9324,7 @@
     "title": "Студенты ЛЭТИ стали победителями хакатона VK Tech, разработав ИИ-ассистента для врачей-профпатологов",
     "published": null,
     "deadline": null,
-    "state": "review",
+    "state": "closed",
     "source_kinds": [
       "keenable"
     ],
@@ -9521,7 +9443,7 @@
     "title": "«Повышение профессионального уровня и воплощение идей»: демо-день хакатона SmartWearHack",
     "published": null,
     "deadline": null,
-    "state": "review",
+    "state": "closed",
     "source_kinds": [
       "keenable"
     ],
@@ -9598,7 +9520,7 @@
     "title": "В Петербурге пройдет хакатон по разработке «умной» одежды SmartWearHack",
     "published": null,
     "deadline": null,
-    "state": "review",
+    "state": "closed",
     "source_kinds": [
       "keenable"
     ],
@@ -9733,8 +9655,8 @@
     "url": "https://events.yandex.ru/events/yandex-mobile-runtime-2025/index",
     "title": "Yandex Mobile Runtime",
     "published": null,
-    "deadline": null,
-    "state": "review",
+    "deadline": "2026-08-10",
+    "state": "closed",
     "source_kinds": [
       "keenable"
     ],
@@ -9750,8 +9672,8 @@
     "url": "https://extra.hse.ru/announcements/1209817132.html",
     "title": "Набор на хакатон «Открой#Моспром»",
     "published": null,
-    "deadline": null,
-    "state": "review",
+    "deadline": "2026-10-21",
+    "state": "closed",
     "source_kinds": [
       "keenable"
     ],
@@ -9903,8 +9825,8 @@
     "url": "https://inno.hse.ru/news/527530781.html",
     "title": "Онлайн-хакатон от Wildberries 12-15 ноября!",
     "published": null,
-    "deadline": null,
-    "state": "review",
+    "deadline": "2026-11-10",
+    "state": "closed",
     "source_kinds": [
       "keenable"
     ],
@@ -9938,7 +9860,7 @@
     "title": "istu.edu/upload/iblock/18a/56fz2vj6474cpop03qfp6xjyzvx6a1rw/programma_razvitiya2023.pdf",
     "published": null,
     "deadline": null,
-    "state": "review",
+    "state": "not_competition",
     "source_kinds": [
       "keenable"
     ],
@@ -10057,7 +9979,7 @@
     "title": "Марафон ИТ-соревнований",
     "published": null,
     "deadline": null,
-    "state": "review",
+    "state": "closed",
     "source_kinds": [
       "keenable"
     ],
@@ -10090,7 +10012,7 @@
     "url": "https://kpfu.ru/computing-technology/registraciya-na-marafon-hakatonov-39kazan-digital.html",
     "title": "Регистрация на марафон хакатонов 'Kazan Digital Legends 2024'",
     "published": null,
-    "deadline": null,
+    "deadline": "2027-07-28",
     "state": "review",
     "source_kinds": [
       "keenable"
@@ -10159,7 +10081,7 @@
     "title": "В ИВМиИТ КФУ прошел совместный хакатон с Samsung",
     "published": null,
     "deadline": null,
-    "state": "review",
+    "state": "closed",
     "source_kinds": [
       "keenable"
     ],
@@ -10176,7 +10098,7 @@
     "title": "В ИВМиИТ прошел хакатон 'VMK Labs'",
     "published": null,
     "deadline": null,
-    "state": "review",
+    "state": "closed",
     "source_kinds": [
       "keenable"
     ],
@@ -10244,7 +10166,7 @@
     "title": "Команда ИТИС стала призером 'Taтар. Бу Хакатон' имени Р.Г. Бухараева!",
     "published": null,
     "deadline": null,
-    "state": "review",
+    "state": "closed",
     "source_kinds": [
       "keenable"
     ],
@@ -10295,7 +10217,7 @@
     "title": "Семь кейсов, 27 победителей и задачи на полмиллиона: как прошёл авиахакатон «ИИ вызовы», организованный при участии МАИ",
     "published": null,
     "deadline": null,
-    "state": "review",
+    "state": "closed",
     "source_kinds": [
       "keenable"
     ],
@@ -10363,7 +10285,7 @@
     "title": "В КФУ прошло первое соревнование IT-марафона трех городов | Медиа портал - Казанский (Приволжский) Федеральный Университет",
     "published": null,
     "deadline": null,
-    "state": "review",
+    "state": "closed",
     "source_kinds": [
       "keenable"
     ],
@@ -10380,7 +10302,7 @@
     "title": "«Nuclear IT hack» объединил больше 200 участников из 59 университетов и школ",
     "published": null,
     "deadline": null,
-    "state": "review",
+    "state": "closed",
     "source_kinds": [
       "keenable"
     ],
@@ -10448,7 +10370,7 @@
     "title": "В МИФИ прошёл масштабный научно-инженерный хакатон",
     "published": null,
     "deadline": null,
-    "state": "review",
+    "state": "closed",
     "source_kinds": [
       "keenable"
     ],
@@ -10499,7 +10421,7 @@
     "title": "Определены победители Nuclear IT Hack-26",
     "published": null,
     "deadline": null,
-    "state": "review",
+    "state": "closed",
     "source_kinds": [
       "keenable"
     ],
@@ -10515,8 +10437,8 @@
     "url": "https://moretech.vtb.ru/",
     "title": "MORE.Tech от ВТБ",
     "published": null,
-    "deadline": null,
-    "state": "review",
+    "deadline": "2026-09-20",
+    "state": "closed",
     "source_kinds": [
       "keenable"
     ],
@@ -10533,7 +10455,7 @@
     "title": "MORE.tech | Live",
     "published": null,
     "deadline": null,
-    "state": "review",
+    "state": "old",
     "source_kinds": [
       "keenable"
     ],
@@ -10600,8 +10522,8 @@
     "url": "https://old-abiturient.tpu.ru/news/tpu-i-tomskij-kvantorium-provedut-hakaton-po-sozdaniu-planerov-krutoe-pike",
     "title": "ТПУ и томский «Кванториум» проведут хакатон по созданию планеров «Крутое пике»",
     "published": null,
-    "deadline": null,
-    "state": "review",
+    "deadline": "2026-10-21",
+    "state": "closed",
     "source_kinds": [
       "keenable"
     ],
@@ -10652,7 +10574,7 @@
     "title": "Студенты ПетрГУ стали призерами всероссийского биохакатона",
     "published": null,
     "deadline": null,
-    "state": "review",
+    "state": "old",
     "source_kinds": [
       "keenable"
     ],
@@ -10669,7 +10591,7 @@
     "title": "СНО как инструмент наставничества для первокурсников программ топ-ИТ",
     "published": null,
     "deadline": null,
-    "state": "review",
+    "state": "old",
     "source_kinds": [
       "keenable"
     ],
@@ -10720,7 +10642,7 @@
     "title": "Создавать лучшее будущее с помощью атомных технологий: команда ПИШ ЛЭТИ провела «ХакАтом. ОтREPEATируй электротехнику»",
     "published": null,
     "deadline": null,
-    "state": "review",
+    "state": "closed",
     "source_kinds": [
       "keenable"
     ],
@@ -10824,7 +10746,7 @@
     "title": "48-часовой марафон: в Петербурге определили лучших по обработке сигналов с использованием нейротехнологий",
     "published": null,
     "deadline": null,
-    "state": "review",
+    "state": "closed",
     "source_kinds": [
       "keenable"
     ],
@@ -10960,7 +10882,7 @@
     "title": "В Точке кипения - ТУСУР прошел хакатон по цифровой трансформации",
     "published": null,
     "deadline": null,
-    "state": "review",
+    "state": "closed",
     "source_kinds": [
       "keenable"
     ],
@@ -10977,7 +10899,7 @@
     "title": "Хакатон «Digital Region» прошел в Точке кипения ТУСУР",
     "published": null,
     "deadline": null,
-    "state": "review",
+    "state": "closed",
     "source_kinds": [
       "keenable"
     ],
@@ -10994,7 +10916,7 @@
     "title": "В Точке кипения ТУСУР прошел хакатон по направлению финансовых технологий – «Tomsk Fintech Hackathon»",
     "published": null,
     "deadline": null,
-    "state": "review",
+    "state": "closed",
     "source_kinds": [
       "keenable"
     ],
@@ -11056,7 +10978,7 @@
     "title": "Южный федеральный университет | Пресс-центр: Студенты ЮФУ стали победителями Всероссийского хакатона",
     "published": null,
     "deadline": null,
-    "state": "review",
+    "state": "closed",
     "source_kinds": [
       "keenable"
     ],
@@ -11141,7 +11063,7 @@
     "title": "Южный федеральный университет | Пресс-центр: В ИТА ЮФУ прошёл 15-й марафон программирования Хакатон Cyber Garden",
     "published": null,
     "deadline": null,
-    "state": "review",
+    "state": "closed",
     "source_kinds": [
       "keenable"
     ],
@@ -11259,8 +11181,8 @@
     "url": "https://sfedu.ru/press-center/news/78648",
     "title": "Южный федеральный университет | Пресс-центр: В Москве пройдет III Международный форум «Цифровая транспортация 2025»",
     "published": null,
-    "deadline": null,
-    "state": "review",
+    "deadline": "2026-09-29",
+    "state": "closed",
     "source_kinds": [
       "keenable"
     ],
@@ -11634,7 +11556,7 @@
     "title": "Улётный \"АВИАХАКАТОН\" - 2019 традиционно пройдет в МАИ весной",
     "published": null,
     "deadline": null,
-    "state": "review",
+    "state": "old",
     "source_kinds": [
       "keenable"
     ],
@@ -11793,7 +11715,7 @@
     "url": "https://student.csi.tsu.ru/ru/content/%D0%B8%D1%82-%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD-%C2%AB%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0-%D1%85%D0%B0%D0%BA-%D1%82%D0%BE%D0%BC%D1%81%D0%BA%C2%BB-%D0%B2-%D1%80%D0%B0%D0%BC%D0%BA%D0%B0%D1%85-%D1%84%D0%BE%D1%80%D1%83%D0%BC%D0%B0-%D1%8E%D0%BD%D0%BE%D0%B2%D1%83%D1%81-2026",
     "title": "ИТ-хакатон «Система Хак: Томск» в рамках форума Юновус 2026",
     "published": null,
-    "deadline": null,
+    "deadline": "2027-05-19",
     "state": "review",
     "source_kinds": [
       "keenable"
@@ -11866,7 +11788,7 @@
     "title": "Data Fusion Contest 2024 | Фото и видео Т1",
     "published": null,
     "deadline": null,
-    "state": "review",
+    "state": "not_competition",
     "source_kinds": [
       "keenable"
     ],
@@ -11883,7 +11805,7 @@
     "title": "Финополис 2024 | Фото и видео Т1",
     "published": null,
     "deadline": null,
-    "state": "review",
+    "state": "not_competition",
     "source_kinds": [
       "keenable"
     ],
@@ -11900,7 +11822,7 @@
     "title": "IT-кемп T1 Дебют | Медиа Т1",
     "published": null,
     "deadline": null,
-    "state": "review",
+    "state": "not_competition",
     "source_kinds": [
       "keenable"
     ],
@@ -11917,7 +11839,7 @@
     "title": "Медиацентр",
     "published": null,
     "deadline": null,
-    "state": "review",
+    "state": "not_competition",
     "source_kinds": [
       "keenable"
     ],
@@ -11934,7 +11856,7 @@
     "title": "Код марафон Т1.Код.Май",
     "published": null,
     "deadline": null,
-    "state": "review",
+    "state": "not_competition",
     "source_kinds": [
       "keenable"
     ],
@@ -11951,7 +11873,7 @@
     "title": "Олимпиада Т1.ГенИИ",
     "published": null,
     "deadline": null,
-    "state": "review",
+    "state": "not_competition",
     "source_kinds": [
       "keenable"
     ],
@@ -11968,7 +11890,7 @@
     "title": "WIN WIN Спортивный турнир Т1 2026",
     "published": null,
     "deadline": null,
-    "state": "review",
+    "state": "not_competition",
     "source_kinds": [
       "keenable"
     ],
@@ -12069,7 +11991,7 @@
     "url": "https://teacher.yandex.ru/talent-pool/news/nachinayutsya_pedagogicheskij_hakaton_konkurs_proektov",
     "title": "Начинаются педагогический хакатон и конкурс проектов",
     "published": null,
-    "deadline": null,
+    "deadline": "2027-03-31",
     "state": "review",
     "source_kinds": [
       "keenable"
@@ -12121,7 +12043,7 @@
     "title": "Все новости | Кросс-отраслевой центр ИИ СПбПУ: Обучение топ-специалистов искусственного интеллекта",
     "published": null,
     "deadline": null,
-    "state": "review",
+    "state": "not_competition",
     "source_kinds": [
       "keenable"
     ],
@@ -12249,7 +12171,7 @@
     "title": "В Точке кипения ТУСУРа прошёл хакатон по цифровой трансформации",
     "published": null,
     "deadline": null,
-    "state": "review",
+    "state": "closed",
     "source_kinds": [
       "keenable"
     ],
@@ -12266,7 +12188,7 @@
     "title": "Студенческая жизнь",
     "published": null,
     "deadline": null,
-    "state": "review",
+    "state": "closed",
     "source_kinds": [
       "keenable"
     ],
@@ -12300,7 +12222,7 @@
     "title": "Студенты Волгатеха представили решения для RWB",
     "published": null,
     "deadline": null,
-    "state": "review",
+    "state": "closed",
     "source_kinds": [
       "keenable"
     ],
@@ -12316,8 +12238,8 @@
     "url": "https://yandex.ru/yaintern/training/algorithm-training",
     "title": "Тренировки по алгоритмам от Яндекса",
     "published": null,
-    "deadline": null,
-    "state": "review",
+    "deadline": "2026-09-10",
+    "state": "closed",
     "source_kinds": [
       "keenable"
     ],
@@ -12333,7 +12255,7 @@
     "url": "https://yard.yandex.ru/events/zvezdochka",
     "title": "Яндекс Реклама со звёздочкой 5.0",
     "published": null,
-    "deadline": null,
+    "deadline": "2027-02-16",
     "state": "review",
     "source_kinds": [
       "keenable"
@@ -12343,6 +12265,23 @@
     "detail_error": null,
     "priority": "normal",
     "fingerprint": "87354c518169183fc05ee085dd01f52c9d8b88f4132ba3d9c1b52b5da9cf3382",
+    "first_seen": "2026-12-08",
+    "last_seen": "2026-12-08"
+  },
+  "https://news.google.com/rss/articles/CBMivgFBVV95cUxORkctR2FzbGM2dUktU2RCZDVkSWJFVXkzV3EybkMtZUpGLWt6UVp6U2VXUTg5MUR5eVEtaGlUc25sN3p4ekI1b3c5QjFpRDhhRm5BdllXWHlCOTZPcG5DOVdjak5rMnZQZHBPakY2T2Y0R05VUDNpZDRWcHpyd2JrU1VzMHFLQVk5VGNUbG5GSDF1akQwVWVKZDUtVnRYRTFjYU9oNWp2bEJDZjJrUkJXRkFwNUx3VlZKN1dwZTF3?oc=5": {
+    "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxORkctR2FzbGM2dUktU2RCZDVkSWJFVXkzV3EybkMtZUpGLWt6UVp6U2VXUTg5MUR5eVEtaGlUc25sN3p4ekI1b3c5QjFpRDhhRm5BdllXWHlCOTZPcG5DOVdjak5rMnZQZHBPakY2T2Y0R05VUDNpZDRWcHpyd2JrU1VzMHFLQVk5VGNUbG5GSDF1akQwVWVKZDUtVnRYRTFjYU9oNWp2bEJDZjJrUkJXRkFwNUx3VlZKN1dwZTF3?oc=5",
+    "title": "Цифровой код Русского Севера: «Ростелеком» выбрал лучший стартап хакатона среди школьников - spbIT",
+    "published": "2026-12-08",
+    "deadline": null,
+    "state": "review",
+    "source_kinds": [
+      "google_news"
+    ],
+    "registration_links": [],
+    "evidence_excerpt": "Цифровой код Русского Севера: «Ростелеком» выбрал лучший стартап хакатона среди школьников spbIT",
+    "detail_error": null,
+    "priority": "normal",
+    "fingerprint": "4f6eab56b9fa1f6551acc61758dd1cdf26e0bbddf523f076f0710ca3595affc1",
     "first_seen": "2026-12-08",
     "last_seen": "2026-12-08"
   }
