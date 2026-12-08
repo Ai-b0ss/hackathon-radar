@@ -71,4 +71,10 @@ class RadarTest(unittest.TestCase):
   old={'https://t.me/s/chan?before=10':{'url':'https://t.me/s/chan?before=10','title':'Chan','published':'2026-11-01','deadline':None,'state':'review','evidence_excerpt':'Хакатон до 15 ноября','fingerprint':'a','detail_error':None,'first_seen':'2026-12-08','last_seen':'2026-12-08'}}
   state,_=r.merge(old,[],TODAY)
   self.assertNotEqual(state['https://t.me/s/chan?before=10']['state'],'review')
+ def test_spring_dates_not_bumped_to_next_year(self):
+  self.assertEqual(r.classify('Регистрация открыта до 10 апреля',None,TODAY,'МТС True Tech Hack 2026','https://tech.mts.ru/events/1'),('closed','2026-04-10'))
+  self.assertEqual(r.classify('Приём заявок до 5 марта',None,TODAY,'IT Purple Hack','https://kf.bmstu.ru/events/1'),('closed','2026-03-05'))
+  self.assertEqual(r.classify('Регистрация до 28 июля',None,TODAY,'A!Hack Summer','https://cs.msu.ru/news/1'),('closed','2026-07-28'))
+  self.assertEqual(r.classify('Регистрация открыта до 15 февраля',None,TODAY,'Зимний хакатон','https://example.com/1'),('review','2027-02-15'))
+  self.assertEqual(r.classify('Регистрация открыта до 15 февраля',None,TODAY,'Зимний хакатон 2026','https://example.com/2'),('closed','2026-02-15'))
 if __name__=='__main__':unittest.main()

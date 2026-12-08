@@ -97,47 +97,50 @@ def discover(task):
 DATE_WORD_RE=r'(\d{1,2})\s+('+'|'.join(MONTHS)+r')(?:\s+(20\d{2}))?'
 DATE_NUM_RE=r'(?<!\d)(\d{1,2})\.(\d{2})(?:\.(20\d{2}))?(?!\d)'
 
-def _infer_year(month,ref):
+def _infer_year(month,ref,year_hint=None):
+ if year_hint is not None:return year_hint
  year=ref.year
- if month-ref.month<-4:year+=1
- elif month-ref.month>6:year-=1
+ if ref.month>=11 and month<=2:year+=1
+ elif ref.month<=2 and month>=11:year-=1
  return year
 
-def parse_dates(s,ref=None):
+def parse_dates(s,ref=None,year_hint=None):
  out=[]
  for d,m,y in re.findall(DATE_WORD_RE,s,re.I):
   if not y and ref is None:continue
   month=MONTHS[m.lower()]
-  year=int(y) if y else _infer_year(month,ref)
+  year=int(y) if y else _infer_year(month,ref,year_hint)
   try:out.append(dt.date(year,month,int(d)))
   except ValueError:pass
  for d,m,y in re.findall(DATE_NUM_RE,s):
   if not y and ref is None:continue
   month=int(m)
   if not 1<=month<=12:continue
-  year=int(y) if y else _infer_year(month,ref)
+  year=int(y) if y else _infer_year(month,ref,year_hint)
   try:out.append(dt.date(year,month,int(d)))
   except ValueError:pass
  return out
 
 def classify(content,published,today,title='',url=''):
  s=norm(content);deadline=None;ref=published or today
+ title_years=[int(y) for y in re.findall(r'(?<!\d)(20(?:1\d|2\d|3\d))(?!\d)',title or '')]
+ year_hint=max(title_years) if title_years else None
  for line in re.finditer(r'(?:регистрация|при[её]м[ае]? заявок|подать заявку|дедлайн|заявки принимаются|успей(?:те)? зарегистрироваться)\s*[:—–-]?\s*(?:открыт[ао]?\s*)?(?:продл[её]н[ао]?\s*)?(?:до\s*|по\s*)?([^!?]{0,120})',s,re.I):
   # Only use explicitly dated registration phrases; not dates of the event.
   chunk=re.split(r'мероприятие:|финал|старт хакатона|формат|призовой фонд',line[1],flags=re.I)[0]
-  ds=parse_dates(chunk,ref)
+  ds=parse_dates(chunk,ref,year_hint)
   if ds:deadline=ds[-1];break
  if not deadline:
   for m in re.finditer(r'(?:до|по)\s+(\d{1,2}\s+(?:'+'|'.join(MONTHS)+r')(?:\s+20\d{2})?|\d{1,2}\.\d{2}(?:\.20\d{2})?)',s,re.I):
    window=s[max(0,m.start()-90):min(len(s),m.end()+90)]
    if re.search(r'регистрац|заяв|дедлайн|участ|подать',window,re.I):
-    ds=parse_dates(m[1],ref)
+    ds=parse_dates(m[1],ref,year_hint)
     if ds:deadline=ds[-1];break
  event_past=False
  if not deadline:
   ev_dates=[]
   for m in re.finditer(r'(?:пройд[её]т|состоится|даты проведения|когда\s*:)\s*([^!?;]{0,90})',s,re.I):
-   ev_dates.extend(parse_dates(m[1],ref))
+   ev_dates.extend(parse_dates(m[1],ref,year_hint))
   if ev_dates and max(ev_dates)<today:event_past=True
  url_path=urlsplit(url).path if url else ''
  has_future=bool(deadline and deadline>=today)
@@ -226,9 +229,9 @@ def merge(old,items,today):
    try:pub=dt.date.fromisoformat(i['published']) if i.get('published') else None
    except ValueError:pub=None
    new_state,new_dl=classify(i.get('evidence_excerpt',''),pub,today,i.get('title',''),url)
-   if new_state!='review' or (new_dl and not i.get('deadline')):
+   if new_state!='review' or (new_dl and new_dl!=i.get('deadline')):
     upd={**i,'state':new_state}
-    if new_dl and not i.get('deadline'):upd['deadline']=new_dl
+    if new_dl:upd['deadline']=new_dl
     state[url]=upd
   if i.get('last_seen','')<str(today-dt.timedelta(days=180)):del state[url]
  return state,changes
