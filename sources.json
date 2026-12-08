@@ -1,0 +1,15 @@
+{
+  "domains": ["mai.ru","fa.ru","mephi.ru","mipt.ru","hse.ru","itmo.ru","innopolis.ru","mirea.ru","bmstu.ru","mtuci.ru","rea.ru","cu.ru","misis.ru","tusur.ru","msu.ru","spbu.ru","spbstu.ru","etu.ru","nsu.ru","urfu.ru","kpfu.ru","sfedu.ru","sfu-kras.ru","tpu.ru","tsu.ru","dvfu.ru","ssau.ru","nntu.ru","unn.ru","vsu.ru","volgatech.net","istu.edu","omgtu.ru","susu.ru","petrsu.ru","sevsu.ru","bfu.ru","kstu.ru","rgsu.net","t1.ru","psbank.ru","rosatom.ru","sber.ru","yandex.ru","vk.company","avito.tech","ozon.tech","tbank.ru","vtb.ru","mts.ru","megafon.ru","rt.ru","yadro.com","kaspersky.ru","1c.ru","ntechlab.com","digital.gov.ru","ac.gov.ru","minobrnauki.gov.ru"],
+  "direct": [
+    {"kind":"hacklist","url":"https://hacklist.ru/"},
+    {"kind":"codenrock","url":"https://codenrock.com/"},
+    {"kind":"links","url":"https://codenrock.com/blog/category/dajdzhesty-it-meropriyatij/"},
+    {"kind":"telegram","url":"https://t.me/s/hackathons"},
+    {"kind":"telegram","url":"https://t.me/s/codenrock"},
+    {"kind":"telegram","url":"https://t.me/s/rtumirea_official"},
+    {"kind":"telegram","url":"https://t.me/s/mintsifry"},
+    {"kind":"links","url":"https://news.itmo.ru/ru/"},
+    {"kind":"links","url":"https://icis.mephi.ru/top-sectors/1-center-for-educational-programs-top-it"}
+  ],
+  "grant_sources": ["https://digital.gov.ru/news/bolee-20-rossijskih-vuzov-budut-gotovit-top-speczialistov-v-sfere-ii-k-2030-godu","https://digital.gov.ru/news/v-rossijskih-vuzah-startuet-podgotovka-prodvinutyh-it-razrabotchikov","https://rfi.mnr.gov.ru/news/news-rfi/opredeleny-pobediteli-2-y-volny-konkursnogo-otbora-v-proekte-top-it"]
+}
