@@ -3,10 +3,17 @@ on:
   schedule:
     - cron: '0 6 * * *' # 09:00 Moscow
   workflow_dispatch:
+    inputs:
+      mode:
+        description: Keenable mode (smoke uses at most 12 credits)
+        type: choice
+        options: [smoke, daily]
+        default: smoke
   push:
     branches: [main]
     paths:
       - 'radar.py'
+      - 'keenable_provider.py'
       - 'notify.py'
       - 'sources.json'
       - 'requirements.txt'
@@ -29,6 +36,9 @@ jobs:
       - run: pip install -r requirements.txt
       - run: python -m unittest discover -s tests -v
       - run: python radar.py
+        env:
+          KEENABLE_API_KEY: ${{ github.event_name != 'push' && secrets.KEENABLE_API_KEY || '' }}
+          KEENABLE_MODE: ${{ github.event_name == 'schedule' && 'daily' || github.event.inputs.mode || 'disabled' }}
       - name: Publish catalogue
         run: |
           git config user.name 'github-actions[bot]'

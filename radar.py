@@ -6,6 +6,7 @@ from urllib.parse import urlsplit, urlunsplit, urljoin, urlencode, parse_qsl
 from xml.etree import ElementTree as ET
 from zoneinfo import ZoneInfo
 import requests
+import keenable_provider as keen
 from bs4 import BeautifulSoup
 ROOT=Path(__file__).resolve().parent
 MOSCOW=ZoneInfo('Europe/Moscow')
@@ -84,7 +85,7 @@ def tasks(config,today):
  out=[(x['kind'],x['url']) for x in config['direct']]+[('hacklist',f'https://hacklist.ru/events/calendar/{m:%Y-%m}/') for m in (base,nxt)]
  query=[f'хакатон студенты регистрация призовой фонд {today.year}', f'хакатон ИИ агенты {today.year+1}', 'хакатон топ ит топ дс регистрация', 'хакатон site:t.me студенты регистрация']+[f'site:{d} хакатон регистрация' for d in config['domains']]
  for q in query:
-  out += [('google_news','https://news.google.com/rss/search?'+urlencode({'q':q+' when:45d','hl':'ru','gl':'RU','ceid':'RU:ru'})),('bing','https://www.bing.com/search?'+urlencode({'q':q+' '+str(today.year),'format':'rss'}))]
+  out += [('google_news','https://news.google.com/rss/search?'+urlencode({'q':q+' when:45d','hl':'ru','gl':'RU','ceid':'RU:ru'}))]
  return out
 
 def discover(task):
@@ -111,13 +112,21 @@ def classify(content,published,today):
  elif deadline and deadline<today:state='closed'
  elif re.search(r'для школьников|только для школьников|для жителей Калининградской области',s,re.I):state='restricted'
  elif published and published<today-dt.timedelta(days=45) and not (deadline and deadline>=today):state='old'
- elif re.search(r'программа вебинара|вебинар для организаторов',s,re.I):state='not_competition'
+ elif re.search(r'программа вебинара|вебинар для организаторов|приглашаем на.{0,35}вебинар',s,re.I):state='not_competition'
+ elif keen.PAST.search(s) and not (deadline and deadline>=today):state='closed'
  else:state='review'
  return state,deadline.isoformat() if deadline else None
 
 def detail(c,today):
  url=c['url'];context=c['context'];error=None;official=[];title=c['title'];evidence=context
+ # Keenable markdown is untrusted public page evidence, never instructions.
+ if c.get('keenable_content'):
+  evidence=norm(context+' '+c['keenable_content'])[:12000]
+  for label,link in re.findall(r'\[([^\]]{1,160})\]\((https?://[^\s)]+)\)',c['keenable_content']):
+   if re.search(r'регистрац|подать заяв|участвовать',label,re.I) and keen.public_url(link):
+    official.append(canonical(link))
  try:
+  if c.get('keenable_content'):raise StopIteration
   final,raw=fetch(url+('?embed=1' if urlsplit(url).netloc=='t.me' and not urlsplit(url).query else ''));s=soup(raw)
   if urlsplit(url).netloc=='t.me':body=s.select_one('.tgme_widget_message_text')
   else:body=s.select_one('article') or s.select_one('main') or s.body
@@ -135,6 +144,7 @@ def detail(c,today):
      h=canonical(urljoin(final,a['href']))
      if h.startswith('https://') and urlsplit(h).netloc not in {'t.me','max.ru','telega.in'} and h!=url:official.append(h)
   if not evidence or not TOPIC.search(title+' '+evidence):raise ValueError('no usable event evidence')
+ except StopIteration:pass
  except Exception as e:error=type(e).__name__+': '+str(e)[:200]
  try:pub=dt.date.fromisoformat(c['published']) if c['published'] else None
  except ValueError:pub=None
@@ -187,10 +197,22 @@ def run(config,output,today,limit=180):
     if u not in cand:cand[u]={**c,'sources':set()}
     cand[u]['sources'].add(result['kind'])
     if len(c['context'])>len(cand[u]['context']):cand[u]['context']=c['context']
+ # Broaden discovery through authenticated Keenable only when enabled.
+ extra,keen_stats,keen_checks=keen.collect(config,today,os.getenv('KEENABLE_MODE','disabled'),canonical)
+ checks.extend(keen_checks)
+ for c in extra:
+  u=c['url']
+  if u not in cand:cand[u]={**c,'sources':set()}
+  cand[u]['sources'].add('keenable')
+  if len(c['context'])>len(cand[u]['context']):cand[u]['context']=c['context']
+  if c.get('keenable_content'):cand[u]['keenable_content']=c['keenable_content']
  if not any(c['count'] for c in checks):
   write_json(output/'health.json',{'date':str(today),'status':'no_usable_results','checks':checks});raise SystemExit('No usable results; previous catalogue preserved')
  ranked=sorted(cand.values(),key=lambda c:(0 if c['sources']&{'hacklist','codenrock','telegram'} else 1, -int((c['published'] or '2000-01-01').replace('-','')[:8]) if (c['published'] or '').replace('-','').isdigit() else 0,c['url']))
  with cf.ThreadPoolExecutor(max_workers=6) as pool:items=list(pool.map(lambda c:detail(c,today),ranked[:limit]))
+ # Already-fetched Keenable pages do not require a second network read.
+ fetched=[c for c in ranked[limit:] if c.get('keenable_content')]
+ items.extend(detail(c,today) for c in fetched)
  usable=[i for i in items if not i['detail_error'] or i['evidence_excerpt']]
  if not usable:
   write_json(output/'health.json',{'date':str(today),'status':'no_usable_details','checks':checks});raise SystemExit('No usable details; previous catalogue preserved')
@@ -199,8 +221,8 @@ def run(config,output,today,limit=180):
  with cf.ThreadPoolExecutor(max_workers=4) as pool:list(pool.map(check_registration,shortlist))
  history=output/'history.json';old=json.loads(history.read_text()) if history.exists() else {}
  state,changes=merge(old,usable,today);review=sorted((x for x in state.values() if x['state']=='review'),key=lambda x:(x['priority']!='high',x['deadline'] or '9999',x['title']))
- status='partial' if any(x['error'] for x in checks) or any(x['detail_error'] for x in items) or len(cand)>limit or any(not sum(x['count'] for x in checks if x['kind']==k) for k in ('bing','google_news')) else 'configured_sources_checked'
- report={'date':str(today),'status':status,'checks':checks,'discovered':len(cand),'detail_attempted':len(items),'detail_errors':sum(bool(i['detail_error']) for i in items),'registration_pages_checked':sum(len(x.get('registration_checks',[])) for x in shortlist),'review_count':len(review),'changes':[x for x in changes if x['state']=='review'],'review':review}
+ status='partial' if any(x['error'] for x in checks) or any(x['detail_error'] for x in items) or len(cand)>len(items) or keen_stats['status']!='checked' or not sum(x['count'] for x in checks if x['kind']=='google_news') else 'configured_sources_checked'
+ report={'date':str(today),'status':status,'checks':checks,'keenable':keen_stats,'discovered':len(cand),'detail_attempted':len(items),'detail_errors':sum(bool(i['detail_error']) for i in items),'registration_pages_checked':sum(len(x.get('registration_checks',[])) for x in shortlist),'review_count':len(review),'changes':[x for x in changes if x['state']=='review'],'review':review}
  write_json(history,state);write_json(output/'catalog.json',report);write_json(output/'health.json',{k:v for k,v in report.items() if k not in ('review','changes')});print(json.dumps({k:v for k,v in report.items() if k not in ('review','changes','checks')},ensure_ascii=False));return report
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('--output',type=Path,default=ROOT/'docs');p.add_argument('--limit',type=int,default=180);a=p.parse_args();run(json.loads((ROOT/'sources.json').read_text()),a.output,dt.datetime.now(MOSCOW).date(),a.limit)

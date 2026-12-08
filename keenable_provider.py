@@ -1,0 +1,245 @@
+"""Keenable discovery with an organization-wide free-credit budget.
+
+Never buy credits, use payment endpoints, or print API credentials. Fail closed
+on billing/usage ambiguity. All credit accounting uses integer upper bounds.
+"""
+import calendar
+import concurrent.futures as cf
+import datetime as dt
+import math
+import os
+import re
+import threading
+import time
+from decimal import Decimal
+from urllib.parse import urlsplit
+import requests
+
+BASE = "https://api.keenable.ai/v1"
+TARGET = 80_000
+FREE = 100_000
+RESERVE = FREE - TARGET
+RESET_DAY = 29
+DAILY_MAX = 4000
+UNIT = Decimal("0.004")
+TOPIC = re.compile(r"хакатон|hackathon|геймтон|ml\s*cup|кейс[- ]чемпионат|соревновани.{0,30}(?:программирован|машинн|разработ)|(?:ai|ии)[- ]челлендж", re.I)
+SIGNAL = re.compile(r"регистрац|при[её]м заяв|дедлайн|призов|₽|рубл|участник|команд|финал|студент|register|deadline|prize", re.I)
+PAST = re.compile(r"подвели итоги|итоги хакатона|наградили победителей|хакатон завершился|победители хакатона|завершился хакатон|вебинар для организаторов", re.I)
+QUERIES = (
+    "студенческий IT-хакатон открыта регистрация",
+    "хакатон по искусственному интеллекту призовой фонд",
+    "хакатон машинное обучение соревнование",
+    "хакатон AI agents LLM RAG",
+    "хакатон программирование денежные призы",
+    "хакатон индустриальный партнёр кейсы",
+    "хакатон цифровые технологии студенты",
+    "хакатон онлайн регистрация команды",
+    "хакатон очный финал призовой фонд",
+    "хакатон кейс-чемпионат разработка",
+    "хакатон инженерный IT разработка",
+    "хакатон аналитика данных data science",
+    "хакатон компьютерное зрение",
+    "хакатон бизнес автоматизация",
+    "хакатон ТОП-ИТ ТОП-ДС ТОП-ИИ",
+    "хакатон приём заявок дедлайн",
+    "хакатон организатор положение правила",
+    "hackathon Russia students registration AI",
+)
+REGIONS = ("Москва", "Санкт-Петербург", "Татарстан", "Новосибирск", "Томск", "Екатеринбург", "Нижний Новгород", "Самара", "Пермь", "Владивосток", "Красноярск", "Уфа", "Ростов-на-Дону", "Воронеж", "Тюмень", "Челябинск", "Иркутск")
+def period(today):
+    def anchor(y,m):
+        return dt.date(y,m,min(RESET_DAY,calendar.monthrange(y,m)[1]))
+    a=anchor(today.year,today.month)
+    if today<a:
+        p=today.replace(day=1)-dt.timedelta(days=1)
+        return anchor(p.year,p.month),a
+    n=(today.replace(day=1)+dt.timedelta(days=32)).replace(day=1)
+    return a,anchor(n.year,n.month)
+
+def money(obj):
+    if obj["currency"].lower()!="usd":
+        raise ValueError("unexpected_currency")
+    value=Decimal(str(obj["amount_decimal"]))
+    if not value.is_finite() or value<0:
+        raise ValueError("invalid_money")
+    return value
+
+def plan(billing,usage,today,mode="daily"):
+    """Reserve 20% for other callers, allocating the remaining 80% over the cycle."""
+    start,end=period(today)
+    if usage.get("from")!=str(start) or usage.get("to")!=str(today):
+        raise ValueError("unexpected_usage_window")
+    prices={p["sku"]:money(p["unit_price"]) for p in billing["prices"]}
+    if any(prices.get(k)!=UNIT for k in ("search.pro","fetch","fetch.live")) or prices.get("search.extra_result")!=0:
+        raise ValueError("unexpected_prices")
+    balance=money(billing["account"]["balance"]["available"])/UNIT
+    spent=Decimal(0);today_spent=Decimal(0)
+    for key in usage["keys"]:
+        total=Decimal(str(key["credits_total"]))
+        if not total.is_finite() or total<0:raise ValueError("invalid_usage")
+        spent+=total
+        for row in key["daily"]:
+            if row["date"]==str(today):
+                today_spent+=sum(Decimal(str(x)) for x in row["credits"].values())
+    if not today_spent.is_finite() or not 0<=today_spent<=spent:
+        raise ValueError("invalid_daily_usage")
+    # Billing reports combined free + prepaid. Reject inconsistent balances
+    # rather than mistaking a top-up for additional free allowance.
+    if abs(balance+spent-FREE)>100:
+        raise ValueError("billing_usage_mismatch")
+    days=max(1,(end-today).days)
+    daily=math.ceil(max(Decimal(0),TARGET-spent+today_spent)/days)
+    permitted=max(0,min(DAILY_MAX,daily-math.ceil(today_spent),
+                        TARGET-math.ceil(spent),math.floor(balance)-RESERVE-100))
+    if mode=="smoke":
+        permitted=min(permitted,12)
+    return {"period_start":str(start),"period_end":str(end),"days_left":days,
+            "target":TARGET,"reserve":RESERVE,"account_used_estimate":math.ceil(spent),
+            "available_estimate":math.floor(balance),"daily_budget":permitted}
+
+def public_url(url):
+    try:
+        p=urlsplit(url)
+        return (p.scheme in ("https","http") and p.hostname and not p.username and
+                not p.password and p.port in (None,80,443) and "." in p.hostname and
+                not p.hostname.endswith((".local",".internal",".localhost")) and
+                not re.fullmatch(r"[0-9.]+",p.hostname))
+    except (ValueError,TypeError):
+        return False
+
+def jobs(config,today):
+    """Distinct searches across organizers, competition types and regions."""
+    recent=str(today-dt.timedelta(days=75))
+    broad=[{"query":q+" Россия "+str(today.year),"published_after":recent} for q in QUERIES]
+    broad += [{"query":q+" "+r,"published_after":recent} for r in REGIONS for q in QUERIES[:4]]
+    broad += [{"query":q,"site":site,"published_after":recent} for site in ("t.me","vk.com","hacklist.ru","codenrock.com","leader-id.ru") for q in QUERIES[:8]]
+    # Alternate recent and undated queries: many event landing pages have no
+    # known publication date. Search on each configured organizer independently.
+    specific=[dict({"query":q,"site":d},**({"published_after":recent} if i%2==0 else {}))
+              for i,q in enumerate(QUERIES) for d in config["domains"]]
+    return broad+specific
+
+class Client:
+    def __init__(self,key,budget):
+        self.key=key;self.budget=budget;self.attempted=0;self.successful=0
+        self.credits=0;self.errors={};self.stopped=None
+        self.lock=threading.Lock();self.next_at=0;self.pause_until=0
+        self.deadline=time.monotonic()+840
+    def error(self,kind,stop=False):
+        with self.lock:
+            self.errors[kind]=self.errors.get(kind,0)+1
+            if stop:self.stopped=kind
+    def request(self,endpoint,payload,units):
+        # Count attempted units even if a timeout leaves their billing unknown.
+        with self.lock:
+            if self.stopped or time.monotonic()>=self.deadline or self.attempted+units>self.budget:
+                return None
+            self.attempted+=units
+            delay=max(0,self.next_at-time.monotonic(),self.pause_until-time.monotonic())
+            if delay:time.sleep(delay)
+            self.next_at=time.monotonic()+0.25
+        try:
+            with requests.Session() as session:
+                session.trust_env=False
+                r=session.post(BASE+endpoint,json=payload,headers={"X-API-Key":self.key},
+                               timeout=(5,25),allow_redirects=False)
+            if r.status_code!=200:
+                status=r.status_code
+                self.error("HTTP_"+str(status),status in (400,401,402,403))
+                if status==429:
+                    try:delay=max(1,min(30,float(r.headers.get("Retry-After","5"))))
+                    except ValueError:delay=5
+                    with self.lock:self.pause_until=max(self.pause_until,time.monotonic()+delay)
+                return None
+            obj=r.json()
+            if not isinstance(obj.get("results"),list):
+                self.error("invalid_results",True);return None
+            billed=[obj.get("usage")] if endpoint=="/search" else [p.get("usage") for p in obj["results"] if p.get("content") or p.get("usage")]
+            for u in billed:
+                if not isinstance(u,dict) or u.get("paid") is not False or Decimal(str(u.get("credits",-1)))!=1:
+                    self.error("unverified_free_usage",True);return None
+                with self.lock:self.credits+=1
+                remaining=u.get("credits_remaining")
+                if not isinstance(remaining,(int,float)):
+                    self.error("missing_balance",True);return None
+                if remaining<=RESERVE+100:
+                    self.error("reserve_reached",True);return None
+            with self.lock:self.successful+=units
+            return obj["results"]
+        except (requests.RequestException,ValueError,TypeError,KeyError,ArithmeticError):
+            self.error("network_or_schema_error");return None
+    def search(self,job):
+        return self.request("/search",{"mode":"pro","max_results":20,"snippet_max_length":600,**job},1) or []
+    def fetch(self,urls):
+        return self.request("/fetch",{"urls":urls,"content":{"max_chars":12000},
+                                     "retrieval":{"max_age_hours":24}},len(urls)) or []
+    def report(self):
+        return {"attempted_units":self.attempted,"confirmed_free_credits":self.credits,
+                "successful_units":self.successful,"errors":self.errors,"stop_reason":self.stopped}
+
+def read_free_api(key,path,params=None):
+    with requests.Session() as s:
+        s.trust_env=False
+        r=s.get(BASE+path,params=params,headers={"X-API-Key":key},
+                timeout=(5,20),allow_redirects=False)
+        if r.status_code!=200:raise ValueError("account_api_http_"+str(r.status_code))
+        return r.json()
+
+def collect(config,today,mode,canonical):
+    key=os.environ.get("KEENABLE_API_KEY","").strip()
+    if not key or mode not in ("daily","smoke"):
+        return [],{"status":"disabled","reason":"key_missing_or_mode_disabled"},[]
+    # Quota accounting follows UTC, not the catalogue's Moscow date.
+    utc_today=dt.datetime.now(dt.timezone.utc).date()
+    start,_=period(utc_today)
+    try:
+        billing=read_free_api(key,"/billing")
+        usage=read_free_api(key,"/usage",{"from":str(start),"to":str(utc_today)})
+        budget=plan(billing,usage,utc_today,mode)
+    except Exception as e:
+        return [],{"status":"blocked","reason":"billing_or_usage_unverified","error_type":type(e).__name__},[]
+    client=Client(key,budget["daily_budget"])
+    if not client.budget:
+        return [],{"status":"budget_exhausted",**budget,**client.report()},[]
+    # Leave about half of the budget for unique source pages.
+    searches=jobs(config,today)[:max(1,client.budget//2)]
+    rows={}
+    with cf.ThreadPoolExecutor(max_workers=6) as pool:
+        for hits in pool.map(client.search,searches):
+            for hit in hits:
+                url=hit.get("url","")
+                if not public_url(url):continue
+                title=str(hit.get("title") or "")[:220]
+                context=" ".join(str(hit.get(k) or "") for k in ("description","snippet"))[:2500]
+                if not TOPIC.search(title+" "+context) or not SIGNAL.search(title+" "+context) or PAST.search(title):continue
+                pub=str(hit.get("published_at") or "")[:10] or None
+                if pub:
+                    try:
+                        if dt.date.fromisoformat(pub)<today-dt.timedelta(days=75):continue
+                    except ValueError:pub=None
+                u=canonical(url)
+                old=rows.get(u)
+                if old and len(old["context"])>=len(context):continue
+                rows[u]={"url":u,"title":title,"context":context,"published":pub}
+    def rank(row):
+        t=row["title"]+" "+row["context"]
+        return (bool(re.search(r"млн|[1-9]\s?\d{5,}\s*(?:₽|руб)|призов",t,re.I)),
+                bool(re.search(r"регистрац|при[её]м заяв",t,re.I)),row["published"] or "")
+    ordered=sorted(rows.values(),key=rank,reverse=True)
+    fetch_count=max(0,client.budget-client.attempted)
+    selected=ordered[:fetch_count]
+    chunks=[[x["url"] for x in selected[i:i+10]] for i in range(0,len(selected),10)]
+    with cf.ThreadPoolExecutor(max_workers=4) as pool:
+        for pages in pool.map(client.fetch,chunks):
+            for page in pages:
+                u=page.get("url","")
+                if not public_url(u):continue
+                c=rows.get(canonical(u))
+                if c and isinstance(page.get("content"),str) and page["content"].strip():
+                    c["keenable_content"]=page["content"][:12000]
+    stats={"status":"partial" if client.errors or client.stopped else "checked",
+           **budget,**client.report(),"search_queries_planned":len(searches),
+           "unique_candidates":len(rows),"pages_with_content":sum("keenable_content" in x for x in rows.values())}
+    check={"kind":"keenable","url":BASE+"/search","count":len(rows),
+           "error":client.stopped or ("provider_errors" if client.errors else None)}
+    return ordered,stats,[check]
