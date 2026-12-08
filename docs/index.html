@@ -1189,6 +1189,10 @@
                 <input type="checkbox" id="ruPayoutOnly" checked>
                 <span>Только с выплатами в РФ</span>
               </label>
+              <label class="toggle" style="margin-top:6px">
+                <input type="checkbox" id="cashOnly">
+                <span>Только денежные призы (кэш)</span>
+              </label>
             </div>
 
             <div class="filter-group">
@@ -1318,6 +1322,7 @@
       quad: 'all',
       showTierC: false,
       ruPayoutOnly: true,
+      cashOnly: false,
       q: '',
       tiers: new Set(),
       dl: 'all',
@@ -1592,6 +1597,7 @@
         evRiskAdj,
         compScore,
         ruPayoutEligible: raw.ru_payout_eligible !== false,
+        isCashPrize: Boolean(raw.is_cash_prize || (raw.prize_rub && raw.prize_type !== 'non_cash_goods' && raw.ru_payout_eligible !== false)),
         compLevel: String(raw.competition_level || (estTeams <= 35 ? 'low' : estTeams <= 120 ? 'medium' : 'high')),
         profitScore,
         hypeScore,
@@ -1712,6 +1718,7 @@
       if (state.conf > 0 && Math.round(item.confidence * 100) < state.conf) return false;
 
       if (state.ruPayoutOnly && (item.ruPayoutEligible === false || (item.raw && item.raw.ru_payout_eligible === false))) return false;
+      if (state.cashOnly && !item.isCashPrize) return false;
       if (state.comp !== 'all') {
         if (item.isV2) {
           if (state.comp === 'low' && item.estTeams > 35) return false;
@@ -2726,6 +2733,7 @@
       document.getElementById('showDismissed').checked = state.showDismissed;
       document.getElementById('showTierC').checked = state.showTierC;
       const ruEl = document.getElementById('ruPayoutOnly'); if (ruEl) ruEl.checked = state.ruPayoutOnly;
+      const cashEl = document.getElementById('cashOnly'); if (cashEl) cashEl.checked = state.cashOnly;
     }
 
     function syncControlsAndRender() {
@@ -3061,6 +3069,7 @@
       document.getElementById('showDismissed').addEventListener('change', e => { state.showDismissed = e.target.checked; state.visibleCount = PAGE_SIZE; renderAll(); });
       document.getElementById('showTierC').addEventListener('change', e => { state.showTierC = e.target.checked; renderAll(); });
       document.getElementById('ruPayoutOnly').addEventListener('change', e => { state.ruPayoutOnly = e.target.checked; state.visibleCount = PAGE_SIZE; renderAll(); });
+      document.getElementById('cashOnly').addEventListener('change', e => { state.cashOnly = e.target.checked; state.visibleCount = PAGE_SIZE; renderAll(); });
       document.getElementById('resetFiltersBtn').addEventListener('click', resetFilters);
       document.getElementById('clearClusterBtn').addEventListener('click', () => { state.clusterIds = null; renderAll(); });
 

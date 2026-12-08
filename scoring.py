@@ -588,14 +588,14 @@ def extract_features(item: dict[str, Any], today: dt.date, config: RankingConfig
             cash_mult = 0.35
         else:
             prize_kind = item.get("prize_kind") or "cash"
-            cash_mult = {"cash": 1.0, "in_kind_gadgets": 0.75, "cloud_or_edu_grant": 0.35, "trading_credit": 0.08}.get(
+            cash_mult = {"cash": 1.0, "in_kind_gadgets": 0.22, "cloud_or_edu_grant": 0.35, "trading_credit": 0.08}.get(
                 prize_kind, 1.0
             )
     elif pr["has_gadgets"] or item.get("prize_kind") == "in_kind_gadgets" or prize_type_r07 == "non_cash_goods":
         uniq_g = max(1, len(pr["gadget_hits"]))
         prize_raw = 120_000.0 + 55_000.0 * min(5, uniq_g)
         prize_kind = "in_kind_gadgets"
-        cash_mult = 0.75
+        cash_mult = 0.22
     else:
         prize_kind = "none"
         cash_mult = 1.0
@@ -1302,6 +1302,8 @@ def score_item_v2(
     if not f.has_reg_link:
         missing_fields.append("registration_links")
 
+    if tier == "S" and (f.prize_kind != "cash" or not f.ru_payout_eligible):
+        tier = "A"
     reasons, warnings, summary_ru = _build_reasons_and_warnings(f, ev_total_h, n_post, p_top3, tier)
 
     prize_display = (
@@ -1416,6 +1418,7 @@ def score_item_v2(
         "roi_score": max(0, min(100, int(round(rank_score)))),
         "tags": (ui_tags + (["Без выплат в РФ"] if not f.ru_payout_eligible and "Без выплат в РФ" not in ui_tags else []))[:6],
         "ru_payout_eligible": f.ru_payout_eligible,
+        "is_cash_prize": bool(f.prize_kind == "cash" and f.prize_rub_monetary and f.ru_payout_eligible),
         # HGB-LCB v2.0 primary fields (R06 §7.4 & R09 §3.2)
         "model_version": "hgb-lcb-v2.0",
         "rank_score": rank_score,
