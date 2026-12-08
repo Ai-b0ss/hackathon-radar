@@ -14,6 +14,7 @@ on:
     paths:
       - 'radar.py'
       - 'keenable_provider.py'
+      - 'scoring.py'
       - 'notify.py'
       - 'sources.json'
       - 'requirements.txt'

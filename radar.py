@@ -7,6 +7,7 @@ from xml.etree import ElementTree as ET
 from zoneinfo import ZoneInfo
 import requests
 import keenable_provider as keen
+import scoring
 from bs4 import BeautifulSoup
 ROOT=Path(__file__).resolve().parent
 MOSCOW=ZoneInfo('Europe/Moscow')
@@ -97,26 +98,27 @@ def discover(task):
 DATE_WORD_RE=r'(\d{1,2})\s+('+'|'.join(MONTHS)+r')(?:\s+(20\d{2}))?'
 DATE_NUM_RE=r'(?<!\d)(\d{1,2})\.(\d{2})(?:\.(20\d{2}))?(?!\d)'
 
-def _infer_year(month,ref,year_hint=None):
+def _infer_year(month,ref,year_hint=None,allow_rollover=True):
  if year_hint is not None:return year_hint
  year=ref.year
- if ref.month>=11 and month<=2:year+=1
- elif ref.month<=2 and month>=11:year-=1
+ if allow_rollover:
+  if ref.month>=11 and month<=2:year+=1
+  elif ref.month<=2 and month>=11:year-=1
  return year
 
-def parse_dates(s,ref=None,year_hint=None):
+def parse_dates(s,ref=None,year_hint=None,allow_rollover=True):
  out=[]
  for d,m,y in re.findall(DATE_WORD_RE,s,re.I):
   if not y and ref is None:continue
   month=MONTHS[m.lower()]
-  year=int(y) if y else _infer_year(month,ref,year_hint)
+  year=int(y) if y else _infer_year(month,ref,year_hint,allow_rollover)
   try:out.append(dt.date(year,month,int(d)))
   except ValueError:pass
  for d,m,y in re.findall(DATE_NUM_RE,s):
   if not y and ref is None:continue
   month=int(m)
   if not 1<=month<=12:continue
-  year=int(y) if y else _infer_year(month,ref,year_hint)
+  year=int(y) if y else _infer_year(month,ref,year_hint,allow_rollover)
   try:out.append(dt.date(year,month,int(d)))
   except ValueError:pass
  return out
@@ -124,23 +126,25 @@ def parse_dates(s,ref=None,year_hint=None):
 def classify(content,published,today,title='',url=''):
  s=norm(content);deadline=None;ref=published or today
  title_years=[int(y) for y in re.findall(r'(?<!\d)(20(?:1\d|2\d|3\d))(?!\d)',title or '')]
- year_hint=max(title_years) if title_years else None
+ content_years=[int(y) for y in re.findall(r'(?<!\d)(20(?:1\d|2\d|3\d))(?!\d)',s)]
+ year_hint=max(title_years) if title_years else (max(content_years) if content_years else None)
+ allow_rollover=published is not None
  for line in re.finditer(r'(?:регистрация|при[её]м[ае]? заявок|подать заявку|дедлайн|заявки принимаются|успей(?:те)? зарегистрироваться)\s*[:—–-]?\s*(?:открыт[ао]?\s*)?(?:продл[её]н[ао]?\s*)?(?:до\s*|по\s*)?([^!?]{0,120})',s,re.I):
   # Only use explicitly dated registration phrases; not dates of the event.
   chunk=re.split(r'мероприятие:|финал|старт хакатона|формат|призовой фонд',line[1],flags=re.I)[0]
-  ds=parse_dates(chunk,ref,year_hint)
+  ds=parse_dates(chunk,ref,year_hint,allow_rollover)
   if ds:deadline=ds[-1];break
  if not deadline:
   for m in re.finditer(r'(?:до|по)\s+(\d{1,2}\s+(?:'+'|'.join(MONTHS)+r')(?:\s+20\d{2})?|\d{1,2}\.\d{2}(?:\.20\d{2})?)',s,re.I):
    window=s[max(0,m.start()-90):min(len(s),m.end()+90)]
    if re.search(r'регистрац|заяв|дедлайн|участ|подать',window,re.I):
-    ds=parse_dates(m[1],ref,year_hint)
+    ds=parse_dates(m[1],ref,year_hint,allow_rollover)
     if ds:deadline=ds[-1];break
  event_past=False
  if not deadline:
   ev_dates=[]
   for m in re.finditer(r'(?:пройд[её]т|состоится|даты проведения|когда\s*:)\s*([^!?;]{0,90})',s,re.I):
-   ev_dates.extend(parse_dates(m[1],ref,year_hint))
+   ev_dates.extend(parse_dates(m[1],ref,year_hint,allow_rollover))
   if ev_dates and max(ev_dates)<today:event_past=True
  url_path=urlsplit(url).path if url else ''
  has_future=bool(deadline and deadline>=today)
@@ -149,7 +153,7 @@ def classify(content,published,today,title='',url=''):
  elif deadline and deadline<today:state='closed'
  elif event_past:state='closed'
  elif re.search(r'для школьников|только для школьников|для жителей Калининградской области',s,re.I):state='restricted'
- elif keen.stale_year((title or '')+' '+url_path,today) and not has_future:state='old'
+ elif (keen.stale_year((title or '')+' '+url_path,today) or (year_hint is not None and year_hint<today.year)) and not has_future:state='old'
  elif (lambda td: bool(td) and max(td)<today)(parse_dates(title or '')) and not has_future:state='old'
  elif published and published<today-dt.timedelta(days=30) and not has_future:state='old'
  elif re.search(r'программа вебинара|вебинар для организаторов|приглашаем на.{0,35}вебинар',s,re.I):state='not_competition'
@@ -192,7 +196,9 @@ def detail(c,today):
  # Never present a feed date as a registration deadline or infer eligibility from absence of restrictions.
  fields={'url':url,'title':title[:220],'published':c['published'],'deadline':deadline,'state':state,'source_kinds':sorted(c['sources']),'registration_links':list(dict.fromkeys(official))[:3], 'evidence_excerpt':evidence[:450], 'detail_error':error}
  # Only structured fields determine changes; snippets can fluctuate without changing event conditions.
- fields['priority']='high' if re.search(r'(?:1|2|3|4|5|6|7|8|9)(?:[,.]\d+)?\s*млн|(?:1|2|3|4|5|6|7|8|9)\s\d{3}\s\d{3}\s*₽|250\s*000\s*₽',evidence,re.I) else 'normal'
+ analytics=scoring.score_item(fields['title'],evidence,url,deadline,c['published'],fields['source_kinds'],fields['registration_links'],today)
+ fields.update(analytics)
+ fields['priority']='high' if (analytics['prize_rub'] and analytics['prize_rub']>=250_000) or re.search(r'(?:1|2|3|4|5|6|7|8|9)(?:[,.]\d+)?\s*млн|(?:1|2|3|4|5|6|7|8|9)\s\d{3}\s\d{3}\s*₽|250\s*000\s*₽',evidence,re.I) else 'normal'
  fields['fingerprint']=hashlib.sha256(json.dumps([fields[k] for k in ('title','deadline','state','registration_links','priority')],ensure_ascii=False).encode()).hexdigest()
  return fields
 
@@ -221,19 +227,25 @@ def merge(old,items,today):
   i['first_seen']=prev['first_seen'] if prev else str(today);i['last_seen']=str(today)
   if not prev or prev['fingerprint']!=i['fingerprint']:changes.append({'change':'new' if not prev else 'updated',**i})
   state[i['url']]=i
- # Expire known dates and re-apply freshness/noise rules to cached review entries.
+ # Expire known dates, re-apply freshness/noise rules, and attach analytics to review entries.
+ next_yr=str(today.year+1)
  for url,i in list(state.items()):
-  if i.get('deadline') and i['deadline']<str(today):
-   state[url]={**i,'state':'closed'}
-  elif i.get('state')=='review':
-   try:pub=dt.date.fromisoformat(i['published']) if i.get('published') else None
+  cur=dict(i)
+  if cur.get('deadline') and cur['deadline'].startswith(next_yr+'-') and not cur.get('published') and next_yr not in (cur.get('title','')+' '+cur.get('evidence_excerpt','')):
+   cur['deadline']=None
+  if cur.get('deadline') and cur['deadline']<str(today):
+   cur['state']='closed'
+  elif cur.get('state')=='review':
+   try:pub=dt.date.fromisoformat(cur['published']) if cur.get('published') else None
    except ValueError:pub=None
-   new_state,new_dl=classify(i.get('evidence_excerpt',''),pub,today,i.get('title',''),url)
-   if new_state!='review' or (new_dl and new_dl!=i.get('deadline')):
-    upd={**i,'state':new_state}
-    if new_dl:upd['deadline']=new_dl
-    state[url]=upd
-  if i.get('last_seen','')<str(today-dt.timedelta(days=180)):del state[url]
+   new_state,new_dl=classify(cur.get('evidence_excerpt',''),pub,today,cur.get('title',''),url)
+   if new_state!='review' or (new_dl and new_dl!=cur.get('deadline')):
+    cur['state']=new_state
+    if new_dl:cur['deadline']=new_dl
+   if cur['state']=='review':
+    cur.update(scoring.score_item(cur.get('title',''),cur.get('evidence_excerpt',''),url,cur.get('deadline'),cur.get('published'),cur.get('source_kinds',[]),cur.get('registration_links',[]),today))
+  state[url]=cur
+  if cur.get('last_seen','')<str(today-dt.timedelta(days=180)):del state[url]
  return state,changes
 
 def run(config,output,today,limit=180):
@@ -269,7 +281,7 @@ def run(config,output,today,limit=180):
  shortlist=sorted((x for x in usable if x['state']=='review' and x['registration_links']),key=lambda x:(x['priority']!='high',x['deadline'] or '9999'))[:25]
  with cf.ThreadPoolExecutor(max_workers=4) as pool:list(pool.map(check_registration,shortlist))
  history=output/'history.json';old=json.loads(history.read_text()) if history.exists() else {}
- state,changes=merge(old,usable,today);review=sorted((x for x in state.values() if x['state']=='review'),key=lambda x:(x['priority']!='high',x['deadline'] or '9999',x['title']))
+ state,changes=merge(old,usable,today);review=sorted((x for x in state.values() if x['state']=='review'),key=lambda x:(-x.get('roi_score',0),x['deadline'] or '9999',x['title']))
  status='partial' if any(x['error'] for x in checks) or any(x['detail_error'] for x in items) or len(cand)>len(items) or keen_stats['status']!='checked' or not sum(x['count'] for x in checks if x['kind']=='google_news') else 'configured_sources_checked'
  report={'date':str(today),'status':status,'checks':checks,'keenable':keen_stats,'discovered':len(cand),'detail_attempted':len(items),'detail_errors':sum(bool(i['detail_error']) for i in items),'registration_pages_checked':sum(len(x.get('registration_checks',[])) for x in shortlist),'review_count':len(review),'changes':[x for x in changes if x['state']=='review'],'review':review}
  write_json(history,state);write_json(output/'catalog.json',report);write_json(output/'health.json',{k:v for k,v in report.items() if k not in ('review','changes')});print(json.dumps({k:v for k,v in report.items() if k not in ('review','changes','checks')},ensure_ascii=False));return report

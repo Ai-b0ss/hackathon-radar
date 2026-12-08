@@ -1,7 +1,79 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Hackathon Radar</title><style>
-:root{color-scheme:light dark;font:16px system-ui;--accent:#346bd1}body{max-width:1000px;margin:40px auto;padding:0 20px}h1{letter-spacing:-.04em;font-size:2.5rem}small,summary{opacity:.8}article{border:1px solid #8885;border-radius:12px;padding:18px;margin:12px 0}h2{font-size:1.15rem;margin:0 0 8px}a{color:#5787dc}input,select{padding:10px;border:1px solid #8888;border-radius:8px;max-width:100%;font:inherit}header{margin-bottom:24px}#stats{font-size:1.1rem}details{margin:16px 0}p{line-height:1.5}.priority{font-weight:bold}.controls{display:flex;gap:12px;flex-wrap:wrap}</style></head><body><header><h1>Hackathon Radar</h1><p>Открытый каталог IT/AI-соревнований России. Кандидаты, а не гарантия открытой регистрации.</p><p id="stats">Загрузка каталога…</p><div class="controls"><input id="q" placeholder="Поиск по названию и условиям" aria-label="Поиск"><select id="filter" aria-label="Приоритет"><option value="all">Все кандидаты</option><option value="high">Приоритетные по сумме</option></select></div></header><details><summary>Покрытие и ошибки источников</summary><div id="health"></div></details><main id="results"></main><script>
-const el=(tag,s)=>{const e=document.createElement(tag);e.textContent=s??'';return e};let data;
-function link(url,label){const a=el('a',label);try{const u=new URL(url);if(['http:','https:'].includes(u.protocol))a.href=u.href}catch{}a.rel='noopener noreferrer';return a}
-function render(){const root=document.querySelector('#results');root.replaceChildren();const q=document.querySelector('#q').value.toLowerCase(),f=document.querySelector('#filter').value;const items=data.review.filter(x=>(f==='all'||x.priority===f)&&(x.title+' '+x.evidence_excerpt).toLowerCase().includes(q));for(const x of items){const c=el('article');c.append(el('h2',x.title),el('small','Дедлайн: '+(x.deadline||'не подтверждён')+' · '+(x.priority==='high'?'Есть сигнал крупной суммы (не проверено)':'Кандидат')+(x.detail_error?' · первоисточник не прочитан':'')),el('p',x.evidence_excerpt),link(x.url,'Источник'));for(const u of x.registration_links){c.append(document.createTextNode(' · '),link(u,'Ссылка на участие (проверить)'))}root.append(c)}if(!items.length)root.append(el('p','Нет кандидатов по этому фильтру. Это не означает отсутствия соревнований.'))}
-async function start(){try{const response=await fetch('catalog.json',{cache:'no-store'});if(!response.ok)throw Error();data=await response.json();document.querySelector('#stats').textContent=`${data.date} · ${data.review_count} кандидатов · ${data.status==='partial'?'частичное покрытие':'запланированные источники проверены'}`;const h=document.querySelector('#health');for(const x of data.checks){const row=el('p',`${x.kind}: ${x.error||x.count+' ссылок'} — `);row.append(link(x.url,'запрос'));h.append(row)}document.querySelector('#q').oninput=render;document.querySelector('#filter').onchange=render;render()}catch{document.querySelector('#stats').textContent='Каталог ещё не опубликован или недоступен. Проверьте последний запуск Actions.'}}start();
+:root{color-scheme:light dark;font:15px/1.5 system-ui,-apple-system,sans-serif;--accent:#346bd1}
+body{max-width:1040px;margin:32px auto;padding:0 20px}
+h1{letter-spacing:-.04em;font-size:2.3rem;margin:0 0 6px}
+small,summary{opacity:.8}
+article{border:1px solid #8884;border-radius:12px;padding:16px 18px;margin:12px 0}
+h2{font-size:1.12rem;margin:0 0 8px}
+a{color:#5787dc;text-decoration:none}a:hover{text-decoration:underline}
+input,select{padding:8px 10px;border:1px solid #8886;border-radius:8px;font:inherit}
+header{margin-bottom:20px}#stats{font-size:1.02rem;margin:6px 0 14px}
+details{margin:14px 0}p{margin:8px 0}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.controls label{display:flex;align-items:center;gap:6px;font-size:.92rem;cursor:pointer}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}
+.b{font-size:.78rem;padding:2px 8px;border-radius:999px;border:1px solid #8885;font-weight:600}
+.b-roi{background:#2563eb22;border-color:#3b82f688;color:#3b82f6}
+.b-prize{background:#16a34a22;border-color:#22c55e88;color:#16a34a}
+.b-low{background:#0ea5e922;border-color:#0ea5e988;color:#0ea5e9}
+.b-med{background:#eab30822;border-color:#eab30888;color:#ca8a04}
+.b-high{background:#ef444422;border-color:#ef444488;color:#dc2626}
+.b-tag{font-weight:500;opacity:.85}
+</style></head><body><header><h1>Hackathon Radar</h1><p>Открытый каталог IT/AI-соревнований России с оценкой ROI (приз / конкуренция), хайпа и актуальных дедлайнов.</p><p id="stats">Загрузка каталога…</p><div class="controls"><input id="q" placeholder="Поиск по названию, тегам и условиям" aria-label="Поиск"><select id="sort" aria-label="Сортировка"><option value="roi">Сначала высокий ROI</option><option value="deadline">По ближайшему дедлайну</option><option value="prize">По призовому фонду</option><option value="low_comp">Сначала низкая конкуренция</option><option value="hype">По хайпу</option></select><select id="comp" aria-label="Конкуренция"><option value="all">Любая конкуренция</option><option value="low">Низкая конкуренция</option><option value="medium">Средняя конкуренция</option><option value="high">Высокая конкуренция</option></select><label><input type="checkbox" id="dlOnly"> Только с дедлайном</label></div></header><details><summary>Покрытие и ошибки источников</summary><div id="health"></div></details><main id="results"></main><script>
+const el=(tag,s,cls)=>{const e=document.createElement(tag);if(s!=null)e.textContent=s;if(cls)e.className=cls;return e};
+let data;
+const COMP_LABEL={low:'Конкуренция: низкая',medium:'Конкуренция: средняя',high:'Конкуренция: высокая'};
+const COMP_CLS={low:'b b-low',medium:'b b-med',high:'b b-high'};
+function link(url,label){const a=el('a',label);try{const u=new URL(url);if(['http:','https:'].includes(u.protocol))a.href=u.href}catch{}a.target='_blank';a.rel='noopener noreferrer';return a}
+function render(){
+ const root=document.querySelector('#results');root.replaceChildren();
+ const q=document.querySelector('#q').value.toLowerCase();
+ const sortBy=document.querySelector('#sort').value;
+ const compF=document.querySelector('#comp').value;
+ const dlOnly=document.querySelector('#dlOnly').checked;
+ let items=data.review.filter(x=>{
+  if(dlOnly&&!x.deadline)return false;
+  if(compF!=='all'&&(x.competition_level||'medium')!==compF)return false;
+  const hay=(x.title+' '+x.evidence_excerpt+' '+(x.tags||[]).join(' ')).toLowerCase();
+  return hay.includes(q);
+ });
+ items=[...items].sort((a,b)=>{
+  if(sortBy==='deadline')return (a.deadline||'9999').localeCompare(b.deadline||'9999')||((b.roi_score||0)-(a.roi_score||0));
+  if(sortBy==='prize')return (b.prize_rub||0)-(a.prize_rub||0)||((b.roi_score||0)-(a.roi_score||0));
+  if(sortBy==='low_comp')return (a.competition_score||50)-(b.competition_score||50)||((b.profit_score||0)-(a.profit_score||0));
+  if(sortBy==='hype')return (b.hype_score||0)-(a.hype_score||0)||((b.roi_score||0)-(a.roi_score||0));
+  return (b.roi_score||0)-(a.roi_score||0)||(a.deadline||'9999').localeCompare(b.deadline||'9999');
+ });
+ for(const x of items){
+  const c=el('article');
+  c.append(el('h2',x.title));
+  const badges=el('div',null,'badges');
+  if(x.roi_score!=null)badges.append(el('span','ROI '+x.roi_score,'b b-roi'));
+  if(x.prize_display)badges.append(el('span','Приз: '+x.prize_display,'b b-prize'));
+  if(x.competition_level)badges.append(el('span',COMP_LABEL[x.competition_level]||x.competition_level,COMP_CLS[x.competition_level]||'b'));
+  if(x.hype_score!=null)badges.append(el('span','Хайп '+x.hype_score,'b'));
+  for(const t of (x.tags||[]))badges.append(el('span',t,'b b-tag'));
+  c.append(badges);
+  c.append(el('small','Дедлайн: '+(x.deadline||'не подтверждён')+(x.published?' · опубликован '+x.published:'')+(x.detail_error?' · первоисточник не прочитан':'')));
+  c.append(el('p',x.evidence_excerpt));
+  c.append(link(x.url,'Источник'));
+  for(const u of (x.registration_links||[])){c.append(document.createTextNode(' · '),link(u,'Регистрация'))}
+  root.append(c);
+ }
+ if(!items.length)root.append(el('p','Нет кандидатов по этому фильтру.'));
+}
+async function start(){
+ try{
+  const response=await fetch('catalog.json',{cache:'no-store'});if(!response.ok)throw Error();
+  data=await response.json();
+  const withDl=data.review.filter(x=>x.deadline).length;
+  document.querySelector('#stats').textContent=`${data.date} · ${data.review_count} кандидатов (${withDl} с дедлайном) · ${data.status==='partial'?'частичное покрытие':'все источники проверены'}`;
+  const h=document.querySelector('#health');
+  for(const x of data.checks){const row=el('p',`${x.kind}: ${x.error||x.count+' ссылок'} — `);row.append(link(x.url,'запрос'));h.append(row)}
+  for(const id of ['q','sort','comp','dlOnly'])document.querySelector('#'+id).oninput=render;
+  document.querySelector('#sort').onchange=render;document.querySelector('#comp').onchange=render;document.querySelector('#dlOnly').onchange=render;
+  render();
+ }catch{document.querySelector('#stats').textContent='Каталог ещё не опубликован или недоступен.'}
+}
+start();
 </script></body></html>
