@@ -245,7 +245,7 @@
     {
       "kind": "google_news",
       "url": "https://news.google.com/rss/search?q=site%3Advfu.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
-      "count": 0,
+      "count": 1,
       "error": null
     },
     {
@@ -445,15 +445,36 @@
       "url": "https://news.google.com/rss/search?q=site%3Aminobrnauki.gov.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
       "count": 0,
       "error": null
+    },
+    {
+      "kind": "keenable",
+      "url": "https://api.keenable.ai/v1/search",
+      "count": 80,
+      "error": null
     }
   ],
   "keenable": {
-    "status": "disabled",
-    "reason": "key_missing_or_mode_disabled"
+    "status": "checked",
+    "period_start": "2026-11-29",
+    "period_end": "2026-12-29",
+    "days_left": 21,
+    "target": 80000,
+    "reserve": 20000,
+    "account_used_estimate": 34,
+    "available_estimate": 99966,
+    "daily_budget": 12,
+    "attempted_units": 12,
+    "confirmed_free_credits": 12,
+    "successful_units": 12,
+    "errors": {},
+    "stop_reason": null,
+    "search_queries_planned": 6,
+    "unique_candidates": 80,
+    "pages_with_content": 0
   },
-  "discovered": 95,
-  "detail_attempted": 95,
-  "detail_errors": 0,
-  "registration_pages_checked": 14,
-  "review_count": 70
+  "discovered": 176,
+  "detail_attempted": 176,
+  "detail_errors": 13,
+  "registration_pages_checked": 16,
+  "review_count": 113
 }
