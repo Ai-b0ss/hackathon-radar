@@ -132,7 +132,7 @@
       "kind": "google_news",
       "url": "https://news.google.com/rss/search?q=site%3Ainnopolis.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
       "count": 0,
-      "error": null
+      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site%3Ainnopolis.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%"
     },
     {
       "kind": "google_news",
@@ -228,7 +228,7 @@
       "kind": "google_news",
       "url": "https://news.google.com/rss/search?q=site%3Asfu-kras.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
       "count": 0,
-      "error": null
+      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site%3Asfu-kras.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D"
     },
     {
       "kind": "google_news",
@@ -245,7 +245,7 @@
     {
       "kind": "google_news",
       "url": "https://news.google.com/rss/search?q=site%3Advfu.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
-      "count": 1,
+      "count": 0,
       "error": null
     },
     {
@@ -336,7 +336,7 @@
       "kind": "google_news",
       "url": "https://news.google.com/rss/search?q=site%3Apsbank.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
       "count": 0,
-      "error": null
+      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site%3Apsbank.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%"
     },
     {
       "kind": "google_news",
@@ -444,37 +444,40 @@
       "kind": "google_news",
       "url": "https://news.google.com/rss/search?q=site%3Aminobrnauki.gov.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
       "count": 0,
-      "error": null
+      "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site%3Aminobrnauki.gov.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%"
     },
     {
       "kind": "keenable",
       "url": "https://api.keenable.ai/v1/search",
-      "count": 80,
-      "error": null
+      "count": 1682,
+      "error": "provider_errors"
     }
   ],
   "keenable": {
-    "status": "checked",
+    "status": "partial",
     "period_start": "2026-11-29",
     "period_end": "2026-12-29",
     "days_left": 21,
     "target": 80000,
     "reserve": 20000,
-    "account_used_estimate": 34,
-    "available_estimate": 99966,
-    "daily_budget": 12,
-    "attempted_units": 12,
-    "confirmed_free_credits": 12,
-    "successful_units": 12,
-    "errors": {},
+    "account_used_estimate": 46,
+    "available_estimate": 99954,
+    "daily_budget": 3796,
+    "attempted_units": 2498,
+    "confirmed_free_credits": 2014,
+    "successful_units": 2017,
+    "errors": {
+      "HTTP_502": 1,
+      "network_or_schema_error": 48
+    },
     "stop_reason": null,
-    "search_queries_planned": 6,
-    "unique_candidates": 80,
-    "pages_with_content": 0
+    "search_queries_planned": 1188,
+    "unique_candidates": 1682,
+    "pages_with_content": 482
   },
-  "discovered": 176,
-  "detail_attempted": 176,
-  "detail_errors": 13,
-  "registration_pages_checked": 16,
-  "review_count": 113
+  "discovered": 1777,
+  "detail_attempted": 608,
+  "detail_errors": 12,
+  "registration_pages_checked": 24,
+  "review_count": 482
 }
