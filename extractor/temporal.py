@@ -183,7 +183,7 @@ NON_COMP_RE = re.compile(
 )
 
 SELECTION_REVIEW_RE = re.compile(
-    r"(\d{1,2})(?:\s*[-–—]\s*\d{1,2})?\s+(января|февраля|марта|апреля|мая|июня|июля|августа|сентября|октября|ноября|декабря)(?:\s+(20\d{2}))?[^.;\n]{0,40}(?:проверка отборочных|оценка отборочных|проверка заданий отбора|подведение итогов отбора)",
+    r"(\d{1,2})(?:\s*[-–—]\s*\d{1,2})?\s+(января|февраля|марта|апреля|мая|июня|июля|августа|сентября|октября|ноября|декабря)(?:\s+(20\d{2}))?[^.;]{0,45}(?:проверка отборочных|оценка отборочных|проверка заданий отбора|подведение итогов отбора)",
     re.I,
 )
 
@@ -664,6 +664,11 @@ def extract_temporal_and_lifecycle(
             between = left[last_reg.end() :] if last_reg else left
             if REG_BREAK_RE.search(between):
                 reg_in_left = False
+            elif (
+                re.search(r"прими(?:те)?\s+участие\s+в|в\s+хакатон[еа]|пройд[её]т|состоится", between, re.I)
+                and not re.search(r"(?:до|по|until|by|before)\s*$", between[-18:], re.I)
+            ):
+                reg_in_left = False
 
         # Date to the LEFT of registration cue: "12 - 26 октября - регистрация участников"
         reg_in_right_start = bool(REG_RIGHT_START_RE.match(right))
@@ -686,9 +691,14 @@ def extract_temporal_and_lifecycle(
     deadline_source = ""
     deadline_ev = ""
     if reg_deadlines:
-        # Prefer structured, else first explicit registration phrase in text (avoid grabbing unrelated later dates)
+        # Prefer structured, then tight explicit deadline phrase ("регистрация до <date>"), else first match
         structured_dls = [x for x in reg_deadlines if x[2] == "structured"]
-        chosen = structured_dls[0] if structured_dls else reg_deadlines[0]
+        explicit_tight = [
+            x for x in reg_deadlines
+            if x[2] != "structured"
+            and re.search(r"(?:регистрац\w*|при[её]м\w*\s+заяв\w*|дедлайн)[^.!?\n]{0,28}(?:до|по|until|by|before)\b", x[3], re.I)
+        ]
+        chosen = structured_dls[0] if structured_dls else (explicit_tight[0] if explicit_tight else reg_deadlines[0])
         reg_deadline, deadline_conf, deadline_source, deadline_ev = chosen
 
     event_start: dt.date | None = None

@@ -232,6 +232,7 @@ GENERIC_TITLE_RE = re.compile(
     r"чановские\s+вести|"
     r"новости\s*-.*|"
     r"it\s+events|"
+    r"telegram\s+widget|"
     r"пост|"
     r"мероприятия|"
     r".*\.pdf"
@@ -1294,6 +1295,8 @@ def _title_quality_score(n: _Node, has_announcement: bool, is_multitrack_parent:
     score = 6.0 * n.trust_tier
     if n.is_generic_title:
         score -= 100.0
+    if n.state == "not_competition":
+        score -= 40.0
     if n.is_pdf or t.lower().endswith(".pdf"):
         score -= 80.0
     if "макет страницы" in (n.raw.get("title") or "").lower():

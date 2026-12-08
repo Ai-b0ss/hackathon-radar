@@ -537,6 +537,29 @@ class SystemicFreshnessAndCityTests(unittest.TestCase):
         )
         self.assertIn("Очно: Екатеринбург", res["tags"])
 
+    def test_tilda_badge_does_not_mask_past_reg_deadline(self):
+        from extractor import extract_event
+        txt = (
+            "Регистрация открыта offline Для школьников DS/ML/AI Екатеринбург УРАЛЬСКИЙ-КОД "
+            "Прими участие в хакатоне «Уральский-код» 12–13 декабря в Екатеринбурге!\n"
+            "Важные даты:\n8–9 декабря\n— проверка отборочных заданий;\n12–13 декабря — проведение хакатона.\n"
+            "Регистрация до 7 декабря: https://hackrus.ru/140801"
+        )
+        ev = extract_event(
+            text=txt,
+            title="УРАЛЬСКИЙ-КОД",
+            url="https://xn--80aa3anexr8c.xn--p1acf/tpost/pxgoofdbk1-uralskii-kod",
+            published="2026-12-04",
+            today=dt.date(2026, 12, 8),
+        )
+        self.assertEqual(ev.registration_deadline, "2026-12-07")
+        self.assertEqual(ev.lifecycle_state, "closed")
+
+    def test_telegram_widget_title_is_generic(self):
+        import dedup
+        self.assertTrue(bool(dedup.GENERIC_TITLE_RE.match("Telegram Widget")))
+        self.assertFalse(bool(dedup.GENERIC_TITLE_RE.match("УРАЛЬСКИЙ-КОД")))
+
 
 if __name__ == "__main__":
     unittest.main()
