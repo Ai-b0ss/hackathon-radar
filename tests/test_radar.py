@@ -56,4 +56,19 @@ class RadarTest(unittest.TestCase):
    with patch('radar.discover',return_value=(check,[candidate])),patch('radar.fetch',return_value=('https://example.com/hack','<main><h1>Хакатон</h1><p>Регистрация до 12 декабря 2026 г.</p></main>'.encode())):
     report=r.run({'direct':[],'domains':[]},p,TODAY);self.assertEqual(report['review_count'],1);self.assertEqual(len(report['changes']),1)
     report=r.run({'direct':[],'domains':[]},p,TODAY);self.assertEqual(len(report['changes']),0)
+ def test_freshness_and_noise_filters(self):
+  self.assertEqual(r.classify('Приём заявок на хакатон продлён до 15 ноября.',dt.date(2026,11,5),TODAY),('closed','2026-11-15'))
+  self.assertEqual(r.classify('Регистрация до 04.12 — Хакатон MCP',dt.date(2026,11,21),TODAY),('closed','2026-12-04'))
+  self.assertEqual(r.classify('Регистрация открыта до 15 января',dt.date(2026,12,8),TODAY),('review','2027-01-15'))
+  self.assertEqual(r.classify('Хакатон пройдёт 5-6 декабря онлайн',dt.date(2026,11,13),TODAY)[0],'closed')
+  self.assertEqual(r.classify('Data Fusion Contest 2024',None,TODAY,'Data Fusion Contest 2024','https://t1.ru/contest-2024')[0],'old')
+  self.assertEqual(r.classify('Календарь хакатонов 29 мая — 12 июня 2026 года',None,TODAY,'Календарь хакатонов 29 мая — 12 июня 2026 года','https://codenrock.com/blog/x')[0],'old')
+  self.assertEqual(r.classify('Названы победители регионального хакатона',dt.date(2026,12,7),TODAY)[0],'closed')
+  self.assertEqual(r.classify('ГК Softline выбирает финалистов хакатона',dt.date(2026,12,5),TODAY)[0],'closed')
+  self.assertEqual(r.classify('Хакатон AI',dt.date(2026,12,5),TODAY,'IT Events','https://t.me/s/iteventsru?after=2360')[0],'not_competition')
+  self.assertEqual(r.classify('Хакатон AI',dt.date(2026,12,5),TODAY,'Пост','https://t.me/s/iteventsru/2360')[0],'review')
+ def test_merge_reclassifies_cached_noise(self):
+  old={'https://t.me/s/chan?before=10':{'url':'https://t.me/s/chan?before=10','title':'Chan','published':'2026-11-01','deadline':None,'state':'review','evidence_excerpt':'Хакатон до 15 ноября','fingerprint':'a','detail_error':None,'first_seen':'2026-12-08','last_seen':'2026-12-08'}}
+  state,_=r.merge(old,[],TODAY)
+  self.assertNotEqual(state['https://t.me/s/chan?before=10']['state'],'review')
 if __name__=='__main__':unittest.main()

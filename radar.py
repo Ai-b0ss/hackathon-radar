@@ -94,26 +94,63 @@ def discover(task):
   final,raw=fetch(url);found=parse_rss(raw) if kind in ('google_news','bing') else parse_listing(kind,final,raw)
   return {'kind':kind,'url':url,'count':len(found),'error':None},found
  except Exception as e:return {'kind':kind,'url':url,'count':0,'error':type(e).__name__+': '+str(e)[:200]},[]
-def parse_dates(s):
+DATE_WORD_RE=r'(\d{1,2})\s+('+'|'.join(MONTHS)+r')(?:\s+(20\d{2}))?'
+DATE_NUM_RE=r'(?<!\d)(\d{1,2})\.(\d{2})(?:\.(20\d{2}))?(?!\d)'
+
+def _infer_year(month,ref):
+ year=ref.year
+ if month-ref.month<-4:year+=1
+ elif month-ref.month>6:year-=1
+ return year
+
+def parse_dates(s,ref=None):
  out=[]
- for d,m,y in re.findall(DATE_RE,s,re.I):
-  try:out.append(dt.date(int(y),MONTHS[m.lower()],int(d)))
+ for d,m,y in re.findall(DATE_WORD_RE,s,re.I):
+  if not y and ref is None:continue
+  month=MONTHS[m.lower()]
+  year=int(y) if y else _infer_year(month,ref)
+  try:out.append(dt.date(year,month,int(d)))
+  except ValueError:pass
+ for d,m,y in re.findall(DATE_NUM_RE,s):
+  if not y and ref is None:continue
+  month=int(m)
+  if not 1<=month<=12:continue
+  year=int(y) if y else _infer_year(month,ref)
+  try:out.append(dt.date(year,month,int(d)))
   except ValueError:pass
  return out
 
-def classify(content,published,today):
- s=norm(content);deadline=None
- for line in re.finditer(r'(?:регистрация|при[её]м заявок|подать заявку)\s*[:—–-]?\s*(?:открыта\s*)?(?:до\s*)?([^!?]{0,120})',s,re.I):
+def classify(content,published,today,title='',url=''):
+ s=norm(content);deadline=None;ref=published or today
+ for line in re.finditer(r'(?:регистрация|при[её]м[ае]? заявок|подать заявку|дедлайн|заявки принимаются|успей(?:те)? зарегистрироваться)\s*[:—–-]?\s*(?:открыт[ао]?\s*)?(?:продл[её]н[ао]?\s*)?(?:до\s*|по\s*)?([^!?]{0,120})',s,re.I):
   # Only use explicitly dated registration phrases; not dates of the event.
   chunk=re.split(r'мероприятие:|финал|старт хакатона|формат|призовой фонд',line[1],flags=re.I)[0]
-  ds=parse_dates(chunk)
+  ds=parse_dates(chunk,ref)
   if ds:deadline=ds[-1];break
- if re.search(r'регистрация (?:уже )?закрыта|хакатон (?:уже )?завершил[сяись]',s,re.I):state='closed'
+ if not deadline:
+  for m in re.finditer(r'(?:до|по)\s+(\d{1,2}\s+(?:'+'|'.join(MONTHS)+r')(?:\s+20\d{2})?|\d{1,2}\.\d{2}(?:\.20\d{2})?)',s,re.I):
+   window=s[max(0,m.start()-90):min(len(s),m.end()+90)]
+   if re.search(r'регистрац|заяв|дедлайн|участ|подать',window,re.I):
+    ds=parse_dates(m[1],ref)
+    if ds:deadline=ds[-1];break
+ event_past=False
+ if not deadline:
+  ev_dates=[]
+  for m in re.finditer(r'(?:пройд[её]т|состоится|даты проведения|когда\s*:)\s*([^!?;]{0,90})',s,re.I):
+   ev_dates.extend(parse_dates(m[1],ref))
+  if ev_dates and max(ev_dates)<today:event_past=True
+ url_path=urlsplit(url).path if url else ''
+ has_future=bool(deadline and deadline>=today)
+ if url and keen.junk_url(url) and not has_future:state='not_competition'
+ elif re.search(r'регистрация (?:уже )?закрыта|хакатон (?:уже )?завершил[сяись]',s,re.I):state='closed'
  elif deadline and deadline<today:state='closed'
+ elif event_past:state='closed'
  elif re.search(r'для школьников|только для школьников|для жителей Калининградской области',s,re.I):state='restricted'
- elif published and published<today-dt.timedelta(days=45) and not (deadline and deadline>=today):state='old'
+ elif keen.stale_year((title or '')+' '+url_path,today) and not has_future:state='old'
+ elif (lambda td: bool(td) and max(td)<today)(parse_dates(title or '')) and not has_future:state='old'
+ elif published and published<today-dt.timedelta(days=30) and not has_future:state='old'
  elif re.search(r'программа вебинара|вебинар для организаторов|приглашаем на.{0,35}вебинар',s,re.I):state='not_competition'
- elif keen.PAST.search(s) and not (deadline and deadline>=today):state='closed'
+ elif keen.PAST.search((title or '')+' '+s) and not has_future:state='closed'
  else:state='review'
  return state,deadline.isoformat() if deadline else None
 
@@ -148,7 +185,7 @@ def detail(c,today):
  except Exception as e:error=type(e).__name__+': '+str(e)[:200]
  try:pub=dt.date.fromisoformat(c['published']) if c['published'] else None
  except ValueError:pub=None
- state,deadline=classify(evidence,pub,today)
+ state,deadline=classify(evidence,pub,today,title,url)
  # Never present a feed date as a registration deadline or infer eligibility from absence of restrictions.
  fields={'url':url,'title':title[:220],'published':c['published'],'deadline':deadline,'state':state,'source_kinds':sorted(c['sources']),'registration_links':list(dict.fromkeys(official))[:3], 'evidence_excerpt':evidence[:450], 'detail_error':error}
  # Only structured fields determine changes; snippets can fluctuate without changing event conditions.
@@ -181,9 +218,18 @@ def merge(old,items,today):
   i['first_seen']=prev['first_seen'] if prev else str(today);i['last_seen']=str(today)
   if not prev or prev['fingerprint']!=i['fingerprint']:changes.append({'change':'new' if not prev else 'updated',**i})
   state[i['url']]=i
- # Expire only known dates; no inferred closure due to a source outage.
+ # Expire known dates and re-apply freshness/noise rules to cached review entries.
  for url,i in list(state.items()):
-  if i.get('deadline') and i['deadline']<str(today):state[url]={**i,'state':'closed'}
+  if i.get('deadline') and i['deadline']<str(today):
+   state[url]={**i,'state':'closed'}
+  elif i.get('state')=='review':
+   try:pub=dt.date.fromisoformat(i['published']) if i.get('published') else None
+   except ValueError:pub=None
+   new_state,new_dl=classify(i.get('evidence_excerpt',''),pub,today,i.get('title',''),url)
+   if new_state!='review' or (new_dl and not i.get('deadline')):
+    upd={**i,'state':new_state}
+    if new_dl and not i.get('deadline'):upd['deadline']=new_dl
+    state[url]=upd
   if i.get('last_seen','')<str(today-dt.timedelta(days=180)):del state[url]
  return state,changes
 

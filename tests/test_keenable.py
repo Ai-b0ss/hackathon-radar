@@ -50,3 +50,13 @@ class BudgetTest(unittest.TestCase):
         self.assertFalse(k.public_url("http://127.0.0.1/"))
         self.assertFalse(k.public_url("https://user:pass@example.com/"))
         self.assertTrue(k.public_url("https://misis.ru/"))
+    def test_junk_url_and_stale_year(self):
+        self.assertTrue(k.junk_url("https://t.me/s/iteventsru?after=2360"))
+        self.assertTrue(k.junk_url("https://t.me/s/iteventspb"))
+        self.assertFalse(k.junk_url("https://t.me/s/iteventsru/2360"))
+        self.assertFalse(k.junk_url("https://t.me/hackathons/123"))
+        self.assertTrue(k.junk_url("https://t1.ru/media/foto-video/data-fusion-contest-2024"))
+        self.assertTrue(k.junk_url("https://hacklist.ru/events/tags/ii-agenty"))
+        self.assertFalse(k.junk_url("https://toipkro.ru/content/editor/POLOZHENIE-HAKATON-cifr-most-2026.pdf"))
+        self.assertTrue(k.stale_year("VTB API hackathon 2023", self.today))
+        self.assertFalse(k.stale_year("Хакатон 2026", self.today))

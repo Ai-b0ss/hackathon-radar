@@ -24,7 +24,41 @@ DAILY_MAX = 4000
 UNIT = Decimal("0.004")
 TOPIC = re.compile(r"хакатон|hackathon|геймтон|ml\s*cup|кейс[- ]чемпионат|соревновани.{0,30}(?:программирован|машинн|разработ)|(?:ai|ии)[- ]челлендж", re.I)
 SIGNAL = re.compile(r"регистрац|при[её]м заяв|дедлайн|призов|₽|рубл|участник|команд|финал|студент|register|deadline|prize", re.I)
-PAST = re.compile(r"подвели итоги|итоги хакатона|наградили победителей|хакатон завершился|победители хакатона|завершился хакатон|вебинар для организаторов", re.I)
+PAST = re.compile(
+    r"подвели итоги|итоги хакатона|наградили победителей|хакатон (?:уже )?завершил(?:ся| работу)|"
+    r"завершился хакатон|победители хакатона|названы победители|определены победители|"
+    r"стали победителями|выиграли хакатон|состоялось награждение|финишировал хакатон|"
+    r"прош[её]л .{0,35}хакатон|состоялся .{0,35}хакатон|хакатон прош[её]л|хакатон состоялся|"
+    r"получили .{0,25}(?:млн|тыс|рубл|₽).{0,35}(?:за разработ|на хакатон)|"
+    r"выбирает финалистов|отобрали финалистов|определены финалисты|"
+    r"вебинар для организаторов",
+    re.I,
+)
+JUNK_PATH = re.compile(
+    r"/media/foto-video/|/events/tags/|/marketplace/|/applicants/notifications|"
+    r"/(?:novosti|news)/?$|otchet.*\.pdf|programma_razvitiya.*\.pdf",
+    re.I,
+)
+TG_MIRRORS = ("xn--r1a.website", "tgstat.ru", "telemetr.me")
+
+def junk_url(url):
+    try:
+        p = urlsplit(url)
+    except (ValueError, TypeError):
+        return True
+    host = (p.hostname or "").lower()
+    path = p.path or ""
+    if host in TG_MIRRORS:
+        return True
+    if host == "t.me" and (path.startswith("/s/") and not re.fullmatch(r"/s/[^/]+/\d+/?", path)):
+        return True
+    if JUNK_PATH.search(path):
+        return True
+    return False
+
+def stale_year(text_or_url, today):
+    years = [int(y) for y in re.findall(r"(?<!\d)(20(?:1\d|2\d|3\d))(?!\d)", text_or_url or "")]
+    return bool(years) and max(years) < today.year
 QUERIES = (
     "студенческий IT-хакатон открыта регистрация",
     "хакатон по искусственному интеллекту призовой фонд",
@@ -109,7 +143,7 @@ def public_url(url):
 
 def jobs(config,today):
     """Distinct searches across organizers, competition types and regions."""
-    recent=str(today-dt.timedelta(days=75))
+    recent=str(today-dt.timedelta(days=35))
     broad=[{"query":q+" Россия "+str(today.year),"published_after":recent} for q in QUERIES]
     broad += [{"query":q+" "+r,"published_after":recent} for r in REGIONS for q in QUERIES[:4]]
     broad += [{"query":q,"site":site,"published_after":recent} for site in ("t.me","vk.com","hacklist.ru","codenrock.com","leader-id.ru") for q in QUERIES[:8]]
@@ -208,14 +242,15 @@ def collect(config,today,mode,canonical):
         for hits in pool.map(client.search,searches):
             for hit in hits:
                 url=hit.get("url","")
-                if not public_url(url):continue
+                if not public_url(url) or junk_url(url):continue
                 title=str(hit.get("title") or "")[:220]
                 context=" ".join(str(hit.get(k) or "") for k in ("description","snippet"))[:2500]
                 if not TOPIC.search(title+" "+context) or not SIGNAL.search(title+" "+context) or PAST.search(title):continue
+                if stale_year(title+" "+urlsplit(url).path, today):continue
                 pub=str(hit.get("published_at") or "")[:10] or None
                 if pub:
                     try:
-                        if dt.date.fromisoformat(pub)<today-dt.timedelta(days=75):continue
+                        if dt.date.fromisoformat(pub)<today-dt.timedelta(days=40):continue
                     except ValueError:pub=None
                 u=canonical(url)
                 old=rows.get(u)
