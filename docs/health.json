@@ -75,33 +75,15 @@
       "error": null
     },
     {
-      "kind": "bing",
-      "url": "https://www.bing.com/search?q=%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%81%D1%82%D1%83%D0%B4%D0%B5%D0%BD%D1%82%D1%8B+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+%D0%BF%D1%80%D0%B8%D0%B7%D0%BE%D0%B2%D0%BE%D0%B9+%D1%84%D0%BE%D0%BD%D0%B4+2026+2026&format=rss",
-      "count": 0,
-      "error": null
-    },
-    {
       "kind": "google_news",
       "url": "https://news.google.com/rss/search?q=%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D0%98%D0%98+%D0%B0%D0%B3%D0%B5%D0%BD%D1%82%D1%8B+2027+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
       "count": 3,
       "error": null
     },
     {
-      "kind": "bing",
-      "url": "https://www.bing.com/search?q=%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D0%98%D0%98+%D0%B0%D0%B3%D0%B5%D0%BD%D1%82%D1%8B+2027+2026&format=rss",
-      "count": 0,
-      "error": null
-    },
-    {
       "kind": "google_news",
       "url": "https://news.google.com/rss/search?q=%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%82%D0%BE%D0%BF+%D0%B8%D1%82+%D1%82%D0%BE%D0%BF+%D0%B4%D1%81+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
-      "count": 3,
-      "error": null
-    },
-    {
-      "kind": "bing",
-      "url": "https://www.bing.com/search?q=%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%82%D0%BE%D0%BF+%D0%B8%D1%82+%D1%82%D0%BE%D0%BF+%D0%B4%D1%81+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+2026&format=rss",
-      "count": 0,
+      "count": 2,
       "error": null
     },
     {
@@ -111,32 +93,14 @@
       "error": null
     },
     {
-      "kind": "bing",
-      "url": "https://www.bing.com/search?q=%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+site%3At.me+%D1%81%D1%82%D1%83%D0%B4%D0%B5%D0%BD%D1%82%D1%8B+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+2026&format=rss",
-      "count": 0,
-      "error": null
-    },
-    {
       "kind": "google_news",
       "url": "https://news.google.com/rss/search?q=site%3Amai.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
       "count": 4,
       "error": null
     },
     {
-      "kind": "bing",
-      "url": "https://www.bing.com/search?q=site%3Amai.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+2026&format=rss",
-      "count": 0,
-      "error": null
-    },
-    {
       "kind": "google_news",
       "url": "https://news.google.com/rss/search?q=site%3Afa.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
-      "count": 0,
-      "error": null
-    },
-    {
-      "kind": "bing",
-      "url": "https://www.bing.com/search?q=site%3Afa.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+2026&format=rss",
       "count": 0,
       "error": null
     },
@@ -147,20 +111,8 @@
       "error": null
     },
     {
-      "kind": "bing",
-      "url": "https://www.bing.com/search?q=site%3Amephi.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+2026&format=rss",
-      "count": 0,
-      "error": null
-    },
-    {
       "kind": "google_news",
       "url": "https://news.google.com/rss/search?q=site%3Amipt.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
-      "count": 0,
-      "error": null
-    },
-    {
-      "kind": "bing",
-      "url": "https://www.bing.com/search?q=site%3Amipt.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+2026&format=rss",
       "count": 0,
       "error": null
     },
@@ -171,20 +123,8 @@
       "error": null
     },
     {
-      "kind": "bing",
-      "url": "https://www.bing.com/search?q=site%3Ahse.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+2026&format=rss",
-      "count": 0,
-      "error": null
-    },
-    {
       "kind": "google_news",
       "url": "https://news.google.com/rss/search?q=site%3Aitmo.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
-      "count": 0,
-      "error": null
-    },
-    {
-      "kind": "bing",
-      "url": "https://www.bing.com/search?q=site%3Aitmo.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+2026&format=rss",
       "count": 0,
       "error": null
     },
@@ -195,32 +135,14 @@
       "error": null
     },
     {
-      "kind": "bing",
-      "url": "https://www.bing.com/search?q=site%3Ainnopolis.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+2026&format=rss",
-      "count": 0,
-      "error": null
-    },
-    {
       "kind": "google_news",
       "url": "https://news.google.com/rss/search?q=site%3Amirea.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
       "count": 5,
       "error": null
     },
     {
-      "kind": "bing",
-      "url": "https://www.bing.com/search?q=site%3Amirea.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+2026&format=rss",
-      "count": 0,
-      "error": null
-    },
-    {
       "kind": "google_news",
       "url": "https://news.google.com/rss/search?q=site%3Abmstu.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
-      "count": 0,
-      "error": null
-    },
-    {
-      "kind": "bing",
-      "url": "https://www.bing.com/search?q=site%3Abmstu.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+2026&format=rss",
       "count": 0,
       "error": null
     },
@@ -231,20 +153,8 @@
       "error": null
     },
     {
-      "kind": "bing",
-      "url": "https://www.bing.com/search?q=site%3Amtuci.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+2026&format=rss",
-      "count": 0,
-      "error": null
-    },
-    {
       "kind": "google_news",
       "url": "https://news.google.com/rss/search?q=site%3Area.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
-      "count": 0,
-      "error": null
-    },
-    {
-      "kind": "bing",
-      "url": "https://www.bing.com/search?q=site%3Area.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+2026&format=rss",
       "count": 0,
       "error": null
     },
@@ -255,32 +165,14 @@
       "error": null
     },
     {
-      "kind": "bing",
-      "url": "https://www.bing.com/search?q=site%3Acu.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+2026&format=rss",
-      "count": 0,
-      "error": null
-    },
-    {
       "kind": "google_news",
       "url": "https://news.google.com/rss/search?q=site%3Amisis.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
       "count": 2,
       "error": null
     },
     {
-      "kind": "bing",
-      "url": "https://www.bing.com/search?q=site%3Amisis.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+2026&format=rss",
-      "count": 0,
-      "error": null
-    },
-    {
       "kind": "google_news",
       "url": "https://news.google.com/rss/search?q=site%3Atusur.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
-      "count": 1,
-      "error": null
-    },
-    {
-      "kind": "bing",
-      "url": "https://www.bing.com/search?q=site%3Atusur.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+2026&format=rss",
       "count": 0,
       "error": null
     },
@@ -291,21 +183,9 @@
       "error": null
     },
     {
-      "kind": "bing",
-      "url": "https://www.bing.com/search?q=site%3Amsu.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+2026&format=rss",
-      "count": 0,
-      "error": null
-    },
-    {
       "kind": "google_news",
       "url": "https://news.google.com/rss/search?q=site%3Aspbu.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
       "count": 1,
-      "error": null
-    },
-    {
-      "kind": "bing",
-      "url": "https://www.bing.com/search?q=site%3Aspbu.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+2026&format=rss",
-      "count": 0,
       "error": null
     },
     {
@@ -315,20 +195,8 @@
       "error": null
     },
     {
-      "kind": "bing",
-      "url": "https://www.bing.com/search?q=site%3Aspbstu.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+2026&format=rss",
-      "count": 0,
-      "error": null
-    },
-    {
       "kind": "google_news",
       "url": "https://news.google.com/rss/search?q=site%3Aetu.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
-      "count": 0,
-      "error": null
-    },
-    {
-      "kind": "bing",
-      "url": "https://www.bing.com/search?q=site%3Aetu.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+2026&format=rss",
       "count": 0,
       "error": null
     },
@@ -339,21 +207,9 @@
       "error": null
     },
     {
-      "kind": "bing",
-      "url": "https://www.bing.com/search?q=site%3Ansu.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+2026&format=rss",
-      "count": 0,
-      "error": null
-    },
-    {
       "kind": "google_news",
       "url": "https://news.google.com/rss/search?q=site%3Aurfu.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
       "count": 1,
-      "error": null
-    },
-    {
-      "kind": "bing",
-      "url": "https://www.bing.com/search?q=site%3Aurfu.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+2026&format=rss",
-      "count": 0,
       "error": null
     },
     {
@@ -363,32 +219,14 @@
       "error": null
     },
     {
-      "kind": "bing",
-      "url": "https://www.bing.com/search?q=site%3Akpfu.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+2026&format=rss",
-      "count": 0,
-      "error": null
-    },
-    {
       "kind": "google_news",
       "url": "https://news.google.com/rss/search?q=site%3Asfedu.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
       "count": 2,
       "error": null
     },
     {
-      "kind": "bing",
-      "url": "https://www.bing.com/search?q=site%3Asfedu.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+2026&format=rss",
-      "count": 0,
-      "error": null
-    },
-    {
       "kind": "google_news",
       "url": "https://news.google.com/rss/search?q=site%3Asfu-kras.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
-      "count": 0,
-      "error": null
-    },
-    {
-      "kind": "bing",
-      "url": "https://www.bing.com/search?q=site%3Asfu-kras.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+2026&format=rss",
       "count": 0,
       "error": null
     },
@@ -399,32 +237,14 @@
       "error": null
     },
     {
-      "kind": "bing",
-      "url": "https://www.bing.com/search?q=site%3Atpu.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+2026&format=rss",
-      "count": 0,
-      "error": null
-    },
-    {
       "kind": "google_news",
       "url": "https://news.google.com/rss/search?q=site%3Atsu.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
       "count": 0,
       "error": null
     },
     {
-      "kind": "bing",
-      "url": "https://www.bing.com/search?q=site%3Atsu.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+2026&format=rss",
-      "count": 0,
-      "error": null
-    },
-    {
       "kind": "google_news",
       "url": "https://news.google.com/rss/search?q=site%3Advfu.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
-      "count": 1,
-      "error": null
-    },
-    {
-      "kind": "bing",
-      "url": "https://www.bing.com/search?q=site%3Advfu.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+2026&format=rss",
       "count": 0,
       "error": null
     },
@@ -435,20 +255,8 @@
       "error": null
     },
     {
-      "kind": "bing",
-      "url": "https://www.bing.com/search?q=site%3Assau.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+2026&format=rss",
-      "count": 0,
-      "error": null
-    },
-    {
       "kind": "google_news",
       "url": "https://news.google.com/rss/search?q=site%3Anntu.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
-      "count": 0,
-      "error": null
-    },
-    {
-      "kind": "bing",
-      "url": "https://www.bing.com/search?q=site%3Anntu.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+2026&format=rss",
       "count": 0,
       "error": null
     },
@@ -459,20 +267,8 @@
       "error": null
     },
     {
-      "kind": "bing",
-      "url": "https://www.bing.com/search?q=site%3Aunn.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+2026&format=rss",
-      "count": 0,
-      "error": null
-    },
-    {
       "kind": "google_news",
       "url": "https://news.google.com/rss/search?q=site%3Avsu.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
-      "count": 0,
-      "error": null
-    },
-    {
-      "kind": "bing",
-      "url": "https://www.bing.com/search?q=site%3Avsu.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+2026&format=rss",
       "count": 0,
       "error": null
     },
@@ -483,20 +279,8 @@
       "error": null
     },
     {
-      "kind": "bing",
-      "url": "https://www.bing.com/search?q=site%3Avolgatech.net+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+2026&format=rss",
-      "count": 0,
-      "error": null
-    },
-    {
       "kind": "google_news",
       "url": "https://news.google.com/rss/search?q=site%3Aistu.edu+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
-      "count": 0,
-      "error": null
-    },
-    {
-      "kind": "bing",
-      "url": "https://www.bing.com/search?q=site%3Aistu.edu+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+2026&format=rss",
       "count": 0,
       "error": null
     },
@@ -507,20 +291,8 @@
       "error": null
     },
     {
-      "kind": "bing",
-      "url": "https://www.bing.com/search?q=site%3Aomgtu.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+2026&format=rss",
-      "count": 0,
-      "error": null
-    },
-    {
       "kind": "google_news",
       "url": "https://news.google.com/rss/search?q=site%3Asusu.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
-      "count": 0,
-      "error": null
-    },
-    {
-      "kind": "bing",
-      "url": "https://www.bing.com/search?q=site%3Asusu.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+2026&format=rss",
       "count": 0,
       "error": null
     },
@@ -531,20 +303,8 @@
       "error": null
     },
     {
-      "kind": "bing",
-      "url": "https://www.bing.com/search?q=site%3Apetrsu.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+2026&format=rss",
-      "count": 0,
-      "error": null
-    },
-    {
       "kind": "google_news",
       "url": "https://news.google.com/rss/search?q=site%3Asevsu.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
-      "count": 0,
-      "error": null
-    },
-    {
-      "kind": "bing",
-      "url": "https://www.bing.com/search?q=site%3Asevsu.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+2026&format=rss",
       "count": 0,
       "error": null
     },
@@ -555,20 +315,8 @@
       "error": null
     },
     {
-      "kind": "bing",
-      "url": "https://www.bing.com/search?q=site%3Abfu.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+2026&format=rss",
-      "count": 0,
-      "error": null
-    },
-    {
       "kind": "google_news",
       "url": "https://news.google.com/rss/search?q=site%3Akstu.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
-      "count": 0,
-      "error": null
-    },
-    {
-      "kind": "bing",
-      "url": "https://www.bing.com/search?q=site%3Akstu.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+2026&format=rss",
       "count": 0,
       "error": null
     },
@@ -579,20 +327,8 @@
       "error": null
     },
     {
-      "kind": "bing",
-      "url": "https://www.bing.com/search?q=site%3Argsu.net+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+2026&format=rss",
-      "count": 0,
-      "error": null
-    },
-    {
       "kind": "google_news",
       "url": "https://news.google.com/rss/search?q=site%3At1.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
-      "count": 0,
-      "error": null
-    },
-    {
-      "kind": "bing",
-      "url": "https://www.bing.com/search?q=site%3At1.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+2026&format=rss",
       "count": 0,
       "error": null
     },
@@ -603,20 +339,8 @@
       "error": null
     },
     {
-      "kind": "bing",
-      "url": "https://www.bing.com/search?q=site%3Apsbank.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+2026&format=rss",
-      "count": 0,
-      "error": null
-    },
-    {
       "kind": "google_news",
       "url": "https://news.google.com/rss/search?q=site%3Arosatom.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
-      "count": 0,
-      "error": null
-    },
-    {
-      "kind": "bing",
-      "url": "https://www.bing.com/search?q=site%3Arosatom.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+2026&format=rss",
       "count": 0,
       "error": null
     },
@@ -627,20 +351,8 @@
       "error": null
     },
     {
-      "kind": "bing",
-      "url": "https://www.bing.com/search?q=site%3Asber.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+2026&format=rss",
-      "count": 0,
-      "error": null
-    },
-    {
       "kind": "google_news",
       "url": "https://news.google.com/rss/search?q=site%3Ayandex.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
-      "count": 0,
-      "error": null
-    },
-    {
-      "kind": "bing",
-      "url": "https://www.bing.com/search?q=site%3Ayandex.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+2026&format=rss",
       "count": 0,
       "error": null
     },
@@ -651,20 +363,8 @@
       "error": null
     },
     {
-      "kind": "bing",
-      "url": "https://www.bing.com/search?q=site%3Avk.company+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+2026&format=rss",
-      "count": 0,
-      "error": null
-    },
-    {
       "kind": "google_news",
       "url": "https://news.google.com/rss/search?q=site%3Aavito.tech+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
-      "count": 0,
-      "error": null
-    },
-    {
-      "kind": "bing",
-      "url": "https://www.bing.com/search?q=site%3Aavito.tech+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+2026&format=rss",
       "count": 0,
       "error": null
     },
@@ -675,32 +375,14 @@
       "error": null
     },
     {
-      "kind": "bing",
-      "url": "https://www.bing.com/search?q=site%3Aozon.tech+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+2026&format=rss",
-      "count": 0,
-      "error": null
-    },
-    {
       "kind": "google_news",
       "url": "https://news.google.com/rss/search?q=site%3Atbank.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
       "count": 1,
       "error": null
     },
     {
-      "kind": "bing",
-      "url": "https://www.bing.com/search?q=site%3Atbank.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+2026&format=rss",
-      "count": 0,
-      "error": null
-    },
-    {
       "kind": "google_news",
       "url": "https://news.google.com/rss/search?q=site%3Avtb.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
-      "count": 0,
-      "error": null
-    },
-    {
-      "kind": "bing",
-      "url": "https://www.bing.com/search?q=site%3Avtb.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+2026&format=rss",
       "count": 0,
       "error": null
     },
@@ -711,20 +393,8 @@
       "error": null
     },
     {
-      "kind": "bing",
-      "url": "https://www.bing.com/search?q=site%3Amts.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+2026&format=rss",
-      "count": 0,
-      "error": null
-    },
-    {
       "kind": "google_news",
       "url": "https://news.google.com/rss/search?q=site%3Amegafon.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
-      "count": 0,
-      "error": null
-    },
-    {
-      "kind": "bing",
-      "url": "https://www.bing.com/search?q=site%3Amegafon.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+2026&format=rss",
       "count": 0,
       "error": null
     },
@@ -735,20 +405,8 @@
       "error": null
     },
     {
-      "kind": "bing",
-      "url": "https://www.bing.com/search?q=site%3Art.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+2026&format=rss",
-      "count": 0,
-      "error": null
-    },
-    {
       "kind": "google_news",
       "url": "https://news.google.com/rss/search?q=site%3Ayadro.com+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
-      "count": 0,
-      "error": null
-    },
-    {
-      "kind": "bing",
-      "url": "https://www.bing.com/search?q=site%3Ayadro.com+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+2026&format=rss",
       "count": 0,
       "error": null
     },
@@ -759,20 +417,8 @@
       "error": null
     },
     {
-      "kind": "bing",
-      "url": "https://www.bing.com/search?q=site%3Akaspersky.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+2026&format=rss",
-      "count": 0,
-      "error": null
-    },
-    {
       "kind": "google_news",
       "url": "https://news.google.com/rss/search?q=site%3A1c.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
-      "count": 0,
-      "error": null
-    },
-    {
-      "kind": "bing",
-      "url": "https://www.bing.com/search?q=site%3A1c.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+2026&format=rss",
       "count": 0,
       "error": null
     },
@@ -783,20 +429,8 @@
       "error": null
     },
     {
-      "kind": "bing",
-      "url": "https://www.bing.com/search?q=site%3Antechlab.com+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+2026&format=rss",
-      "count": 0,
-      "error": null
-    },
-    {
       "kind": "google_news",
       "url": "https://news.google.com/rss/search?q=site%3Adigital.gov.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
-      "count": 0,
-      "error": null
-    },
-    {
-      "kind": "bing",
-      "url": "https://www.bing.com/search?q=site%3Adigital.gov.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+2026&format=rss",
       "count": 0,
       "error": null
     },
@@ -807,27 +441,19 @@
       "error": null
     },
     {
-      "kind": "bing",
-      "url": "https://www.bing.com/search?q=site%3Aac.gov.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+2026&format=rss",
-      "count": 0,
-      "error": null
-    },
-    {
       "kind": "google_news",
       "url": "https://news.google.com/rss/search?q=site%3Aminobrnauki.gov.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
       "count": 0,
       "error": null
-    },
-    {
-      "kind": "bing",
-      "url": "https://www.bing.com/search?q=site%3Aminobrnauki.gov.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+2026&format=rss",
-      "count": 0,
-      "error": null
     }
   ],
-  "discovered": 98,
-  "detail_attempted": 98,
+  "keenable": {
+    "status": "disabled",
+    "reason": "key_missing_or_mode_disabled"
+  },
+  "discovered": 95,
+  "detail_attempted": 95,
   "detail_errors": 0,
   "registration_pages_checked": 14,
-  "review_count": 72
+  "review_count": 70
 }

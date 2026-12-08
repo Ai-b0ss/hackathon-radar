@@ -57,7 +57,7 @@
     "title": "Хакатоны 2027: что меняется, когда код пишут ИИ-агенты",
     "published": "2026-12-01",
     "deadline": null,
-    "state": "review",
+    "state": "not_competition",
     "source_kinds": [
       "telegram"
     ],
@@ -65,7 +65,7 @@
     "evidence_excerpt": "Хакатоны 2027: что меняется, когда код пишут ИИ-агенты 10 декабря в 18:00 МСК приглашаем на наш завершающий вебинар в этом году. Хочется закончить год полезной встречей — и вместе разобраться, как готовить хакатоны на следующий, когда у участников под рукой ИИ-агенты. Встречаемся онлайн, на час. Участие бесплатное. Регистрация: https://cnrlink.com/hackathons10dec Когда рабочий прототип можно собрать за вечер, как понять, кто действительно умеет р",
     "detail_error": null,
     "priority": "normal",
-    "fingerprint": "60e0f51ddf8d2422188132f2bc2596d846435fdafd430ec422520b263fbda5c1",
+    "fingerprint": "a0d9ded00e2a6be5532a6e3adc902e03ffc7354eccb9745dea89144e68d502b8",
     "first_seen": "2026-12-08",
     "last_seen": "2026-12-08"
   },
@@ -142,7 +142,7 @@
     "title": "Студенческий хакатон MAX — итоги и 5 млн рублей призовых",
     "published": "2026-10-30",
     "deadline": null,
-    "state": "review",
+    "state": "closed",
     "source_kinds": [
       "telegram"
     ],
@@ -150,7 +150,7 @@
     "evidence_excerpt": "Студенческий хакатон MAX — итоги и 5 млн рублей призовых MAX и Минобрнауки подвели итоги хакатона по разработке сервисов и ботов для национального мессенджера 🤖 Защита прошла на Kazan Digital Week: 💎 4,6+ тыс. зарегистрированных студентов со всей страны 💎 442 готовых прототипа — от умного города и досуга до образования и бизнеса 💎 15 команд-победителей, которые разделили призовой фонд в 5 млн рублей В числе команд, занявших первые места, «norfly»",
     "detail_error": null,
     "priority": "high",
-    "fingerprint": "32a899945c60b30944992783c4a2ab653216b32fdd1b431422c8345e10775930",
+    "fingerprint": "c19ecc3a9ce7f889db7ee13dbdbd45be4ff090d28d9a0a9eaacf56793728f778",
     "first_seen": "2026-12-08",
     "last_seen": "2026-12-08"
   },
@@ -964,7 +964,7 @@
     "title": "В Казанском федеральном завершился хакатон по промышленной разработке PROD - Казанский (Приволжский) федеральный университет",
     "published": "2026-11-09",
     "deadline": null,
-    "state": "review",
+    "state": "closed",
     "source_kinds": [
       "google_news"
     ],
@@ -972,7 +972,7 @@
     "evidence_excerpt": "В Казанском федеральном завершился хакатон по промышленной разработке PROD Казанский (Приволжский) федеральный университет",
     "detail_error": null,
     "priority": "normal",
-    "fingerprint": "2a7918228d1332cd8a19a666a74dece91c1760bb4c0ff215560f5d249bc6ac1d",
+    "fingerprint": "5b7df1448c719596a9c1605082e7cc8372b67f97a9578de17fe9c7d5341f1881",
     "first_seen": "2026-12-08",
     "last_seen": "2026-12-08"
   },
@@ -1895,6 +1895,23 @@
         ]
       }
     ],
+    "first_seen": "2026-12-08",
+    "last_seen": "2026-12-08"
+  },
+  "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1XZk1YZ3d4cGtObG8zTFA5ay1JTnVWb2REM0RxZzR2cXBIVF9mXzVzVmdzSlBKRXZPbFF0VXFha2Q0WDJURmVuWkI5RTZiRDlaYWhvTFZlOVdZUlRFSlo4Nw?oc=5": {
+    "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1XZk1YZ3d4cGtObG8zTFA5ay1JTnVWb2REM0RxZzR2cXBIVF9mXzVzVmdzSlBKRXZPbFF0VXFha2Q0WDJURmVuWkI5RTZiRDlaYWhvTFZlOVdZUlRFSlo4Nw?oc=5",
+    "title": "Студенты НИЯУ МИФИ — среди лучших участников всероссийского Хакатона Альфа-Будущее - Атомная энергия 2.0",
+    "published": "2026-12-08",
+    "deadline": null,
+    "state": "review",
+    "source_kinds": [
+      "google_news"
+    ],
+    "registration_links": [],
+    "evidence_excerpt": "Студенты НИЯУ МИФИ — среди лучших участников всероссийского Хакатона Альфа-Будущее Атомная энергия 2.0",
+    "detail_error": null,
+    "priority": "normal",
+    "fingerprint": "e6205dade33e2857b5e7e7c2a9ba62ead9d547e479021fb47b3cb958d99f613b",
     "first_seen": "2026-12-08",
     "last_seen": "2026-12-08"
   }
