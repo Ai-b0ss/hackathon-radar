@@ -52,6 +52,34 @@ class RankingConfig:
     noise_gate_threshold: float = 0.25
 
 
+RU_PAYOUT_BLOCKED_HOSTS = (
+    "kaggle.com",
+    "zindi.africa",
+    "zindi.world",
+    "devpost.com",
+    "mlh.io",
+    "ethglobal.com",
+)
+RU_PAYOUT_BLOCKED_SOURCES = {"kaggle_rpc", "zindi_api", "devpost_api", "mlh_api"}
+RU_PAYOUT_BLOCKED_RE = re.compile(
+    r"not eligible.{0,60}russia|cannot.{0,40}pay.{0,40}russia|"
+    r"residents of.{0,80}russia.{0,60}not eligible|"
+    r"выплаты.{0,40}российск.{0,30}не (?:проводятся|осуществляются)",
+    re.I,
+)
+
+
+def is_ru_payout_eligible(url: str, text: str, source_kinds: list[str] | None = None) -> bool:
+    host = (urlsplit(url or "").hostname or "").lower()
+    if any(host == h or host.endswith("." + h) for h in RU_PAYOUT_BLOCKED_HOSTS):
+        return False
+    if source_kinds and any(str(s).lower() in RU_PAYOUT_BLOCKED_SOURCES for s in source_kinds):
+        return False
+    if text and RU_PAYOUT_BLOCKED_RE.search(text):
+        return False
+    return True
+
+
 DEFAULT_CONFIG = RankingConfig()
 
 # ---------------------------------------------------------------------------
@@ -291,6 +319,7 @@ class Features:
     prize_type_r07: str
     has_prize: bool
     cash_mult: float
+    ru_payout_eligible: bool
     n_tracks: int
     tracks_inferred: bool
     prize_track_rub: float | None
@@ -585,6 +614,9 @@ def extract_features(item: dict[str, Any], today: dt.date, config: RankingConfig
     else:
         n_tracks, tracks_inf = _parse_tracks(text, prize_raw)
 
+    ru_payout_ok = is_ru_payout_eligible(url, text, item.get("source_kinds"))
+    if not ru_payout_ok:
+        cash_mult = 0.0
     prize_track = (prize_raw * cash_mult) / (n_tracks ** config.eta_track) if prize_raw else None
 
     team_size = float(item["team_size"]) if item.get("team_size") else _parse_team_size(text)
@@ -864,6 +896,7 @@ def extract_features(item: dict[str, Any], today: dt.date, config: RankingConfig
         prize_type_r07=prize_type_r07,
         has_prize=has_prize,
         cash_mult=cash_mult,
+        ru_payout_eligible=ru_payout_ok,
         n_tracks=n_tracks,
         tracks_inferred=tracks_inf,
         prize_track_rub=prize_track,
@@ -1042,6 +1075,8 @@ def _build_reasons_and_warnings(
 ) -> tuple[list[str], list[str], str]:
     reasons: list[str] = []
     warnings: list[str] = []
+    if not f.ru_payout_eligible:
+        warnings.append("Выплаты призов резидентам РФ ограничены площадкой (только портфолио)")
 
     if f.deadline_observed and f.days_left is not None and not f.rollover_risk:
         if 2 <= f.days_left <= 21:
@@ -1379,7 +1414,8 @@ def score_item_v2(
         "competition_level": comp_level,
         "hype_score": hype_score,
         "roi_score": max(0, min(100, int(round(rank_score)))),
-        "tags": ui_tags,
+        "tags": (ui_tags + (["Без выплат в РФ"] if not f.ru_payout_eligible and "Без выплат в РФ" not in ui_tags else []))[:6],
+        "ru_payout_eligible": f.ru_payout_eligible,
         # HGB-LCB v2.0 primary fields (R06 §7.4 & R09 §3.2)
         "model_version": "hgb-lcb-v2.0",
         "rank_score": rank_score,

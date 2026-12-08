@@ -235,5 +235,33 @@ class ScoringV2AxiomaticTests(unittest.TestCase):
         self.assertGreaterEqual(res["explanation"]["gate"]["v_gate"], 0.25)
 
 
+
+    def test_ru_payout_eligibility_gates_kaggle_and_zindi(self):
+        import scoring as _sc
+        kag = _sc.score_item(
+            "Google - Agent Harness",
+            "Призовой фонд 38 млн ₽, дедлайн 29 января 2027",
+            "https://kaggle.com/competitions/physical-engineerings-last-exam",
+            "2027-01-29",
+            "2026-12-08",
+            ["kaggle_rpc"],
+            [],
+            TODAY,
+        )
+        ru = _sc.score_item(
+            "Keep-Alive 12.12",
+            "Призовой фонд 300 тыс. ₽, старт 12 декабря 2026",
+            "https://hacklist.ru/itevents/keep-alive",
+            "2026-12-12",
+            "2026-12-08",
+            ["hacklist"],
+            ["https://hacklist.ru/reg"],
+            TODAY,
+        )
+        self.assertFalse(kag["ru_payout_eligible"])
+        self.assertEqual(kag["explanation"]["economics"]["cash_multiplier"], 0.0)
+        self.assertTrue(ru["ru_payout_eligible"])
+        self.assertGreater(ru["rank_score"], kag["rank_score"])
+
 if __name__ == "__main__":
     unittest.main()

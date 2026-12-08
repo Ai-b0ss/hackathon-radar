@@ -1185,6 +1185,13 @@
             </div>
 
             <div class="filter-group">
+              <label class="toggle" style="margin-top:2px">
+                <input type="checkbox" id="ruPayoutOnly" checked>
+                <span>Только с выплатами в РФ</span>
+              </label>
+            </div>
+
+            <div class="filter-group">
               <label class="filter-label" for="compFilter">Конкуренция</label>
               <select id="compFilter" class="select">
                 <option value="all">Любая</option>
@@ -1310,6 +1317,7 @@
       preset: 'prize_comp',
       quad: 'all',
       showTierC: false,
+      ruPayoutOnly: true,
       q: '',
       tiers: new Set(),
       dl: 'all',
@@ -1583,6 +1591,7 @@
         evPoint,
         evRiskAdj,
         compScore,
+        ruPayoutEligible: raw.ru_payout_eligible !== false,
         compLevel: String(raw.competition_level || (estTeams <= 35 ? 'low' : estTeams <= 120 ? 'medium' : 'high')),
         profitScore,
         hypeScore,
@@ -1702,6 +1711,7 @@
 
       if (state.conf > 0 && Math.round(item.confidence * 100) < state.conf) return false;
 
+      if (state.ruPayoutOnly && (item.ruPayoutEligible === false || (item.raw && item.raw.ru_payout_eligible === false))) return false;
       if (state.comp !== 'all') {
         if (item.isV2) {
           if (state.comp === 'low' && item.estTeams > 35) return false;
@@ -2715,6 +2725,7 @@
       document.getElementById('regOnly').checked = state.reg;
       document.getElementById('showDismissed').checked = state.showDismissed;
       document.getElementById('showTierC').checked = state.showTierC;
+      const ruEl = document.getElementById('ruPayoutOnly'); if (ruEl) ruEl.checked = state.ruPayoutOnly;
     }
 
     function syncControlsAndRender() {
@@ -3049,6 +3060,7 @@
       document.getElementById('regOnly').addEventListener('change', e => { state.reg = e.target.checked; state.visibleCount = PAGE_SIZE; syncControlsAndRender(); });
       document.getElementById('showDismissed').addEventListener('change', e => { state.showDismissed = e.target.checked; state.visibleCount = PAGE_SIZE; renderAll(); });
       document.getElementById('showTierC').addEventListener('change', e => { state.showTierC = e.target.checked; renderAll(); });
+      document.getElementById('ruPayoutOnly').addEventListener('change', e => { state.ruPayoutOnly = e.target.checked; state.visibleCount = PAGE_SIZE; renderAll(); });
       document.getElementById('resetFiltersBtn').addEventListener('click', resetFilters);
       document.getElementById('clearClusterBtn').addEventListener('click', () => { state.clusterIds = null; renderAll(); });
 
