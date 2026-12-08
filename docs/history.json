@@ -46,6 +46,7 @@
       "Онлайн"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 2.69,
     "score_median": 4.22,
@@ -221,54 +222,55 @@
     "audience_tag": "student_adult",
     "prize_rub": null,
     "prize_display": "395 тыс. ₽ (техника)",
-    "profit_score": 51,
-    "competition_score": 55,
-    "competition_level": "medium",
+    "profit_score": 41,
+    "competition_score": 40,
+    "competition_level": "low",
     "hype_score": 49,
-    "roi_score": 57,
+    "roi_score": 54,
     "tags": [
       "Геймдев",
       "Топ-бренд"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
-    "rank_score": 57.1,
-    "score_median": 62.23,
-    "score_ucb": 66.17,
-    "score_ci_low": 50.83,
-    "score_ci_high": 76.18,
-    "confidence": 0.827,
-    "tier": "S",
+    "rank_score": 53.55,
+    "score_median": 58.48,
+    "score_ucb": 62.27,
+    "score_ci_low": 47.56,
+    "score_ci_high": 71.91,
+    "confidence": 0.823,
+    "tier": "A",
     "rollover_risk": false,
     "has_conflict_ended": false,
     "roi_breakdown": {
       "model": "hgb-lcb-v2.0",
       "pillars_weighted": {
-        "econ": 0.225813,
+        "econ": 0.179073,
         "act": 0.3,
         "fit": 0.141752
       },
-      "mu_core": 0.667565,
+      "mu_core": 0.620825,
       "sigma_core": 0.051962,
       "v_gate": 0.866304,
       "sigma_gate_eff": 0.10608,
-      "mu_z": 0.578314,
-      "sigma_z": 0.084093,
+      "mu_z": 0.537824,
+      "sigma_z": 0.079962,
       "lognormal": {
-        "m_ln": -0.5581,
-        "s_ln": 0.14465,
+        "m_ln": -0.63116,
+        "s_ln": 0.14787,
         "beta_lcb": 0.7,
         "display_gamma": 0.85
       },
       "quantiles": {
-        "ci_low_05": 50.83,
-        "rank_lcb": 57.1,
-        "median_50": 62.23,
-        "ucb": 66.17,
-        "ci_high_95": 76.18
+        "ci_low_05": 47.56,
+        "rank_lcb": 53.55,
+        "median_50": 58.48,
+        "ucb": 62.27,
+        "ci_high_95": 71.91
       },
-      "confidence": 0.827,
-      "tier": "S",
+      "confidence": 0.823,
+      "tier": "A",
       "data_origin": {
         "prize": "in_kind_estimated",
         "deadline": "verified",
@@ -282,7 +284,7 @@
       }
     },
     "explanation": {
-      "summary_ru": "Высокий приоритет (S): ~180 ₽/ч (риск-скорр.), ~63 ком., шанс топ-3 ~13.9%, дедлайн через 3 дн.",
+      "summary_ru": "Сильный кандидат (A): ~116 ₽/ч (риск-скорр.), ~29 ком., шанс топ-3 ~27.7%, дедлайн через 3 дн.",
       "gate": {
         "v_gate": 0.8663,
         "p_event": 0.96,
@@ -292,7 +294,7 @@
       },
       "pillars": {
         "econ": {
-          "value": 0.5132,
+          "value": 0.407,
           "weight": 0.44,
           "sigma": 0.1091
         },
@@ -310,23 +312,23 @@
       "economics": {
         "prize_raw_rub": 395000,
         "prize_kind": "in_kind_gadgets",
-        "cash_multiplier": 0.75,
+        "cash_multiplier": 0.22,
         "n_tracks": 1,
-        "prize_per_track_rub": 296250,
-        "prize_soft_capped_rub": 296250,
+        "prize_per_track_rub": 86900,
+        "prize_soft_capped_rub": 86900,
         "non_cash_career_rub": 0,
         "entry_fee_rub": null,
         "team_size": 2.0,
         "effort_hours": 24.0,
-        "est_teams_per_track": 63.2,
+        "est_teams_per_track": 29.3,
         "teams_observed": false,
-        "win_prob_top3": 0.1387,
-        "ev_point_rub_per_hour": 288.2,
-        "ev_risk_adj_rub_per_hour": 179.9
+        "win_prob_top3": 0.2773,
+        "ev_point_rub_per_hour": 171.0,
+        "ev_risk_adj_rub_per_hour": 116.2
       },
       "uncertainty": {
-        "sigma_total": 0.08409,
-        "s_lognormal": 0.14465,
+        "sigma_total": 0.07996,
+        "s_lognormal": 0.14787,
         "missing_fields": [
           "teams_observed"
         ],
@@ -335,6 +337,7 @@
       "reasons": [
         "+ Дедлайн подтверждён в прайм-окне (3 дн.) и есть прямая ссылка регистрации",
         "+ Ценные вещевые призы (техника/гаджеты)",
+        "+ Низкая расчётная конкуренция (~29 ком./трек, шанс топ-3 ~27.7%)",
         "+ Короткий формат (24 ч) повышает доходность на час"
       ],
       "warnings": [
@@ -452,6 +455,7 @@
       "Гибрид"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": true,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 1.7,
     "score_median": 3.51,
@@ -654,6 +658,7 @@
       "Онлайн"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 0.0,
     "score_median": 0.0,
@@ -817,6 +822,7 @@
       "SRE/Dev/Code"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 15.18,
     "score_median": 21.87,
@@ -1010,6 +1016,7 @@
       "Гибрид"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": true,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 1.7,
     "score_median": 3.51,
@@ -1171,6 +1178,7 @@
       "Очно"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": true,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 0.17,
     "score_median": 0.5,
@@ -1331,6 +1339,7 @@
       "Топ-бренд"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": true,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 0.82,
     "score_median": 1.9,
@@ -1493,6 +1502,7 @@
       "Гибрид"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": true,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 0.15,
     "score_median": 0.44,
@@ -1655,6 +1665,7 @@
       "Гибрид"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": true,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 0.21,
     "score_median": 0.6,
@@ -1945,7 +1956,8 @@
         "Регистрация истекает очень скоро (0 дн.)"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": true
   },
   "https://codenrock.com/contests/chempionat-po-algoritmicheskomu-programmirovaniyu-rukod": {
     "url": "https://codenrock.com/contests/chempionat-po-algoritmicheskomu-programmirovaniyu-rukod",
@@ -2194,11 +2206,11 @@
     "detail_error": null,
     "prize_rub": null,
     "prize_display": "230 тыс. ₽ (техника)",
-    "profit_score": 47,
-    "competition_score": 48,
-    "competition_level": "medium",
+    "profit_score": 34,
+    "competition_score": 36,
+    "competition_level": "low",
     "hype_score": 39,
-    "roi_score": 52,
+    "roi_score": 48,
     "tags": [
       "Геймдев",
       "Топ-бренд",
@@ -2219,42 +2231,42 @@
     "entry_fee_rub": null,
     "format_mode": "online",
     "model_version": "hgb-lcb-v2.0",
-    "rank_score": 51.8,
-    "score_median": 57.79,
-    "score_ucb": 62.49,
-    "score_ci_low": 44.69,
-    "score_ci_high": 74.73,
-    "confidence": 0.79,
+    "rank_score": 47.64,
+    "score_median": 53.29,
+    "score_ucb": 57.73,
+    "score_ci_low": 40.95,
+    "score_ci_high": 69.34,
+    "confidence": 0.785,
     "tier": "A",
     "rollover_risk": false,
     "has_conflict_ended": false,
     "roi_breakdown": {
       "model": "hgb-lcb-v2.0",
       "pillars_weighted": {
-        "econ": 0.205496,
+        "econ": 0.14741,
         "act": 0.296018,
         "fit": 0.141752
       },
-      "mu_core": 0.643267,
+      "mu_core": 0.58518,
       "sigma_core": 0.058095,
       "v_gate": 0.82944,
       "sigma_gate_eff": 0.133728,
-      "mu_z": 0.533551,
-      "sigma_z": 0.098905,
+      "mu_z": 0.485372,
+      "sigma_z": 0.092229,
       "lognormal": {
-        "m_ln": -0.64509,
-        "s_ln": 0.18381,
+        "m_ln": -0.74057,
+        "s_ln": 0.18833,
         "beta_lcb": 0.7,
         "display_gamma": 0.85
       },
       "quantiles": {
-        "ci_low_05": 44.69,
-        "rank_lcb": 51.8,
-        "median_50": 57.79,
-        "ucb": 62.49,
-        "ci_high_95": 74.73
+        "ci_low_05": 40.95,
+        "rank_lcb": 47.64,
+        "median_50": 53.29,
+        "ucb": 57.73,
+        "ci_high_95": 69.34
       },
-      "confidence": 0.79,
+      "confidence": 0.785,
       "tier": "A",
       "data_origin": {
         "prize": "in_kind_estimated",
@@ -2269,7 +2281,7 @@
       }
     },
     "explanation": {
-      "summary_ru": "Сильный кандидат (A): ~150 ₽/ч (риск-скорр.), ~45 ком., шанс топ-3 ~19.0%, старт через 3 дн. (дедлайн не указан)",
+      "summary_ru": "Сильный кандидат (A): ~84 ₽/ч (риск-скорр.), ~24 ком., шанс топ-3 ~33.4%, старт через 3 дн. (дедлайн не указан)",
       "gate": {
         "v_gate": 0.8294,
         "p_event": 0.96,
@@ -2279,7 +2291,7 @@
       },
       "pillars": {
         "econ": {
-          "value": 0.467,
+          "value": 0.335,
           "weight": 0.44,
           "sigma": 0.1091
         },
@@ -2297,23 +2309,23 @@
       "economics": {
         "prize_raw_rub": 230000,
         "prize_kind": "in_kind_gadgets",
-        "cash_multiplier": 0.75,
+        "cash_multiplier": 0.22,
         "n_tracks": 1,
-        "prize_per_track_rub": 172500,
-        "prize_soft_capped_rub": 172500,
+        "prize_per_track_rub": 50600,
+        "prize_soft_capped_rub": 50600,
         "non_cash_career_rub": 0,
         "entry_fee_rub": null,
         "team_size": 2.0,
         "effort_hours": 24.0,
-        "est_teams_per_track": 45.0,
+        "est_teams_per_track": 23.5,
         "teams_observed": false,
-        "win_prob_top3": 0.1895,
-        "ev_point_rub_per_hour": 230.3,
-        "ev_risk_adj_rub_per_hour": 149.6
+        "win_prob_top3": 0.334,
+        "ev_point_rub_per_hour": 120.6,
+        "ev_risk_adj_rub_per_hour": 83.7
       },
       "uncertainty": {
-        "sigma_total": 0.09891,
-        "s_lognormal": 0.18381,
+        "sigma_total": 0.09223,
+        "s_lognormal": 0.18833,
         "missing_fields": [
           "deadline",
           "teams_observed",
@@ -2324,13 +2336,15 @@
       "reasons": [
         "+ Подтверждены ближайшие даты проведения (~3 дн.)",
         "+ Ценные вещевые призы (техника/гаджеты)",
+        "+ Низкая расчётная конкуренция (~24 ком./трек, шанс топ-3 ~33.4%)",
         "+ Короткий формат (24 ч) повышает доходность на час"
       ],
       "warnings": [
         "Приз неденежный (гаджеты): эквивалент оценён с повышенной неопределённостью"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": false
   },
   "https://hacklist.ru/itevents/hackathon-yukassa-mcp/": {
     "url": "https://hacklist.ru/itevents/hackathon-yukassa-mcp/",
@@ -2593,7 +2607,8 @@
         "Дедлайн не подтверждён (расширенный доверительный интервал) — проверьте на сайте"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": true
   },
   "https://hacklist.ru/itevents/postcode-challenge-2-0/": {
     "url": "https://hacklist.ru/itevents/postcode-challenge-2-0/",
@@ -2743,7 +2758,8 @@
         "Дедлайн не подтверждён (расширенный доверительный интервал) — проверьте на сайте"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": true
   },
   "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5kUzlNYXRYLTlrWThfTG9EV2NqWUxXR2JJcjVYT1JZOWtZMnktcXE2bjVpVUZ4RzZBOEM2YTN4MHAyYVI0SVJqTU91OGZ3ajQwcktoZnQ0UjRPdw?oc=5": {
     "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5kUzlNYXRYLTlrWThfTG9EV2NqWUxXR2JJcjVYT1JZOWtZMnktcXE2bjVpVUZ4RzZBOEM2YTN4MHAyYVI0SVJqTU91OGZ3ajQwcktoZnQ0UjRPdw?oc=5",
@@ -2918,7 +2934,8 @@
         "Призовой фонд не указан: использован иерархический байесовский приор"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": false
   },
   "https://news.google.com/rss/articles/CBMiWkFVX3lxTE15RjdiNDcyNWx5OEZBME83ZFZZSFU4WVB6dVRMVmhGaUlzT2M0X3hjM3d1UTR0V0MzaFVLM09XSTlLV3JEdFVvTEp5Q1BDUTlBdWRDbkNyRGRHQQ?oc=5": {
     "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE15RjdiNDcyNWx5OEZBME83ZFZZSFU4WVB6dVRMVmhGaUlzT2M0X3hjM3d1UTR0V0MzaFVLM09XSTlLV3JEdFVvTEp5Q1BDUTlBdWRDbkNyRGRHQQ?oc=5",
@@ -3165,7 +3182,8 @@
         "Аудитория ограничена (школьники/педагоги/не-IT тематика)"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": false
   },
   "https://news.google.com/rss/articles/CBMidkFVX3lxTFA3SHZKYmd6REx6cUxsUXBOcGNSZTdCTWR0Um9Ja05LZnFYXzNJU2RnbC16WlpKV1JNWFhyVUI5N2NlREpScmM1Mmd4UklKbFV3RDJ0ei1zRGlSSlRJbEFSejh2TG95Q2ozZWpka0VVQnpDNWhjU1E?oc=5": {
     "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFA3SHZKYmd6REx6cUxsUXBOcGNSZTdCTWR0Um9Ja05LZnFYXzNJU2RnbC16WlpKV1JNWFhyVUI5N2NlREpScmM1Mmd4UklKbFV3RDJ0ei1zRGlSSlRJbEFSejh2TG95Q2ozZWpka0VVQnpDNWhjU1E?oc=5",
@@ -3341,7 +3359,8 @@
         "Призовой фонд не указан: использован иерархический байесовский приор"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": false
   },
   "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9USEo3clA5ZWdkSHJfNEJOQlR4N05XNVhoTkJPSmsyN1NGRFY1NDc5czZjRzZqcnlwRER6cE9SbFF2UGpzM0ZSRTh6X0g5Q09sN21OLW54TXNEQQ?oc=5": {
     "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9USEo3clA5ZWdkSHJfNEJOQlR4N05XNVhoTkJPSmsyN1NGRFY1NDc5czZjRzZqcnlwRER6cE9SbFF2UGpzM0ZSRTh6X0g5Q09sN21OLW54TXNEQQ?oc=5",
@@ -3492,7 +3511,8 @@
         "Низкая вероятность реального конкурса (похоже на B2B/дайджест/блог)"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": false
   },
   "https://news.google.com/rss/articles/CBMiQEFVX3lxTFBqbDcyVmQ1dHVTTF91SG1tOXpOaUxSbDJZdXg3SGp4NExaOHd3UEtZS1JDS2RyaDdIUDRqV1ZqeWw?oc=5": {
     "url": "https://news.google.com/rss/articles/CBMiQEFVX3lxTFBqbDcyVmQ1dHVTTF91SG1tOXpOaUxSbDJZdXg3SGp4NExaOHd3UEtZS1JDS2RyaDdIUDRqV1ZqeWw?oc=5",
@@ -3641,7 +3661,8 @@
         "Призовой фонд не указан: использован иерархический байесовский приор"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": false
   },
   "https://news.google.com/rss/articles/CBMinAFBVV95cUxNbklQR0JHdVBiMDRpS0ZZS04wS3dGZ0hfcVl5YzdWNzdkY1B1bmk0aG5PQ2ZmWklKQ3hoemowTkNzMWh5OHVrbm93MlJFZWd5dFQxY0hycGE2NGJ3WFExUmtNVjA2UnlMQWxvN0l1R0tfYXRvRFEwS3NhYklSdnY0R2tEejhXWE9sNm1kdHNpTXEwTTZJMVBfZjJuQ3g?oc=5": {
     "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNbklQR0JHdVBiMDRpS0ZZS04wS3dGZ0hfcVl5YzdWNzdkY1B1bmk0aG5PQ2ZmWklKQ3hoemowTkNzMWh5OHVrbm93MlJFZWd5dFQxY0hycGE2NGJ3WFExUmtNVjA2UnlMQWxvN0l1R0tfYXRvRFEwS3NhYklSdnY0R2tEejhXWE9sNm1kdHNpTXEwTTZJMVBfZjJuQ3g?oc=5",
@@ -3824,7 +3845,8 @@
         "Призовой фонд не указан: использован иерархический байесовский приор"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": false
   },
   "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOWENpYkE5Zm9wR0t5VS1PYkQtM1R5b0d1czBwZzRlbTlyMlZFRW5Fa0tPWDhBckh4Q3VmSVBzS2RXNzQ4clFEV2RYWUJmbjN3OG5JVm1aTnNHM19BSzI2VXZxOE5DMTNWTUkyTGFPeEJOX1BDbTAwYzBmbG1EU3ZENmh2aWJpSUZqSEJQQlJPWXhEU1dKTnFwc1Q0MGJmajNXb1VISmJ1QmdqdTc1MUJBbVV3NWpPejgycTA3TkIydDJZaUNJdGE0MTBfNzRNdTM5TWplZw?oc=5": {
     "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOWENpYkE5Zm9wR0t5VS1PYkQtM1R5b0d1czBwZzRlbTlyMlZFRW5Fa0tPWDhBckh4Q3VmSVBzS2RXNzQ4clFEV2RYWUJmbjN3OG5JVm1aTnNHM19BSzI2VXZxOE5DMTNWTUkyTGFPeEJOX1BDbTAwYzBmbG1EU3ZENmh2aWJpSUZqSEJQQlJPWXhEU1dKTnFwc1Q0MGJmajNXb1VISmJ1QmdqdTc1MUJBbVV3NWpPejgycTA3TkIydDJZaUNJdGE0MTBfNzRNdTM5TWplZw?oc=5",
@@ -3972,7 +3994,8 @@
         "Обнаружены признаки ретроспективной новости / отчёта об итогах"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": false
   },
   "https://news.google.com/rss/articles/CBMi4gFBVV95cUxOZXFtM0pXWnZDel8zWjY3enRReHE1a04wMWZ4dlM5bmJsaktZOXBsX0FsY0dVcUFjVUwyamdzcnV2eGo1MlZEbzktanNlR0pfUEFaWXlzX1dtb2U2U3UyYWV5alp4X2RKclZYZXY5aGl4Sm5PNmFNVzlMVVcxSVc1ekk5d3JXTjdEemFMbzFrblBmek5kTWdFZHhYTTVFZlFlQ0ZMVE9Wc2p3UG9BNVJMWWgyQ3RKdk5GanRwWElZS28tVnBOTUFvaHhHTTc3SUN6dDYzbV9QTk8wb3FQaE1lX0Zn?oc=5": {
     "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxOZXFtM0pXWnZDel8zWjY3enRReHE1a04wMWZ4dlM5bmJsaktZOXBsX0FsY0dVcUFjVUwyamdzcnV2eGo1MlZEbzktanNlR0pfUEFaWXlzX1dtb2U2U3UyYWV5alp4X2RKclZYZXY5aGl4Sm5PNmFNVzlMVVcxSVc1ekk5d3JXTjdEemFMbzFrblBmek5kTWdFZHhYTTVFZlFlQ0ZMVE9Wc2p3UG9BNVJMWWgyQ3RKdk5GanRwWElZS28tVnBOTUFvaHhHTTc3SUN6dDYzbV9QTk8wb3FQaE1lX0Zn?oc=5",
@@ -4122,7 +4145,8 @@
         "Призовой фонд не указан: использован иерархический байесовский приор"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": false
   },
   "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5NWWs5Y1J2dVA4QXJkTWc4Nm42QVBuVTZTdXRzazF1MHBRUmprT0hfMnFubTZQT0dpdHltWWM1eUx2eGQ1eTR6cW1kQXhJN0c2T0JSVEoxNldld0JDSkNpQkN1bks?oc=5": {
     "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5NWWs5Y1J2dVA4QXJkTWc4Nm42QVBuVTZTdXRzazF1MHBRUmprT0hfMnFubTZQT0dpdHltWWM1eUx2eGQ1eTR6cW1kQXhJN0c2T0JSVEoxNldld0JDSkNpQkN1bks?oc=5",
@@ -4272,7 +4296,8 @@
         "Призовой фонд не указан: использован иерархический байесовский приор"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": false
   },
   "https://news.google.com/rss/articles/CBMingFBVV95cUxNNDBfWWJZdk9MWFFXam11b2JvNE5ua3diZGJqbzZRVmVoLVZjeEtleTVHNUY5OVVNckhvS0xWZU94NTFnYktWTll0eEl4MjZOd3pDNE5LamRWckIyeUxiUzhITFA2dkxQQU4wa0dsR2lwbDNmVk9PYUVLSnI3LWtfd0Y1TXl5emdXOFN0T09vb2tRNFo4akliVWJ6VzZHUQ?oc=5": {
     "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNNDBfWWJZdk9MWFFXam11b2JvNE5ua3diZGJqbzZRVmVoLVZjeEtleTVHNUY5OVVNckhvS0xWZU94NTFnYktWTll0eEl4MjZOd3pDNE5LamRWckIyeUxiUzhITFA2dkxQQU4wa0dsR2lwbDNmVk9PYUVLSnI3LWtfd0Y1TXl5emdXOFN0T09vb2tRNFo4akliVWJ6VzZHUQ?oc=5",
@@ -4457,7 +4482,8 @@
         "Дедлайн не подтверждён (расширенный доверительный интервал) — проверьте на сайте"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": true
   },
   "https://news.google.com/rss/articles/CBMiR0FVX3lxTFBmaDE2T2E0SDA5Y0FUbGFVazlhZFUtRl9pT0xzRTF0UFBqQWNNNzdLQVFZTjhHR0xlWExQQW5xVnFBWU01ZTkw?oc=5": {
     "url": "https://news.google.com/rss/articles/CBMiR0FVX3lxTFBmaDE2T2E0SDA5Y0FUbGFVazlhZFUtRl9pT0xzRTF0UFBqQWNNNzdLQVFZTjhHR0xlWExQQW5xVnFBWU01ZTkw?oc=5",
@@ -4604,7 +4630,8 @@
         "Призовой фонд не указан: использован иерархический байесовский приор"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": false
   },
   "https://news.google.com/rss/articles/CBMiQ0FVX3lxTE5yb05WTThQQkFlelZUTUF4V2I0SS04bDgzUmxCZnBsRXBTSmtJYXVwUm1CakZxbWRHUXRtR3BjTS1VUEU?oc=5": {
     "url": "https://news.google.com/rss/articles/CBMiQ0FVX3lxTE5yb05WTThQQkFlelZUTUF4V2I0SS04bDgzUmxCZnBsRXBTSmtJYXVwUm1CakZxbWRHUXRtR3BjTS1VUEU?oc=5",
@@ -4753,7 +4780,8 @@
         "Призовой фонд не указан: использован иерархический байесовский приор"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": false
   },
   "https://news.google.com/rss/articles/CBMivwFBVV95cUxNSmpTN1lFZ1lXZlJkdHJycWZ4aVpmV1ZKWUtWb2dSb3ZUUURaSXZEQjlhaWpzYjZMUmQyTkRROWRMRDhkdzZqbGN4VTZ6RERkUEJtemFRUUtDX0ZzSUVYajN3NjdpcWlTZ3p6SzVFUVJkcVpRS3pPM1dvNGRSSy1NU0xTZWNCOUVpSlZvNFlUdDVvWFJEaVYxNk02bXVwVmZqQTFjVkFtMXA0cXl4Mmw0TW1jQlR4UHcyeVhLQmg3VQ?oc=5": {
     "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNSmpTN1lFZ1lXZlJkdHJycWZ4aVpmV1ZKWUtWb2dSb3ZUUURaSXZEQjlhaWpzYjZMUmQyTkRROWRMRDhkdzZqbGN4VTZ6RERkUEJtemFRUUtDX0ZzSUVYajN3NjdpcWlTZ3p6SzVFUVJkcVpRS3pPM1dvNGRSSy1NU0xTZWNCOUVpSlZvNFlUdDVvWFJEaVYxNk02bXVwVmZqQTFjVkFtMXA0cXl4Mmw0TW1jQlR4UHcyeVhLQmg3VQ?oc=5",
@@ -4940,7 +4968,8 @@
         "Призовой фонд не указан: использован иерархический байесовский приор"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": false
   },
   "https://news.google.com/rss/articles/CBMiSEFVX3lxTE93TmdDS1FmUkhzV1JQTGU0UDBHbFhxTkk2c1E0OERzNE9YRHprdkdKNXNGZlh1M1hsdGdzYlBBeFRtU1hZamNBTA?oc=5": {
     "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE93TmdDS1FmUkhzV1JQTGU0UDBHbFhxTkk2c1E0OERzNE9YRHprdkdKNXNGZlh1M1hsdGdzYlBBeFRtU1hZamNBTA?oc=5",
@@ -5090,7 +5119,8 @@
         "Призовой фонд не указан: использован иерархический байесовский приор"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": false
   },
   "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5Nc2prcGNpc0NqbDFQVXExdjdQQk8tZ3R3Qmw0OHh0YXQyUFJaR3NBcFloa1BpNFZkOTNwZVNzWnRYRjRaY3VFMjl4c1U4SHppbkhEYXE0TEhlenFaLXpKNUdn?oc=5": {
     "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5Nc2prcGNpc0NqbDFQVXExdjdQQk8tZ3R3Qmw0OHh0YXQyUFJaR3NBcFloa1BpNFZkOTNwZVNzWnRYRjRaY3VFMjl4c1U4SHppbkhEYXE0TEhlenFaLXpKNUdn?oc=5",
@@ -5240,7 +5270,8 @@
         "Призовой фонд не указан: использован иерархический байесовский приор"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": false
   },
   "https://news.google.com/rss/articles/CBMikgFBVV95cUxQbFV4dzViWDBDaVNzbnppa0RlbGhna3dWT1IwekRUWXVFU3Y4S0xMSDF6RzQxWHhjU0ltYlRZR2M1ejljekdwRnhqRmZGb29WTkhPamJTRFBwS0ROT2pTelpOd2J4NWs3VFVRcE1yd29HekYzdkZ0c2s5X19tRWtDWE93UG9jajVReVVLSFF3RmdXQQ?oc=5": {
     "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQbFV4dzViWDBDaVNzbnppa0RlbGhna3dWT1IwekRUWXVFU3Y4S0xMSDF6RzQxWHhjU0ltYlRZR2M1ejljekdwRnhqRmZGb29WTkhPamJTRFBwS0ROT2pTelpOd2J4NWs3VFVRcE1yd29HekYzdkZ0c2s5X19tRWtDWE93UG9jajVReVVLSFF3RmdXQQ?oc=5",
@@ -5392,7 +5423,8 @@
         "Аудитория ограничена (школьники/педагоги/не-IT тематика)"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": false
   },
   "https://news.google.com/rss/articles/CBMie0FVX3lxTE5sdUQ5dXpxaC1jbTNadlRrNjZ0NG9QRllMX0pPRHRQc2JNbU80c0hhMnFramlnZnoxY1VqYWZWcFhrTnROMXhnZFV2WkluSVpRckxuSzFHZ3RWWk85T043VWJDSlY1TU8xa2FFRVNpbllhdFJrUEc0eUs3WQ?oc=5": {
     "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5sdUQ5dXpxaC1jbTNadlRrNjZ0NG9QRllMX0pPRHRQc2JNbU80c0hhMnFramlnZnoxY1VqYWZWcFhrTnROMXhnZFV2WkluSVpRckxuSzFHZ3RWWk85T043VWJDSlY1TU8xa2FFRVNpbllhdFJrUEc0eUs3WQ?oc=5",
@@ -7023,7 +7055,8 @@
         "Низкая вероятность реального конкурса (похоже на B2B/дайджест/блог)"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": false
   },
   "https://hacklist.ru/itevents/hackathon-yukassa-mcp": {
     "url": "https://hacklist.ru/itevents/hackathon-yukassa-mcp",
@@ -7273,7 +7306,8 @@
       ],
       "warnings": []
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": true
   },
   "https://networkly.app/event/6765": {
     "url": "https://networkly.app/event/6765",
@@ -7914,7 +7948,8 @@
         "Дедлайн не подтверждён (расширенный доверительный интервал) — проверьте на сайте"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": true
   },
   "https://hacklist.ru/itevents/true-tech-champ-2026": {
     "url": "https://hacklist.ru/itevents/true-tech-champ-2026",
@@ -8167,7 +8202,8 @@
         "Призовой фонд не указан: использован иерархический байесовский приор"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": false
   },
   "https://spbit.ru/meetings/Khakaton-AI-agentov-335752": {
     "url": "https://spbit.ru/meetings/Khakaton-AI-agentov-335752",
@@ -8404,6 +8440,7 @@
       "Топ-бренд"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": true,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 0.0,
     "score_median": 0.0,
@@ -8863,6 +8900,7 @@
       "Геймдев"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": true,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 0.0,
     "score_median": 0.0,
@@ -9382,7 +9420,8 @@
         "Призовой фонд не указан: использован иерархический байесовский приор"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": false
   },
   "https://news.mail.ru/society/73385033": {
     "url": "https://news.mail.ru/society/73385033",
@@ -9565,7 +9604,8 @@
       ],
       "warnings": []
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": true
   },
   "https://abnews.ru/ug/news/krasnodar/2026/12/6/na-kubani-svyshe-15-it-komand-sozdadut-platformu-s-ii-resheniyami-dlya-biznesa": {
     "url": "https://abnews.ru/ug/news/krasnodar/2026/12/6/na-kubani-svyshe-15-it-komand-sozdadut-platformu-s-ii-resheniyami-dlya-biznesa",
@@ -9894,6 +9934,7 @@
       "Гибрид"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 0.07,
     "score_median": 0.2,
@@ -10322,7 +10363,8 @@
         "Дедлайн не подтверждён (расширенный доверительный интервал) — проверьте на сайте"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": true
   },
   "https://networkly.app/event/tender-hack-28-02-2025_4765": {
     "url": "https://networkly.app/event/tender-hack-28-02-2025_4765",
@@ -10522,7 +10564,8 @@
         "Призовой фонд не указан: использован иерархический байесовский приор"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": false
   },
   "https://ai-wave.ru/news/8219-yukassa-provedet-hakaton-po-mcp-2-mln": {
     "url": "https://ai-wave.ru/news/8219-yukassa-provedet-hakaton-po-mcp-2-mln",
@@ -10613,6 +10656,7 @@
       "Топ-бренд"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 1.01,
     "score_median": 2.1,
@@ -10797,6 +10841,7 @@
       "Очно"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 0.07,
     "score_median": 0.22,
@@ -10984,6 +11029,7 @@
       "Онлайн"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 0.0,
     "score_median": 0.02,
@@ -11360,7 +11406,8 @@
         "Низкая вероятность реального конкурса (похоже на B2B/дайджест/блог)"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": false
   },
   "https://hacklist.ru/events/moscow": {
     "url": "https://hacklist.ru/events/moscow",
@@ -11632,7 +11679,8 @@
         "Аудитория ограничена (школьники/педагоги/не-IT тематика)"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": false
   },
   "https://krasnoyarsk-news.ru/society/2026/11/27/149325.html": {
     "url": "https://krasnoyarsk-news.ru/society/2026/11/27/149325.html",
@@ -12092,6 +12140,7 @@
       "Онлайн"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 0.13,
     "score_median": 0.37,
@@ -12404,7 +12453,8 @@
       ],
       "warnings": []
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": true
   },
   "https://networkly.app/ru/event/turbokhakaton-ot-pao-inter-rao-08-10-2024_4388": {
     "url": "https://networkly.app/ru/event/turbokhakaton-ot-pao-inter-rao-08-10-2024_4388",
@@ -12762,7 +12812,8 @@
         "Призовой фонд не указан: использован иерархический байесовский приор"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": false
   },
   "https://t.me/s/cybergarden_tgn": {
     "url": "https://t.me/s/cybergarden_tgn",
@@ -13671,7 +13722,8 @@
         "Аудитория ограничена (школьники/педагоги/не-IT тематика)"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": false
   },
   "https://mlgazeta.ru/v-novosibirskoj-oblasti-startovali-sorevnovanija-shkolnikov-po-programmirovaniju": {
     "url": "https://mlgazeta.ru/v-novosibirskoj-oblasti-startovali-sorevnovanija-shkolnikov-po-programmirovaniju",
@@ -14238,7 +14290,8 @@
         "Призовой фонд не указан: использован иерархический байесовский приор"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": false
   },
   "https://t.me/s/sprint_1t": {
     "url": "https://t.me/s/sprint_1t",
@@ -14488,7 +14541,8 @@
         "Аудитория ограничена (школьники/педагоги/не-IT тематика)"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": false
   },
   "https://t.me/s/economics_forever?before=1274": {
     "url": "https://t.me/s/economics_forever?before=1274",
@@ -15216,7 +15270,8 @@
         "Обнаружены признаки ретроспективной новости / отчёта об итогах"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": false
   },
   "https://chem.spbu.ru/anons/6z2srbnfs1-12-noyabrya-2026": {
     "url": "https://chem.spbu.ru/anons/6z2srbnfs1-12-noyabrya-2026",
@@ -15384,7 +15439,8 @@
         "Призовой фонд не указан: использован иерархический байесовский приор"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": false
   },
   "https://earth.spbu.ru/tpost/kr3ou22721-12-noyabrya-2026": {
     "url": "https://earth.spbu.ru/tpost/kr3ou22721-12-noyabrya-2026",
@@ -15666,7 +15722,8 @@
         "Обнаружены признаки ретроспективной новости / отчёта об итогах"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": false
   },
   "https://ict-nn.ru/news/GK-Softline-poluchila-boleye-500-zayavok-na-uchastiye-v-khakatone-IIkuznitsa-335468": {
     "url": "https://ict-nn.ru/news/GK-Softline-poluchila-boleye-500-zayavok-na-uchastiye-v-khakatone-IIkuznitsa-335468",
@@ -15812,7 +15869,8 @@
         "Призовой фонд не указан: использован иерархический байесовский приор"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": false
   },
   "https://ict-sib.ru/news/GK-Softline-poluchila-boleye-500-zayavok-na-uchastiye-v-khakatone-IIkuznitsa-335468": {
     "url": "https://ict-sib.ru/news/GK-Softline-poluchila-boleye-500-zayavok-na-uchastiye-v-khakatone-IIkuznitsa-335468",
@@ -16102,7 +16160,8 @@
         "Призовой фонд не указан: использован иерархический байесовский приор"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": false
   },
   "https://news-amur.ru/society/2026/11/10/77643.html": {
     "url": "https://news-amur.ru/society/2026/11/10/77643.html",
@@ -16452,7 +16511,8 @@
         "Призовой фонд не указан: использован иерархический байесовский приор"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": false
   },
   "https://t.me/s/the_ai_aggregator/25850": {
     "url": "https://t.me/s/the_ai_aggregator/25850",
@@ -17787,7 +17847,8 @@
         "Обнаружены признаки ретроспективной новости / отчёта об итогах"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": false
   },
   "https://rusengineer.bmstu.ru/smink/published/get_file?file=%7Cd%7Cp%7Ce%7Cl%7Cn-1%7Cf-86_programma-ri-2026-10-17.pdf": {
     "url": "https://rusengineer.bmstu.ru/smink/published/get_file?file=%7Cd%7Cp%7Ce%7Cl%7Cn-1%7Cf-86_programma-ri-2026-10-17.pdf",
@@ -18082,6 +18143,7 @@
       "Топ-бренд"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": true,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 0.0,
     "score_median": 0.01,
@@ -18691,7 +18753,8 @@
         "Призовой фонд не указан: использован иерархический байесовский приор"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": false
   },
   "http://icmim.sfu-kras.ru/node/4003": {
     "url": "http://icmim.sfu-kras.ru/node/4003",
@@ -19028,7 +19091,8 @@
         "Призовой фонд не указан: использован иерархический байесовский приор"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": false
   },
   "https://apmath.spbu.ru/576-student-spbgu-aleksandr-ermolenko-lider-khakatonov-po-iskusstvennomu-intellektu.html": {
     "url": "https://apmath.spbu.ru/576-student-spbgu-aleksandr-ermolenko-lider-khakatonov-po-iskusstvennomu-intellektu.html",
@@ -19210,7 +19274,8 @@
         "Дедлайн не подтверждён (расширенный доверительный интервал) — проверьте на сайте"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": true
   },
   "https://bibn.unn.ru/mezhturnir.html": {
     "url": "https://bibn.unn.ru/mezhturnir.html",
@@ -19412,7 +19477,8 @@
         "Обнаружены признаки ретроспективной новости / отчёта об итогах"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": false
   },
   "https://cs.hse.ru/news/1143868524.html": {
     "url": "https://cs.hse.ru/news/1143868524.html",
@@ -19581,7 +19647,8 @@
         "Призовой фонд не указан: использован иерархический байесовский приор"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": false
   },
   "https://cu.ru/events/bachelor-scientific-orbit": {
     "url": "https://cu.ru/events/bachelor-scientific-orbit",
@@ -19765,7 +19832,8 @@
         "Призовой фонд не указан: использован иерархический байесовский приор"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": false
   },
   "https://developers.sber.ru/kak-v-sbere/events/hack_rzn_2026": {
     "url": "https://developers.sber.ru/kak-v-sbere/events/hack_rzn_2026",
@@ -19914,7 +19982,8 @@
         "Призовой фонд не указан: использован иерархический байесовский приор"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": false
   },
   "https://developers.sber.ru/kak-v-sbere/events/sberlab_2026": {
     "url": "https://developers.sber.ru/kak-v-sbere/events/sberlab_2026",
@@ -20225,7 +20294,8 @@
         "Низкая вероятность реального конкурса (похоже на B2B/дайджест/блог)"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": false
   },
   "https://econ.spbu.ru/ru/news-events/news/nashi-studenty-voshli-v-chislo-luchshih-na-hakatone-po-vizualnoy-analitike": {
     "url": "https://econ.spbu.ru/ru/news-events/news/nashi-studenty-voshli-v-chislo-luchshih-na-hakatone-po-vizualnoy-analitike",
@@ -20374,7 +20444,8 @@
         "Обнаружены признаки ретроспективной новости / отчёта об итогах"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": false
   },
   "https://econ.spbu.ru/ru/news-events/news/ot-algoritmov-k-realnym-produktam-serebro-i-bronza-hakatona-sbera-u-komand-spbgu": {
     "url": "https://econ.spbu.ru/ru/news-events/news/ot-algoritmov-k-realnym-produktam-serebro-i-bronza-hakatona-sbera-u-komand-spbgu",
@@ -20540,7 +20611,8 @@
         "Призовой фонд не указан: использован иерархический байесовский приор"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": false
   },
   "https://economics.hse.ru/announcements/1218829291.html": {
     "url": "https://economics.hse.ru/announcements/1218829291.html",
@@ -20728,7 +20800,8 @@
         "Призовой фонд не указан: использован иерархический байесовский приор"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": false
   },
   "https://education.vk.company/news/startuet-hakaton-po-sozdaniyu-chat-botov-i-mini-prilozhenij-dlya-messendzhera-max": {
     "url": "https://education.vk.company/news/startuet-hakaton-po-sozdaniyu-chat-botov-i-mini-prilozhenij-dlya-messendzhera-max",
@@ -20927,7 +21000,8 @@
         "Дедлайн не подтверждён (расширенный доверительный интервал) — проверьте на сайте"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": true
   },
   "https://education.vk.company/news/vk-education-i-uchiru-zapuskayut-gejmdzhem-po-sozdaniyu-veb-igr-s-prizovyim-fondom-26-mln-rublej": {
     "url": "https://education.vk.company/news/vk-education-i-uchiru-zapuskayut-gejmdzhem-po-sozdaniyu-veb-igr-s-prizovyim-fondom-26-mln-rublej",
@@ -21361,7 +21435,8 @@
         "Призовой фонд не указан: использован иерархический байесовский приор"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": false
   },
   "https://etu.ru/ru/fakultety/fkti/novosti/umnye-resheniya-ot-programmistov-v-pomoshh-gurmanam": {
     "url": "https://etu.ru/ru/fakultety/fkti/novosti/umnye-resheniya-ot-programmistov-v-pomoshh-gurmanam",
@@ -21589,7 +21664,8 @@
         "Призовой фонд не указан: использован иерархический байесовский приор"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": false
   },
   "https://etu.ru/ru/obrazovatelnaya-deyatelnost/novosti/peterburgskij-leti-i-mobile-inform-group-budut-realizovyvat-proekty-napravlennye-na-razvitie-kompetencij-i-konkurentosposobnosti-inzhenerov-razrabotchikov": {
     "url": "https://etu.ru/ru/obrazovatelnaya-deyatelnost/novosti/peterburgskij-leti-i-mobile-inform-group-budut-realizovyvat-proekty-napravlennye-na-razvitie-kompetencij-i-konkurentosposobnosti-inzhenerov-razrabotchikov",
@@ -21937,7 +22013,8 @@
         "Призовой фонд не указан: использован иерархический байесовский приор"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": false
   },
   "https://etu.ru/ru/studentam/studencheskie-novosti/onlajn-hakaton-ot-ao-rosselhozbank": {
     "url": "https://etu.ru/ru/studentam/studencheskie-novosti/onlajn-hakaton-ot-ao-rosselhozbank",
@@ -22119,7 +22196,8 @@
         "Дедлайн не подтверждён (расширенный доверительный интервал) — проверьте на сайте"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": true
   },
   "https://etu.ru/ru/studentam/studencheskie-novosti/sozdat-yarkij-kejs-i-vyjti-na-mnogomillionnuyu-auditoriyu-studentam-predlozhili-v-ramkah-hakatona-razrabotat-chat-boty-i-mini-prilozheniya-dlya-mah": {
     "url": "https://etu.ru/ru/studentam/studencheskie-novosti/sozdat-yarkij-kejs-i-vyjti-na-mnogomillionnuyu-auditoriyu-studentam-predlozhili-v-ramkah-hakatona-razrabotat-chat-boty-i-mini-prilozheniya-dlya-mah",
@@ -22324,7 +22402,8 @@
         "Призовой фонд не указан: использован иерархический байесовский приор"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": false
   },
   "https://events.nsu.ru/hackathon": {
     "url": "https://events.nsu.ru/hackathon",
@@ -22509,7 +22588,8 @@
         "Дедлайн не подтверждён (расширенный доверительный интервал) — проверьте на сайте"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": true
   },
   "https://events.spbu.ru/bioplant": {
     "url": "https://events.spbu.ru/bioplant",
@@ -22659,7 +22739,8 @@
         "Призовой фонд не указан: использован иерархический байесовский приор"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": false
   },
   "https://events.spbu.ru/luxms_hack": {
     "url": "https://events.spbu.ru/luxms_hack",
@@ -22807,7 +22888,8 @@
         "Призовой фонд не указан: использован иерархический байесовский приор"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": false
   },
   "https://events.yandex.ru/events/hackathon-toloka": {
     "url": "https://events.yandex.ru/events/hackathon-toloka",
@@ -23244,7 +23326,8 @@
         "Призовой фонд не указан: использован иерархический байесовский приор"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": false
   },
   "https://inno.hse.ru/news/527530781.html": {
     "url": "https://inno.hse.ru/news/527530781.html",
@@ -23443,7 +23526,8 @@
         "Низкая вероятность реального конкурса (похоже на B2B/дайджест/блог)"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": false
   },
   "https://itr.tpu.ru/news/AnonskhakatonaporazrabotkeigrAVTFIgrovarene2026": {
     "url": "https://itr.tpu.ru/news/AnonskhakatonaporazrabotkeigrAVTFIgrovarene2026",
@@ -23596,7 +23680,8 @@
         "Призовой фонд не указан: использован иерархический байесовский приор"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": false
   },
   "https://itr.tpu.ru/news/KHakatonBASproshelvISHITR": {
     "url": "https://itr.tpu.ru/news/KHakatonBASproshelvISHITR",
@@ -23795,7 +23880,8 @@
         "Обнаружены признаки ретроспективной новости / отчёта об итогах"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": false
   },
   "https://kpfu.ru/computing-technology/marafon-it-sorevnovanij-390224.html": {
     "url": "https://kpfu.ru/computing-technology/marafon-it-sorevnovanij-390224.html",
@@ -24014,7 +24100,8 @@
         "Призовой фонд не указан: использован иерархический байесовский приор"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": false
   },
   "https://kpfu.ru/computing-technology/studentov-ivmiit-kfu-priglashajut-prinyat-486164.html": {
     "url": "https://kpfu.ru/computing-technology/studentov-ivmiit-kfu-priglashajut-prinyat-486164.html",
@@ -24299,7 +24386,8 @@
         "Дедлайн не подтверждён (расширенный доверительный интервал) — проверьте на сайте"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": true
   },
   "https://mai.ru/press/news/detail.php?ID=190053": {
     "url": "https://mai.ru/press/news/detail.php?ID=190053",
@@ -24502,7 +24590,8 @@
         "Низкая вероятность реального конкурса (похоже на B2B/дайджест/блог)"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": false
   },
   "https://media.kpfu.ru/anonse/171879": {
     "url": "https://media.kpfu.ru/anonse/171879",
@@ -24650,7 +24739,8 @@
         "Дедлайн не подтверждён (расширенный доверительный интервал) — проверьте на сайте"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": true
   },
   "https://media.kpfu.ru/news/komanda-kazanskogo-universiteta-zanyali-pervoe-mesto-v-khakatone-ot-hhru": {
     "url": "https://media.kpfu.ru/news/komanda-kazanskogo-universiteta-zanyali-pervoe-mesto-v-khakatone-ot-hhru",
@@ -24798,7 +24888,8 @@
         "Призовой фонд не указан: использован иерархический байесовский приор"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": false
   },
   "https://media.kpfu.ru/news/v-kfu-sostoyalos-pervoe-sorevnovanie-it-marafona-trekh-gorodov": {
     "url": "https://media.kpfu.ru/news/v-kfu-sostoyalos-pervoe-sorevnovanie-it-marafona-trekh-gorodov",
@@ -25106,7 +25197,8 @@
         "Призовой фонд не указан: использован иерархический байесовский приор"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": false
   },
   "https://mephi.ru/press/news/26763": {
     "url": "https://mephi.ru/press/news/26763",
@@ -25451,7 +25543,8 @@
         "Низкая вероятность реального конкурса (похоже на B2B/дайджест/блог)"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": false
   },
   "https://petrsu.ru/news/2025/152915/studenty-petrgu-stal": {
     "url": "https://petrsu.ru/news/2025/152915/studenty-petrgu-stal",
@@ -25762,7 +25855,8 @@
         "Низкая вероятность реального конкурса (похоже на B2B/дайджест/блог)"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": false
   },
   "https://pravo.hse.ru/announcements/1103362474.html": {
     "url": "https://pravo.hse.ru/announcements/1103362474.html",
@@ -26074,7 +26168,8 @@
         "Низкая вероятность реального конкурса (похоже на B2B/дайджест/блог)"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": false
   },
   "https://sbi.tusur.ru/eticon": {
     "url": "https://sbi.tusur.ru/eticon",
@@ -26433,7 +26528,8 @@
         "Обнаружены признаки ретроспективной новости / отчёта об итогах"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": false
   },
   "https://sfedu.ru/press-center/news/55290": {
     "url": "https://sfedu.ru/press-center/news/55290",
@@ -26616,7 +26712,8 @@
         "Призовой фонд не указан: использован иерархический байесовский приор"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": false
   },
   "https://sfedu.ru/press-center/news/65967": {
     "url": "https://sfedu.ru/press-center/news/65967",
@@ -26803,7 +26900,8 @@
         "Обнаружены признаки ретроспективной новости / отчёта об итогах"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": false
   },
   "https://sfedu.ru/press-center/news/67397": {
     "url": "https://sfedu.ru/press-center/news/67397",
@@ -26970,7 +27068,8 @@
         "Призовой фонд не указан: использован иерархический байесовский приор"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": false
   },
   "https://sfedu.ru/press-center/news/73005": {
     "url": "https://sfedu.ru/press-center/news/73005",
@@ -27263,7 +27362,8 @@
         "Призовой фонд не указан: использован иерархический байесовский приор"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": false
   },
   "https://sfedu.ru/press-center/news/78648": {
     "url": "https://sfedu.ru/press-center/news/78648",
@@ -27575,7 +27675,8 @@
         "Дедлайн не подтверждён (расширенный доверительный интервал) — проверьте на сайте"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": true
   },
   "https://sfedu.ru/press-center/news/79238": {
     "url": "https://sfedu.ru/press-center/news/79238",
@@ -27867,7 +27968,8 @@
         "Призовой фонд не указан: использован иерархический байесовский приор"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": false
   },
   "https://sno.mephi.ru/sciencehack": {
     "url": "https://sno.mephi.ru/sciencehack",
@@ -28016,7 +28118,8 @@
         "Призовой фонд не указан: использован иерархический байесовский приор"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": false
   },
   "https://social-ithack.mephi.ru/": {
     "url": "https://social-ithack.mephi.ru/",
@@ -28305,7 +28408,8 @@
         "Призовой фонд не указан: использован иерархический байесовский приор"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": false
   },
   "https://ssau.ru/events/942-uletnyy-aviakhakaton-2019-traditsionno-proydet-v-mai-vesnoy": {
     "url": "https://ssau.ru/events/942-uletnyy-aviakhakaton-2019-traditsionno-proydet-v-mai-vesnoy",
@@ -28613,7 +28717,8 @@
         "Обнаружены признаки ретроспективной новости / отчёта об итогах"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": false
   },
   "https://student.csi.tsu.ru/node/2634": {
     "url": "https://student.csi.tsu.ru/node/2634",
@@ -29104,7 +29209,8 @@
         "Призовой фонд не указан: использован иерархический байесовский приор"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": false
   },
   "https://tbank.ru/solutioncup/backend": {
     "url": "https://tbank.ru/solutioncup/backend",
@@ -29253,7 +29359,8 @@
         "Призовой фонд не указан: использован иерархический байесовский приор"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": false
   },
   "https://tbank.ru/solutioncup/sre": {
     "url": "https://tbank.ru/solutioncup/sre",
@@ -29404,7 +29511,8 @@
         "Призовой фонд не указан: использован иерархический байесовский приор"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": false
   },
   "https://tbank.ru/solutioncup/system-analytics": {
     "url": "https://tbank.ru/solutioncup/system-analytics",
@@ -29554,7 +29662,8 @@
         "Призовой фонд не указан: использован иерархический байесовский приор"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": false
   },
   "https://teacher.yandex.ru/talent-pool/news/nachinayutsya_pedagogicheskij_hakaton_konkurs_proektov": {
     "url": "https://teacher.yandex.ru/talent-pool/news/nachinayutsya_pedagogicheskij_hakaton_konkurs_proektov",
@@ -29772,7 +29881,8 @@
         "Призовой фонд не указан: использован иерархический байесовский приор"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": false
   },
   "https://tusur.ru/ru/novosti-i-meropriyatiya/novosti/prosmotr/-/novost-studentka-tusura-stala-pobeditelnitsey-hakatona-magistral-tehnologiy": {
     "url": "https://tusur.ru/ru/novosti-i-meropriyatiya/novosti/prosmotr/-/novost-studentka-tusura-stala-pobeditelnitsey-hakatona-magistral-tehnologiy",
@@ -30013,7 +30123,8 @@
         "Призовой фонд не указан: использован иерархический байесовский приор"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": false
   },
   "https://tusur.ru/ru/novosti-i-meropriyatiya/novosti/prosmotr/-/novost-tusur-sovmestno-s-spbpu-provyol-letnyuyu-shkolu-gde-studenty-reshali-prakticheskie-keysy-rossiyskih": {
     "url": "https://tusur.ru/ru/novosti-i-meropriyatiya/novosti/prosmotr/-/novost-tusur-sovmestno-s-spbpu-provyol-letnyuyu-shkolu-gde-studenty-reshali-prakticheskie-keysy-rossiyskih",
@@ -30162,7 +30273,8 @@
         "Призовой фонд не указан: использован иерархический байесовский приор"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": false
   },
   "https://tusur.ru/ru/novosti-i-meropriyatiya/novosti/prosmotr/-/novost-v-tochke-kipeniya-tusura-proshyol-hakaton-po-tsifrovoy-transformatsii": {
     "url": "https://tusur.ru/ru/novosti-i-meropriyatiya/novosti/prosmotr/-/novost-v-tochke-kipeniya-tusura-proshyol-hakaton-po-tsifrovoy-transformatsii",
@@ -30346,7 +30458,8 @@
         "Призовой фонд не указан: использован иерархический байесовский приор"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": false
   },
   "https://www.volgatech.net/news/Novosti_universiteta/423650/": {
     "url": "https://www.volgatech.net/news/Novosti_universiteta/423650/",
@@ -30963,7 +31076,8 @@
         "Дедлайн не подтверждён (расширенный доверительный интервал) — проверьте на сайте"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": true
   },
   "https://cs.msu.ru/news/2637": {
     "url": "https://cs.msu.ru/news/2637",
@@ -31526,7 +31640,8 @@
         "Призовой фонд не указан: использован иерархический байесовский приор"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": false
   },
   "https://all-conf.com/ru/events/iikuznitsa-2026-11": {
     "url": "https://all-conf.com/ru/events/iikuznitsa-2026-11",
@@ -32049,7 +32164,8 @@
         "Обнаружены признаки ретроспективной новости / отчёта об итогах"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": false
   },
   "https://irk-news.ru/society/2026/11/21/54170.html": {
     "url": "https://irk-news.ru/society/2026/11/21/54170.html",
@@ -32843,11 +32959,11 @@
     "last_seen": "2026-12-08",
     "prize_rub": null,
     "prize_display": "340 тыс. ₽ (техника)",
-    "profit_score": 73,
-    "competition_score": 23,
+    "profit_score": 45,
+    "competition_score": 19,
     "competition_level": "low",
     "hype_score": 37,
-    "roi_score": 11,
+    "roi_score": 9,
     "tags": [
       "AI/LLM",
       "Вуз/Регион"
@@ -32862,42 +32978,42 @@
     "entry_fee_rub": null,
     "format_mode": "unknown",
     "model_version": "hgb-lcb-v2.0",
-    "rank_score": 10.86,
-    "score_median": 16.76,
-    "score_ucb": 22.85,
-    "score_ci_low": 6.05,
-    "score_ci_high": 46.46,
-    "confidence": 0.486,
+    "rank_score": 8.75,
+    "score_median": 13.58,
+    "score_ucb": 18.58,
+    "score_ci_low": 4.84,
+    "score_ci_high": 38.09,
+    "confidence": 0.483,
     "tier": "C",
     "rollover_risk": false,
     "has_conflict_ended": false,
     "roi_breakdown": {
       "model": "hgb-lcb-v2.0",
       "pillars_weighted": {
-        "econ": 0.321785,
+        "econ": 0.198011,
         "act": 0.12,
         "fit": 0.1352
       },
-      "mu_core": 0.576985,
+      "mu_core": 0.453211,
       "sigma_core": 0.08265,
       "v_gate": 0.27648,
       "sigma_gate_eff": 0.225888,
-      "mu_z": 0.159525,
-      "sigma_z": 0.133633,
+      "mu_z": 0.125304,
+      "sigma_z": 0.106543,
       "lognormal": {
-        "m_ln": -2.10138,
-        "s_ln": 0.72914,
+        "m_ln": -2.34904,
+        "s_ln": 0.7376,
         "beta_lcb": 0.7,
         "display_gamma": 0.85
       },
       "quantiles": {
-        "ci_low_05": 6.05,
-        "rank_lcb": 10.86,
-        "median_50": 16.76,
-        "ucb": 22.85,
-        "ci_high_95": 46.46
+        "ci_low_05": 4.84,
+        "rank_lcb": 8.75,
+        "median_50": 13.58,
+        "ucb": 18.58,
+        "ci_high_95": 38.09
       },
-      "confidence": 0.486,
+      "confidence": 0.483,
       "tier": "C",
       "data_origin": {
         "prize": "in_kind_estimated",
@@ -32912,7 +33028,7 @@
       }
     },
     "explanation": {
-      "summary_ru": "Низкий приоритет / мало данных (C): ~401 ₽/ч (риск-скорр.), ~12 ком., шанс топ-3 ~55.0%, дедлайн не подтверждён",
+      "summary_ru": "Низкий приоритет / мало данных (C): ~140 ₽/ч (риск-скорр.), ~10 ком., шанс топ-3 ~63.5%, дедлайн не подтверждён",
       "gate": {
         "v_gate": 0.2765,
         "p_event": 0.72,
@@ -32922,7 +33038,7 @@
       },
       "pillars": {
         "econ": {
-          "value": 0.7313,
+          "value": 0.45,
           "weight": 0.44,
           "sigma": 0.1091
         },
@@ -32940,23 +33056,23 @@
       "economics": {
         "prize_raw_rub": 340000,
         "prize_kind": "in_kind_gadgets",
-        "cash_multiplier": 0.75,
+        "cash_multiplier": 0.22,
         "n_tracks": 1,
-        "prize_per_track_rub": 255000,
-        "prize_soft_capped_rub": 255000,
+        "prize_per_track_rub": 74800,
+        "prize_soft_capped_rub": 74800,
         "non_cash_career_rub": 0,
         "entry_fee_rub": null,
         "team_size": 2.5,
         "effort_hours": 36.0,
-        "est_teams_per_track": 12.3,
+        "est_teams_per_track": 9.9,
         "teams_observed": false,
-        "win_prob_top3": 0.5503,
-        "ev_point_rub_per_hour": 547.7,
-        "ev_risk_adj_rub_per_hour": 400.7
+        "win_prob_top3": 0.6347,
+        "ev_point_rub_per_hour": 187.7,
+        "ev_risk_adj_rub_per_hour": 139.5
       },
       "uncertainty": {
-        "sigma_total": 0.13363,
-        "s_lognormal": 0.72914,
+        "sigma_total": 0.10654,
+        "s_lognormal": 0.7376,
         "missing_fields": [
           "deadline",
           "teams_observed",
@@ -32966,14 +33082,15 @@
       },
       "reasons": [
         "+ Ценные вещевые призы (техника/гаджеты)",
-        "+ Низкая расчётная конкуренция (~12 ком./трек, шанс топ-3 ~55.0%)"
+        "+ Низкая расчётная конкуренция (~10 ком./трек, шанс топ-3 ~63.5%)"
       ],
       "warnings": [
         "Дедлайн не подтверждён (расширенный доверительный интервал) — проверьте на сайте",
         "Приз неденежный (гаджеты): эквивалент оценён с повышенной неопределённостью"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": false
   },
   "https://cu.ru/events/bachelor-casecontest": {
     "url": "https://cu.ru/events/bachelor-casecontest",
@@ -33124,7 +33241,8 @@
         "Призовой фонд не указан: использован иерархический байесовский приор"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": false
   },
   "https://cu.ru/olympiad/kaggle": {
     "url": "https://cu.ru/olympiad/kaggle",
@@ -33309,7 +33427,8 @@
         "Дедлайн не подтверждён (расширенный доверительный интервал) — проверьте на сайте"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": true
   },
   "https://dano.hse.ru/hackathon": {
     "url": "https://dano.hse.ru/hackathon",
@@ -33475,7 +33594,8 @@
         "Аудитория ограничена (школьники/педагоги/не-IT тематика)"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": false
   },
   "https://digital.mephi.ru/cifrum_hackathon": {
     "url": "https://digital.mephi.ru/cifrum_hackathon",
@@ -33759,7 +33879,8 @@
         "Призовой фонд не указан: использован иерархический байесовский приор"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": false
   },
   "https://iftis.mephi.ru/news/136": {
     "url": "https://iftis.mephi.ru/news/136",
@@ -33971,7 +34092,8 @@
         "Призовой фонд не указан: использован иерархический байесовский приор"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": false
   },
   "https://life.mtuci.ru/ciars": {
     "url": "https://life.mtuci.ru/ciars",
@@ -34139,7 +34261,8 @@
         "Призовой фонд не указан: использован иерархический байесовский приор"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": false
   },
   "https://mai.ru/press/events/detail.php?ID=177526": {
     "url": "https://mai.ru/press/events/detail.php?ID=177526",
@@ -34361,7 +34484,8 @@
         "Низкая вероятность реального конкурса (похоже на B2B/дайджест/блог)"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": false
   },
   "https://mai.ru/press/news/detail.php?ID=190058": {
     "url": "https://mai.ru/press/news/detail.php?ID=190058",
@@ -34511,7 +34635,8 @@
         "Низкая вероятность реального конкурса (похоже на B2B/дайджест/блог)"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": false
   },
   "https://mai.ru/press/news/detail.php?ID=190143": {
     "url": "https://mai.ru/press/news/detail.php?ID=190143",
@@ -35068,7 +35193,8 @@
         "Призовой фонд не указан: использован иерархический байесовский приор"
       ]
     },
-    "ru_payout_eligible": true
+    "ru_payout_eligible": true,
+    "is_cash_prize": false
   },
   "https://rea.ru/structure/hs/vyisshaya-shkola-kibertehnologiy-matematiki-i-statistiki/51833-studentyi-vyisshey-shkolyi-kibertehnologiy-matematiki-i-statistiki-stali-prizerami-vserossiyskogo-festivalya-rucode-po-iskusstvennomu-intellektu-i-algoritmicheskomu-programmirovaniyu": {
     "url": "https://rea.ru/structure/hs/vyisshaya-shkola-kibertehnologiy-matematiki-i-statistiki/51833-studentyi-vyisshey-shkolyi-kibertehnologiy-matematiki-i-statistiki-stali-prizerami-vserossiyskogo-festivalya-rucode-po-iskusstvennomu-intellektu-i-algoritmicheskomu-programmirovaniyu",
@@ -35258,6 +35384,7 @@
       "Без выплат в РФ"
     ],
     "ru_payout_eligible": false,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 37.54,
     "score_median": 42.53,
@@ -35424,6 +35551,7 @@
       "Вуз/Регион"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 27.56,
     "score_median": 32.08,
@@ -35592,55 +35720,56 @@
     "audience_tag": "student_adult",
     "prize_rub": null,
     "prize_display": "395 тыс. ₽ (техника)",
-    "profit_score": 59,
-    "competition_score": 50,
-    "competition_level": "medium",
+    "profit_score": 47,
+    "competition_score": 35,
+    "competition_level": "low",
     "hype_score": 49,
-    "roi_score": 56,
+    "roi_score": 52,
     "tags": [
       "Геймдев",
       "Топ-бренд",
       "Гибрид"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
-    "rank_score": 56.24,
-    "score_median": 61.37,
-    "score_ucb": 65.32,
-    "score_ci_low": 49.99,
-    "score_ci_high": 75.33,
-    "confidence": 0.825,
-    "tier": "S",
+    "rank_score": 52.45,
+    "score_median": 57.34,
+    "score_ucb": 61.1,
+    "score_ci_low": 46.5,
+    "score_ci_high": 70.7,
+    "confidence": 0.822,
+    "tier": "A",
     "rollover_risk": false,
     "has_conflict_ended": false,
     "roi_breakdown": {
       "model": "hgb-lcb-v2.0",
       "pillars_weighted": {
-        "econ": 0.258994,
+        "econ": 0.205428,
         "act": 0.3,
         "fit": 0.141752
       },
-      "mu_core": 0.700746,
+      "mu_core": 0.64718,
       "sigma_core": 0.051962,
       "v_gate": 0.81216,
       "sigma_gate_eff": 0.1032,
-      "mu_z": 0.569118,
-      "sigma_z": 0.083902,
+      "mu_z": 0.525614,
+      "sigma_z": 0.079187,
       "lognormal": {
-        "m_ln": -0.57442,
-        "s_ln": 0.14663,
+        "m_ln": -0.65441,
+        "s_ln": 0.14981,
         "beta_lcb": 0.7,
         "display_gamma": 0.85
       },
       "quantiles": {
-        "ci_low_05": 49.99,
-        "rank_lcb": 56.24,
-        "median_50": 61.37,
-        "ucb": 65.32,
-        "ci_high_95": 75.33
+        "ci_low_05": 46.5,
+        "rank_lcb": 52.45,
+        "median_50": 57.34,
+        "ucb": 61.1,
+        "ci_high_95": 70.7
       },
-      "confidence": 0.825,
-      "tier": "S",
+      "confidence": 0.822,
+      "tier": "A",
       "data_origin": {
         "prize": "in_kind_estimated",
         "deadline": "verified",
@@ -35654,7 +35783,7 @@
       }
     },
     "explanation": {
-      "summary_ru": "Высокий приоритет (S): ~240 ₽/ч (риск-скорр.), ~48 ком., шанс топ-3 ~17.8%, дедлайн через 4 дн.",
+      "summary_ru": "Сильный кандидат (A): ~150 ₽/ч (риск-скорр.), ~23 ком., шанс топ-3 ~34.6%, дедлайн через 4 дн.",
       "gate": {
         "v_gate": 0.8122,
         "p_event": 0.9,
@@ -35664,7 +35793,7 @@
       },
       "pillars": {
         "econ": {
-          "value": 0.5886,
+          "value": 0.4669,
           "weight": 0.44,
           "sigma": 0.1091
         },
@@ -35682,23 +35811,23 @@
       "economics": {
         "prize_raw_rub": 395000,
         "prize_kind": "in_kind_gadgets",
-        "cash_multiplier": 0.75,
+        "cash_multiplier": 0.22,
         "n_tracks": 1,
-        "prize_per_track_rub": 296250,
-        "prize_soft_capped_rub": 296250,
+        "prize_per_track_rub": 86900,
+        "prize_soft_capped_rub": 86900,
         "non_cash_career_rub": 0,
         "entry_fee_rub": null,
         "team_size": 2.0,
         "effort_hours": 24.0,
-        "est_teams_per_track": 48.1,
+        "est_teams_per_track": 22.6,
         "teams_observed": false,
-        "win_prob_top3": 0.1784,
-        "ev_point_rub_per_hour": 372.0,
-        "ev_risk_adj_rub_per_hour": 239.9
+        "win_prob_top3": 0.3459,
+        "ev_point_rub_per_hour": 214.8,
+        "ev_risk_adj_rub_per_hour": 149.5
       },
       "uncertainty": {
-        "sigma_total": 0.0839,
-        "s_lognormal": 0.14663,
+        "sigma_total": 0.07919,
+        "s_lognormal": 0.14981,
         "missing_fields": [
           "teams_observed"
         ],
@@ -35707,6 +35836,7 @@
       "reasons": [
         "+ Дедлайн подтверждён в прайм-окне (4 дн.) и есть прямая ссылка регистрации",
         "+ Ценные вещевые призы (техника/гаджеты)",
+        "+ Низкая расчётная конкуренция (~23 ком./трек, шанс топ-3 ~34.6%)",
         "+ Короткий формат (24 ч) повышает доходность на час"
       ],
       "warnings": [
@@ -35791,6 +35921,7 @@
       "Онлайн"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 49.0,
     "score_median": 55.55,
@@ -35951,6 +36082,7 @@
     "roi_score": 11,
     "tags": [],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 11.19,
     "score_median": 14.75,
@@ -36102,52 +36234,53 @@
     "organizer": "��������.��� / �������� / it-������������ / ctf",
     "prize_rub": null,
     "prize_display": "340 тыс. ₽ (техника)",
-    "profit_score": 30,
-    "competition_score": 51,
-    "competition_level": "medium",
+    "profit_score": 20,
+    "competition_score": 40,
+    "competition_level": "low",
     "hype_score": 43,
-    "roi_score": 17,
+    "roi_score": 15,
     "tags": [
       "Топ-бренд"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
-    "rank_score": 17.4,
-    "score_median": 21.81,
-    "score_ucb": 25.63,
-    "score_ci_low": 12.83,
-    "score_ci_high": 37.09,
-    "confidence": 0.645,
+    "rank_score": 15.47,
+    "score_median": 19.56,
+    "score_ucb": 23.12,
+    "score_ci_low": 11.27,
+    "score_ci_high": 33.93,
+    "confidence": 0.636,
     "tier": "C",
     "rollover_risk": false,
     "has_conflict_ended": false,
     "roi_breakdown": {
       "model": "hgb-lcb-v2.0",
       "pillars_weighted": {
-        "econ": 0.133304,
+        "econ": 0.086315,
         "act": 0.174,
         "fit": 0.09932
       },
-      "mu_core": 0.406624,
+      "mu_core": 0.359635,
       "sigma_core": 0.08265,
       "v_gate": 0.44064,
       "sigma_gate_eff": 0.14568,
-      "mu_z": 0.179175,
-      "sigma_z": 0.070571,
+      "mu_z": 0.15847,
+      "sigma_z": 0.064932,
       "lognormal": {
-        "m_ln": -1.7915,
-        "s_ln": 0.37976,
+        "m_ln": -1.91979,
+        "s_ln": 0.39395,
         "beta_lcb": 0.7,
         "display_gamma": 0.85
       },
       "quantiles": {
-        "ci_low_05": 12.83,
-        "rank_lcb": 17.4,
-        "median_50": 21.81,
-        "ucb": 25.63,
-        "ci_high_95": 37.09
+        "ci_low_05": 11.27,
+        "rank_lcb": 15.47,
+        "median_50": 19.56,
+        "ucb": 23.12,
+        "ci_high_95": 33.93
       },
-      "confidence": 0.645,
+      "confidence": 0.636,
       "tier": "C",
       "data_origin": {
         "prize": "in_kind_estimated",
@@ -36162,7 +36295,7 @@
       }
     },
     "explanation": {
-      "summary_ru": "Низкий приоритет / мало данных (C): ~71 ₽/ч (риск-скорр.), ~52 ком., шанс топ-3 ~14.3%, дедлайн не подтверждён",
+      "summary_ru": "Низкий приоритет / мало данных (C): ~38 ₽/ч (риск-скорр.), ~29 ком., шанс топ-3 ~24.3%, дедлайн не подтверждён",
       "gate": {
         "v_gate": 0.4406,
         "p_event": 0.72,
@@ -36172,7 +36305,7 @@
       },
       "pillars": {
         "econ": {
-          "value": 0.303,
+          "value": 0.1962,
           "weight": 0.44,
           "sigma": 0.1091
         },
@@ -36190,23 +36323,23 @@
       "economics": {
         "prize_raw_rub": 340000,
         "prize_kind": "in_kind_gadgets",
-        "cash_multiplier": 0.75,
+        "cash_multiplier": 0.22,
         "n_tracks": 1,
-        "prize_per_track_rub": 255000,
-        "prize_soft_capped_rub": 255000,
+        "prize_per_track_rub": 74800,
+        "prize_soft_capped_rub": 74800,
         "non_cash_career_rub": 0,
         "entry_fee_rub": null,
         "team_size": 3.0,
         "effort_hours": 36.0,
-        "est_teams_per_track": 51.6,
+        "est_teams_per_track": 28.9,
         "teams_observed": false,
-        "win_prob_top3": 0.1432,
-        "ev_point_rub_per_hour": 113.8,
-        "ev_risk_adj_rub_per_hour": 71.3
+        "win_prob_top3": 0.2433,
+        "ev_point_rub_per_hour": 57.1,
+        "ev_risk_adj_rub_per_hour": 38.2
       },
       "uncertainty": {
-        "sigma_total": 0.07057,
-        "s_lognormal": 0.37976,
+        "sigma_total": 0.06493,
+        "s_lognormal": 0.39395,
         "missing_fields": [
           "deadline",
           "teams_observed",
@@ -36215,7 +36348,8 @@
         "corroborating_sources": 1
       },
       "reasons": [
-        "+ Ценные вещевые призы (техника/гаджеты)"
+        "+ Ценные вещевые призы (техника/гаджеты)",
+        "+ Низкая расчётная конкуренция (~29 ком./трек, шанс топ-3 ~24.3%)"
       ],
       "warnings": [
         "Дедлайн не подтверждён (расширенный доверительный интервал) — проверьте на сайте",
@@ -36280,6 +36414,7 @@
       "Топ-бренд"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 15.74,
     "score_median": 20.18,
@@ -36393,7 +36528,7 @@
     "fingerprint": "27ff87f3cbf3ce2170fcae20686ba89759716c6a3081e208b79fcc71ce3f36a4",
     "registration_checks": [
       {
-        "url": "https://away.vk.ru/away.php?rh=46789537-704d-455e-a8fc-9f57ae7a2ddf",
+        "url": "https://away.vk.ru/away.php?rh=f676cc4a-6e17-4fda-a64a-7a8c693e919a",
         "status": "blocked",
         "title": "",
         "evidence": [],
@@ -36411,7 +36546,7 @@
           "https://vkontakte.ru/away.php?cc_key=d4K4xq&to=https%3A%2F%2Fcoderun.yandex.ru%2Fseasons%2F2026-winter%3Futm_source%3Dtelegram%26utm_medium%3Dsocial%26utm_campaign%3Dcoderunsnowchallenge26%26utm_term%3Deducation%26utm_content%3Danons",
           "https://vk.ru/login?act=vkcomredirect&to=YXdheS5waHA/Y2Nfa2V5PWQ0SzR4cSZ0bz1odHRwcyUzQSUyRiUyRmNvZGVydW4ueWFuZGV4LnJ1JTJGc2Vhc29ucyUyRjIwMjYtd2ludGVyJTNGdXRtX3NvdXJjZSUzRHRlbGVncmFtJTI2dXRtX21lZGl1bSUzRHNvY2lhbCUyNnV0bV9jYW1wYWlnbiUzRGNvZGVydW5zbm93Y2hhbGxlbmdlMjYlMjZ1dG1fdGVybSUzRGVkdWNhdGlvbiUyNnV0bV9jb250ZW50JTNEYW5vbnM-",
           "https://vk.ru/away.php?cc_key=d4K4xq&to=https%3A%2F%2Fcoderun.yandex.ru%2Fseasons%2F2026-winter%3Futm_source%3Dtelegram%26utm_medium%3Dsocial%26utm_campaign%3Dcoderunsnowchallenge26%26utm_term%3Deducation%26utm_content%3Danons",
-          "https://away.vk.ru/away.php?rh=46789537-704d-455e-a8fc-9f57ae7a2ddf"
+          "https://away.vk.ru/away.php?rh=f676cc4a-6e17-4fda-a64a-7a8c693e919a"
         ],
         "status_signals": [
           "fetch_unverified_blocked:soft_block_spa_shell"
@@ -36454,7 +36589,7 @@
     "languages": [],
     "extraction_quality": 0.5,
     "competition_metrics": {
-      "registered_users": 20663,
+      "registered_users": 20823,
       "count_scope": "joined_only"
     },
     "organizer": "Google",
@@ -36473,8 +36608,9 @@
       "Без выплат в РФ"
     ],
     "ru_payout_eligible": false,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
-    "rank_score": 37.48,
+    "rank_score": 37.47,
     "score_median": 42.47,
     "score_ucb": 46.43,
     "score_ci_low": 31.65,
@@ -36486,25 +36622,25 @@
     "roi_breakdown": {
       "model": "hgb-lcb-v2.0",
       "pillars_weighted": {
-        "econ": 0.002322,
+        "econ": 0.002305,
         "act": 0.239484,
         "fit": 0.217776
       },
-      "mu_core": 0.459582,
+      "mu_core": 0.459565,
       "sigma_core": 0.077659,
       "v_gate": 0.81216,
       "sigma_gate_eff": 0.1032,
-      "mu_z": 0.373254,
-      "sigma_z": 0.07932,
+      "mu_z": 0.37324,
+      "sigma_z": 0.079319,
       "lognormal": {
-        "m_ln": -1.00758,
+        "m_ln": -1.00762,
         "s_ln": 0.21017,
         "beta_lcb": 0.7,
         "display_gamma": 0.85
       },
       "quantiles": {
         "ci_low_05": 31.65,
-        "rank_lcb": 37.48,
+        "rank_lcb": 37.47,
         "median_50": 42.47,
         "ucb": 46.43,
         "ci_high_95": 56.97
@@ -36524,7 +36660,7 @@
       }
     },
     "explanation": {
-      "summary_ru": "Перспективный вариант (B): ~1 ₽/ч (риск-скорр.), ~1830 ком., шанс топ-3 ~0.4%, дедлайн через 52 дн.",
+      "summary_ru": "Перспективный вариант (B): ~1 ₽/ч (риск-скорр.), ~1841 ком., шанс топ-3 ~0.4%, дедлайн через 52 дн.",
       "gate": {
         "v_gate": 0.8122,
         "p_event": 0.9,
@@ -36534,7 +36670,7 @@
       },
       "pillars": {
         "econ": {
-          "value": 0.0053,
+          "value": 0.0052,
           "weight": 0.44,
           "sigma": 0.1706
         },
@@ -36560,11 +36696,11 @@
         "entry_fee_rub": null,
         "team_size": 3.0,
         "effort_hours": 36.0,
-        "est_teams_per_track": 1830.4,
+        "est_teams_per_track": 1840.8,
         "teams_observed": true,
         "win_prob_top3": 0.0043,
         "ev_point_rub_per_hour": 3.5,
-        "ev_risk_adj_rub_per_hour": 0.8
+        "ev_risk_adj_rub_per_hour": 0.7
       },
       "uncertainty": {
         "sigma_total": 0.07932,
@@ -36630,6 +36766,7 @@
       "CTF/ИБ"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 0.71,
     "score_median": 1.67,
@@ -36792,6 +36929,7 @@
       "Algorithms/CP"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 10.87,
     "score_median": 14.36,
@@ -36956,6 +37094,7 @@
       "Онлайн"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": true,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 50.66,
     "score_median": 56.37,
@@ -37142,50 +37281,51 @@
     },
     "prize_rub": null,
     "prize_display": "175 тыс. ₽ (техника)",
-    "profit_score": 37,
-    "competition_score": 33,
+    "profit_score": 18,
+    "competition_score": 29,
     "competition_level": "low",
     "hype_score": 38,
-    "roi_score": 25,
+    "roi_score": 20,
     "tags": [],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
-    "rank_score": 24.65,
-    "score_median": 29.99,
-    "score_ucb": 34.5,
-    "score_ci_low": 18.91,
-    "score_ci_high": 47.56,
-    "confidence": 0.677,
+    "rank_score": 19.89,
+    "score_median": 24.65,
+    "score_ucb": 28.74,
+    "score_ci_low": 14.88,
+    "score_ci_high": 40.83,
+    "confidence": 0.656,
     "tier": "C",
     "rollover_risk": false,
     "has_conflict_ended": false,
     "roi_breakdown": {
       "model": "hgb-lcb-v2.0",
       "pillars_weighted": {
-        "econ": 0.160819,
+        "econ": 0.080262,
         "act": 0.174,
         "fit": 0.07332
       },
-      "mu_core": 0.408139,
+      "mu_core": 0.327582,
       "sigma_core": 0.08265,
       "v_gate": 0.6273,
       "sigma_gate_eff": 0.1671,
-      "mu_z": 0.256026,
-      "sigma_z": 0.086776,
+      "mu_z": 0.205492,
+      "sigma_z": 0.07665,
       "lognormal": {
-        "m_ln": -1.41685,
-        "s_ln": 0.32976,
+        "m_ln": -1.64748,
+        "s_ln": 0.36093,
         "beta_lcb": 0.7,
         "display_gamma": 0.85
       },
       "quantiles": {
-        "ci_low_05": 18.91,
-        "rank_lcb": 24.65,
-        "median_50": 29.99,
-        "ucb": 34.5,
-        "ci_high_95": 47.56
+        "ci_low_05": 14.88,
+        "rank_lcb": 19.89,
+        "median_50": 24.65,
+        "ucb": 28.74,
+        "ci_high_95": 40.83
       },
-      "confidence": 0.677,
+      "confidence": 0.656,
       "tier": "C",
       "data_origin": {
         "prize": "in_kind_estimated",
@@ -37200,7 +37340,7 @@
       }
     },
     "explanation": {
-      "summary_ru": "Низкий приоритет / мало данных (C): ~97 ₽/ч (риск-скорр.), ~20 ком., шанс топ-3 ~33.5%, дедлайн не подтверждён",
+      "summary_ru": "Низкий приоритет / мало данных (C): ~35 ₽/ч (риск-скорр.), ~16 ком., шанс топ-3 ~40.1%, дедлайн не подтверждён",
       "gate": {
         "v_gate": 0.6273,
         "p_event": 0.9,
@@ -37210,7 +37350,7 @@
       },
       "pillars": {
         "econ": {
-          "value": 0.3655,
+          "value": 0.1824,
           "weight": 0.44,
           "sigma": 0.1091
         },
@@ -37228,23 +37368,23 @@
       "economics": {
         "prize_raw_rub": 175000,
         "prize_kind": "in_kind_gadgets",
-        "cash_multiplier": 0.75,
+        "cash_multiplier": 0.22,
         "n_tracks": 1,
-        "prize_per_track_rub": 131250,
-        "prize_soft_capped_rub": 131250,
+        "prize_per_track_rub": 38500,
+        "prize_soft_capped_rub": 38500,
         "non_cash_career_rub": 0,
         "entry_fee_rub": null,
         "team_size": 3.0,
         "effort_hours": 36.0,
-        "est_teams_per_track": 20.0,
+        "est_teams_per_track": 16.1,
         "teams_observed": false,
-        "win_prob_top3": 0.3351,
-        "ev_point_rub_per_hour": 139.2,
-        "ev_risk_adj_rub_per_hour": 96.6
+        "win_prob_top3": 0.4006,
+        "ev_point_rub_per_hour": 49.1,
+        "ev_risk_adj_rub_per_hour": 34.7
       },
       "uncertainty": {
-        "sigma_total": 0.08678,
-        "s_lognormal": 0.32976,
+        "sigma_total": 0.07665,
+        "s_lognormal": 0.36093,
         "missing_fields": [
           "deadline",
           "teams_observed",
@@ -37254,7 +37394,7 @@
       },
       "reasons": [
         "+ Ценные вещевые призы (техника/гаджеты)",
-        "+ Низкая расчётная конкуренция (~20 ком./трек, шанс топ-3 ~33.5%)"
+        "+ Низкая расчётная конкуренция (~16 ком./трек, шанс топ-3 ~40.1%)"
       ],
       "warnings": [
         "Дедлайн не подтверждён (расширенный доверительный интервал) — проверьте на сайте",
@@ -37311,6 +37451,7 @@
     "roi_score": 27,
     "tags": [],
     "ru_payout_eligible": true,
+    "is_cash_prize": true,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 26.82,
     "score_median": 32.65,
@@ -37505,6 +37646,7 @@
       "CTF/ИБ"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 30.15,
     "score_median": 37.05,
@@ -37678,7 +37820,10 @@
     "extraction_quality": 0.333,
     "audience_tag": "student_adult",
     "forwarded_from": {
-      "is_forwarded": true
+      "is_forwarded": true,
+      "origin_name": "МГТУ «СТАНКИН»",
+      "origin_url": "https://t.me/msutstankin/17227",
+      "origin_channel": "msutstankin"
     },
     "prize_rub": null,
     "prize_display": null,
@@ -37691,6 +37836,7 @@
       "Топ-бренд"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 0.55,
     "score_median": 1.33,
@@ -37850,6 +37996,7 @@
       "CTF/ИБ"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 30.15,
     "score_median": 37.05,
@@ -38041,6 +38188,7 @@
       "Вуз/Регион"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 0.23,
     "score_median": 0.62,
@@ -38206,6 +38354,7 @@
       "Топ-бренд"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 16.26,
     "score_median": 20.79,
@@ -38340,7 +38489,7 @@
     "title": "Telegram Widget",
     "published": "2026-12-05",
     "published_source": "feed",
-    "deadline": "2026-12-13",
+    "deadline": null,
     "event_start": "2026-12-12",
     "event_end": "2026-12-13",
     "state": "review",
@@ -38359,69 +38508,66 @@
     "detail_error": null,
     "tier_used": "tier1_direct_go",
     "error_class": "ok",
-    "prize_rub_extracted": 100000,
-    "prize_type": "cash",
-    "has_prize": true,
+    "prize_rub_extracted": null,
+    "prize_type": "none",
+    "has_prize": false,
     "entry_fee_rub": null,
-    "format_mode": "hybrid",
-    "cities": [
-      "Екатеринбург"
-    ],
+    "format_mode": "unknown",
+    "cities": [],
     "languages": [],
     "extraction_quality": 0.5,
     "audience_tag": "student_adult",
-    "prize_rub": 100000,
-    "prize_display": "100 тыс. ₽",
-    "profit_score": 31,
-    "competition_score": 29,
+    "prize_rub": null,
+    "prize_display": null,
+    "profit_score": 22,
+    "competition_score": 32,
     "competition_level": "low",
-    "hype_score": 38,
-    "roi_score": 38,
-    "tags": [
-      "Гибрид"
-    ],
+    "hype_score": 35,
+    "roi_score": 32,
+    "tags": [],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
-    "rank_score": 38.33,
-    "score_median": 42.08,
-    "score_ucb": 44.97,
-    "score_ci_low": 33.8,
-    "score_ci_high": 52.38,
-    "confidence": 0.815,
+    "rank_score": 32.02,
+    "score_median": 37.24,
+    "score_ucb": 41.48,
+    "score_ci_low": 26.11,
+    "score_ci_high": 53.11,
+    "confidence": 0.731,
     "tier": "B",
     "rollover_risk": false,
     "has_conflict_ended": false,
     "roi_breakdown": {
       "model": "hgb-lcb-v2.0",
       "pillars_weighted": {
-        "econ": 0.135102,
+        "econ": 0.095917,
         "act": 0.3,
         "fit": 0.07332
       },
-      "mu_core": 0.508422,
-      "sigma_core": 0.039655,
-      "v_gate": 0.7191,
-      "sigma_gate_eff": 0.09825,
-      "mu_z": 0.365607,
-      "sigma_z": 0.057651,
+      "mu_core": 0.469237,
+      "sigma_core": 0.087179,
+      "v_gate": 0.6885,
+      "sigma_gate_eff": 0.1212,
+      "mu_z": 0.32307,
+      "sigma_z": 0.083359,
       "lognormal": {
-        "m_ln": -1.01848,
-        "s_ln": 0.15672,
+        "m_ln": -1.16211,
+        "s_ln": 0.25388,
         "beta_lcb": 0.7,
         "display_gamma": 0.85
       },
       "quantiles": {
-        "ci_low_05": 33.8,
-        "rank_lcb": 38.33,
-        "median_50": 42.08,
-        "ucb": 44.97,
-        "ci_high_95": 52.38
+        "ci_low_05": 26.11,
+        "rank_lcb": 32.02,
+        "median_50": 37.24,
+        "ucb": 41.48,
+        "ci_high_95": 53.11
       },
-      "confidence": 0.815,
+      "confidence": 0.731,
       "tier": "B",
       "data_origin": {
-        "prize": "verified",
-        "deadline": "verified",
+        "prize": "prior_unobserved",
+        "deadline": "inferred_text",
         "teams": "hybrid_equilibrium_prior"
       },
       "multi_source": {
@@ -38432,24 +38578,24 @@
       }
     },
     "explanation": {
-      "summary_ru": "Перспективный вариант (B): ~73 ₽/ч (риск-скорр.), ~17 ком., шанс топ-3 ~39.1%, дедлайн через 5 дн.",
+      "summary_ru": "Перспективный вариант (B): ~44 ₽/ч (риск-скорр.), ~20 ком., шанс топ-3 ~34.2%, старт через 4 дн. (дедлайн не указан)",
       "gate": {
-        "v_gate": 0.7191,
+        "v_gate": 0.6885,
         "p_event": 0.9,
-        "p_active": 0.94,
+        "p_active": 0.9,
         "p_fit": 0.85,
         "passed": true
       },
       "pillars": {
         "econ": {
-          "value": 0.3071,
+          "value": 0.218,
           "weight": 0.44,
-          "sigma": 0.078
+          "sigma": 0.1837
         },
         "act": {
           "value": 1.0,
           "weight": 0.3,
-          "sigma": 0.05
+          "sigma": 0.1
         },
         "fit": {
           "value": 0.282,
@@ -38458,71 +38604,42 @@
         }
       },
       "economics": {
-        "prize_raw_rub": 100000,
-        "prize_kind": "cash",
+        "prize_raw_rub": null,
+        "prize_kind": "none",
         "cash_multiplier": 1.0,
         "n_tracks": 1,
-        "prize_per_track_rub": 100000,
-        "prize_soft_capped_rub": 100000,
+        "prize_per_track_rub": null,
+        "prize_soft_capped_rub": 114773,
         "non_cash_career_rub": 0,
         "entry_fee_rub": null,
         "team_size": 4.0,
         "effort_hours": 36.0,
-        "est_teams_per_track": 16.6,
+        "est_teams_per_track": 19.5,
         "teams_observed": false,
-        "win_prob_top3": 0.3908,
+        "win_prob_top3": 0.3418,
         "ev_point_rub_per_hour": 93.2,
-        "ev_risk_adj_rub_per_hour": 72.9
+        "ev_risk_adj_rub_per_hour": 44.1
       },
       "uncertainty": {
-        "sigma_total": 0.05765,
-        "s_lognormal": 0.15672,
+        "sigma_total": 0.08336,
+        "s_lognormal": 0.25388,
         "missing_fields": [
+          "prize_rub",
+          "deadline",
           "teams_observed"
         ],
         "corroborating_sources": 1
       },
       "reasons": [
-        "+ Дедлайн подтверждён в прайм-окне (5 дн.) и есть прямая ссылка регистрации",
-        "+ Подтверждённый денежный фонд 100 тыс. ₽",
-        "+ Низкая расчётная конкуренция (~17 ком./трек, шанс топ-3 ~39.1%)"
+        "+ Подтверждены ближайшие даты проведения (~4 дн.)",
+        "+ Низкая расчётная конкуренция (~20 ком./трек, шанс топ-3 ~34.2%)"
       ],
-      "warnings": []
+      "warnings": [
+        "Призовой фонд не указан: использован иерархический байесовский приор"
+      ]
     },
     "priority": "normal",
     "fingerprint": "0714336afb6e112d8c2cee225034e33d044acc8661b635fe95bd5c0400d78411",
-    "registration_checks": [
-      {
-        "url": "https://xn--80aa3anexr8c.xn--p1acf/tpost/pxgoofdbk1-uralskii-kod",
-        "status": "read",
-        "title": "УРАЛЬСКИЙ-КОД",
-        "evidence": [
-          "Прими участие в хакатоне «Уральский-код» 12–13 декабря в Екатеринбурге, разработай ИИ-решение и выиграй 100 000 рублей!",
-          "LLM-ассистент построения карьерной траектории. Разработай интеллектуального помощника, который поможет студентам определить профессиональные интересы и составить персональный план ",
-          "АНО «ЦИФРОВАЯ МОЛОДЁЖЬ» Наша команда развивает культуру взаимодействия бизнеса, некоммерческих организаций и IT-специалистов для их сотрудничества и создания совместных проектов"
-        ],
-        "specificity": "concrete_registration",
-        "liveness": "alive",
-        "registration_status": "open",
-        "http_status": 200,
-        "has_registration_form": false,
-        "cta_buttons": [],
-        "tier_used": "tier1_direct_go",
-        "original_url": "https://hackrus.ru/1408",
-        "short_link_expanded": true,
-        "redirect_chain": [
-          "https://hackrus.ru/1408",
-          "https://xn--80aa3anexr8c.xn--p1acf/tpost/pxgoofdbk1-uralskii-kod"
-        ],
-        "status_signals": [
-          "explicit_open:Регистрация открыта",
-          "future_deadline:2026-12-13"
-        ],
-        "waf_vendor": "DDoS-Guard",
-        "extracted_deadline": "2026-12-13",
-        "extracted_prize_rub": 100000
-      }
-    ],
     "first_seen": "2026-12-08",
     "last_seen": "2026-12-08"
   },
@@ -38577,6 +38694,7 @@
       "Агенты/MCP"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 39.25,
     "score_median": 45.13,
@@ -38736,6 +38854,7 @@
     "roi_score": 21,
     "tags": [],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 20.51,
     "score_median": 25.92,
@@ -38897,6 +39016,7 @@
       "CTF/ИБ"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 30.15,
     "score_median": 37.05,
@@ -39060,6 +39180,7 @@
       "CTF/ИБ"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 0.71,
     "score_median": 1.67,
@@ -39223,6 +39344,7 @@
       "Онлайн"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 36.02,
     "score_median": 41.52,
@@ -39381,6 +39503,7 @@
     "roi_score": 21,
     "tags": [],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 20.51,
     "score_median": 25.92,
@@ -39542,6 +39665,7 @@
       "CTF/ИБ"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 30.15,
     "score_median": 37.05,
@@ -39709,6 +39833,7 @@
       "Без выплат в РФ"
     ],
     "ru_payout_eligible": false,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 31.92,
     "score_median": 36.88,
@@ -39869,6 +39994,7 @@
       "CTF/ИБ"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 22.94,
     "score_median": 28.64,
@@ -40035,6 +40161,7 @@
       "Очно"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": true,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 0.17,
     "score_median": 0.5,
@@ -40196,6 +40323,7 @@
       "Топ-бренд"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 1.61,
     "score_median": 3.37,
@@ -40355,6 +40483,7 @@
       "CTF/ИБ"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 30.15,
     "score_median": 37.05,
@@ -40515,6 +40644,7 @@
       "AI/LLM"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 19.87,
     "score_median": 25.09,
@@ -40678,6 +40808,7 @@
       "Топ-бренд"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 30.02,
     "score_median": 36.9,
@@ -40836,6 +40967,7 @@
     "roi_score": 15,
     "tags": [],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 15.27,
     "score_median": 19.63,
@@ -40989,52 +41121,53 @@
     "audience_tag": "student_adult",
     "prize_rub": null,
     "prize_display": "175 тыс. ₽ (техника)",
-    "profit_score": 58,
-    "competition_score": 30,
+    "profit_score": 33,
+    "competition_score": 26,
     "competition_level": "low",
     "hype_score": 45,
-    "roi_score": 34,
+    "roi_score": 28,
     "tags": [
       "CTF/ИБ"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
-    "rank_score": 33.65,
-    "score_median": 40.65,
-    "score_ucb": 46.52,
-    "score_ci_low": 26.07,
-    "score_ci_high": 63.38,
-    "confidence": 0.685,
+    "rank_score": 27.89,
+    "score_median": 33.99,
+    "score_ucb": 39.16,
+    "score_ci_low": 21.34,
+    "score_ci_high": 54.14,
+    "confidence": 0.675,
     "tier": "B",
     "rollover_risk": false,
     "has_conflict_ended": false,
     "roi_breakdown": {
       "model": "hgb-lcb-v2.0",
       "pillars_weighted": {
-        "econ": 0.25345,
+        "econ": 0.144581,
         "act": 0.21,
         "fit": 0.122824
       },
-      "mu_core": 0.586274,
+      "mu_core": 0.477405,
       "sigma_core": 0.08265,
       "v_gate": 0.62208,
       "sigma_gate_eff": 0.18096,
-      "mu_z": 0.364709,
-      "sigma_z": 0.118839,
+      "mu_z": 0.296984,
+      "sigma_z": 0.10164,
       "lognormal": {
-        "m_ln": -1.05911,
-        "s_ln": 0.31766,
+        "m_ln": -1.26946,
+        "s_ln": 0.33281,
         "beta_lcb": 0.7,
         "display_gamma": 0.85
       },
       "quantiles": {
-        "ci_low_05": 26.07,
-        "rank_lcb": 33.65,
-        "median_50": 40.65,
-        "ucb": 46.52,
-        "ci_high_95": 63.38
+        "ci_low_05": 21.34,
+        "rank_lcb": 27.89,
+        "median_50": 33.99,
+        "ucb": 39.16,
+        "ci_high_95": 54.14
       },
-      "confidence": 0.685,
+      "confidence": 0.675,
       "tier": "B",
       "data_origin": {
         "prize": "in_kind_estimated",
@@ -41049,7 +41182,7 @@
       }
     },
     "explanation": {
-      "summary_ru": "Перспективный вариант (B): ~229 ₽/ч (риск-скорр.), ~17 ком., шанс топ-3 ~42.5%, дедлайн не подтверждён",
+      "summary_ru": "Перспективный вариант (B): ~81 ₽/ч (риск-скорр.), ~14 ком., шанс топ-3 ~50.0%, дедлайн не подтверждён",
       "gate": {
         "v_gate": 0.6221,
         "p_event": 0.9,
@@ -41059,7 +41192,7 @@
       },
       "pillars": {
         "econ": {
-          "value": 0.576,
+          "value": 0.3286,
           "weight": 0.44,
           "sigma": 0.1091
         },
@@ -41077,23 +41210,23 @@
       "economics": {
         "prize_raw_rub": 175000,
         "prize_kind": "in_kind_gadgets",
-        "cash_multiplier": 0.75,
+        "cash_multiplier": 0.22,
         "n_tracks": 1,
-        "prize_per_track_rub": 131250,
-        "prize_soft_capped_rub": 131250,
+        "prize_per_track_rub": 38500,
+        "prize_soft_capped_rub": 38500,
         "non_cash_career_rub": 0,
         "entry_fee_rub": null,
         "team_size": 3.0,
         "effort_hours": 20.0,
-        "est_teams_per_track": 17.4,
+        "est_teams_per_track": 14.1,
         "teams_observed": false,
-        "win_prob_top3": 0.4251,
-        "ev_point_rub_per_hour": 321.6,
-        "ev_risk_adj_rub_per_hour": 228.9
+        "win_prob_top3": 0.5001,
+        "ev_point_rub_per_hour": 112.0,
+        "ev_risk_adj_rub_per_hour": 81.1
       },
       "uncertainty": {
-        "sigma_total": 0.11884,
-        "s_lognormal": 0.31766,
+        "sigma_total": 0.10164,
+        "s_lognormal": 0.33281,
         "missing_fields": [
           "deadline",
           "teams_observed"
@@ -41102,7 +41235,7 @@
       },
       "reasons": [
         "+ Ценные вещевые призы (техника/гаджеты)",
-        "+ Низкая расчётная конкуренция (~17 ком./трек, шанс топ-3 ~42.5%)",
+        "+ Низкая расчётная конкуренция (~14 ком./трек, шанс топ-3 ~50.0%)",
         "+ Короткий формат (20 ч) повышает доходность на час"
       ],
       "warnings": [
@@ -41153,55 +41286,56 @@
     "audience_tag": "student_adult",
     "prize_rub": null,
     "prize_display": "395 тыс. ₽ (техника)",
-    "profit_score": 59,
-    "competition_score": 50,
-    "competition_level": "medium",
+    "profit_score": 47,
+    "competition_score": 35,
+    "competition_level": "low",
     "hype_score": 49,
-    "roi_score": 56,
+    "roi_score": 52,
     "tags": [
       "Геймдев",
       "Топ-бренд",
       "Гибрид"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
-    "rank_score": 56.24,
-    "score_median": 61.37,
-    "score_ucb": 65.32,
-    "score_ci_low": 49.99,
-    "score_ci_high": 75.33,
-    "confidence": 0.825,
-    "tier": "S",
+    "rank_score": 52.45,
+    "score_median": 57.34,
+    "score_ucb": 61.1,
+    "score_ci_low": 46.5,
+    "score_ci_high": 70.7,
+    "confidence": 0.822,
+    "tier": "A",
     "rollover_risk": false,
     "has_conflict_ended": false,
     "roi_breakdown": {
       "model": "hgb-lcb-v2.0",
       "pillars_weighted": {
-        "econ": 0.258994,
+        "econ": 0.205428,
         "act": 0.3,
         "fit": 0.141752
       },
-      "mu_core": 0.700746,
+      "mu_core": 0.64718,
       "sigma_core": 0.051962,
       "v_gate": 0.81216,
       "sigma_gate_eff": 0.1032,
-      "mu_z": 0.569118,
-      "sigma_z": 0.083902,
+      "mu_z": 0.525614,
+      "sigma_z": 0.079187,
       "lognormal": {
-        "m_ln": -0.57442,
-        "s_ln": 0.14663,
+        "m_ln": -0.65441,
+        "s_ln": 0.14981,
         "beta_lcb": 0.7,
         "display_gamma": 0.85
       },
       "quantiles": {
-        "ci_low_05": 49.99,
-        "rank_lcb": 56.24,
-        "median_50": 61.37,
-        "ucb": 65.32,
-        "ci_high_95": 75.33
+        "ci_low_05": 46.5,
+        "rank_lcb": 52.45,
+        "median_50": 57.34,
+        "ucb": 61.1,
+        "ci_high_95": 70.7
       },
-      "confidence": 0.825,
-      "tier": "S",
+      "confidence": 0.822,
+      "tier": "A",
       "data_origin": {
         "prize": "in_kind_estimated",
         "deadline": "verified",
@@ -41215,7 +41349,7 @@
       }
     },
     "explanation": {
-      "summary_ru": "Высокий приоритет (S): ~240 ₽/ч (риск-скорр.), ~48 ком., шанс топ-3 ~17.8%, дедлайн через 4 дн.",
+      "summary_ru": "Сильный кандидат (A): ~150 ₽/ч (риск-скорр.), ~23 ком., шанс топ-3 ~34.6%, дедлайн через 4 дн.",
       "gate": {
         "v_gate": 0.8122,
         "p_event": 0.9,
@@ -41225,7 +41359,7 @@
       },
       "pillars": {
         "econ": {
-          "value": 0.5886,
+          "value": 0.4669,
           "weight": 0.44,
           "sigma": 0.1091
         },
@@ -41243,23 +41377,23 @@
       "economics": {
         "prize_raw_rub": 395000,
         "prize_kind": "in_kind_gadgets",
-        "cash_multiplier": 0.75,
+        "cash_multiplier": 0.22,
         "n_tracks": 1,
-        "prize_per_track_rub": 296250,
-        "prize_soft_capped_rub": 296250,
+        "prize_per_track_rub": 86900,
+        "prize_soft_capped_rub": 86900,
         "non_cash_career_rub": 0,
         "entry_fee_rub": null,
         "team_size": 2.0,
         "effort_hours": 24.0,
-        "est_teams_per_track": 48.1,
+        "est_teams_per_track": 22.6,
         "teams_observed": false,
-        "win_prob_top3": 0.1784,
-        "ev_point_rub_per_hour": 372.0,
-        "ev_risk_adj_rub_per_hour": 239.9
+        "win_prob_top3": 0.3459,
+        "ev_point_rub_per_hour": 214.8,
+        "ev_risk_adj_rub_per_hour": 149.5
       },
       "uncertainty": {
-        "sigma_total": 0.0839,
-        "s_lognormal": 0.14663,
+        "sigma_total": 0.07919,
+        "s_lognormal": 0.14981,
         "missing_fields": [
           "teams_observed"
         ],
@@ -41268,6 +41402,7 @@
       "reasons": [
         "+ Дедлайн подтверждён в прайм-окне (4 дн.) и есть прямая ссылка регистрации",
         "+ Ценные вещевые призы (техника/гаджеты)",
+        "+ Низкая расчётная конкуренция (~23 ком./трек, шанс топ-3 ~34.6%)",
         "+ Короткий формат (24 ч) повышает доходность на час"
       ],
       "warnings": [
@@ -41353,6 +41488,7 @@
     "roi_score": 15,
     "tags": [],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 15.15,
     "score_median": 19.55,
@@ -41506,52 +41642,53 @@
     "organizer": "��������.��� / �������� / it-������������ / ctf",
     "prize_rub": null,
     "prize_display": "340 тыс. ₽ (техника)",
-    "profit_score": 30,
-    "competition_score": 51,
-    "competition_level": "medium",
+    "profit_score": 20,
+    "competition_score": 40,
+    "competition_level": "low",
     "hype_score": 43,
-    "roi_score": 23,
+    "roi_score": 21,
     "tags": [
       "Топ-бренд"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
-    "rank_score": 23.23,
-    "score_median": 28.6,
-    "score_ucb": 33.19,
-    "score_ci_low": 17.54,
-    "score_ci_high": 46.64,
-    "confidence": 0.664,
+    "rank_score": 20.89,
+    "score_median": 25.91,
+    "score_ucb": 30.21,
+    "score_ci_low": 15.63,
+    "score_ci_high": 42.95,
+    "confidence": 0.656,
     "tier": "C",
     "rollover_risk": false,
     "has_conflict_ended": false,
     "roi_breakdown": {
       "model": "hgb-lcb-v2.0",
       "pillars_weighted": {
-        "econ": 0.133304,
+        "econ": 0.086315,
         "act": 0.21,
         "fit": 0.09932
       },
-      "mu_core": 0.442624,
+      "mu_core": 0.395635,
       "sigma_core": 0.08265,
       "v_gate": 0.5508,
       "sigma_gate_eff": 0.1671,
-      "mu_z": 0.243797,
-      "sigma_z": 0.087941,
+      "mu_z": 0.217916,
+      "sigma_z": 0.081448,
       "lognormal": {
-        "m_ln": -1.47258,
-        "s_ln": 0.34974,
+        "m_ln": -1.58903,
+        "s_ln": 0.36161,
         "beta_lcb": 0.7,
         "display_gamma": 0.85
       },
       "quantiles": {
-        "ci_low_05": 17.54,
-        "rank_lcb": 23.23,
-        "median_50": 28.6,
-        "ucb": 33.19,
-        "ci_high_95": 46.64
+        "ci_low_05": 15.63,
+        "rank_lcb": 20.89,
+        "median_50": 25.91,
+        "ucb": 30.21,
+        "ci_high_95": 42.95
       },
-      "confidence": 0.664,
+      "confidence": 0.656,
       "tier": "C",
       "data_origin": {
         "prize": "in_kind_estimated",
@@ -41566,7 +41703,7 @@
       }
     },
     "explanation": {
-      "summary_ru": "Низкий приоритет / мало данных (C): ~71 ₽/ч (риск-скорр.), ~52 ком., шанс топ-3 ~14.3%, дедлайн не подтверждён",
+      "summary_ru": "Низкий приоритет / мало данных (C): ~38 ₽/ч (риск-скорр.), ~29 ком., шанс топ-3 ~24.3%, дедлайн не подтверждён",
       "gate": {
         "v_gate": 0.5508,
         "p_event": 0.9,
@@ -41576,7 +41713,7 @@
       },
       "pillars": {
         "econ": {
-          "value": 0.303,
+          "value": 0.1962,
           "weight": 0.44,
           "sigma": 0.1091
         },
@@ -41594,23 +41731,23 @@
       "economics": {
         "prize_raw_rub": 340000,
         "prize_kind": "in_kind_gadgets",
-        "cash_multiplier": 0.75,
+        "cash_multiplier": 0.22,
         "n_tracks": 1,
-        "prize_per_track_rub": 255000,
-        "prize_soft_capped_rub": 255000,
+        "prize_per_track_rub": 74800,
+        "prize_soft_capped_rub": 74800,
         "non_cash_career_rub": 0,
         "entry_fee_rub": null,
         "team_size": 3.0,
         "effort_hours": 36.0,
-        "est_teams_per_track": 51.6,
+        "est_teams_per_track": 28.9,
         "teams_observed": false,
-        "win_prob_top3": 0.1432,
-        "ev_point_rub_per_hour": 113.8,
-        "ev_risk_adj_rub_per_hour": 71.3
+        "win_prob_top3": 0.2433,
+        "ev_point_rub_per_hour": 57.1,
+        "ev_risk_adj_rub_per_hour": 38.2
       },
       "uncertainty": {
-        "sigma_total": 0.08794,
-        "s_lognormal": 0.34974,
+        "sigma_total": 0.08145,
+        "s_lognormal": 0.36161,
         "missing_fields": [
           "deadline",
           "teams_observed"
@@ -41618,7 +41755,8 @@
         "corroborating_sources": 1
       },
       "reasons": [
-        "+ Ценные вещевые призы (техника/гаджеты)"
+        "+ Ценные вещевые призы (техника/гаджеты)",
+        "+ Низкая расчётная конкуренция (~29 ком./трек, шанс топ-3 ~24.3%)"
       ],
       "warnings": [
         "Дедлайн не подтверждён (расширенный доверительный интервал) — проверьте на сайте",
@@ -41675,6 +41813,7 @@
       "CTF/ИБ"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 30.15,
     "score_median": 37.05,
@@ -41861,6 +42000,7 @@
       "Онлайн"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 38.17,
     "score_median": 43.9,
@@ -42007,17 +42147,17 @@
     "languages": [],
     "extraction_quality": 0.5,
     "competition_metrics": {
-      "registered_users": 2272,
-      "active_teams": 1141,
-      "active_competitors": 1166,
-      "submissions_count": 6066,
+      "registered_users": 2275,
+      "active_teams": 1144,
+      "active_competitors": 1169,
+      "submissions_count": 6072,
       "count_scope": "exact_teams"
     },
     "organizer": "Kaggle",
     "prize_rub": null,
     "prize_display": null,
     "profit_score": 2,
-    "competition_score": 89,
+    "competition_score": 90,
     "competition_level": "high",
     "hype_score": 43,
     "roi_score": 34,
@@ -42027,8 +42167,9 @@
       "Без выплат в РФ"
     ],
     "ru_payout_eligible": false,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
-    "rank_score": 33.98,
+    "rank_score": 33.97,
     "score_median": 38.83,
     "score_ucb": 42.72,
     "score_ci_low": 28.37,
@@ -42040,25 +42181,25 @@
     "roi_breakdown": {
       "model": "hgb-lcb-v2.0",
       "pillars_weighted": {
-        "econ": 0.007328,
+        "econ": 0.007311,
         "act": 0.277743,
         "fit": 0.129896
       },
-      "mu_core": 0.414968,
+      "mu_core": 0.414951,
       "sigma_core": 0.077659,
       "v_gate": 0.81216,
       "sigma_gate_eff": 0.1032,
-      "mu_z": 0.33702,
-      "sigma_z": 0.076656,
+      "mu_z": 0.337006,
+      "sigma_z": 0.076655,
       "lognormal": {
-        "m_ln": -1.11283,
-        "s_ln": 0.22459,
+        "m_ln": -1.11288,
+        "s_ln": 0.2246,
         "beta_lcb": 0.7,
         "display_gamma": 0.85
       },
       "quantiles": {
         "ci_low_05": 28.37,
-        "rank_lcb": 33.98,
+        "rank_lcb": 33.97,
         "median_50": 38.83,
         "ucb": 42.72,
         "ci_high_95": 53.16
@@ -42078,7 +42219,7 @@
       }
     },
     "explanation": {
-      "summary_ru": "Перспективный вариант (B): ~2 ₽/ч (риск-скорр.), ~376 ком., шанс топ-3 ~2.1%, дедлайн через 23 дн.",
+      "summary_ru": "Перспективный вариант (B): ~2 ₽/ч (риск-скорр.), ~377 ком., шанс топ-3 ~2.1%, дедлайн через 23 дн.",
       "gate": {
         "v_gate": 0.8122,
         "p_event": 0.9,
@@ -42088,7 +42229,7 @@
       },
       "pillars": {
         "econ": {
-          "value": 0.0167,
+          "value": 0.0166,
           "weight": 0.44,
           "sigma": 0.1706
         },
@@ -42114,7 +42255,7 @@
         "entry_fee_rub": null,
         "team_size": 3.0,
         "effort_hours": 36.0,
-        "est_teams_per_track": 376.2,
+        "est_teams_per_track": 377.0,
         "teams_observed": true,
         "win_prob_top3": 0.0207,
         "ev_point_rub_per_hour": 7.3,
@@ -42122,7 +42263,7 @@
       },
       "uncertainty": {
         "sigma_total": 0.07666,
-        "s_lognormal": 0.22459,
+        "s_lognormal": 0.2246,
         "missing_fields": [
           "prize_rub",
           "registration_links"
@@ -42187,6 +42328,7 @@
       "Онлайн"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 48.64,
     "score_median": 54.32,
@@ -42376,6 +42518,7 @@
       "CTF/ИБ"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 30.15,
     "score_median": 37.05,
@@ -42539,6 +42682,7 @@
       "Вуз/Регион"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 0.0,
     "score_median": 0.01,
@@ -42701,6 +42845,7 @@
     "roi_score": 15,
     "tags": [],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 15.27,
     "score_median": 19.63,
@@ -42863,6 +43008,7 @@
       "Вуз/Регион"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 1.66,
     "score_median": 3.48,
@@ -43033,6 +43179,7 @@
       "Онлайн"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 1.67,
     "score_median": 3.49,
@@ -43195,6 +43342,7 @@
       "Топ-бренд"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 1.61,
     "score_median": 3.37,
@@ -43361,6 +43509,7 @@
       "Топ-бренд"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 35.69,
     "score_median": 41.35,
@@ -43493,8 +43642,8 @@
       "zindi_api"
     ],
     "registration_links": [],
-    "evidence_excerpt": "Zindi ML Competition. Prize: €30 000 EUR. Dates: 2026-11-27T12:00:00.000Z .. 2027-02-05T22:00:00.000Z. Can your AI agent reason, experiment and solve complex radio network problems? Join 675 AI builders. 2 months left The challenge has three stages. Early submissions receive fast feedback from an offline verifier; later leaderboards and the Agent Final use Giulia-based evaluation. Participants develop their agents using GiuliaAPI and submit solut",
-    "evidence_full": "Zindi ML Competition. Prize: €30 000 EUR. Dates: 2026-11-27T12:00:00.000Z .. 2027-02-05T22:00:00.000Z. Zindi ML Competition. Prize: €30 000 EUR. Dates: 2026-11-27T12:00:00.000Z .. 2027-02-05T22:00:00.000Z. Can your AI agent reason, experiment and solve complex radio network problems? Join 675 AI builders. ~2 months left The challenge has three stages. Early submissions receive fast feedback from an offline verifier; later leaderboards and the Agent Final use Giulia-based evaluation. Participants develop their agents using GiuliaAPI and submit solution files containing answers and execution traces for all 20 problems to Zindi. Submissions receive immediate feedback, with the public leaderboard score calculated on a fixed subset of 10 problems. The remaining 10 problems do not contribute to the public score during this stage. At the end of Stage 1, each participant designates one submission for evaluation across all 20 problems. These results establish the initial leaderboard for Stage 2. Participants continue improving their agents and solutions. In this stage, leaderboard scores are calculated across all 20 problems. A designated submission at the end of Week 1 updates the Verified Leaderboard. A final submission at the end of Week 2 establishes the final Verified Leaderboard, from which the Top 10 participants advance to the Agent Final. Submission Limits: 1 submissions per day, 20 submissions total during stage 1, and 2 submissions during Stage 2. You may participate in challenges as an individual or in a team of up to four people. When creating a team, the team must have a total submission count less than or equal to the maximum allowable submissions as of the formation date. A team will be allowed the maximum number of submissions for the challenge, minus the total number of submissions among team members at team formation. Prizes are transferred only to the individual players or to the team leader. Multiple accounts per user are not permitted, and neither is collaboration or membership across multiple teams. Individuals and their submissions originating from multiple accounts will be immediately disqualified from the platform. A team can be disbanded if it has not yet made a submission. Once a submission is made individual members cannot leave the team. Submissions and winning You may make a maximum of 1 submissions per day. You may make a maximum of 20 submissions for this challenge during Stage 1. You may make a maximum of 2 submissions for this challenge during Stage 2. Before the end of the challenge you need to choose 2 submissions to be judged on for the private leaderboard. If you do not make a selection your 2 best public leaderboard submissions will be used to score on the private leaderboard. During the challenge, your best public score will be displayed regardless of the submissions you have selected. When the challenge closes your best private score out of the 2 selected submissions will be displayed. Note that to count, your submission must first pass processing. If your submission fails during the processing step, it will not be counted and not receive a score; nor will it count against your daily submission limit. If you encounter problems with your submission file, your best course of action is to ask for advice on the challenge page. If two solutions earn identical scores on the leaderboard, the tiebreaker will be the date and time in which the submission was made (the earlier solution will win). The winners will be paid via bank transfer, PayPal if payment is less than or equivalent to $100, or other international money transfer platform. International transfer fees will be deducted from the total prize amount, unless the prize money is under $500, in which case the international transfer fees will be covered by Zindi. In all cases, the winners are responsible for any other fees applied by their own bank or other institution for receiving the prize money. All taxes imposed on prizes are the sole responsi",
+    "evidence_excerpt": "Zindi ML Competition. Prize: €30 000 EUR. Dates: 2026-11-27T12:00:00.000Z .. 2027-02-05T22:00:00.000Z. Can your AI agent reason, experiment and solve complex radio network problems? Join 676 AI builders. 2 months left The challenge has three stages. Early submissions receive fast feedback from an offline verifier; later leaderboards and the Agent Final use Giulia-based evaluation. Participants develop their agents using GiuliaAPI and submit solut",
+    "evidence_full": "Zindi ML Competition. Prize: €30 000 EUR. Dates: 2026-11-27T12:00:00.000Z .. 2027-02-05T22:00:00.000Z. Zindi ML Competition. Prize: €30 000 EUR. Dates: 2026-11-27T12:00:00.000Z .. 2027-02-05T22:00:00.000Z. Can your AI agent reason, experiment and solve complex radio network problems? Join 676 AI builders. ~2 months left The challenge has three stages. Early submissions receive fast feedback from an offline verifier; later leaderboards and the Agent Final use Giulia-based evaluation. Participants develop their agents using GiuliaAPI and submit solution files containing answers and execution traces for all 20 problems to Zindi. Submissions receive immediate feedback, with the public leaderboard score calculated on a fixed subset of 10 problems. The remaining 10 problems do not contribute to the public score during this stage. At the end of Stage 1, each participant designates one submission for evaluation across all 20 problems. These results establish the initial leaderboard for Stage 2. Participants continue improving their agents and solutions. In this stage, leaderboard scores are calculated across all 20 problems. A designated submission at the end of Week 1 updates the Verified Leaderboard. A final submission at the end of Week 2 establishes the final Verified Leaderboard, from which the Top 10 participants advance to the Agent Final. Submission Limits: 1 submissions per day, 20 submissions total during stage 1, and 2 submissions during Stage 2. You may participate in challenges as an individual or in a team of up to four people. When creating a team, the team must have a total submission count less than or equal to the maximum allowable submissions as of the formation date. A team will be allowed the maximum number of submissions for the challenge, minus the total number of submissions among team members at team formation. Prizes are transferred only to the individual players or to the team leader. Multiple accounts per user are not permitted, and neither is collaboration or membership across multiple teams. Individuals and their submissions originating from multiple accounts will be immediately disqualified from the platform. A team can be disbanded if it has not yet made a submission. Once a submission is made individual members cannot leave the team. Submissions and winning You may make a maximum of 1 submissions per day. You may make a maximum of 20 submissions for this challenge during Stage 1. You may make a maximum of 2 submissions for this challenge during Stage 2. Before the end of the challenge you need to choose 2 submissions to be judged on for the private leaderboard. If you do not make a selection your 2 best public leaderboard submissions will be used to score on the private leaderboard. During the challenge, your best public score will be displayed regardless of the submissions you have selected. When the challenge closes your best private score out of the 2 selected submissions will be displayed. Note that to count, your submission must first pass processing. If your submission fails during the processing step, it will not be counted and not receive a score; nor will it count against your daily submission limit. If you encounter problems with your submission file, your best course of action is to ask for advice on the challenge page. If two solutions earn identical scores on the leaderboard, the tiebreaker will be the date and time in which the submission was made (the earlier solution will win). The winners will be paid via bank transfer, PayPal if payment is less than or equivalent to $100, or other international money transfer platform. International transfer fees will be deducted from the total prize amount, unless the prize money is under $500, in which case the international transfer fees will be covered by Zindi. In all cases, the winners are responsible for any other fees applied by their own bank or other institution for receiving the prize money. All taxes imposed on prizes are the sole responsi",
     "detail_error": "ValueError: no usable event evidence",
     "tier_used": "tier1_direct_go",
     "error_class": "ok",
@@ -43507,7 +43656,7 @@
     "languages": [],
     "extraction_quality": 0.667,
     "competition_metrics": {
-      "registered_users": 675,
+      "registered_users": 676,
       "count_scope": "exact_users"
     },
     "organizer": "Zindi",
@@ -43525,10 +43674,11 @@
       "Без выплат в РФ"
     ],
     "ru_payout_eligible": false,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 28.66,
     "score_median": 33.37,
-    "score_ucb": 37.21,
+    "score_ucb": 37.2,
     "score_ci_low": 23.34,
     "score_ci_high": 47.72,
     "confidence": 0.729,
@@ -43538,19 +43688,19 @@
     "roi_breakdown": {
       "model": "hgb-lcb-v2.0",
       "pillars_weighted": {
-        "econ": 0.030356,
+        "econ": 0.030322,
         "act": 0.234597,
         "fit": 0.191776
       },
-      "mu_core": 0.456729,
+      "mu_core": 0.456695,
       "sigma_core": 0.081889,
       "v_gate": 0.62208,
       "sigma_gate_eff": 0.115296,
-      "mu_z": 0.284122,
-      "sigma_z": 0.073873,
+      "mu_z": 0.284101,
+      "sigma_z": 0.07387,
       "lognormal": {
-        "m_ln": -1.29106,
-        "s_ln": 0.25576,
+        "m_ln": -1.29114,
+        "s_ln": 0.25577,
         "beta_lcb": 0.7,
         "display_gamma": 0.85
       },
@@ -43558,7 +43708,7 @@
         "ci_low_05": 23.34,
         "rank_lcb": 28.66,
         "median_50": 33.37,
-        "ucb": 37.21,
+        "ucb": 37.2,
         "ci_high_95": 47.72
       },
       "confidence": 0.729,
@@ -43586,7 +43736,7 @@
       },
       "pillars": {
         "econ": {
-          "value": 0.069,
+          "value": 0.0689,
           "weight": 0.44,
           "sigma": 0.1706
         },
@@ -43612,15 +43762,15 @@
         "entry_fee_rub": null,
         "team_size": 3.0,
         "effort_hours": 36.0,
-        "est_teams_per_track": 104.7,
+        "est_teams_per_track": 104.8,
         "teams_observed": true,
-        "win_prob_top3": 0.0728,
+        "win_prob_top3": 0.0727,
         "ev_point_rub_per_hour": 25.9,
         "ev_risk_adj_rub_per_hour": 10.9
       },
       "uncertainty": {
         "sigma_total": 0.07387,
-        "s_lognormal": 0.25576,
+        "s_lognormal": 0.25577,
         "missing_fields": [
           "deadline",
           "registration_links"
@@ -43689,6 +43839,7 @@
       "Онлайн"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": true,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 1.44,
     "score_median": 3.01,
@@ -43848,6 +43999,7 @@
       "Онлайн"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 0.03,
     "score_median": 0.1,
@@ -44038,6 +44190,7 @@
       "Гибрид"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 1.29,
     "score_median": 2.73,
@@ -44197,6 +44350,7 @@
     "roi_score": 1,
     "tags": [],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 0.97,
     "score_median": 1.78,
@@ -44364,6 +44518,7 @@
       "Гибрид"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": true,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 55.72,
     "score_median": 61.9,
@@ -44530,6 +44685,7 @@
       "Онлайн"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": true,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 57.64,
     "score_median": 64.0,
@@ -44724,6 +44880,7 @@
       "Топ-бренд"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": true,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 41.11,
     "score_median": 49.16,
@@ -44920,6 +45077,7 @@
       "Онлайн"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 0.08,
     "score_median": 0.25,
@@ -45087,6 +45245,7 @@
       "Гибрид"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 37.12,
     "score_median": 42.65,
@@ -45243,51 +45402,52 @@
     },
     "prize_rub": null,
     "prize_display": "175 тыс. ₽ (техника)",
-    "profit_score": 37,
-    "competition_score": 33,
+    "profit_score": 18,
+    "competition_score": 29,
     "competition_level": "low",
     "hype_score": 33,
-    "roi_score": 30,
+    "roi_score": 25,
     "tags": [],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
-    "rank_score": 29.89,
-    "score_median": 34.12,
-    "score_ucb": 37.5,
-    "score_ci_low": 25.0,
-    "score_ci_high": 46.56,
-    "confidence": 0.756,
-    "tier": "B",
+    "rank_score": 24.52,
+    "score_median": 28.35,
+    "score_ucb": 31.44,
+    "score_ci_low": 20.17,
+    "score_ci_high": 39.86,
+    "confidence": 0.739,
+    "tier": "C",
     "rollover_risk": false,
     "has_conflict_ended": false,
     "roi_breakdown": {
       "model": "hgb-lcb-v2.0",
       "pillars_weighted": {
-        "econ": 0.160819,
+        "econ": 0.080262,
         "act": 0.186,
         "fit": 0.07332
       },
-      "mu_core": 0.420139,
+      "mu_core": 0.339582,
       "sigma_core": 0.058095,
       "v_gate": 0.6885,
       "sigma_gate_eff": 0.1212,
-      "mu_z": 0.289266,
-      "sigma_z": 0.065134,
+      "mu_z": 0.233802,
+      "sigma_z": 0.057822,
       "lognormal": {
-        "m_ln": -1.26514,
-        "s_ln": 0.22239,
+        "m_ln": -1.48296,
+        "s_ln": 0.24365,
         "beta_lcb": 0.7,
         "display_gamma": 0.85
       },
       "quantiles": {
-        "ci_low_05": 25.0,
-        "rank_lcb": 29.89,
-        "median_50": 34.12,
-        "ucb": 37.5,
-        "ci_high_95": 46.56
+        "ci_low_05": 20.17,
+        "rank_lcb": 24.52,
+        "median_50": 28.35,
+        "ucb": 31.44,
+        "ci_high_95": 39.86
       },
-      "confidence": 0.756,
-      "tier": "B",
+      "confidence": 0.739,
+      "tier": "C",
       "data_origin": {
         "prize": "in_kind_estimated",
         "deadline": "inferred_text",
@@ -45301,7 +45461,7 @@
       }
     },
     "explanation": {
-      "summary_ru": "Перспективный вариант (B): ~97 ₽/ч (риск-скорр.), ~20 ком., шанс топ-3 ~33.5%, старт через 0 дн. (дедлайн не указан)",
+      "summary_ru": "Низкий приоритет / мало данных (C): ~35 ₽/ч (риск-скорр.), ~16 ком., шанс топ-3 ~40.1%, старт через 0 дн. (дедлайн не указан)",
       "gate": {
         "v_gate": 0.6885,
         "p_event": 0.9,
@@ -45311,7 +45471,7 @@
       },
       "pillars": {
         "econ": {
-          "value": 0.3655,
+          "value": 0.1824,
           "weight": 0.44,
           "sigma": 0.1091
         },
@@ -45329,23 +45489,23 @@
       "economics": {
         "prize_raw_rub": 175000,
         "prize_kind": "in_kind_gadgets",
-        "cash_multiplier": 0.75,
+        "cash_multiplier": 0.22,
         "n_tracks": 1,
-        "prize_per_track_rub": 131250,
-        "prize_soft_capped_rub": 131250,
+        "prize_per_track_rub": 38500,
+        "prize_soft_capped_rub": 38500,
         "non_cash_career_rub": 0,
         "entry_fee_rub": null,
         "team_size": 3.0,
         "effort_hours": 36.0,
-        "est_teams_per_track": 20.0,
+        "est_teams_per_track": 16.1,
         "teams_observed": false,
-        "win_prob_top3": 0.3351,
-        "ev_point_rub_per_hour": 139.2,
-        "ev_risk_adj_rub_per_hour": 96.6
+        "win_prob_top3": 0.4006,
+        "ev_point_rub_per_hour": 49.1,
+        "ev_risk_adj_rub_per_hour": 34.7
       },
       "uncertainty": {
-        "sigma_total": 0.06513,
-        "s_lognormal": 0.22239,
+        "sigma_total": 0.05782,
+        "s_lognormal": 0.24365,
         "missing_fields": [
           "deadline",
           "teams_observed",
@@ -45356,7 +45516,7 @@
       "reasons": [
         "+ Подтверждены ближайшие даты проведения (~0 дн.)",
         "+ Ценные вещевые призы (техника/гаджеты)",
-        "+ Низкая расчётная конкуренция (~20 ком./трек, шанс топ-3 ~33.5%)"
+        "+ Низкая расчётная конкуренция (~16 ком./трек, шанс топ-3 ~40.1%)"
       ],
       "warnings": [
         "Приз неденежный (гаджеты): эквивалент оценён с повышенной неопределённостью"
@@ -45420,6 +45580,7 @@
       "Топ-бренд"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 30.78,
     "score_median": 37.77,
@@ -45587,6 +45748,7 @@
       "Онлайн"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": true,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 67.96,
     "score_median": 73.62,
@@ -45757,10 +45919,10 @@
     "languages": [],
     "extraction_quality": 0.667,
     "competition_metrics": {
-      "registered_users": 7645,
-      "active_teams": 2071,
-      "active_competitors": 2169,
-      "submissions_count": 15713,
+      "registered_users": 7648,
+      "active_teams": 2072,
+      "active_competitors": 2170,
+      "submissions_count": 15743,
       "count_scope": "exact_teams"
     },
     "organizer": "GARC (Generalist Agent Research Collective)",
@@ -45777,6 +45939,7 @@
       "Без выплат в РФ"
     ],
     "ru_payout_eligible": false,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 26.38,
     "score_median": 30.97,
@@ -45790,16 +45953,16 @@
     "roi_breakdown": {
       "model": "hgb-lcb-v2.0",
       "pillars_weighted": {
-        "econ": 0.004292,
+        "econ": 0.00429,
         "act": 0.187343,
         "fit": 0.129896
       },
-      "mu_core": 0.321531,
+      "mu_core": 0.321529,
       "sigma_core": 0.077659,
       "v_gate": 0.81216,
       "sigma_gate_eff": 0.1032,
-      "mu_z": 0.261135,
-      "sigma_z": 0.071717,
+      "mu_z": 0.261133,
+      "sigma_z": 0.071716,
       "lognormal": {
         "m_ln": -1.37908,
         "s_ln": 0.26966,
@@ -45864,7 +46027,7 @@
         "entry_fee_rub": null,
         "team_size": 3.0,
         "effort_hours": 36.0,
-        "est_teams_per_track": 585.0,
+        "est_teams_per_track": 585.2,
         "teams_observed": true,
         "win_prob_top3": 0.0134,
         "ev_point_rub_per_hour": 4.7,
@@ -45933,6 +46096,7 @@
       "CTF/ИБ"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 20.55,
     "score_median": 27.24,
@@ -46098,6 +46262,7 @@
       "CTF/ИБ"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 20.55,
     "score_median": 27.24,
@@ -46255,6 +46420,7 @@
     "roi_score": 7,
     "tags": [],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 7.23,
     "score_median": 10.38,
@@ -46423,6 +46589,7 @@
       "Онлайн"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": true,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 1.67,
     "score_median": 3.47,
@@ -46585,6 +46752,7 @@
       "Онлайн"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 22.91,
     "score_median": 30.19,
@@ -46754,6 +46922,7 @@
       "Топ-бренд"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 40.15,
     "score_median": 46.09,
@@ -46942,6 +47111,7 @@
       "Гибрид"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": true,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 0.17,
     "score_median": 0.51,
@@ -47132,6 +47302,7 @@
       "Гибрид"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": true,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 53.16,
     "score_median": 59.2,
@@ -47297,7 +47468,10 @@
     "extraction_quality": 1.0,
     "audience_tag": "student_adult",
     "forwarded_from": {
-      "is_forwarded": true
+      "is_forwarded": true,
+      "origin_name": "ITMO BUSINESS COMMUNITY",
+      "origin_url": "https://t.me/ITMOBC/349",
+      "origin_channel": "ITMOBC"
     },
     "prize_rub": 200000,
     "prize_display": "200 тыс. ₽",
@@ -47312,6 +47486,7 @@
       "Гибрид"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": true,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 1.62,
     "score_median": 3.38,
@@ -47479,6 +47654,7 @@
       "Онлайн"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": true,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 57.65,
     "score_median": 62.83,
@@ -47667,6 +47843,7 @@
       "Без выплат в РФ"
     ],
     "ru_payout_eligible": false,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 32.12,
     "score_median": 37.1,
@@ -47829,6 +48006,7 @@
       "Mobile"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 20.55,
     "score_median": 27.24,
@@ -48005,6 +48183,7 @@
       "Онлайн"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": true,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 43.78,
     "score_median": 48.51,
@@ -48120,7 +48299,7 @@
       {
         "url": "https://redditgameofday2026.devpost.com/",
         "status": "read",
-        "title": "",
+        "title": "Reddit’s Game of the Day Hackathon",
         "evidence": [],
         "specificity": "concrete_registration",
         "liveness": "alive",
@@ -48128,17 +48307,17 @@
         "http_status": 200,
         "has_registration_form": false,
         "cta_buttons": [],
-        "tier_used": "tier2b_markdown_new",
+        "tier_used": "tier2_jina",
         "status_signals": [
-          "future_deadline:2026-12-09"
+          "future_deadline:2026-12-08"
         ],
         "waf_vendor": "Cloudflare",
-        "extracted_deadline": "2026-12-09",
+        "extracted_deadline": "2026-12-08",
         "extracted_prize_rub": 3325000,
         "outbound_reg_links": [
           "https://secure.devpost.com/users/register?ref_content=signup_global_nav&ref_feature=signup&ref_medium=button",
           "https://redditgameofday2026.devpost.com/register?flow%5Bdata%5D%5Bchallenge_id%5D=31644&flow%5Bname%5D=register_for_challenge",
-          "https://devpost.com/hackathons"
+          "https://redditgameofday2026.devpost.com/participants"
         ]
       }
     ],
@@ -48176,10 +48355,10 @@
     "languages": [],
     "extraction_quality": 0.667,
     "competition_metrics": {
-      "registered_users": 11929,
-      "active_teams": 5060,
-      "active_competitors": 5405,
-      "submissions_count": 204636,
+      "registered_users": 11932,
+      "active_teams": 5064,
+      "active_competitors": 5409,
+      "submissions_count": 204863,
       "count_scope": "exact_teams"
     },
     "organizer": "Kaggle",
@@ -48196,6 +48375,7 @@
       "Без выплат в РФ"
     ],
     "ru_payout_eligible": false,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 30.53,
     "score_median": 35.27,
@@ -48209,15 +48389,15 @@
     "roi_breakdown": {
       "model": "hgb-lcb-v2.0",
       "pillars_weighted": {
-        "econ": 0.001866,
+        "econ": 0.001864,
         "act": 0.24028,
         "fit": 0.129896
       },
-      "mu_core": 0.372042,
+      "mu_core": 0.37204,
       "sigma_core": 0.077659,
       "v_gate": 0.81216,
       "sigma_gate_eff": 0.1032,
-      "mu_z": 0.302157,
+      "mu_z": 0.302156,
       "sigma_z": 0.074272,
       "lognormal": {
         "m_ln": -1.22614,
@@ -48283,7 +48463,7 @@
         "entry_fee_rub": null,
         "team_size": 3.0,
         "effort_hours": 36.0,
-        "est_teams_per_track": 1133.5,
+        "est_teams_per_track": 1134.2,
         "teams_observed": true,
         "win_prob_top3": 0.0069,
         "ev_point_rub_per_hour": 2.4,
@@ -48352,6 +48532,7 @@
       "Гибрид"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 27.73,
     "score_median": 32.51,
@@ -48516,6 +48697,7 @@
       "ML/DS"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 46.63,
     "score_median": 53.02,
@@ -48687,6 +48869,7 @@
       "Онлайн"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": true,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 0.1,
     "score_median": 0.29,
@@ -48857,6 +49040,7 @@
       "Онлайн"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": true,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 0.14,
     "score_median": 0.4,
@@ -49020,6 +49204,7 @@
       "Без выплат в РФ"
     ],
     "ru_payout_eligible": false,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 32.2,
     "score_median": 37.18,
@@ -49182,6 +49367,7 @@
       "Онлайн"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": true,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 0.13,
     "score_median": 0.38,
@@ -49342,6 +49528,7 @@
       "Онлайн"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": true,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 0.13,
     "score_median": 0.38,
@@ -49512,6 +49699,7 @@
       "Онлайн"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": true,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 0.14,
     "score_median": 0.4,
@@ -49672,6 +49860,7 @@
       "Онлайн"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": true,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 0.13,
     "score_median": 0.38,
@@ -49829,6 +50018,7 @@
       "CTF/ИБ"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 20.55,
     "score_median": 27.24,
@@ -49991,6 +50181,7 @@
       "Онлайн"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 1.09,
     "score_median": 2.38,
@@ -50162,6 +50353,7 @@
       "Гибрид"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": true,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 68.35,
     "score_median": 74.04,
@@ -50342,6 +50534,7 @@
       "Онлайн"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 24.36,
     "score_median": 28.32,
@@ -50475,8 +50668,8 @@
       "zindi_api"
     ],
     "registration_links": [],
-    "evidence_excerpt": "Zindi ML Competition. Prize: $5 000 USD. Dates: 2026-11-13T15:00:00.000Z .. 2026-12-13T23:59:00.000Z. Can you build an AI solution that makes product information more complete, consistent and reliable? Join 896 AI builders. Closing soon! (5 days left) Phase 1 evaluates the ten product information fields listed in the data section submissionformat.json. Exact wording is not required when the meaning is equivalent. Note: Submissions may take 30-40 ",
-    "evidence_full": "Zindi ML Competition. Prize: $5 000 USD. Dates: 2026-11-13T15:00:00.000Z .. 2026-12-13T23:59:00.000Z. Zindi ML Competition. Prize: $5 000 USD. Dates: 2026-11-13T15:00:00.000Z .. 2026-12-13T23:59:00.000Z. Can you build an AI solution that makes product information more complete, consistent and reliable? Join 896 AI builders. Closing soon! (5 days left) Phase 1 evaluates the ten product information fields listed in the data section submission_format.json. Exact wording is not required when the meaning is equivalent. Note: Submissions may take 30-40 mins to score. Submission Limits: 2 submissions per day, 20 submissions overall. You may participate in challenges as an individual or in a team of up to four people. When creating a team, the team must have a total submission count less than or equal to the maximum allowable submissions as of the formation date. A team will be allowed the maximum number of submissions for the challenge, minus the total number of submissions among team members at team formation. Prizes are transferred only to the individual players or to the team leader. Multiple accounts per user are not permitted, and neither is collaboration or membership across multiple teams. Individuals and their submissions originating from multiple accounts will be immediately disqualified from the platform. A team can be disbanded if it has not yet made a submission. Once a submission is made individual members cannot leave the team. Submissions and winning You may make a maximum of 2 submissions per day. You may make a maximum of 20 submissions for this challenge. Before the end of the challenge you need to choose 2 submissions to be judged on for the private leaderboard. If you do not make a selection your 2 best public leaderboard submissions will be used to score on the private leaderboard. During the challenge, your best public score will be displayed regardless of the submissions you have selected. When the challenge closes your best private score out of the 2 selected submissions will be displayed. Note that to count, your submission must first pass processing. If your submission fails during the processing step, it will not be counted and not receive a score; nor will it count against your daily submission limit. If you encounter problems with your submission file, your best course of action is to ask for advice on the challenge page. If two solutions earn identical scores on the leaderboard, the tiebreaker will be the date and time in which the submission was made (the earlier solution will win). The winners will be paid via bank transfer, PayPal if payment is less than or equivalent to $100, or other international money transfer platform. International transfer fees will be deducted from the total prize amount, unless the prize money is under $500, in which case the international transfer fees will be covered by Zindi. In all cases, the winners are responsible for any other fees applied by their own bank or other institution for receiving the prize money. All taxes imposed on prizes are the sole responsibility of the winners. The top winners or team leaders will be required to present Zindi with proof of identification, proof of residence and a letter from your bank confirming your banking details. Winners will be paid in USD or the currency of the challenge. If your account cannot receive US Dollars or the currency of the challenge then your bank will need to provide proof of this and Zindi will try to accommodate this. Please note that due to the ongoing Russia-Ukraine conflict, we are not currently able to make prize payments to winners located in Russia. We apologise for any inconvenience that may cause, and will handle any issues that arise on a case-by-case basis. Zindi is committed to providing solutions of value to our clients and partners. To this end, we reserve the right to disqualify your submission on the grounds of usability or value. This includes but is not limited to the use of data leaks or any oth",
+    "evidence_excerpt": "Zindi ML Competition. Prize: $5 000 USD. Dates: 2026-11-13T15:00:00.000Z .. 2026-12-13T23:59:00.000Z. Can you build an AI solution that makes product information more complete, consistent and reliable? Join 897 AI builders. Closing soon! (5 days left) Phase 1 evaluates the ten product information fields listed in the data section submissionformat.json. Exact wording is not required when the meaning is equivalent. Note: Submissions may take 30-40 ",
+    "evidence_full": "Zindi ML Competition. Prize: $5 000 USD. Dates: 2026-11-13T15:00:00.000Z .. 2026-12-13T23:59:00.000Z. Zindi ML Competition. Prize: $5 000 USD. Dates: 2026-11-13T15:00:00.000Z .. 2026-12-13T23:59:00.000Z. Can you build an AI solution that makes product information more complete, consistent and reliable? Join 897 AI builders. Closing soon! (5 days left) Phase 1 evaluates the ten product information fields listed in the data section submission_format.json. Exact wording is not required when the meaning is equivalent. Note: Submissions may take 30-40 mins to score. Submission Limits: 2 submissions per day, 20 submissions overall. You may participate in challenges as an individual or in a team of up to four people. When creating a team, the team must have a total submission count less than or equal to the maximum allowable submissions as of the formation date. A team will be allowed the maximum number of submissions for the challenge, minus the total number of submissions among team members at team formation. Prizes are transferred only to the individual players or to the team leader. Multiple accounts per user are not permitted, and neither is collaboration or membership across multiple teams. Individuals and their submissions originating from multiple accounts will be immediately disqualified from the platform. A team can be disbanded if it has not yet made a submission. Once a submission is made individual members cannot leave the team. Submissions and winning You may make a maximum of 2 submissions per day. You may make a maximum of 20 submissions for this challenge. Before the end of the challenge you need to choose 2 submissions to be judged on for the private leaderboard. If you do not make a selection your 2 best public leaderboard submissions will be used to score on the private leaderboard. During the challenge, your best public score will be displayed regardless of the submissions you have selected. When the challenge closes your best private score out of the 2 selected submissions will be displayed. Note that to count, your submission must first pass processing. If your submission fails during the processing step, it will not be counted and not receive a score; nor will it count against your daily submission limit. If you encounter problems with your submission file, your best course of action is to ask for advice on the challenge page. If two solutions earn identical scores on the leaderboard, the tiebreaker will be the date and time in which the submission was made (the earlier solution will win). The winners will be paid via bank transfer, PayPal if payment is less than or equivalent to $100, or other international money transfer platform. International transfer fees will be deducted from the total prize amount, unless the prize money is under $500, in which case the international transfer fees will be covered by Zindi. In all cases, the winners are responsible for any other fees applied by their own bank or other institution for receiving the prize money. All taxes imposed on prizes are the sole responsibility of the winners. The top winners or team leaders will be required to present Zindi with proof of identification, proof of residence and a letter from your bank confirming your banking details. Winners will be paid in USD or the currency of the challenge. If your account cannot receive US Dollars or the currency of the challenge then your bank will need to provide proof of this and Zindi will try to accommodate this. Please note that due to the ongoing Russia-Ukraine conflict, we are not currently able to make prize payments to winners located in Russia. We apologise for any inconvenience that may cause, and will handle any issues that arise on a case-by-case basis. Zindi is committed to providing solutions of value to our clients and partners. To this end, we reserve the right to disqualify your submission on the grounds of usability or value. This includes but is not limited to the use of data leaks or any oth",
     "detail_error": "ValueError: no usable event evidence",
     "tier_used": "tier1_direct_go",
     "error_class": "ok",
@@ -50491,7 +50684,7 @@
     ],
     "extraction_quality": 0.667,
     "competition_metrics": {
-      "registered_users": 896,
+      "registered_users": 897,
       "count_scope": "exact_users"
     },
     "organizer": "Zindi",
@@ -50509,12 +50702,13 @@
       "Без выплат в РФ"
     ],
     "ru_payout_eligible": false,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 31.98,
     "score_median": 36.95,
     "score_ucb": 40.97,
     "score_ci_low": 26.32,
-    "score_ci_high": 51.89,
+    "score_ci_high": 51.88,
     "confidence": 0.74,
     "tier": "B",
     "rollover_risk": false,
@@ -50522,19 +50716,19 @@
     "roi_breakdown": {
       "model": "hgb-lcb-v2.0",
       "pillars_weighted": {
-        "econ": 0.02253,
+        "econ": 0.02251,
         "act": 0.298909,
         "fit": 0.191776
       },
-      "mu_core": 0.513215,
+      "mu_core": 0.513196,
       "sigma_core": 0.081889,
       "v_gate": 0.62208,
       "sigma_gate_eff": 0.115296,
-      "mu_z": 0.319261,
-      "sigma_z": 0.078648,
+      "mu_z": 0.319249,
+      "sigma_z": 0.078646,
       "lognormal": {
-        "m_ln": -1.1712,
-        "s_ln": 0.24272,
+        "m_ln": -1.17124,
+        "s_ln": 0.24273,
         "beta_lcb": 0.7,
         "display_gamma": 0.85
       },
@@ -50543,7 +50737,7 @@
         "rank_lcb": 31.98,
         "median_50": 36.95,
         "ucb": 40.97,
-        "ci_high_95": 51.89
+        "ci_high_95": 51.88
       },
       "confidence": 0.74,
       "tier": "B",
@@ -50560,7 +50754,7 @@
       }
     },
     "explanation": {
-      "summary_ru": "Перспективный вариант (B): ~8 ₽/ч (риск-скорр.), ~139 ком., шанс топ-3 ~5.5%, старт через 5 дн. (дедлайн не указан)",
+      "summary_ru": "Перспективный вариант (B): ~8 ₽/ч (риск-скорр.), ~140 ком., шанс топ-3 ~5.5%, старт через 5 дн. (дедлайн не указан)",
       "gate": {
         "v_gate": 0.6221,
         "p_event": 0.72,
@@ -50596,15 +50790,15 @@
         "entry_fee_rub": null,
         "team_size": 3.0,
         "effort_hours": 36.0,
-        "est_teams_per_track": 139.5,
+        "est_teams_per_track": 139.6,
         "teams_observed": true,
-        "win_prob_top3": 0.0551,
+        "win_prob_top3": 0.055,
         "ev_point_rub_per_hour": 19.6,
         "ev_risk_adj_rub_per_hour": 7.8
       },
       "uncertainty": {
         "sigma_total": 0.07865,
-        "s_lognormal": 0.24272,
+        "s_lognormal": 0.24273,
         "missing_fields": [
           "deadline",
           "registration_links"
@@ -50673,6 +50867,7 @@
       "Без выплат в РФ"
     ],
     "ru_payout_eligible": false,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 38.36,
     "score_median": 43.39,
@@ -50831,6 +51026,7 @@
       "Вуз/Регион"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": true,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 0.17,
     "score_median": 0.51,
@@ -51002,6 +51198,7 @@
       "Онлайн"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": true,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 72.68,
     "score_median": 78.69,
@@ -51115,25 +51312,31 @@
       {
         "url": "https://aws-agentic-msp.devpost.com/",
         "status": "read",
-        "title": "",
-        "evidence": [],
+        "title": "AWS MSP AI Hackathon",
+        "evidence": [
+          "Get hands-on with AWS’s latest agentic AI services and turn them into solutions your team and customers can use.",
+          "Register and Join the Community:",
+          "Click here to apply."
+        ],
         "specificity": "concrete_registration",
         "liveness": "alive",
         "registration_status": "open",
         "http_status": 200,
         "has_registration_form": false,
-        "cta_buttons": [],
-        "tier_used": "tier2b_markdown_new",
+        "cta_buttons": [
+          "Sign up",
+          "Devpost Participate in our public hackathons",
+          "Join hackathon",
+          "Click here to apply."
+        ],
+        "tier_used": "tier1_5_curl_cffi",
         "status_signals": [
-          "future_deadline:2026-12-11"
+          "cta_button:Sign up"
         ],
         "waf_vendor": "Cloudflare",
-        "extracted_deadline": "2026-12-11",
         "extracted_prize_rub": 6080000,
         "outbound_reg_links": [
-          "https://secure.devpost.com/users/register?ref_content=signup_global_nav&ref_feature=signup&ref_medium=button",
-          "https://aws-agentic-msp.devpost.com/register?flow%5Bdata%5D%5Bchallenge_id%5D=31642&flow%5Bname%5D=register_for_challenge",
-          "https://devpost.com/hackathons"
+          "https://app.smartsheet.com/b/form/01a17df24684796aa33f75c461d03210"
         ]
       }
     ],
@@ -51171,7 +51374,7 @@
     "languages": [],
     "extraction_quality": 0.667,
     "competition_metrics": {
-      "registered_users": 8119,
+      "registered_users": 8125,
       "active_teams": 216,
       "active_competitors": 219,
       "submissions_count": 216,
@@ -51192,6 +51395,7 @@
       "Без выплат в РФ"
     ],
     "ru_payout_eligible": false,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 37.97,
     "score_median": 42.98,
@@ -51352,6 +51556,7 @@
       "Гибрид"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": true,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 0.16,
     "score_median": 0.46,
@@ -51516,6 +51721,7 @@
       "Топ-бренд"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 7.43,
     "score_median": 11.22,
@@ -51683,6 +51889,7 @@
       "Без выплат в РФ"
     ],
     "ru_payout_eligible": false,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 35.8,
     "score_median": 40.72,
@@ -51835,6 +52042,7 @@
     "roi_score": 7,
     "tags": [],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 6.7,
     "score_median": 10.2,
@@ -51996,6 +52204,7 @@
       "Топ-бренд"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 0.6,
     "score_median": 1.35,
@@ -52156,6 +52365,7 @@
       "Вуз/Регион"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 0.35,
     "score_median": 0.87,
@@ -52318,6 +52528,7 @@
       "Очно"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 7.36,
     "score_median": 11.12,
@@ -52486,6 +52697,7 @@
       "VR/AR"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 1.38,
     "score_median": 2.89,
@@ -52647,6 +52859,7 @@
       "Вуз/Регион"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 9.13,
     "score_median": 13.56,
@@ -52807,6 +53020,7 @@
       "Вуз/Регион"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 0.55,
     "score_median": 1.25,
@@ -52966,6 +53180,7 @@
     "roi_score": 7,
     "tags": [],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 6.7,
     "score_median": 10.2,
@@ -53100,8 +53315,8 @@
       "zindi_api"
     ],
     "registration_links": [],
-    "evidence_excerpt": "Zindi ML Competition. Prize: $40 000 USD. Dates: 2026-11-05T16:30:00.000Z .. 2026-12-14T04:59:00.000Z. Phase 1 Technical Assessment of the GenAI for Good Challenge: Cities Edition: Build an AI assistant that answers municipal questions using evidence from documents, tables and maps. Join 1144 AI builders. Closing soon! (5 days left) Automated checks validate the submission file and question IDs, then aggregate the judge's component scores; they d",
-    "evidence_full": "Zindi ML Competition. Prize: $40 000 USD. Dates: 2026-11-05T16:30:00.000Z .. 2026-12-14T04:59:00.000Z. Zindi ML Competition. Prize: $40 000 USD. Dates: 2026-11-05T16:30:00.000Z .. 2026-12-14T04:59:00.000Z. Phase 1 Technical Assessment of the GenAI for Good Challenge: Cities Edition: Build an AI assistant that answers municipal questions using evidence from documents, tables and maps. Join 1144 AI builders. Closing soon! (5 days left) Automated checks validate the submission file and question IDs, then aggregate the judge's component scores; they do not independently verify arbitrary calculations written in free text. Scores are averaged within each case, across cases within each domain, and equally across the three domains. During the challenge, the public leaderboard scores a hidden subset of Test questions. After submissions close, organisers will evaluate the withheld questions for each team's two selected submissions and calculate their full-Test scores using the same scoring method. The better full-Test score will determine final ranking, subject to eligibility, reproducibility and rule-compliance checks. Final rankings may differ from the public leaderboard. If selected as a finalist, you must provide executable code, model details and data provenance. Organisers will reproduce the selected submission and run your solution on fresh cases under the published model and compute limits (See Datasets, packages and general principles section of the full challenge rules. Submission Limits: 1 submission per day, 20 submissions overall. Final ranking: The public leaderboard scores a subset of Test questions. Final ranking uses the better full-Test score from each team's two selected submissions, subject to eligibility and reproducibility checks. Prizes and Eligibility Teams must be informal groups of at least two (2) individuals (corporate entities or organisations are ineligible). Every team member must be 18 years of age or older. Only one teammate needs to make a submission on Zindi. When creating a team, the team must have a total submission count less than or equal to the maximum allowable submissions as of the formation date. A team will be allowed the maximum number of submissions for the challenge, minus the total number of submissions among team members at team formation. Prizes are transferred only to the individual players or to the team leader. Multiple accounts per user are not permitted, and neither is collaboration or membership across multiple teams. Individuals and their submissions originating from multiple accounts will be immediately disqualified from the platform. A team can be disbanded if it has not yet made a submission. Once a submission is made individual members cannot leave the team. Test questions, Test source materials, their public copies and derivatives, and any answers generated from them must not be used for training, fine-tuning, distillation, self-training, pseudo-labelling or other learned adaptation. Test sources are inference-only. OCR, parsing, indexing, retrieval, spatial analysis and calculations are permitted without training or adapting models on Test materials. Generating answers at inference time for submission is permitted within the stated model limits. Submissions and winning You may make a maximum of 1 submission per day. You may make a maximum of 20 submissions for this challenge. Before the challenge closes, select two submissions for final evaluation. If you do not make a selection, your two best public leaderboard submissions will be selected automatically. During the challenge, your best public score will be displayed regardless of the submissions you have selected. After submissions close, organisers will evaluate the withheld questions for your two selected submissions and calculate their full-Test scores using the same scoring method. The better full-Test score will determine your final ranking, subject to eligibility, reproducibility and rule-compliance checks. Final rank",
+    "evidence_excerpt": "Zindi ML Competition. Prize: $40 000 USD. Dates: 2026-11-05T16:30:00.000Z .. 2026-12-14T04:59:00.000Z. Phase 1 Technical Assessment of the GenAI for Good Challenge: Cities Edition: Build an AI assistant that answers municipal questions using evidence from documents, tables and maps. Join 1145 AI builders. Closing soon! (5 days left) Automated checks validate the submission file and question IDs, then aggregate the judge's component scores; they d",
+    "evidence_full": "Zindi ML Competition. Prize: $40 000 USD. Dates: 2026-11-05T16:30:00.000Z .. 2026-12-14T04:59:00.000Z. Zindi ML Competition. Prize: $40 000 USD. Dates: 2026-11-05T16:30:00.000Z .. 2026-12-14T04:59:00.000Z. Phase 1 Technical Assessment of the GenAI for Good Challenge: Cities Edition: Build an AI assistant that answers municipal questions using evidence from documents, tables and maps. Join 1145 AI builders. Closing soon! (5 days left) Automated checks validate the submission file and question IDs, then aggregate the judge's component scores; they do not independently verify arbitrary calculations written in free text. Scores are averaged within each case, across cases within each domain, and equally across the three domains. During the challenge, the public leaderboard scores a hidden subset of Test questions. After submissions close, organisers will evaluate the withheld questions for each team's two selected submissions and calculate their full-Test scores using the same scoring method. The better full-Test score will determine final ranking, subject to eligibility, reproducibility and rule-compliance checks. Final rankings may differ from the public leaderboard. If selected as a finalist, you must provide executable code, model details and data provenance. Organisers will reproduce the selected submission and run your solution on fresh cases under the published model and compute limits (See Datasets, packages and general principles section of the full challenge rules. Submission Limits: 1 submission per day, 20 submissions overall. Final ranking: The public leaderboard scores a subset of Test questions. Final ranking uses the better full-Test score from each team's two selected submissions, subject to eligibility and reproducibility checks. Prizes and Eligibility Teams must be informal groups of at least two (2) individuals (corporate entities or organisations are ineligible). Every team member must be 18 years of age or older. Only one teammate needs to make a submission on Zindi. When creating a team, the team must have a total submission count less than or equal to the maximum allowable submissions as of the formation date. A team will be allowed the maximum number of submissions for the challenge, minus the total number of submissions among team members at team formation. Prizes are transferred only to the individual players or to the team leader. Multiple accounts per user are not permitted, and neither is collaboration or membership across multiple teams. Individuals and their submissions originating from multiple accounts will be immediately disqualified from the platform. A team can be disbanded if it has not yet made a submission. Once a submission is made individual members cannot leave the team. Test questions, Test source materials, their public copies and derivatives, and any answers generated from them must not be used for training, fine-tuning, distillation, self-training, pseudo-labelling or other learned adaptation. Test sources are inference-only. OCR, parsing, indexing, retrieval, spatial analysis and calculations are permitted without training or adapting models on Test materials. Generating answers at inference time for submission is permitted within the stated model limits. Submissions and winning You may make a maximum of 1 submission per day. You may make a maximum of 20 submissions for this challenge. Before the challenge closes, select two submissions for final evaluation. If you do not make a selection, your two best public leaderboard submissions will be selected automatically. During the challenge, your best public score will be displayed regardless of the submissions you have selected. After submissions close, organisers will evaluate the withheld questions for your two selected submissions and calculate their full-Test scores using the same scoring method. The better full-Test score will determine your final ranking, subject to eligibility, reproducibility and rule-compliance checks. Final rank",
     "detail_error": "ValueError: no usable event evidence",
     "tier_used": "tier1_direct_go",
     "error_class": "ok",
@@ -53114,7 +53329,7 @@
     "languages": [],
     "extraction_quality": 0.667,
     "competition_metrics": {
-      "registered_users": 1144,
+      "registered_users": 1145,
       "count_scope": "exact_users"
     },
     "organizer": "Zindi",
@@ -53132,6 +53347,7 @@
       "Без выплат в РФ"
     ],
     "ru_payout_eligible": false,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 41.35,
     "score_median": 46.5,
@@ -53145,19 +53361,19 @@
     "roi_breakdown": {
       "model": "hgb-lcb-v2.0",
       "pillars_weighted": {
-        "econ": 0.018537,
+        "econ": 0.018524,
         "act": 0.299721,
         "fit": 0.191776
       },
-      "mu_core": 0.510034,
+      "mu_core": 0.510021,
       "sigma_core": 0.077659,
       "v_gate": 0.81216,
       "sigma_gate_eff": 0.1032,
-      "mu_z": 0.414229,
-      "sigma_z": 0.082539,
+      "mu_z": 0.414219,
+      "sigma_z": 0.082538,
       "lognormal": {
-        "m_ln": -0.9008,
-        "s_ln": 0.19732,
+        "m_ln": -0.90083,
+        "s_ln": 0.19733,
         "beta_lcb": 0.7,
         "display_gamma": 0.85
       },
@@ -53219,7 +53435,7 @@
         "entry_fee_rub": null,
         "team_size": 3.0,
         "effort_hours": 36.0,
-        "est_teams_per_track": 167.1,
+        "est_teams_per_track": 167.2,
         "teams_observed": true,
         "win_prob_top3": 0.0461,
         "ev_point_rub_per_hour": 16.4,
@@ -53227,7 +53443,7 @@
       },
       "uncertainty": {
         "sigma_total": 0.08254,
-        "s_lognormal": 0.19732,
+        "s_lognormal": 0.19733,
         "missing_fields": [
           "registration_links"
         ],
@@ -53305,11 +53521,11 @@
     ],
     "prize_rub": null,
     "prize_display": "175 тыс. ₽ (техника)",
-    "profit_score": 33,
-    "competition_score": 39,
+    "profit_score": 16,
+    "competition_score": 35,
     "competition_level": "low",
     "hype_score": 48,
-    "roi_score": 2,
+    "roi_score": 1,
     "tags": [
       "AI/LLM",
       "SRE/Dev/Code",
@@ -53318,43 +53534,44 @@
       "Онлайн"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
-    "rank_score": 1.58,
-    "score_median": 3.27,
-    "score_ucb": 5.49,
-    "score_ci_low": 0.6,
-    "score_ci_high": 17.94,
-    "confidence": 0.362,
+    "rank_score": 1.38,
+    "score_median": 2.85,
+    "score_ucb": 4.78,
+    "score_ci_low": 0.52,
+    "score_ci_high": 15.7,
+    "confidence": 0.361,
     "tier": "filtered_noise",
     "rollover_risk": false,
     "has_conflict_ended": false,
     "roi_breakdown": {
       "model": "hgb-lcb-v2.0",
       "pillars_weighted": {
-        "econ": 0.14568,
+        "econ": 0.070939,
         "act": 0.156,
         "fit": 0.207168
       },
-      "mu_core": 0.508848,
+      "mu_core": 0.434107,
       "sigma_core": 0.08265,
       "v_gate": 0.073728,
       "sigma_gate_eff": 0.133728,
-      "mu_z": 0.037516,
-      "sigma_z": 0.069208,
+      "mu_z": 0.032006,
+      "sigma_z": 0.059408,
       "lognormal": {
-        "m_ln": -4.02413,
-        "s_ln": 1.2175,
+        "m_ln": -4.18777,
+        "s_ln": 1.22142,
         "beta_lcb": 0.7,
         "display_gamma": 0.85
       },
       "quantiles": {
-        "ci_low_05": 0.6,
-        "rank_lcb": 1.58,
-        "median_50": 3.27,
-        "ucb": 5.49,
-        "ci_high_95": 17.94
+        "ci_low_05": 0.52,
+        "rank_lcb": 1.38,
+        "median_50": 2.85,
+        "ucb": 4.78,
+        "ci_high_95": 15.7
       },
-      "confidence": 0.362,
+      "confidence": 0.361,
       "tier": "filtered_noise",
       "data_origin": {
         "prize": "in_kind_estimated",
@@ -53369,7 +53586,7 @@
       }
     },
     "explanation": {
-      "summary_ru": "Отфильтровано гейтом валидности: ~82 ₽/ч (риск-скорр.), ~28 ком., шанс топ-3 ~29.0%, дедлайн не подтверждён",
+      "summary_ru": "Отфильтровано гейтом валидности: ~30 ₽/ч (риск-скорр.), ~22 ком., шанс топ-3 ~34.8%, дедлайн не подтверждён",
       "gate": {
         "v_gate": 0.0737,
         "p_event": 0.96,
@@ -53379,7 +53596,7 @@
       },
       "pillars": {
         "econ": {
-          "value": 0.3311,
+          "value": 0.1612,
           "weight": 0.44,
           "sigma": 0.1091
         },
@@ -53397,23 +53614,23 @@
       "economics": {
         "prize_raw_rub": 175000,
         "prize_kind": "in_kind_gadgets",
-        "cash_multiplier": 0.75,
+        "cash_multiplier": 0.22,
         "n_tracks": 1,
-        "prize_per_track_rub": 131250,
-        "prize_soft_capped_rub": 131250,
+        "prize_per_track_rub": 38500,
+        "prize_soft_capped_rub": 38500,
         "non_cash_career_rub": 0,
         "entry_fee_rub": null,
         "team_size": 3.0,
         "effort_hours": 36.0,
-        "est_teams_per_track": 27.8,
+        "est_teams_per_track": 22.4,
         "teams_observed": false,
-        "win_prob_top3": 0.29,
-        "ev_point_rub_per_hour": 120.2,
-        "ev_risk_adj_rub_per_hour": 82.1
+        "win_prob_top3": 0.3476,
+        "ev_point_rub_per_hour": 42.5,
+        "ev_risk_adj_rub_per_hour": 29.6
       },
       "uncertainty": {
-        "sigma_total": 0.06921,
-        "s_lognormal": 1.2175,
+        "sigma_total": 0.05941,
+        "s_lognormal": 1.22142,
         "missing_fields": [
           "deadline",
           "teams_observed"
@@ -53422,7 +53639,7 @@
       },
       "reasons": [
         "+ Ценные вещевые призы (техника/гаджеты)",
-        "+ Низкая расчётная конкуренция (~28 ком./трек, шанс топ-3 ~29.0%)"
+        "+ Низкая расчётная конкуренция (~22 ком./трек, шанс топ-3 ~34.8%)"
       ],
       "warnings": [
         "Дедлайн не подтверждён (расширенный доверительный интервал) — проверьте на сайте",
@@ -53490,6 +53707,7 @@
       "Онлайн"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": true,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 0.17,
     "score_median": 0.51,
@@ -53649,6 +53867,7 @@
       "Топ-бренд"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": true,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 46.83,
     "score_median": 52.2,
@@ -53839,6 +54058,7 @@
       "Агенты/MCP"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 1.34,
     "score_median": 2.81,
@@ -54006,6 +54226,7 @@
       "VR/AR"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 1.38,
     "score_median": 2.89,
@@ -54167,6 +54388,7 @@
       "Топ-бренд"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": true,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 46.83,
     "score_median": 52.2,
@@ -54360,6 +54582,7 @@
       "Гибрид"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 0.13,
     "score_median": 0.38,
@@ -54531,6 +54754,7 @@
       "Онлайн"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": true,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 0.17,
     "score_median": 0.51,
@@ -54664,7 +54888,7 @@
       "https://storage.yandexcloud.net/ds-ods/files/data/docs/odsaifooter/Policy_conf_16052025.pdf"
     ],
     "evidence_excerpt": "ODS ML Competition (42 дня). Участникам доступны обезличенные данные о рекомендательных выдачах: признаки кандидатов, векторные представления пользователей и объявлений, а также история пользовательских событий.ьных выдачах: признаки кандидатов, векторные представления пользователей и объявлений, а также история пользовательских событий. Датасет разделён по времени на train, val и test. Train предназначен для обучения, val - для локальной проверк",
-    "evidence_full": "ODS ML Competition (42 дня). ODS ML Competition (42 дня). Участникам доступны обезличенные данные о рекомендательных выдачах: признаки кандидатов, векторные представления пользователей и объявлений, а также история пользовательских событий.ьных выдачах: признаки кандидатов, векторные представления пользователей и объявлений, а также история пользовательских событий. Датасет разделён по времени на train, val и test. Train предназначен для обучения, val — для локальной проверки качества и подбора параметров, test — для итоговых предсказаний. Метки test участникам не выдаются. Каждая лента содержит как минимум пять кандидатов после фильтрации. Участникам доступны пять нормализованных числовых признаков, категории, 128-мерные эмбеддинги и история до 256 событий пользователя. Формат решения Решение загружается в формате Parquet с тремя колонками: Используйте sample_submission.parquet как шаблон: сохраните все пары (feed_id, item_id) и замените score предсказаниями модели. Во время соревнования участники видят NDCG на Public. Итоговые места определяются по NDCG на Private после завершения соревнования. Оба бейзлайна сохраняют предсказания в формате feed_id, item_id, score. Команды запуска приведены в разделе «Данные». Информация для участников Участники могут объединяться в команды до 4 человек. Канал общения и обсуждения между участниками всех вопросов — https://t.me/+3bJmHVSkojJkNGJi Период выбора итоговых решений с 09 декабря 2026 г. 00:00 по 09 декабря 2026 г. 12:00 Решения проверяются автоматически. Запуск происходит на полностью закрытых тестовых данных, которые не передаются участникам. На лидерборде рейтинг участников будет рассчитываться по Public подвыборке ответов из тестовых данных. Финальные метрики будут рассчитаны на Private подвыборке. Отношение Public/Private - 30/70. После выбора итогового решения, топ 10 участников должны прислать свое решение Призовой фонд Заканчивается через 14 часов2021 участник14868 решений28 октября 2026 г.9 декабря 2026 г.ОписаниеFAQДанные для участниковТаблица лидеровУчаствоватьПерсональное ранжирование | Avito ML cup 20264826171286443222222222111+ХабЧат соревнованияДоска AI объявлений. Канал DS инженеров Авито.Канал разработчика соревнованияРанжирование рекомендаций Авито В этом соревновании вам предстоит построить модель ранжирования объявлений в рекомендательной ленте Авито. Для каждой ленты уже подготовлен набор кандидатов. Задача — расположить выше объявления, с которыми пользователь с большей вероятностью совершит целевое действие. Участникам доступны обезличенные данные о рекомендательных выдачах: признаки кандидатов, векторные представления пользователей и объявлений, а также история пользовательских событий.ьных выдачах: признаки кандидатов, векторные представления пользователей и объявлений, а также история пользовательских событий. Задача Каждая лента определяется идентификатором feed_id. Для каждого объявления в ней необходимо предсказать числовую оценку score: чем выше оценка, тем выше объявление должно находиться в ленте. Целевая метка target бинарная: 1 — зафиксировано хотя бы одно событие из набора целевых действий; 0 — таких событий не зафиксировано. Все события из целевого набора имеют одинаковый вес. Ранжирование выполняется внутри каждой ленты; сопоставимость оценок между разными лентами не требуется. Данные Датасет разделён по времени на train, val и test. Train предназначен для обучения, val — для локальной проверки качества и подбора параметров, test — для итоговых предсказаний. Метки test участникам не выдаются. Val и test собраны из выдач, в которых кандидаты были равномерно случайно перемешаны ещё до показа пользователю. Целевые метки сформированы по обратной связи после этих показов. При подготовке файлов кандидаты также перемешаны вместе со всеми их признаками; исходные позиции в val и test не публикуются. Каждая лента содержит как минимум пять кандидатов после фильтрации. Участникам доступны пять нормализованных числовых признаков, категории, 128-мерные эмбеддин",
+    "evidence_full": "ODS ML Competition (42 дня). ODS ML Competition (42 дня). Участникам доступны обезличенные данные о рекомендательных выдачах: признаки кандидатов, векторные представления пользователей и объявлений, а также история пользовательских событий.ьных выдачах: признаки кандидатов, векторные представления пользователей и объявлений, а также история пользовательских событий. Датасет разделён по времени на train, val и test. Train предназначен для обучения, val — для локальной проверки качества и подбора параметров, test — для итоговых предсказаний. Метки test участникам не выдаются. Каждая лента содержит как минимум пять кандидатов после фильтрации. Участникам доступны пять нормализованных числовых признаков, категории, 128-мерные эмбеддинги и история до 256 событий пользователя. Формат решения Решение загружается в формате Parquet с тремя колонками: Используйте sample_submission.parquet как шаблон: сохраните все пары (feed_id, item_id) и замените score предсказаниями модели. Во время соревнования участники видят NDCG на Public. Итоговые места определяются по NDCG на Private после завершения соревнования. Оба бейзлайна сохраняют предсказания в формате feed_id, item_id, score. Команды запуска приведены в разделе «Данные». Информация для участников Участники могут объединяться в команды до 4 человек. Канал общения и обсуждения между участниками всех вопросов — https://t.me/+3bJmHVSkojJkNGJi Период выбора итоговых решений с 09 декабря 2026 г. 00:00 по 09 декабря 2026 г. 12:00 Решения проверяются автоматически. Запуск происходит на полностью закрытых тестовых данных, которые не передаются участникам. На лидерборде рейтинг участников будет рассчитываться по Public подвыборке ответов из тестовых данных. Финальные метрики будут рассчитаны на Private подвыборке. Отношение Public/Private - 30/70. После выбора итогового решения, топ 10 участников должны прислать свое решение Призовой фонд Заканчивается через 14 часов2022 участника14878 решений28 октября 2026 г.9 декабря 2026 г.ОписаниеFAQДанные для участниковТаблица лидеровУчаствоватьПерсональное ранжирование | Avito ML cup 20264826171286443222222222111+ХабЧат соревнованияДоска AI объявлений. Канал DS инженеров Авито.Канал разработчика соревнованияРанжирование рекомендаций Авито В этом соревновании вам предстоит построить модель ранжирования объявлений в рекомендательной ленте Авито. Для каждой ленты уже подготовлен набор кандидатов. Задача — расположить выше объявления, с которыми пользователь с большей вероятностью совершит целевое действие. Участникам доступны обезличенные данные о рекомендательных выдачах: признаки кандидатов, векторные представления пользователей и объявлений, а также история пользовательских событий.ьных выдачах: признаки кандидатов, векторные представления пользователей и объявлений, а также история пользовательских событий. Задача Каждая лента определяется идентификатором feed_id. Для каждого объявления в ней необходимо предсказать числовую оценку score: чем выше оценка, тем выше объявление должно находиться в ленте. Целевая метка target бинарная: 1 — зафиксировано хотя бы одно событие из набора целевых действий; 0 — таких событий не зафиксировано. Все события из целевого набора имеют одинаковый вес. Ранжирование выполняется внутри каждой ленты; сопоставимость оценок между разными лентами не требуется. Данные Датасет разделён по времени на train, val и test. Train предназначен для обучения, val — для локальной проверки качества и подбора параметров, test — для итоговых предсказаний. Метки test участникам не выдаются. Val и test собраны из выдач, в которых кандидаты были равномерно случайно перемешаны ещё до показа пользователю. Целевые метки сформированы по обратной связи после этих показов. При подготовке файлов кандидаты также перемешаны вместе со всеми их признаками; исходные позиции в val и test не публикуются. Каждая лента содержит как минимум пять кандидатов после фильтрации. Участникам доступны пять нормализованных числовых признаков, категории, 128-мерные эмбедди",
     "detail_error": null,
     "tier_used": "tier1_direct_go",
     "error_class": "ok",
@@ -54677,9 +54901,9 @@
     "languages": [],
     "extraction_quality": 0.667,
     "competition_metrics": {
-      "registered_users": 2021,
-      "active_teams": 1649,
-      "submissions_count": 14868,
+      "registered_users": 2022,
+      "active_teams": 1650,
+      "submissions_count": 14877,
       "hype_reactions": 149,
       "count_scope": "exact_teams"
     },
@@ -54699,9 +54923,10 @@
       "Онлайн"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": true,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 46.71,
-    "score_median": 51.87,
+    "score_median": 51.86,
     "score_ucb": 55.89,
     "score_ci_low": 40.56,
     "score_ci_high": 66.32,
@@ -54712,18 +54937,18 @@
     "roi_breakdown": {
       "model": "hgb-lcb-v2.0",
       "pillars_weighted": {
-        "econ": 0.095692,
+        "econ": 0.095653,
         "act": 0.258,
         "fit": 0.2496
       },
-      "mu_core": 0.603292,
+      "mu_core": 0.603253,
       "sigma_core": 0.036786,
       "v_gate": 0.7776,
       "sigma_gate_eff": 0.12912,
-      "mu_z": 0.46912,
-      "sigma_z": 0.083119,
+      "mu_z": 0.46909,
+      "sigma_z": 0.083114,
       "lognormal": {
-        "m_ln": -0.77235,
+        "m_ln": -0.77242,
         "s_ln": 0.17581,
         "beta_lcb": 0.7,
         "display_gamma": 0.85
@@ -54731,7 +54956,7 @@
       "quantiles": {
         "ci_low_05": 40.56,
         "rank_lcb": 46.71,
-        "median_50": 51.87,
+        "median_50": 51.86,
         "ucb": 55.89,
         "ci_high_95": 66.32
       },
@@ -54760,7 +54985,7 @@
       },
       "pillars": {
         "econ": {
-          "value": 0.2175,
+          "value": 0.2174,
           "weight": 0.44,
           "sigma": 0.0383
         },
@@ -54786,14 +55011,14 @@
         "entry_fee_rub": null,
         "team_size": 3.0,
         "effort_hours": 10.5,
-        "est_teams_per_track": 782.6,
+        "est_teams_per_track": 782.9,
         "teams_observed": true,
         "win_prob_top3": 0.0119,
         "ev_point_rub_per_hour": 94.5,
         "ev_risk_adj_rub_per_hour": 44.0
       },
       "uncertainty": {
-        "sigma_total": 0.08312,
+        "sigma_total": 0.08311,
         "s_lognormal": 0.17581,
         "missing_fields": [
           "deadline"
@@ -54879,6 +55104,7 @@
       "Онлайн"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": true,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 0.13,
     "score_median": 0.39,
@@ -55048,6 +55274,7 @@
       "Онлайн"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": true,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 0.12,
     "score_median": 0.36,
@@ -55218,6 +55445,7 @@
       "Онлайн"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": true,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 0.19,
     "score_median": 0.55,
@@ -55365,7 +55593,7 @@
       "registered_users": 11254,
       "active_teams": 4455,
       "active_competitors": 4890,
-      "submissions_count": 75042,
+      "submissions_count": 75051,
       "count_scope": "exact_teams"
     },
     "organizer": "Google Quantum AI",
@@ -55384,6 +55612,7 @@
       "Без выплат в РФ"
     ],
     "ru_payout_eligible": false,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 38.16,
     "score_median": 43.18,
@@ -55582,6 +55811,8 @@
       "Топ-бренд",
       "Очно"
     ],
+    "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 28.43,
     "score_median": 32.5,
@@ -55712,8 +55943,7 @@
       }
     ],
     "first_seen": "2026-12-08",
-    "last_seen": "2026-12-08",
-    "ru_payout_eligible": true
+    "last_seen": "2026-12-08"
   },
   "https://habr.com/ru/companies/rgs_it/articles/1097278": {
     "url": "https://habr.com/ru/companies/rgs_it/articles/1097278",
@@ -55761,6 +55991,7 @@
       "Онлайн"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 8.61,
     "score_median": 12.86,
@@ -55910,9 +56141,9 @@
     "extraction_quality": 0.667,
     "competition_metrics": {
       "registered_users": 7750,
-      "active_teams": 2910,
-      "active_competitors": 3017,
-      "submissions_count": 48036,
+      "active_teams": 2911,
+      "active_competitors": 3018,
+      "submissions_count": 48050,
       "count_scope": "exact_teams"
     },
     "organizer": "Kaggle",
@@ -55929,6 +56160,7 @@
       "Без выплат в РФ"
     ],
     "ru_payout_eligible": false,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 21.57,
     "score_median": 26.0,
@@ -55942,15 +56174,15 @@
     "roi_breakdown": {
       "model": "hgb-lcb-v2.0",
       "pillars_weighted": {
-        "econ": 0.003139,
+        "econ": 0.003138,
         "act": 0.132048,
         "fit": 0.129896
       },
-      "mu_core": 0.265083,
+      "mu_core": 0.265082,
       "sigma_core": 0.077659,
       "v_gate": 0.81216,
       "sigma_gate_eff": 0.1032,
-      "mu_z": 0.21529,
+      "mu_z": 0.215289,
       "sigma_z": 0.069214,
       "lognormal": {
         "m_ln": -1.58495,
@@ -56016,7 +56248,7 @@
         "entry_fee_rub": null,
         "team_size": 3.0,
         "effort_hours": 36.0,
-        "est_teams_per_track": 752.5,
+        "est_teams_per_track": 752.7,
         "teams_observed": true,
         "win_prob_top3": 0.0104,
         "ev_point_rub_per_hour": 3.7,
@@ -56086,6 +56318,7 @@
       "Агенты/MCP"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 13.46,
     "score_median": 19.63,
@@ -56251,6 +56484,7 @@
       "CTF/ИБ"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": true,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 19.04,
     "score_median": 27.04,
@@ -56415,6 +56649,7 @@
       "Без выплат в РФ"
     ],
     "ru_payout_eligible": false,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 31.47,
     "score_median": 36.39,
@@ -56577,6 +56812,7 @@
       "SRE/Dev/Code"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": true,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 0.13,
     "score_median": 0.39,
@@ -56722,10 +56958,10 @@
     "languages": [],
     "extraction_quality": 0.667,
     "competition_metrics": {
-      "registered_users": 20521,
-      "active_teams": 8674,
-      "active_competitors": 9605,
-      "submissions_count": 134541,
+      "registered_users": 20522,
+      "active_teams": 8675,
+      "active_competitors": 9606,
+      "submissions_count": 134572,
       "count_scope": "exact_teams"
     },
     "organizer": "Kaggle",
@@ -56743,6 +56979,7 @@
       "Без выплат в РФ"
     ],
     "ru_payout_eligible": false,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 36.54,
     "score_median": 41.5,
@@ -56760,12 +56997,12 @@
         "act": 0.254719,
         "fit": 0.191776
       },
-      "mu_core": 0.447606,
+      "mu_core": 0.447605,
       "sigma_core": 0.077659,
       "v_gate": 0.81216,
       "sigma_gate_eff": 0.1032,
       "mu_z": 0.363527,
-      "sigma_z": 0.078588,
+      "sigma_z": 0.078587,
       "lognormal": {
         "m_ln": -1.03474,
         "s_ln": 0.21372,
@@ -56794,7 +57031,7 @@
       }
     },
     "explanation": {
-      "summary_ru": "Перспективный вариант (B): ~0 ₽/ч (риск-скорр.), ~1689 ком., шанс топ-3 ~0.5%, дедлайн через 37 дн.",
+      "summary_ru": "Перспективный вариант (B): ~0 ₽/ч (риск-скорр.), ~1690 ком., шанс топ-3 ~0.5%, дедлайн через 37 дн.",
       "gate": {
         "v_gate": 0.8122,
         "p_event": 0.9,
@@ -56830,7 +57067,7 @@
         "entry_fee_rub": null,
         "team_size": 3.0,
         "effort_hours": 36.0,
-        "est_teams_per_track": 1689.5,
+        "est_teams_per_track": 1689.6,
         "teams_observed": true,
         "win_prob_top3": 0.0046,
         "ev_point_rub_per_hour": 1.6,
@@ -56900,6 +57137,7 @@
       "Топ-бренд"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": true,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 1.38,
     "score_median": 2.88,
@@ -57084,6 +57322,7 @@
       "Онлайн"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": true,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 17.97,
     "score_median": 25.47,
@@ -57244,6 +57483,7 @@
       "Онлайн"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 36.15,
     "score_median": 41.47,
@@ -57404,6 +57644,7 @@
       "CTF/ИБ"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 14.32,
     "score_median": 20.68,
@@ -57570,6 +57811,7 @@
       "Топ-бренд"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": true,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 2.19,
     "score_median": 4.54,
@@ -57734,6 +57976,7 @@
       "Топ-бренд"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": true,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 2.19,
     "score_median": 4.54,
@@ -57918,6 +58161,7 @@
       "Онлайн"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 0.1,
     "score_median": 0.29,
@@ -58102,6 +58346,7 @@
       "Онлайн"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": true,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 0.09,
     "score_median": 0.26,
@@ -58265,6 +58510,7 @@
       "Топ-бренд"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 10.25,
     "score_median": 15.08,
@@ -58409,7 +58655,7 @@
     "languages": [],
     "extraction_quality": 0.667,
     "competition_metrics": {
-      "registered_users": 14886,
+      "registered_users": 14888,
       "active_teams": 968,
       "active_competitors": 1007,
       "submissions_count": 968,
@@ -58429,6 +58675,7 @@
       "Без выплат в РФ"
     ],
     "ru_payout_eligible": false,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 33.18,
     "score_median": 38.0,
@@ -58589,6 +58836,7 @@
       "Гибрид"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": true,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 0.13,
     "score_median": 0.39,
@@ -58770,6 +59018,7 @@
       "Онлайн"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 0.06,
     "score_median": 0.18,
@@ -58959,6 +59208,7 @@
       "Очно"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": true,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 0.17,
     "score_median": 0.5,
@@ -59104,7 +59354,7 @@
     "languages": [],
     "extraction_quality": 0.5,
     "competition_metrics": {
-      "registered_users": 2853,
+      "registered_users": 2854,
       "active_teams": 995,
       "active_competitors": 1088,
       "submissions_count": 1825,
@@ -59125,6 +59375,7 @@
       "Без выплат в РФ"
     ],
     "ru_payout_eligible": false,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 37.77,
     "score_median": 42.77,
@@ -59314,6 +59565,7 @@
       "Очно"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": true,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 19.2,
     "score_median": 27.17,
@@ -59474,6 +59726,7 @@
       "Топ-бренд"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 13.54,
     "score_median": 19.6,
@@ -59667,6 +59920,7 @@
       "Очно"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": true,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 48.02,
     "score_median": 52.37,
@@ -59830,6 +60084,7 @@
       "Очно"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": true,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 0.17,
     "score_median": 0.49,
@@ -59996,6 +60251,7 @@
       "Гибрид"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": true,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 0.11,
     "score_median": 0.31,
@@ -60184,6 +60440,7 @@
       "Гибрид"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": true,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 0.11,
     "score_median": 0.34,
@@ -60336,7 +60593,7 @@
     "audience_tag": "student_adult",
     "prize_rub": null,
     "prize_display": "175 тыс. ₽ (техника)",
-    "profit_score": 8,
+    "profit_score": 5,
     "competition_score": 34,
     "competition_level": "low",
     "hype_score": 28,
@@ -60346,43 +60603,44 @@
       "Онлайн"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 0.03,
-    "score_median": 0.11,
-    "score_ucb": 0.24,
+    "score_median": 0.09,
+    "score_ucb": 0.21,
     "score_ci_low": 0.01,
-    "score_ci_high": 1.5,
-    "confidence": 0.267,
+    "score_ci_high": 1.34,
+    "confidence": 0.266,
     "tier": "filtered_noise",
     "rollover_risk": false,
     "has_conflict_ended": false,
     "roi_breakdown": {
       "model": "hgb-lcb-v2.0",
       "pillars_weighted": {
-        "econ": 0.035824,
+        "econ": 0.020449,
         "act": 0.015,
         "fit": 0.07332
       },
-      "mu_core": 0.124144,
+      "mu_core": 0.108769,
       "sigma_core": 0.050558,
       "v_gate": 0.0153,
       "sigma_gate_eff": 0.08295,
-      "mu_z": 0.001899,
-      "sigma_z": 0.011146,
+      "mu_z": 0.001664,
+      "sigma_z": 0.009979,
       "lognormal": {
-        "m_ln": -8.05005,
-        "s_ln": 1.88883,
+        "m_ln": -8.20335,
+        "s_ln": 1.89996,
         "beta_lcb": 0.7,
         "display_gamma": 0.85
       },
       "quantiles": {
         "ci_low_05": 0.01,
         "rank_lcb": 0.03,
-        "median_50": 0.11,
-        "ucb": 0.24,
-        "ci_high_95": 1.5
+        "median_50": 0.09,
+        "ucb": 0.21,
+        "ci_high_95": 1.34
       },
-      "confidence": 0.267,
+      "confidence": 0.266,
       "tier": "filtered_noise",
       "data_origin": {
         "prize": "in_kind_estimated",
@@ -60397,7 +60655,7 @@
       }
     },
     "explanation": {
-      "summary_ru": "Отфильтровано гейтом валидности: ~13 ₽/ч (риск-скорр.), ~21 ком., шанс топ-3 ~32.3%, дедлайн не подтверждён",
+      "summary_ru": "Отфильтровано гейтом валидности: ~7 ₽/ч (риск-скорр.), ~21 ком., шанс топ-3 ~32.3%, дедлайн не подтверждён",
       "gate": {
         "v_gate": 0.0153,
         "p_event": 0.9,
@@ -60407,7 +60665,7 @@
       },
       "pillars": {
         "econ": {
-          "value": 0.0814,
+          "value": 0.0465,
           "weight": 0.44,
           "sigma": 0.1091
         },
@@ -60425,10 +60683,10 @@
       "economics": {
         "prize_raw_rub": 175000,
         "prize_kind": "in_kind_gadgets",
-        "cash_multiplier": 0.75,
+        "cash_multiplier": 0.22,
         "n_tracks": 10,
-        "prize_per_track_rub": 18540,
-        "prize_soft_capped_rub": 18540,
+        "prize_per_track_rub": 5438,
+        "prize_soft_capped_rub": 10000,
         "non_cash_career_rub": 0,
         "entry_fee_rub": null,
         "team_size": 3.0,
@@ -60436,12 +60694,12 @@
         "est_teams_per_track": 20.9,
         "teams_observed": false,
         "win_prob_top3": 0.3232,
-        "ev_point_rub_per_hour": 18.9,
-        "ev_risk_adj_rub_per_hour": 13.1
+        "ev_point_rub_per_hour": 10.2,
+        "ev_risk_adj_rub_per_hour": 7.1
       },
       "uncertainty": {
-        "sigma_total": 0.01115,
-        "s_lognormal": 1.88883,
+        "sigma_total": 0.00998,
+        "s_lognormal": 1.89996,
         "missing_fields": [
           "teams_observed"
         ],
@@ -60539,6 +60797,7 @@
       "Гибрид"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": true,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 2.0,
     "score_median": 4.12,
@@ -60729,6 +60988,7 @@
       "Гибрид"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": true,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 1.48,
     "score_median": 3.1,
@@ -60889,6 +61149,7 @@
       "Очно"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": true,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 15.39,
     "score_median": 22.22,
@@ -61036,9 +61297,9 @@
     "extraction_quality": 0.667,
     "competition_metrics": {
       "registered_users": 16373,
-      "active_teams": 7148,
-      "active_competitors": 8319,
-      "submissions_count": 224702,
+      "active_teams": 7149,
+      "active_competitors": 8320,
+      "submissions_count": 224781,
       "count_scope": "exact_teams"
     },
     "organizer": "Enveda",
@@ -61055,6 +61316,7 @@
       "Без выплат в РФ"
     ],
     "ru_payout_eligible": false,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 35.24,
     "score_median": 40.14,
@@ -61142,7 +61404,7 @@
         "entry_fee_rub": null,
         "team_size": 3.0,
         "effort_hours": 36.0,
-        "est_teams_per_track": 1463.9,
+        "est_teams_per_track": 1464.1,
         "teams_observed": true,
         "win_prob_top3": 0.0054,
         "ev_point_rub_per_hour": 1.9,
@@ -61212,6 +61474,7 @@
       "Топ-бренд"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 8.57,
     "score_median": 12.79,
@@ -61402,6 +61665,7 @@
       "Гибрид"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 10.27,
     "score_median": 15.14,
@@ -61598,6 +61862,7 @@
       "Гибрид"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": true,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 1.56,
     "score_median": 3.29,
@@ -61786,6 +62051,7 @@
       "Очно"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": true,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 17.41,
     "score_median": 24.83,
@@ -61978,6 +62244,7 @@
       "Гибрид"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": true,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 1.44,
     "score_median": 3.02,
@@ -62169,6 +62436,7 @@
       "Гибрид"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": true,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 1.48,
     "score_median": 3.1,
@@ -62350,6 +62618,7 @@
       "Онлайн"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": false,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 0.0,
     "score_median": 0.02,
@@ -62547,6 +62816,7 @@
       "Гибрид"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": true,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 0.09,
     "score_median": 0.28,
@@ -62718,6 +62988,7 @@
       "Геймдев"
     ],
     "ru_payout_eligible": true,
+    "is_cash_prize": true,
     "model_version": "hgb-lcb-v2.0",
     "rank_score": 0.12,
     "score_median": 0.37,
