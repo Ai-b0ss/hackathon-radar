@@ -1,0 +1,109 @@
+"""Local daily runner on WIN-2LK6007IEBP:
+1. Optionally runs radar.py --profile ru-local (when --fetch is passed) or fetches latest docs/catalog.json from main.
+2. Runs llm_judge.py against local GeminiTaskGateway (http://127.0.0.1:21476, $0, cached).
+3. Pushes updated docs/catalog.json and docs/llm_cache.json to Ai-b0ss/hackathon-radar main via GitHub API.
+"""
+from __future__ import annotations
+
+import argparse
+import base64
+import json
+import os
+import subprocess
+import sys
+import urllib.request
+from pathlib import Path
+
+import llm_judge
+
+ROOT = Path(__file__).resolve().parent
+REPO = "Ai-b0ss/hackathon-radar"
+
+
+def push_files_to_github(files: list[str], message: str) -> str:
+    token = subprocess.run(
+        ["gh", "auth", "token"], capture_output=True, text=True, check=True
+    ).stdout.strip()
+    headers = {
+        "Authorization": f"Bearer {token}",
+        "Accept": "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28",
+        "User-Agent": "hackathon-radar-local-llm",
+    }
+    api_base = f"https://api.github.com/repos/{REPO}"
+
+    def api(path: str, method: str = "GET", body: dict | None = None) -> dict:
+        data = json.dumps(body).encode("utf-8") if body is not None else None
+        h = dict(headers)
+        if data is not None:
+            h["Content-Type"] = "application/json"
+        req = urllib.request.Request(f"{api_base}{path}", data=data, headers=h, method=method)
+        with urllib.request.urlopen(req, timeout=25) as r:
+            return json.loads(r.read().decode("utf-8"))
+
+    ref = api("/git/ref/heads/main")
+    parent_sha = ref["object"]["sha"]
+    base_tree = api(f"/git/commits/{parent_sha}")["tree"]["sha"]
+
+    tree_items = []
+    for f in files:
+        raw = (ROOT / f).read_bytes()
+        blob = api(
+            "/git/blobs",
+            "POST",
+            {"content": base64.b64encode(raw).decode("ascii"), "encoding": "base64"},
+        )
+        tree_items.append({"path": f, "mode": "100644", "type": "blob", "sha": blob["sha"]})
+
+    new_tree = api("/git/trees", "POST", {"base_tree": base_tree, "tree": tree_items})
+    new_commit = api(
+        "/git/commits",
+        "POST",
+        {"message": message, "tree": new_tree["sha"], "parents": [parent_sha]},
+    )
+    api("/git/refs/heads/main", "PATCH", {"sha": new_commit["sha"]})
+    return new_commit["sha"][:7]
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--fetch", action="store_true", help="Run radar.py --profile ru-local before LLM judge")
+    ap.add_argument("--push", action="store_true", help="Push updated docs/catalog.json + docs/llm_cache.json to main")
+    args = ap.parse_args()
+
+    cat_path = ROOT / "docs" / "catalog.json"
+    if args.fetch:
+        env = os.environ.copy()
+        env["PYTHONIOENCODING"] = "utf-8"
+        subprocess.run(
+            [sys.executable, str(ROOT / "radar.py"), "--profile", "ru-local"],
+            cwd=str(ROOT),
+            env=env,
+            check=True,
+        )
+    else:
+        raw = urllib.request.urlopen(
+            urllib.request.Request(
+                f"https://raw.githubusercontent.com/{REPO}/main/docs/catalog.json",
+                headers={"User-Agent": "hackathon-radar-local-llm"},
+            ),
+            timeout=25,
+        ).read()
+        cat_path.write_bytes(raw)
+
+    catalog = json.loads(cat_path.read_text(encoding="utf-8"))
+    updated = llm_judge.curate_catalog(catalog, live=True)
+    cat_path.write_text(json.dumps(updated, ensure_ascii=False, indent=2), encoding="utf-8")
+    meta = updated["llm_judge"]
+    print(json.dumps({"llm_judge": meta, "review_count": updated["review_count"]}, ensure_ascii=True))
+
+    if args.push:
+        sha = push_files_to_github(
+            ["docs/catalog.json", "docs/llm_cache.json"],
+            f"Local LLM curation via GeminiTaskGateway (review={updated['review_count']}, rejected={meta['rejected_to_noise']})",
+        )
+        print("PUSHED:", sha)
+
+
+if __name__ == "__main__":
+    main()

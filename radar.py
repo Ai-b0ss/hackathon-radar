@@ -1968,6 +1968,11 @@ def run(
         "filtered_noise": noise,
     }
     write_json(history, state)
+    try:
+        import llm_judge as _llm_judge
+        report = _llm_judge.curate_catalog(report, today=today, live=False, cache_path=output / "llm_cache.json")
+    except Exception:
+        pass
     write_json(output / "catalog.json", report)
     write_json(
         output / "health.json",

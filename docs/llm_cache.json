@@ -1,0 +1,488 @@
+{
+  "hacklist.ru/itevents/keep-alive-sorevnovanie-po-podderzhke-servisov": {
+    "content_hash": "cd93dc15830fc470",
+    "judged_at": "2026-12-08",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 1,
+      "clean_title": "Keep-Alive 12.12",
+      "is_it_hackathon": true,
+      "reject_reason": null,
+      "reg_status": "open",
+      "reg_deadline": null,
+      "prize_rub": 300000,
+      "prize_type": "cash",
+      "format": "hybrid",
+      "city": "Екатеринбург, Новосибирск, Ижевск",
+      "ai_allowed": "unknown"
+    }
+  },
+  "hacklist.ru/itevents/geymton-datsecape-ot-datsteam": {
+    "content_hash": "2ffdfd23fb37f8a7",
+    "judged_at": "2026-12-08",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 2,
+      "clean_title": "Геймтон DatsEscape от DatsTeam",
+      "is_it_hackathon": true,
+      "reject_reason": null,
+      "reg_status": "open",
+      "reg_deadline": null,
+      "prize_rub": 340000,
+      "prize_type": "gadgets",
+      "format": "online",
+      "city": null,
+      "ai_allowed": "unknown"
+    }
+  },
+  "student.csi.tsu.ru/node/2726": {
+    "content_hash": "b7261677326ab970",
+    "judged_at": "2026-12-08",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 3,
+      "clean_title": "Межрегиональные соревнования «Оттиск» по спортивному программированию (CTF)",
+      "is_it_hackathon": false,
+      "reject_reason": "Спортивное программирование под эгидой ФСП",
+      "reg_status": "open",
+      "reg_deadline": "2026-12-18",
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "unknown",
+      "city": null,
+      "ai_allowed": "no_proctored_cp"
+    }
+  },
+  "ods.ai/competitions/avitotechrecsys2026": {
+    "content_hash": "84895d973fb65fa8",
+    "judged_at": "2026-12-08",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 4,
+      "clean_title": "Avito ML Cup 2026: Персональное ранжирование",
+      "is_it_hackathon": true,
+      "reject_reason": null,
+      "reg_status": "open",
+      "reg_deadline": null,
+      "prize_rub": 750000,
+      "prize_type": "cash",
+      "format": "online",
+      "city": null,
+      "ai_allowed": "unknown"
+    }
+  },
+  "codenrock.com/contests/hahaton-3d-2026": {
+    "content_hash": "05e468341a931e33",
+    "judged_at": "2026-12-08",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 5,
+      "clean_title": "Хахатон в 3D 2026: Создай свою вселенную!",
+      "is_it_hackathon": true,
+      "reject_reason": null,
+      "reg_status": "open",
+      "reg_deadline": "2026-12-23",
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "hybrid",
+      "city": "Санкт-Петербург",
+      "ai_allowed": "unknown"
+    }
+  },
+  "codenrock.com/contests/avitotech-ml-cup-2026": {
+    "content_hash": "301ae2cef39f4408",
+    "judged_at": "2026-12-08",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 6,
+      "clean_title": "Осенний Avito ML Cup: ранжирование ленты рекомендаций",
+      "is_it_hackathon": true,
+      "reject_reason": null,
+      "reg_status": "open",
+      "reg_deadline": "2026-12-08",
+      "prize_rub": 1500000,
+      "prize_type": "cash",
+      "format": "online",
+      "city": null,
+      "ai_allowed": "unknown"
+    }
+  },
+  "leader-id.ru/events/625405": {
+    "content_hash": "563feaffd8c4f1ca",
+    "judged_at": "2026-12-08",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 7,
+      "clean_title": "Хакатон «Пермь: Молодёжь и Бизнес - взгляд в будущее!»",
+      "is_it_hackathon": true,
+      "reject_reason": null,
+      "reg_status": "open",
+      "reg_deadline": "2026-12-09",
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "offline",
+      "city": "Пермь",
+      "ai_allowed": "unknown"
+    }
+  },
+  "vk.com/wall-81868406_2549": {
+    "content_hash": "64f52ffab5fa9b88",
+    "judged_at": "2026-12-08",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 8,
+      "clean_title": "CTF (битая кодировка)",
+      "is_it_hackathon": false,
+      "reject_reason": "Битый пост с повреждённой кодировкой без читаемого содержания",
+      "reg_status": "unknown",
+      "reg_deadline": null,
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "unknown",
+      "city": null,
+      "ai_allowed": "unknown"
+    }
+  },
+  "altai.news/2026/12/07/v-vguvt-startovala-vi-nedelya-czifrovyh-tehnologij.html": {
+    "content_hash": "8160eab2fd02a57b",
+    "judged_at": "2026-12-08",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 9,
+      "clean_title": "VI Неделя цифровых технологий в ВГУВТ",
+      "is_it_hackathon": false,
+      "reject_reason": "Новость о стартовавшей неделе цифровых технологий, не страница хакатона",
+      "reg_status": "closed",
+      "reg_deadline": null,
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "unknown",
+      "city": null,
+      "ai_allowed": "unknown"
+    }
+  },
+  "news-kemerovo.ru/society/2026/12/02/30550.html": {
+    "content_hash": "39ddaba09731d7ac",
+    "judged_at": "2026-12-08",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 10,
+      "clean_title": "Первый хакатон «Код Кузбасса»",
+      "is_it_hackathon": true,
+      "reject_reason": null,
+      "reg_status": "open",
+      "reg_deadline": "2026-12-08",
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "unknown",
+      "city": null,
+      "ai_allowed": "unknown"
+    }
+  },
+  "tbank.ru/solutioncup": {
+    "content_hash": "68ef60c61ad044d8",
+    "judged_at": "2026-12-08",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 11,
+      "clean_title": "IT’s T-Bank Solution Cup",
+      "is_it_hackathon": true,
+      "reject_reason": null,
+      "reg_status": "open",
+      "reg_deadline": null,
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "hybrid",
+      "city": null,
+      "ai_allowed": "unknown"
+    }
+  },
+  "vk.com/wall-205349947_3529": {
+    "content_hash": "07cf9ed33c2ab232",
+    "judged_at": "2026-12-08",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 12,
+      "clean_title": "Hack iN Home 2026",
+      "is_it_hackathon": false,
+      "reject_reason": "Битый пост с повреждённой кодировкой текста",
+      "reg_status": "unknown",
+      "reg_deadline": null,
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "unknown",
+      "city": null,
+      "ai_allowed": "unknown"
+    }
+  },
+  "news.google.com/rss/articles/CBMitAFBVV95cUxQTWNTY29GbEVZOEc4aFNPcTkyeEltS1Nady1nakJfTmVRSjBIWlk3TE1qejZFTDctUXhLYmhLVEZIZ3BsUXpfOWN0aGdlUFJ3cGxLWjJYTFk3MTFGSjF0RnhuSlpIa2k5d21waGx3dUxhV01PaTI0VTN2T1pxcTBVUlU1YmtlcF96Tkxja09rS0V5XzhMdEcwQVVFeTlzM2Q2akUtOERENC1zWnVhR2Y1RjNiRU8": {
+    "content_hash": "9b2e3715e7153cfe",
+    "judged_at": "2026-12-08",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 13,
+      "clean_title": "Хакатон «FireWall 2026»",
+      "is_it_hackathon": false,
+      "reject_reason": "Иностранное мероприятие (Азербайджан), не для РФ",
+      "reg_status": "closed",
+      "reg_deadline": null,
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "unknown",
+      "city": null,
+      "ai_allowed": "unknown"
+    }
+  },
+  "cs.hse.ru/sber/hack-lab": {
+    "content_hash": "c833f66e6496e180",
+    "judged_at": "2026-12-08",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 14,
+      "clean_title": "Хакатон Hack Lab",
+      "is_it_hackathon": true,
+      "reject_reason": null,
+      "reg_status": "unknown",
+      "reg_deadline": null,
+      "prize_rub": null,
+      "prize_type": "gadgets",
+      "format": "unknown",
+      "city": null,
+      "ai_allowed": "unknown"
+    }
+  },
+  "events.nsu.ru/page3957687.html": {
+    "content_hash": "ffae24da2cc4de1f",
+    "judged_at": "2026-12-08",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 15,
+      "clean_title": "Хакатон «Оракул цен на нефтехимические продукты»",
+      "is_it_hackathon": true,
+      "reject_reason": null,
+      "reg_status": "unknown",
+      "reg_deadline": null,
+      "prize_rub": 50000,
+      "prize_type": "cash",
+      "format": "unknown",
+      "city": null,
+      "ai_allowed": "unknown"
+    }
+  },
+  "news.google.com/rss/articles/CBMimAFBVV95cUxOdHQ3V1VadThQa3gwX1VTdjRfNU5rYk9INkZwUEpUZU9NSzBKczJMbUdzaFRDanQ4S3ZURDVwMkg0Mjh6TWJIMlFEeTI5NXpuWkszamJNRGRpN1M4X3VaR3BMSTBjTzhmUXdsQzNyNTdlelRqWnR1Z2t4T2RSRjFicWkwZHJVVVZRalJWUzkzRjhyVHU3OHNtSQ": {
+    "content_hash": "60b784bb611560ab",
+    "judged_at": "2026-12-08",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 16,
+      "clean_title": "VI Всероссийский управленческий хакатон «NEXTPROFI: наука»",
+      "is_it_hackathon": false,
+      "reject_reason": "Управленческий конкурс, не IT-хакатон",
+      "reg_status": "unknown",
+      "reg_deadline": null,
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "unknown",
+      "city": null,
+      "ai_allowed": "unknown"
+    }
+  },
+  "etu.ru/ru/studentam/studencheskie-novosti/primite-uchastie-v-sbercode": {
+    "content_hash": "523564706f605677",
+    "judged_at": "2026-12-08",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 17,
+      "clean_title": "Онлайн-хакатон SberCode",
+      "is_it_hackathon": true,
+      "reject_reason": null,
+      "reg_status": "closed",
+      "reg_deadline": null,
+      "prize_rub": 1000000,
+      "prize_type": "cash",
+      "format": "online",
+      "city": null,
+      "ai_allowed": "unknown"
+    }
+  },
+  "cu.ru/events/bachelor-casecontest": {
+    "content_hash": "77179cbc94c2c686",
+    "judged_at": "2026-12-08",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 18,
+      "clean_title": "Кейс-чемпионат DEADLINE",
+      "is_it_hackathon": false,
+      "reject_reason": "Бизнес-кейс-чемпионат, не IT-хакатон",
+      "reg_status": "closed",
+      "reg_deadline": null,
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "unknown",
+      "city": null,
+      "ai_allowed": "unknown"
+    }
+  },
+  "gsb.hse.ru/vkhack/about": {
+    "content_hash": "0c8e584fb643db6c",
+    "judged_at": "2026-12-08",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 19,
+      "clean_title": "VK Hack (ВШБ ВШЭ) — О хакатоне",
+      "is_it_hackathon": false,
+      "reject_reason": "Страница-заглушка/раздел «О хакатоне» (FAQ), а не основная страница мероприятия",
+      "reg_status": "unknown",
+      "reg_deadline": null,
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "hybrid",
+      "city": null,
+      "ai_allowed": "unknown"
+    }
+  },
+  "habr.com/ru/companies/lesta/articles/1104160": {
+    "content_hash": "536767a499f8b61a",
+    "judged_at": "2026-12-08",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 20,
+      "clean_title": "Игра vs. презентация. Как побеждать на геймджемах?",
+      "is_it_hackathon": false,
+      "reject_reason": "Статья на Хабре, не мероприятие",
+      "reg_status": "unknown",
+      "reg_deadline": null,
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "unknown",
+      "city": null,
+      "ai_allowed": "unknown"
+    }
+  },
+  "event.cu.ru/master-hackathon-ml2026": {
+    "content_hash": "14eea59d1a883881",
+    "judged_at": "2026-12-08",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 21,
+      "clean_title": "ИИ ЧЕМП | Центральный университет × ИТМО",
+      "is_it_hackathon": true,
+      "reject_reason": null,
+      "reg_status": "unknown",
+      "reg_deadline": null,
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "unknown",
+      "city": null,
+      "ai_allowed": "yes"
+    }
+  },
+  "developers.sber.ru/kak-v-sbere/events/hack_rzn_2026": {
+    "content_hash": "b134f5fd6e26f7fb",
+    "judged_at": "2026-12-08",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 22,
+      "clean_title": "Хакатон «ПрокачAI мышление» (Сбер)",
+      "is_it_hackathon": true,
+      "reject_reason": null,
+      "reg_status": "unknown",
+      "reg_deadline": null,
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "unknown",
+      "city": null,
+      "ai_allowed": "yes"
+    }
+  },
+  "news.google.com/rss/articles/CBMiYkFVX3lxTE5Nc2prcGNpc0NqbDFQVXExdjdQQk8tZ3R3Qmw0OHh0YXQyUFJaR3NBcFloa1BpNFZkOTNwZVNzWnRYRjRaY3VFMjl4c1U4SHppbkhEYXE0TEhlenFaLXpKNUdn": {
+    "content_hash": "1272690182b39d63",
+    "judged_at": "2026-12-08",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 23,
+      "clean_title": "6G-сервисы для умной Москвы: роботы в мегаполисе",
+      "is_it_hackathon": true,
+      "reject_reason": null,
+      "reg_status": "unknown",
+      "reg_deadline": null,
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "unknown",
+      "city": null,
+      "ai_allowed": "unknown"
+    }
+  },
+  "cs.hse.ru/olymp/hackcontest/aboutcontest": {
+    "content_hash": "6757a29f10254d0a",
+    "judged_at": "2026-12-08",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 24,
+      "clean_title": "Хак-контест ФКН ВШЭ (ИИ-агенты для поиска ошибок)",
+      "is_it_hackathon": true,
+      "reject_reason": null,
+      "reg_status": "unknown",
+      "reg_deadline": null,
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "unknown",
+      "city": null,
+      "ai_allowed": "yes"
+    }
+  },
+  "apihack.vtb.ru/open-api": {
+    "content_hash": "bc692fa556c79918",
+    "judged_at": "2026-12-08",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 25,
+      "clean_title": "ВТБ API Хакатон — Open API",
+      "is_it_hackathon": true,
+      "reject_reason": null,
+      "reg_status": "unknown",
+      "reg_deadline": null,
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "unknown",
+      "city": null,
+      "ai_allowed": "unknown"
+    }
+  },
+  "cu.ru/olympiad/cuahack": {
+    "content_hash": "6f25f0ea2ffe3949",
+    "judged_at": "2026-12-08",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 26,
+      "clean_title": "CU@Hack (Центральный университет)",
+      "is_it_hackathon": true,
+      "reject_reason": null,
+      "reg_status": "unknown",
+      "reg_deadline": null,
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "unknown",
+      "city": null,
+      "ai_allowed": "unknown"
+    }
+  },
+  "etu.ru/ru/nauchnaya-i-innovacionnaya-deyatelnost/novosti1/inzhenernyj-impuls-v-leti-sostoitsya-chetyrehdnevnyj-hakaton-po-priborostroeniyu": {
+    "content_hash": "f0a857519567c5f3",
+    "judged_at": "2026-12-08",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 27,
+      "clean_title": "Инженерный импульс (ЛЭТИ) — хакатон по приборостроению",
+      "is_it_hackathon": false,
+      "reject_reason": "Не-IT конкурс: соревнование по приборостроению, пайке и ремонту микросхем",
+      "reg_status": "unknown",
+      "reg_deadline": null,
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "offline",
+      "city": "Санкт-Петербург",
+      "ai_allowed": "unknown"
+    }
+  }
+}
