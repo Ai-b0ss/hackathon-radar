@@ -9,6 +9,14 @@ TODAY=dt.date(2026,12,8)
 class RadarTest(unittest.TestCase):
  def test_urls(self):
   self.assertEqual(r.canonical('https://example.com/a?utm_source=x&amp;id=4#x'),'https://example.com/a?id=4')
+ def test_http_response(self):
+  import requests
+  from unittest.mock import MagicMock
+  response=requests.Response();response.status_code=200;response.headers['Content-Type']='text/html';response._content=b'<html>OK</html>';response._content_consumed=True
+  session=MagicMock();session.__enter__.return_value=session
+  session.get.return_value.__enter__.return_value=response
+  with patch('radar.requests.Session',return_value=session),patch('radar.validate'):
+   self.assertEqual(r.fetch('https://example.com/'),('https://example.com/',b'<html>OK</html>'))
  def test_private(self):
   with self.assertRaises(ValueError):r.validate('http://127.0.0.1/a')
   with self.assertRaises(ValueError):r.validate('file:///etc/passwd')

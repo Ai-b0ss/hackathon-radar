@@ -35,7 +35,7 @@ def fetch(url):
       if r.is_redirect:
        url=urljoin(url,r.headers['Location']);continue
       r.raise_for_status()
-      if r.status!=200:raise ValueError('HTTP '+str(r.status))
+      if r.status_code!=200:raise ValueError('HTTP '+str(r.status_code))
       ct=r.headers.get('content-type','').lower()
       if ct and not any(k in ct for k in ('text','xml','json','rss','html')):raise ValueError('unsupported content type')
       data=bytearray()
