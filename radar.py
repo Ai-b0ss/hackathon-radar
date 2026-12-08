@@ -619,6 +619,32 @@ def _normalize_format_hint(raw: Any) -> str | None:
     return None
 
 
+_TAIL_SIGNAL_RE = re.compile(
+    r"регистрац|дедлайн|важные даты|отборочн|при[её]м заяв|формат|офлайн|очно",
+    re.I,
+)
+
+
+def _smart_excerpt(base: str, full_text: str, limit: int = 900) -> str:
+    head = norm(base)[:550]
+    if not full_text or len(full_text) <= len(head) + 20:
+        return head[:limit]
+    tail_chunks: list[str] = []
+    seen = head.lower()
+    for part in re.split(r"(?<=[.!?;\n])\s+|\n+", full_text):
+        p = norm(part)
+        if not p or len(p) < 8:
+            continue
+        if _TAIL_SIGNAL_RE.search(p) and p[:40].lower() not in seen:
+            tail_chunks.append(p[:180])
+            seen += " " + p[:40].lower()
+            if sum(len(x) for x in tail_chunks) >= 320:
+                break
+    if not tail_chunks:
+        return head[:limit]
+    return norm(head + " | " + " ".join(tail_chunks))[:limit]
+
+
 def _finalize_detail_record(
     c: dict[str, Any],
     today: dt.date,
@@ -726,7 +752,7 @@ def _finalize_detail_record(
         "lifecycle_reasons": ev.lifecycle_reasons,
         "source_kinds": source_kinds,
         "registration_links": all_reg,
-        "evidence_excerpt": (ev.clean_excerpt or norm(source_text))[:450],
+        "evidence_excerpt": _smart_excerpt(ev.clean_excerpt or norm(source_text), source_text),
         "evidence_full": full_evidence,
         "detail_error": error,
         "tier_used": tier_used,
@@ -1729,10 +1755,39 @@ def run(
     skip_noise = set(pol.get("skip_detail_noise") or ())
     prefer_jina_hosts = set(pol.get("prefer_jina_tier2") or ()) if runner_profile == "ci-global" else set()
 
+    # Re-fetch cached active review URLs with missing deadlines or legacy short excerpts ($0 via Go/HTTP).
+    hist_path = output / "history.json"
+    if hist_path.exists():
+        try:
+            cached_hist = json.loads(hist_path.read_text(encoding="utf-8"))
+        except Exception:
+            cached_hist = {}
+        recheck_added = 0
+        for h_url, h_item in cached_hist.items():
+            if recheck_added >= 45:
+                break
+            if not isinstance(h_item, dict) or h_item.get("state") != "review":
+                continue
+            if h_item.get("deadline") and len(h_item.get("evidence_excerpt") or "") > 460:
+                continue
+            ck = canonical(h_url)
+            if ck in cand or not keen.public_url(h_url) or keen.junk_url(h_url):
+                continue
+            cand[ck] = {
+                "url": h_url,
+                "canonical_url": ck,
+                "title": h_item.get("title") or h_url,
+                "context": h_item.get("evidence_excerpt") or "",
+                "published": h_item.get("published"),
+                "sources": set(h_item.get("source_kinds") or ["recheck"]),
+                "recheck": True,
+            }
+            recheck_added += 1
+
     ranked = sorted(
         cand.values(),
         key=lambda c: (
-            0 if c["sources"] & TRUSTED_DIRECT_KINDS else 1,
+            0 if (c.get("recheck") or (c["sources"] & TRUSTED_DIRECT_KINDS)) else 1,
             -int((c.get("published") or "2000-01-01").replace("-", "")[:8])
             if (c.get("published") or "").replace("-", "").isdigit()
             else 0,

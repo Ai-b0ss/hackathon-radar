@@ -52,6 +52,40 @@ class RankingConfig:
     noise_gate_threshold: float = 0.25
 
 
+RU_OFFLINE_CITIES: tuple[tuple[str, re.Pattern[str]], ...] = (
+    ("Москва", re.compile(r"\bмоскв[аеуой]\b", re.I)),
+    ("Санкт-Петербург", re.compile(r"\b(?:санкт-петербург[аеу]?|петербург[аеу]?|спб)\b", re.I)),
+    ("Екатеринбург", re.compile(r"\bекатеринбург[аеу]?\b", re.I)),
+    ("Казань", re.compile(r"\bказан[иь]\b", re.I)),
+    ("Иннополис", re.compile(r"\bиннополис[аеу]?\b", re.I)),
+    ("Новосибирск", re.compile(r"\bновосибирск[аеу]?\b", re.I)),
+    ("Томск", re.compile(r"\bтомск[аеу]?\b", re.I)),
+    ("Нижний Новгород", re.compile(r"\bнижн\w+\s+новгород[аеу]?\b", re.I)),
+    ("Самара", re.compile(r"\bсамар[аеу]\b", re.I)),
+    ("Пермь", re.compile(r"\bперм[иь]\b", re.I)),
+    ("Владивосток", re.compile(r"\bвладивосток[аеу]?\b", re.I)),
+    ("Красноярск", re.compile(r"\bкрасноярск[аеу]?\b", re.I)),
+    ("Уфа", re.compile(r"\bуф[аеу]\b", re.I)),
+    ("Ростов-на-Дону", re.compile(r"\bростов[аеу]?-на-дону\b", re.I)),
+    ("Воронеж", re.compile(r"\bворонеж[аеу]?\b", re.I)),
+    ("Тюмень", re.compile(r"\bтюмен[иь]\b", re.I)),
+    ("Челябинск", re.compile(r"\bчелябинск[аеу]?\b", re.I)),
+    ("Иркутск", re.compile(r"\bиркутск[аеу]?\b", re.I)),
+    ("Калининград", re.compile(r"\bкалининград[аеу]?\b", re.I)),
+    ("Кемерово", re.compile(r"\bкемеров[оае]\b", re.I)),
+    ("Сочи", re.compile(r"\bсочи\b", re.I)),
+)
+
+
+def extract_offline_city(text: str) -> str | None:
+    if not text:
+        return None
+    for city, pat in RU_OFFLINE_CITIES:
+        if pat.search(text):
+            return city
+    return None
+
+
 RU_PAYOUT_BLOCKED_HOSTS = (
     "kaggle.com",
     "zindi.africa",
@@ -1287,7 +1321,8 @@ def score_item_v2(
     if f.format_mode == "online":
         ui_tags.append("Онлайн")
     elif f.format_mode == "offline":
-        ui_tags.append("Очно")
+        _city = extract_offline_city(f"{item.get('title', '')} {item.get('evidence', '') or item.get('evidence_excerpt', '')}")
+        ui_tags.append(f"Очно: {_city}" if _city else "Очно")
     elif f.format_mode == "hybrid":
         ui_tags.append("Гибрид")
     ui_tags = list(dict.fromkeys(ui_tags))[:6]

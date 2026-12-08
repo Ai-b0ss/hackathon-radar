@@ -504,5 +504,39 @@ class Q02DefectRegressionTests(unittest.TestCase):
         self.assertEqual(merged["prize_type"], "non_cash_goods")
 
 
+
+
+class SystemicFreshnessAndCityTests(unittest.TestCase):
+    def test_smart_excerpt_preserves_tail_registration(self):
+        filler = "Описание проекта и партнеров. " * 40
+        full = filler + "\nВажные даты: 8–9 декабря — проверка отборочных заданий.\nРегистрация до 7 декабря."
+        ex = radar._smart_excerpt(full, full)
+        self.assertIn("Регистрация до 7 декабря", ex)
+
+    def test_selection_review_stage_closes_event(self):
+        from extractor import extract_event
+        ev = extract_event(
+            text="Хакатон Уральский-код 12–13 декабря в Екатеринбурге. Важные даты: 8–9 декабря — проверка отборочных заданий; 10 декабря — публикация списков.",
+            title="УРАЛЬСКИЙ-КОД",
+            url="https://example.ru/uralskii-kod",
+            published="2026-12-04",
+            today=dt.date(2026, 12, 8),
+        )
+        self.assertEqual(ev.lifecycle_state, "closed")
+
+    def test_offline_city_tag(self):
+        res = scoring.score_item(
+            "УРАЛЬСКИЙ-КОД",
+            "Хакатон состоится очно в Технохабе Сбера, Екатеринбург. Призовой фонд 100 000 рублей.",
+            "https://example.ru/uralskii-kod",
+            "2026-12-12",
+            "2026-12-07",
+            ["keenable"],
+            [],
+            dt.date(2026, 12, 8),
+        )
+        self.assertIn("Очно: Екатеринбург", res["tags"])
+
+
 if __name__ == "__main__":
     unittest.main()

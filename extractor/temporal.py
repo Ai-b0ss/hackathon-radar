@@ -182,6 +182,11 @@ NON_COMP_RE = re.compile(
     re.I,
 )
 
+SELECTION_REVIEW_RE = re.compile(
+    r"(\d{1,2})(?:\s*[-–—]\s*\d{1,2})?\s+(января|февраля|марта|апреля|мая|июня|июля|августа|сентября|октября|ноября|декабря)(?:\s+(20\d{2}))?[^.;\n]{0,40}(?:проверка отборочных|оценка отборочных|проверка заданий отбора|подведение итогов отбора)",
+    re.I,
+)
+
 CLOSED_OR_PAST_CUE_RE = re.compile(
     r"регистрация\s+(?:уже\s+)?закрыта|при[её]м\s+заявок\s+(?:закрыт|заверш[её]н|подош[её]л\s+к\s+концу|окончен)|"
     r"весь\s*день\s*завершено|\bмероприятие\s+завершено\b|\bстатус\s*:?\s*завершено\b|"
@@ -754,6 +759,13 @@ def extract_temporal_and_lifecycle(
     elif event_start is not None and event_start <= today - dt.timedelta(days=2) and not has_future_dl:
         state = "closed"
         reasons.append(f"event_already_in_progress:{event_start.isoformat()}")
+    elif not has_future_dl and any(
+        (dt.date(int(m.group(3)) if m.group(3) else (anchor_year or today.year), MONTHS_RU[m.group(2).lower()], int(m.group(1))) <= today)
+        for m in SELECTION_REVIEW_RE.finditer(full_text)
+        if m.group(2).lower() in MONTHS_RU and 1 <= int(m.group(1)) <= 31
+    ):
+        state = "closed"
+        reasons.append("selection_review_started")
     elif (CLOSED_OR_PAST_CUE_RE.search(full_text) or started_old) and not has_future_dl:
         state = "closed"
         reasons.append("past_tense_or_winners_report")
