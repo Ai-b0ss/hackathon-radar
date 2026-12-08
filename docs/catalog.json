@@ -13,10 +13,9 @@
   "reachability_summary": {
     "total_checks": 76,
     "by_tier_ok": {
-      "tier1_direct_go": 195,
+      "tier1_direct_go": 193,
       "tier1_5_curl_cffi": 15,
-      "tier2b_markdown_new": 1,
-      "tier2_jina": 2
+      "tier2_jina": 3
     },
     "by_error_class": {
       "ok": 71,
@@ -24,9 +23,8 @@
       "parse_error": 3
     },
     "waf_detected": {
-      "Qrator": 11,
-      "Cloudflare": 4,
-      "DDoS-Guard": 1
+      "Qrator": 12,
+      "Cloudflare": 4
     },
     "gnews_batches_sent": 15,
     "gnews_429_count": 0
@@ -149,8 +147,8 @@
       "jina_anon": {
         "status": "checked",
         "attempted": 8,
-        "ok": 6,
-        "soft_blocked": 2,
+        "ok": 8,
+        "soft_blocked": 0,
         "captcha_blocked": 0,
         "errors": {}
       },
@@ -161,8 +159,8 @@
         "period_key": "unmetered",
         "unit_name": "requests",
         "daily_budget": 12.0,
-        "attempted_units": 2.0,
-        "confirmed_units": 2.0,
+        "attempted_units": 0.0,
+        "confirmed_units": 0.0,
         "candidates": 0,
         "errors": {},
         "stop_reason": null
@@ -289,7 +287,7 @@
     },
     "cups_api": {
       "source": "cups_api",
-      "rows": 2,
+      "rows": 3,
       "status": "LIVE",
       "degraded": false,
       "alert_triggered": false,
@@ -321,10 +319,10 @@
           "dead_rate": 1.0
         },
         "registration_links": {
-          "status": "DEAD",
-          "live_rate": 0.0,
+          "status": "LIVE",
+          "live_rate": 0.3333,
           "infected_rate": 0.0,
-          "dead_rate": 1.0
+          "dead_rate": 0.6667
         }
       }
     },
@@ -371,6 +369,47 @@
     },
     "hacklist_sitemap": {
       "source": "hacklist_sitemap",
+      "rows": 12,
+      "status": "LIVE",
+      "degraded": false,
+      "alert_triggered": false,
+      "consecutive_degraded_runs": 0,
+      "anomalies": [],
+      "fields": {
+        "url": {
+          "status": "LIVE",
+          "live_rate": 1.0,
+          "infected_rate": 0.0,
+          "dead_rate": 0.0
+        },
+        "title": {
+          "status": "LIVE",
+          "live_rate": 1.0,
+          "infected_rate": 0.0,
+          "dead_rate": 0.0
+        },
+        "deadline": {
+          "status": "LIVE",
+          "live_rate": 0.4167,
+          "infected_rate": 0.0,
+          "dead_rate": 0.5833
+        },
+        "prize_rub": {
+          "status": "LIVE",
+          "live_rate": 0.25,
+          "infected_rate": 0.0,
+          "dead_rate": 0.75
+        },
+        "registration_links": {
+          "status": "LIVE",
+          "live_rate": 1.0,
+          "infected_rate": 0.0,
+          "dead_rate": 0.0
+        }
+      }
+    },
+    "kaggle_rpc": {
+      "source": "kaggle_rpc",
       "rows": 9,
       "status": "LIVE",
       "degraded": false,
@@ -392,56 +431,15 @@
         },
         "deadline": {
           "status": "LIVE",
-          "live_rate": 0.3333,
-          "infected_rate": 0.0,
-          "dead_rate": 0.6667
-        },
-        "prize_rub": {
-          "status": "LIVE",
-          "live_rate": 0.1111,
-          "infected_rate": 0.0,
-          "dead_rate": 0.8889
-        },
-        "registration_links": {
-          "status": "LIVE",
-          "live_rate": 1.0,
-          "infected_rate": 0.0,
-          "dead_rate": 0.0
-        }
-      }
-    },
-    "kaggle_rpc": {
-      "source": "kaggle_rpc",
-      "rows": 7,
-      "status": "LIVE",
-      "degraded": false,
-      "alert_triggered": false,
-      "consecutive_degraded_runs": 0,
-      "anomalies": [],
-      "fields": {
-        "url": {
-          "status": "LIVE",
-          "live_rate": 1.0,
-          "infected_rate": 0.0,
-          "dead_rate": 0.0
-        },
-        "title": {
-          "status": "LIVE",
-          "live_rate": 1.0,
-          "infected_rate": 0.0,
-          "dead_rate": 0.0
-        },
-        "deadline": {
-          "status": "LIVE",
           "live_rate": 1.0,
           "infected_rate": 0.0,
           "dead_rate": 0.0
         },
         "prize_rub": {
           "status": "LIVE",
-          "live_rate": 0.7143,
+          "live_rate": 0.7778,
           "infected_rate": 0.0,
-          "dead_rate": 0.2857
+          "dead_rate": 0.2222
         },
         "registration_links": {
           "status": "DEAD",
@@ -453,7 +451,7 @@
     },
     "keenable": {
       "source": "keenable",
-      "rows": 21,
+      "rows": 9,
       "status": "LIVE",
       "degraded": false,
       "alert_triggered": false,
@@ -474,21 +472,21 @@
         },
         "deadline": {
           "status": "LIVE",
-          "live_rate": 0.1905,
+          "live_rate": 0.1111,
           "infected_rate": 0.0,
-          "dead_rate": 0.8095
+          "dead_rate": 0.8889
         },
         "prize_rub": {
           "status": "LIVE",
-          "live_rate": 0.2381,
+          "live_rate": 0.1111,
           "infected_rate": 0.0,
-          "dead_rate": 0.7619
+          "dead_rate": 0.8889
         },
         "registration_links": {
           "status": "LIVE",
-          "live_rate": 0.5714,
+          "live_rate": 0.3333,
           "infected_rate": 0.0,
-          "dead_rate": 0.4286
+          "dead_rate": 0.6667
         }
       }
     },
@@ -535,7 +533,7 @@
     },
     "rss": {
       "source": "rss",
-      "rows": 9,
+      "rows": 12,
       "status": "LIVE",
       "degraded": false,
       "alert_triggered": false,
@@ -562,25 +560,25 @@
         },
         "prize_rub": {
           "status": "LIVE",
-          "live_rate": 0.3333,
+          "live_rate": 0.5,
           "infected_rate": 0.0,
-          "dead_rate": 0.6667
+          "dead_rate": 0.5
         },
         "registration_links": {
           "status": "LIVE",
-          "live_rate": 0.5556,
+          "live_rate": 0.5,
           "infected_rate": 0.0,
-          "dead_rate": 0.4444
+          "dead_rate": 0.5
         }
       }
     },
     "telegram": {
       "source": "telegram",
-      "rows": 89,
+      "rows": 91,
       "status": "INFECTED",
       "degraded": true,
       "alert_triggered": true,
-      "consecutive_degraded_runs": 4,
+      "consecutive_degraded_runs": 5,
       "anomalies": [
         "title_collapse"
       ],
@@ -599,27 +597,27 @@
         },
         "deadline": {
           "status": "LIVE",
-          "live_rate": 0.3371,
+          "live_rate": 0.3187,
           "infected_rate": 0.0,
-          "dead_rate": 0.6629
+          "dead_rate": 0.6813
         },
         "prize_rub": {
           "status": "LIVE",
-          "live_rate": 0.3483,
+          "live_rate": 0.3626,
           "infected_rate": 0.0,
-          "dead_rate": 0.6517
+          "dead_rate": 0.6374
         },
         "registration_links": {
           "status": "LIVE",
-          "live_rate": 0.7865,
+          "live_rate": 0.7912,
           "infected_rate": 0.0,
-          "dead_rate": 0.2135
+          "dead_rate": 0.2088
         }
       }
     },
     "vk_ssr": {
       "source": "vk_ssr",
-      "rows": 16,
+      "rows": 17,
       "status": "LIVE",
       "degraded": false,
       "alert_triggered": false,
@@ -640,21 +638,21 @@
         },
         "deadline": {
           "status": "LIVE",
-          "live_rate": 0.0625,
+          "live_rate": 0.0588,
           "infected_rate": 0.0,
-          "dead_rate": 0.9375
+          "dead_rate": 0.9412
         },
         "prize_rub": {
           "status": "LIVE",
-          "live_rate": 0.1875,
+          "live_rate": 0.1765,
           "infected_rate": 0.0,
-          "dead_rate": 0.8125
+          "dead_rate": 0.8235
         },
         "registration_links": {
           "status": "LIVE",
-          "live_rate": 0.875,
+          "live_rate": 0.8824,
           "infected_rate": 0.0,
-          "dead_rate": 0.125
+          "dead_rate": 0.1176
         }
       }
     },
@@ -704,14 +702,14 @@
     {
       "stage": "discover",
       "provider": "go-fetcher/go1.24.13",
-      "latency_ms": 19927,
+      "latency_ms": 18177,
       "items_in": 76,
       "items_out": 527
     },
     {
       "stage": "detail",
       "provider": "go-fetcher/go1.24.13",
-      "latency_ms": 58802,
+      "latency_ms": 73424,
       "items_in": 180,
       "items_out": 180
     },
@@ -720,7 +718,7 @@
       "provider": "curl_cffi",
       "url": "https://t.me/itatmisis/1894",
       "status": "ok",
-      "latency_ms": 476,
+      "latency_ms": 633,
       "error_class": "ok"
     },
     {
@@ -728,7 +726,7 @@
       "provider": "curl_cffi",
       "url": "https://t.me/fsprussia/2511",
       "status": "ok",
-      "latency_ms": 332,
+      "latency_ms": 551,
       "error_class": "ok"
     },
     {
@@ -736,7 +734,7 @@
       "provider": "curl_cffi",
       "url": "https://t.me/itatmisis/1891",
       "status": "ok",
-      "latency_ms": 475,
+      "latency_ms": 544,
       "error_class": "ok"
     },
     {
@@ -744,7 +742,7 @@
       "provider": "curl_cffi",
       "url": "https://t.me/ctfnews/1719",
       "status": "ok",
-      "latency_ms": 350,
+      "latency_ms": 526,
       "error_class": "ok"
     },
     {
@@ -752,7 +750,7 @@
       "provider": "curl_cffi",
       "url": "https://t.me/ctfnews/1716",
       "status": "ok",
-      "latency_ms": 331,
+      "latency_ms": 547,
       "error_class": "ok"
     },
     {
@@ -760,7 +758,7 @@
       "provider": "curl_cffi",
       "url": "https://t.me/ctfnews/1715",
       "status": "ok",
-      "latency_ms": 334,
+      "latency_ms": 534,
       "error_class": "ok"
     },
     {
@@ -768,7 +766,7 @@
       "provider": "curl_cffi",
       "url": "https://t.me/itatmisis/1888",
       "status": "ok",
-      "latency_ms": 330,
+      "latency_ms": 547,
       "error_class": "ok"
     },
     {
@@ -776,39 +774,15 @@
       "provider": "curl_cffi",
       "url": "https://t.me/ctfnews/1712",
       "status": "ok",
-      "latency_ms": 336,
+      "latency_ms": 531,
       "error_class": "ok"
-    },
-    {
-      "stage": "fetch_cascade",
-      "provider": "curl_cffi",
-      "url": "https://ekaterinburg.bezformata.com/listnews/uchastnikov-vi-hakatona/166347022",
-      "status": "soft_blocked",
-      "latency_ms": 183,
-      "error_class": "waf_cloudflare"
-    },
-    {
-      "stage": "fetch_cascade",
-      "provider": "jina_anon",
-      "url": "https://ekaterinburg.bezformata.com/listnews/uchastnikov-vi-hakatona/166347022",
-      "status": "soft_blocked",
-      "latency_ms": 3249,
-      "error_class": "soft_block_spa_shell"
-    },
-    {
-      "stage": "fetch_cascade",
-      "provider": "markdown_new",
-      "url": "https://ekaterinburg.bezformata.com/listnews/uchastnikov-vi-hakatona/166347022",
-      "status": "ok",
-      "latency_ms": 3520,
-      "error_class": null
     },
     {
       "stage": "fetch_cascade",
       "provider": "curl_cffi",
       "url": "https://cups.online/ru/contests/innopolis_2026_math",
       "status": "soft_blocked",
-      "latency_ms": 2551,
+      "latency_ms": 1594,
       "error_class": "soft_block_js_challenge"
     },
     {
@@ -816,7 +790,7 @@
       "provider": "jina_anon",
       "url": "https://cups.online/ru/contests/innopolis_2026_math",
       "status": "ok",
-      "latency_ms": 13833,
+      "latency_ms": 755,
       "error_class": null
     },
     {
@@ -824,7 +798,7 @@
       "provider": "curl_cffi",
       "url": "https://t.me/ctfnews/1710",
       "status": "ok",
-      "latency_ms": 335,
+      "latency_ms": 470,
       "error_class": "ok"
     },
     {
@@ -832,7 +806,7 @@
       "provider": "curl_cffi",
       "url": "https://t.me/ctfnews/1708",
       "status": "ok",
-      "latency_ms": 349,
+      "latency_ms": 482,
       "error_class": "ok"
     },
     {
@@ -840,7 +814,7 @@
       "provider": "curl_cffi",
       "url": "https://t.me/ctfnews/1707",
       "status": "ok",
-      "latency_ms": 373,
+      "latency_ms": 554,
       "error_class": "ok"
     },
     {
@@ -848,7 +822,7 @@
       "provider": "curl_cffi",
       "url": "https://cups.online/ru/contests/lovetosolve_2026_eng",
       "status": "soft_blocked",
-      "latency_ms": 980,
+      "latency_ms": 3251,
       "error_class": "soft_block_js_challenge"
     },
     {
@@ -856,7 +830,7 @@
       "provider": "jina_anon",
       "url": "https://cups.online/ru/contests/lovetosolve_2026_eng",
       "status": "ok",
-      "latency_ms": 460,
+      "latency_ms": 16958,
       "error_class": null
     },
     {
@@ -864,7 +838,7 @@
       "provider": "curl_cffi",
       "url": "https://t.me/mephihack/335",
       "status": "ok",
-      "latency_ms": 560,
+      "latency_ms": 467,
       "error_class": "ok"
     },
     {
@@ -872,7 +846,7 @@
       "provider": "curl_cffi",
       "url": "https://t.me/mephihack/336",
       "status": "ok",
-      "latency_ms": 335,
+      "latency_ms": 466,
       "error_class": "ok"
     },
     {
@@ -880,7 +854,7 @@
       "provider": "curl_cffi",
       "url": "https://t.me/mephihack/327",
       "status": "ok",
-      "latency_ms": 379,
+      "latency_ms": 466,
       "error_class": "ok"
     },
     {
@@ -888,8 +862,24 @@
       "provider": "curl_cffi",
       "url": "https://t.me/mephihack/326",
       "status": "ok",
-      "latency_ms": 331,
+      "latency_ms": 570,
       "error_class": "ok"
+    },
+    {
+      "stage": "fetch_cascade",
+      "provider": "curl_cffi",
+      "url": "https://cups.online/ru/contests/vserosii_2027",
+      "status": "soft_blocked",
+      "latency_ms": 1584,
+      "error_class": "soft_block_js_challenge"
+    },
+    {
+      "stage": "fetch_cascade",
+      "provider": "jina_anon",
+      "url": "https://cups.online/ru/contests/vserosii_2027",
+      "status": "ok",
+      "latency_ms": 13516,
+      "error_class": null
     }
   ],
   "checks": [
@@ -902,7 +892,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/1.1",
-      "latency_ms": 826,
+      "latency_ms": 1338,
       "tls_issuer": "YE1",
       "waf_vendor": null
     },
@@ -915,7 +905,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 847,
+      "latency_ms": 1365,
       "tls_issuer": "YE2",
       "waf_vendor": null
     },
@@ -928,7 +918,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 2157,
+      "latency_ms": 5106,
       "tls_issuer": "YE2",
       "waf_vendor": null
     },
@@ -941,7 +931,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 795,
+      "latency_ms": 996,
       "tls_issuer": "Sectigo Public Server Authentication CA DV E36",
       "waf_vendor": "Qrator"
     },
@@ -954,7 +944,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 2056,
+      "latency_ms": 2917,
       "tls_issuer": "GlobalSign GCC R6 AlphaSSL CA 2025",
       "waf_vendor": null
     },
@@ -967,7 +957,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 970,
+      "latency_ms": 1901,
       "tls_issuer": "GlobalSign GCC R3 DV TLS CA 2020",
       "waf_vendor": null
     },
@@ -980,7 +970,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 1566,
+      "latency_ms": 1978,
       "tls_issuer": "YE1",
       "waf_vendor": null
     },
@@ -993,7 +983,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 2631,
+      "latency_ms": 5467,
       "tls_issuer": "YE2",
       "waf_vendor": null
     },
@@ -1006,7 +996,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 403,
       "proto": "HTTP/1.1",
-      "latency_ms": 897,
+      "latency_ms": 1098,
       "tls_issuer": "YR1",
       "waf_vendor": null
     },
@@ -1019,7 +1009,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 403,
       "proto": "HTTP/1.1",
-      "latency_ms": 895,
+      "latency_ms": 1111,
       "tls_issuer": "YR1",
       "waf_vendor": null
     },
@@ -1032,7 +1022,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 2609,
+      "latency_ms": 2941,
       "tls_issuer": "YE1",
       "waf_vendor": null
     },
@@ -1045,7 +1035,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 364,
+      "latency_ms": 360,
       "tls_issuer": "YE2",
       "waf_vendor": "Cloudflare"
     },
@@ -1058,7 +1048,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 155,
+      "latency_ms": 290,
       "tls_issuer": "WR3",
       "waf_vendor": null
     },
@@ -1071,7 +1061,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 450,
+      "latency_ms": 350,
       "tls_issuer": "WE1",
       "waf_vendor": "Cloudflare"
     },
@@ -1084,7 +1074,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 850,
+      "latency_ms": 837,
       "tls_issuer": "YR1",
       "waf_vendor": null
     },
@@ -1097,7 +1087,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/1.1",
-      "latency_ms": 2326,
+      "latency_ms": 2083,
       "tls_issuer": "YR2",
       "waf_vendor": null
     },
@@ -1110,7 +1100,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/1.1",
-      "latency_ms": 2294,
+      "latency_ms": 2312,
       "tls_issuer": "YR2",
       "waf_vendor": null
     },
@@ -1123,7 +1113,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/1.1",
-      "latency_ms": 976,
+      "latency_ms": 1806,
       "tls_issuer": "YE1",
       "waf_vendor": null
     },
@@ -1136,7 +1126,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 1585,
+      "latency_ms": 2516,
       "tls_issuer": "GlobalSign GCC R6 AlphaSSL CA 2025",
       "waf_vendor": null
     },
@@ -1149,7 +1139,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 103,
+      "latency_ms": 221,
       "tls_issuer": "WE1",
       "waf_vendor": "Cloudflare"
     },
@@ -1162,7 +1152,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 179,
+      "latency_ms": 149,
       "tls_issuer": "WE1",
       "waf_vendor": "Cloudflare"
     },
@@ -1175,7 +1165,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 598,
+      "latency_ms": 749,
       "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
       "waf_vendor": null
     },
@@ -1188,7 +1178,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 3414,
+      "latency_ms": 3937,
       "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
       "waf_vendor": null
     },
@@ -1201,7 +1191,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 620,
+      "latency_ms": 860,
       "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
       "waf_vendor": null
     },
@@ -1214,7 +1204,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 556,
+      "latency_ms": 780,
       "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
       "waf_vendor": null
     },
@@ -1227,7 +1217,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 541,
+      "latency_ms": 783,
       "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
       "waf_vendor": null
     },
@@ -1240,7 +1230,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 620,
+      "latency_ms": 800,
       "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
       "waf_vendor": null
     },
@@ -1253,7 +1243,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 619,
+      "latency_ms": 767,
       "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
       "waf_vendor": null
     },
@@ -1266,7 +1256,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 736,
+      "latency_ms": 880,
       "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
       "waf_vendor": null
     },
@@ -1279,7 +1269,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 908,
+      "latency_ms": 864,
       "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
       "waf_vendor": null
     },
@@ -1292,7 +1282,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 1088,
+      "latency_ms": 1037,
       "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
       "waf_vendor": null
     },
@@ -1305,7 +1295,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 1324,
+      "latency_ms": 1189,
       "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
       "waf_vendor": null
     },
@@ -1318,7 +1308,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 1550,
+      "latency_ms": 1398,
       "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
       "waf_vendor": null
     },
@@ -1331,7 +1321,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 1756,
+      "latency_ms": 1520,
       "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
       "waf_vendor": null
     },
@@ -1344,7 +1334,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 1926,
+      "latency_ms": 1717,
       "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
       "waf_vendor": null
     },
@@ -1357,7 +1347,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 2116,
+      "latency_ms": 1896,
       "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
       "waf_vendor": null
     },
@@ -1370,7 +1360,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 2602,
+      "latency_ms": 2426,
       "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
       "waf_vendor": null
     },
@@ -1383,7 +1373,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 2679,
+      "latency_ms": 2473,
       "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
       "waf_vendor": null
     },
@@ -1396,7 +1386,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 2915,
+      "latency_ms": 2630,
       "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
       "waf_vendor": null
     },
@@ -1409,7 +1399,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 3008,
+      "latency_ms": 2711,
       "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
       "waf_vendor": null
     },
@@ -1422,7 +1412,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 3176,
+      "latency_ms": 2849,
       "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
       "waf_vendor": null
     },
@@ -1435,7 +1425,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 4271,
+      "latency_ms": 3560,
       "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
       "waf_vendor": null
     },
@@ -1448,7 +1438,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 3644,
+      "latency_ms": 3067,
       "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
       "waf_vendor": null
     },
@@ -1461,7 +1451,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 3861,
+      "latency_ms": 3307,
       "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
       "waf_vendor": null
     },
@@ -1474,7 +1464,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 3778,
+      "latency_ms": 3458,
       "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
       "waf_vendor": null
     },
@@ -1487,7 +1477,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 3815,
+      "latency_ms": 3528,
       "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
       "waf_vendor": null
     },
@@ -1500,7 +1490,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 4184,
+      "latency_ms": 3861,
       "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
       "waf_vendor": null
     },
@@ -1513,7 +1503,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 4307,
+      "latency_ms": 4035,
       "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
       "waf_vendor": null
     },
@@ -1526,7 +1516,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 4424,
+      "latency_ms": 4347,
       "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
       "waf_vendor": null
     },
@@ -1539,7 +1529,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 4391,
+      "latency_ms": 4290,
       "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
       "waf_vendor": null
     },
@@ -1552,7 +1542,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 4730,
+      "latency_ms": 4583,
       "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
       "waf_vendor": null
     },
@@ -1565,7 +1555,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 4820,
+      "latency_ms": 4480,
       "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
       "waf_vendor": null
     },
@@ -1578,7 +1568,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 4969,
+      "latency_ms": 4813,
       "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
       "waf_vendor": null
     },
@@ -1591,7 +1581,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 5055,
+      "latency_ms": 4703,
       "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
       "waf_vendor": null
     },
@@ -1604,7 +1594,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 5396,
+      "latency_ms": 5045,
       "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
       "waf_vendor": null
     },
@@ -1617,7 +1607,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 1532,
+      "latency_ms": 1948,
       "tls_issuer": "SSL.com TLS Issuing RSA CA R1",
       "waf_vendor": null
     },
@@ -1630,7 +1620,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 1639,
+      "latency_ms": 2132,
       "tls_issuer": "SSL.com TLS Issuing RSA CA R1",
       "waf_vendor": null
     },
@@ -1643,7 +1633,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 2607,
+      "latency_ms": 1879,
       "tls_issuer": "SSL.com TLS Issuing RSA CA R1",
       "waf_vendor": null
     },
@@ -1656,7 +1646,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 1855,
+      "latency_ms": 2098,
       "tls_issuer": "SSL.com TLS Issuing RSA CA R1",
       "waf_vendor": null
     },
@@ -1669,7 +1659,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/1.1",
-      "latency_ms": 298,
+      "latency_ms": 519,
       "tls_issuer": "YE1",
       "waf_vendor": null
     },
@@ -1682,7 +1672,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/1.1",
-      "latency_ms": 427,
+      "latency_ms": 387,
       "tls_issuer": "YE1",
       "waf_vendor": null
     },
@@ -1695,7 +1685,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 292,
+      "latency_ms": 254,
       "tls_issuer": "WE2",
       "waf_vendor": null
     },
@@ -1708,7 +1698,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 2144,
+      "latency_ms": 2106,
       "tls_issuer": "WE2",
       "waf_vendor": null
     },
@@ -1721,7 +1711,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 2065,
+      "latency_ms": 2013,
       "tls_issuer": "WE2",
       "waf_vendor": null
     },
@@ -1734,7 +1724,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 3973,
+      "latency_ms": 4017,
       "tls_issuer": "WE2",
       "waf_vendor": null
     },
@@ -1747,7 +1737,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 3996,
+      "latency_ms": 3948,
       "tls_issuer": "WE2",
       "waf_vendor": null
     },
@@ -1760,7 +1750,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 11595,
+      "latency_ms": 5594,
       "tls_issuer": "WE2",
       "waf_vendor": null
     },
@@ -1773,7 +1763,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 5630,
+      "latency_ms": 5221,
       "tls_issuer": "WE2",
       "waf_vendor": null
     },
@@ -1786,7 +1776,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 7722,
+      "latency_ms": 7286,
       "tls_issuer": "WE2",
       "waf_vendor": null
     },
@@ -1799,7 +1789,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 9614,
+      "latency_ms": 7109,
       "tls_issuer": "WE2",
       "waf_vendor": null
     },
@@ -1812,7 +1802,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 11416,
+      "latency_ms": 9130,
       "tls_issuer": "WE2",
       "waf_vendor": null
     },
@@ -1825,7 +1815,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 11258,
+      "latency_ms": 9074,
       "tls_issuer": "WE2",
       "waf_vendor": null
     },
@@ -1838,7 +1828,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 12870,
+      "latency_ms": 10830,
       "tls_issuer": "WE2",
       "waf_vendor": null
     },
@@ -1851,7 +1841,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 12648,
+      "latency_ms": 10767,
       "tls_issuer": "WE2",
       "waf_vendor": null
     },
@@ -1864,7 +1854,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 14422,
+      "latency_ms": 12696,
       "tls_issuer": "WE2",
       "waf_vendor": null
     },
@@ -1877,7 +1867,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 14536,
+      "latency_ms": 12623,
       "tls_issuer": "WE2",
       "waf_vendor": null
     }
@@ -1888,1190 +1878,20 @@
   },
   "dedup_stats": {
     "raw_records_in_history": 983,
-    "total_canonical_clusters": 586,
-    "duplicates_collapsed": 397,
-    "multi_source_clusters_total": 76,
-    "review_clusters": 41,
+    "total_canonical_clusters": 585,
+    "duplicates_collapsed": 398,
+    "multi_source_clusters_total": 74,
+    "review_clusters": 40,
     "review_multi_source_clusters": 5,
     "filtered_noise_clusters": 32
   },
   "discovered": 572,
   "detail_attempted": 180,
-  "detail_errors": 38,
+  "detail_errors": 40,
   "registration_pages_checked": 25,
-  "review_count": 41,
+  "review_count": 40,
   "filtered_noise_count": 32,
-  "changes": [
-    {
-      "change": "updated",
-      "cluster_id": "evt_c6bbce75d788",
-      "url": "https://hacklist.ru/itevents/keep-alive-sorevnovanie-po-podderzhke-servisov",
-      "canonical_key": "hacklist.ru/itevents/keep-alive-sorevnovanie-po-podderzhke-servisov",
-      "title": "Keep-Alive 12.12",
-      "published": "2026-12-03",
-      "deadline": null,
-      "event_end": "2026-12-12",
-      "state": "review",
-      "reconciled_state": "review",
-      "has_conflict_ended": false,
-      "prize_rub": 300000,
-      "has_prize": true,
-      "prize_type": "cash",
-      "entry_fee_rub": null,
-      "format_mode": "online",
-      "source_kinds": [
-        "hacklist_sitemap",
-        "keenable"
-      ],
-      "registration_links": [
-        "https://t.me/hackathons/952"
-      ],
-      "registration_checks": [
-        {
-          "url": "https://networkly.app/event/7175",
-          "status": "read",
-          "title": "Кeep-Alive 12.12, 12 декабря 2026 г. в 10:00 GMT+3",
-          "evidence": [
-            "пт, 04 декабря 2026, 07:00 (+00:00)",
-            "KEEP-ALIVE 12.12 — это 6-часовое онлайн-соревнование в формате хакатона, где ИТ-инженеры поддерживают работу симулированного продакшена, устраняя внедрённые проблемы, с призовым фо"
-          ],
-          "specificity": "concrete_registration",
-          "liveness": "alive",
-          "registration_status": "unknown",
-          "http_status": 200,
-          "has_registration_form": false,
-          "cta_buttons": [],
-          "tier_used": "tier1_direct_go",
-          "extracted_prize_rub": 300000
-        },
-        {
-          "url": "https://t.me/hackathons/952",
-          "status": "no_event_evidence",
-          "title": "Telegram: View @hackathons",
-          "evidence": [],
-          "specificity": "telegram_post",
-          "liveness": "alive",
-          "registration_status": "unknown",
-          "http_status": 200,
-          "has_registration_form": false,
-          "cta_buttons": [],
-          "tier_used": "tier1_direct_go"
-        }
-      ],
-      "evidence_excerpt": "Sitemap discovery: keep-alive-sorevnovanie-po-podderzhke-servisov Sitemap discovery: keep-alive-sorevnovanie-po-podderzhke-servisov KEEP-ALIVE - шестичасовое командное соревнование, где участники чинят «сломанный» модельный прод и борются за то, чтобы сервис оставался живым. Задания рассчитаны на middle и senior разработчиков, сервисы написаны на разных языках. Играть можно онлайн или собраться в хабах Екатеринбурга, Новосибирска и Ижевска. 12 де",
-      "detail_error": null,
-      "first_seen": "2026-12-08",
-      "last_seen": "2026-12-08",
-      "source_domains": [
-        "hacklist.ru",
-        "networkly.app"
-      ],
-      "member_urls": [
-        "https://networkly.app/en/event/keep-alive-12-12-12-12-2026_7175",
-        "https://networkly.app/event/7175",
-        "https://hacklist.ru/itevents/keep-alive-sorevnovanie-po-podderzhke-servisov"
-      ],
-      "mention_count": 3,
-      "independent_sources_count": 2,
-      "effective_sources": 1.7,
-      "source_diversity": 1,
-      "channel_types": [
-        "aggregator"
-      ],
-      "source_families": [
-        "hacklist.ru",
-        "networkly.app"
-      ],
-      "credibility_score": 57,
-      "multisource_hype_score": 51,
-      "sources": [
-        {
-          "url": "https://hacklist.ru/itevents/keep-alive-sorevnovanie-po-podderzhke-servisov",
-          "canonical_url": "https://hacklist.ru/itevents/keep-alive-sorevnovanie-po-podderzhke-servisov",
-          "kind": "hacklist_sitemap",
-          "domain": "hacklist.ru",
-          "source_family": "hacklist.ru",
-          "channel_type": "aggregator",
-          "trust_tier": 3,
-          "published": "2026-11-20",
-          "deadline": null,
-          "title": "KEEP-ALIVE: соревнование по поддержке сервисов",
-          "state": "review",
-          "contributed": [
-            "canonical_url",
-            "evidence_excerpt",
-            "registration_links"
-          ]
-        },
-        {
-          "url": "https://networkly.app/en/event/keep-alive-12-12-12-12-2026_7175",
-          "canonical_url": "https://networkly.app/event/7175",
-          "kind": "keenable",
-          "domain": "networkly.app",
-          "source_family": "networkly.app",
-          "channel_type": "aggregator",
-          "trust_tier": 3,
-          "published": "2026-12-03",
-          "deadline": null,
-          "title": "Кeep-Alive 12.12",
-          "state": "review",
-          "contributed": [
-            "title",
-            "prize",
-            "published"
-          ]
-        },
-        {
-          "url": "https://networkly.app/event/7175",
-          "canonical_url": "https://networkly.app/event/7175",
-          "kind": "keenable",
-          "domain": "networkly.app",
-          "source_family": "networkly.app",
-          "channel_type": "aggregator",
-          "trust_tier": 3,
-          "published": "2026-12-03",
-          "deadline": null,
-          "title": "Keep-Alive 12.12, December 12, 2026 at 10:00 AM GMT+3",
-          "state": "review",
-          "contributed": []
-        }
-      ],
-      "event_start": "2026-12-12",
-      "tier_used": "tier1_direct_go",
-      "error_class": "ok",
-      "json_ld_events": [
-        {
-          "@context": "https://schema.org",
-          "@type": "Event",
-          "description": "KEEP-ALIVE 12.12 is a 6-hour online hackathon-style competition where IT engineers keep a simulated production service alive by troubleshooting and fixing injected issues, with a prize fund of 300,000 ₽.",
-          "endDate": "2026-12-12T16:00:00+03:00",
-          "eventAttendanceMode": "https://schema.org/MixedEventAttendanceMode",
-          "eventStatus": "https://schema.org/EventScheduled",
-          "image": "https://cdn.networkly.app/covers/frame-2131328556-6af70ed7d0056523858544.jpg",
-          "location": [
-            {
-              "@type": "Place",
-              "address": {
-                "@type": "PostalAddress",
-                "addressCountry": "RU",
-                "addressLocality": "Ekaterinburg"
-              }
-            },
-            {
-              "@type": "VirtualLocation",
-              "url": "https://tech.kontur.ru/lp/keep-alive?utm_source=site&utm_medium=networkly"
-            }
-          ],
-          "name": "Кeep-Alive 12.12",
-          "startDate": "2026-12-12T10:00:00+03:00",
-          "url": "https://networkly.app/event/keep-alive-12-12-12-12-2026_7175"
-        }
-      ],
-      "fingerprint": "309dd73565ea6903d413dd91400bd6f52833b886b0b968a53e09f6fec2715e0a",
-      "prize_display": "300 тыс. ₽",
-      "profit_score": 70,
-      "competition_score": 59,
-      "competition_level": "medium",
-      "hype_score": 59,
-      "roi_score": 62,
-      "tags": [
-        "SRE/Dev/Code",
-        "Топ-бренд",
-        "Онлайн"
-      ],
-      "ru_payout_eligible": true,
-      "is_cash_prize": true,
-      "model_version": "hgb-lcb-v2.0",
-      "rank_score": 62.36,
-      "score_median": 67.35,
-      "score_ucb": 71.16,
-      "score_ci_low": 56.2,
-      "score_ci_high": 80.71,
-      "confidence": 0.842,
-      "tier": "S",
-      "rollover_risk": false,
-      "roi_breakdown": {
-        "model": "hgb-lcb-v2.0",
-        "pillars_weighted": {
-          "econ": 0.307959,
-          "act": 0.3,
-          "fit": 0.155688
-        },
-        "mu_core": 0.763647,
-        "sigma_core": 0.047408,
-        "v_gate": 0.82944,
-        "sigma_gate_eff": 0.09456,
-        "mu_z": 0.633399,
-        "sigma_z": 0.082345,
-        "lognormal": {
-          "m_ln": -0.46503,
-          "s_ln": 0.12946,
-          "beta_lcb": 0.7,
-          "display_gamma": 0.85
-        },
-        "quantiles": {
-          "ci_low_05": 56.2,
-          "rank_lcb": 62.36,
-          "median_50": 67.35,
-          "ucb": 71.16,
-          "ci_high_95": 80.71
-        },
-        "confidence": 0.842,
-        "tier": "S",
-        "data_origin": {
-          "prize": "verified",
-          "deadline": "inferred_text",
-          "teams": "hybrid_equilibrium_prior"
-        },
-        "multi_source": {
-          "corroborating_sources": 2,
-          "effective_sources": 1.7,
-          "credibility_score": 57.0,
-          "multisource_hype_score": 51.0
-        }
-      },
-      "explanation": {
-        "summary_ru": "Высокий приоритет (S): ~359 ₽/ч (риск-скорр.), ~80 ком., шанс топ-3 ~11.1%, старт через 4 дн. (дедлайн не указан)",
-        "gate": {
-          "v_gate": 0.8294,
-          "p_event": 0.96,
-          "p_active": 0.9,
-          "p_fit": 0.96,
-          "passed": true
-        },
-        "pillars": {
-          "econ": {
-            "value": 0.6999,
-            "weight": 0.44,
-            "sigma": 0.078
-          },
-          "act": {
-            "value": 1.0,
-            "weight": 0.3,
-            "sigma": 0.1
-          },
-          "fit": {
-            "value": 0.5988,
-            "weight": 0.26,
-            "sigma": 0.05
-          }
-        },
-        "economics": {
-          "prize_raw_rub": 300000,
-          "prize_kind": "cash",
-          "cash_multiplier": 1.0,
-          "n_tracks": 1,
-          "prize_per_track_rub": 300000,
-          "prize_soft_capped_rub": 300000,
-          "non_cash_career_rub": 0,
-          "entry_fee_rub": null,
-          "team_size": 3.5,
-          "effort_hours": 6.0,
-          "est_teams_per_track": 79.7,
-          "teams_observed": false,
-          "win_prob_top3": 0.1114,
-          "ev_point_rub_per_hour": 534.8,
-          "ev_risk_adj_rub_per_hour": 358.9
-        },
-        "uncertainty": {
-          "sigma_total": 0.08234,
-          "s_lognormal": 0.12946,
-          "missing_fields": [
-            "deadline",
-            "teams_observed"
-          ],
-          "corroborating_sources": 2
-        },
-        "reasons": [
-          "+ Подтверждены ближайшие даты проведения (~4 дн.)",
-          "+ Подтверждённый денежный фонд 300 тыс. ₽",
-          "+ Короткий формат (6 ч) повышает доходность на час",
-          "+ Подтверждено 2 независимыми источниками (сужен ДИ)"
-        ],
-        "warnings": []
-      },
-      "priority": "high"
-    },
-    {
-      "change": "updated",
-      "cluster_id": "evt_7db4847ca5a7",
-      "url": "https://xn--80aa3anexr8c.xn--p1acf/tpost/pxgoofdbk1-uralskii-kod",
-      "canonical_key": "xn--80aa3anexr8c.xn--p1acf/tpost/pxgoofdbk1-uralskii-kod",
-      "title": "Telegram Widget",
-      "published": "2026-12-07",
-      "deadline": "2026-12-13",
-      "event_end": "2026-12-13",
-      "state": "review",
-      "reconciled_state": "review",
-      "has_conflict_ended": false,
-      "prize_rub": 100000,
-      "has_prize": true,
-      "prize_type": "cash",
-      "entry_fee_rub": null,
-      "format_mode": "offline",
-      "source_kinds": [
-        "keenable",
-        "telegram"
-      ],
-      "registration_links": [
-        "https://hackrus.ru/140801",
-        "https://xn--80aa3anexr8c.xn--p1acf/platform"
-      ],
-      "registration_checks": [
-        {
-          "url": "https://xn--80aa3anexr8c.xn--p1acf/platform",
-          "status": "read",
-          "title": "Платформа для хакатонов",
-          "evidence": [
-            "Создавать команды Участники соревнования получат личный кабинет, где будут храниться данные, смогут объединяться в команды и выбирать направления разработки",
-            "Создавать команды",
-            "Отслеживать динамику Каждая команда получит персональный репозиторий на GitHub, а экcперты и члены жюри — доступ к промежуточным решениям участников",
-            "Вести таймлайн Участники получат доступ к основным этапам мероприятия, а эксперты и члены жюри смогут следить за прогрессом команд",
-            "Оценивать и награждать Платформа сформирует итоговый рейтинг на основе оценок жюри, сгенерирует сертификаты и автоматически разошлет их каждому участнику",
-            "Подключать дополнительные функции Например, для хакатонов в формате Data Science и Machine Learning доступны метрика и лидерборд"
-          ],
-          "specificity": "concrete_registration",
-          "liveness": "alive",
-          "registration_status": "unknown",
-          "http_status": 200,
-          "has_registration_form": false,
-          "cta_buttons": [],
-          "tier_used": "tier1_direct_go",
-          "waf_vendor": "DDoS-Guard"
-        }
-      ],
-      "evidence_excerpt": "Прими участие в хакатоне «Уральский-код» 12-13 декабря в Екатеринбурге, разработай ИИ-решение и выиграй 100 000 рублей! LLM-ассистент построения карьерной траектории. Разработай интеллекту Прими участие в хакатоне «Уральский-код» 12-13 декабря в Екатеринбурге, разработай ИИ-решение и выиграй 100 000 рублей! LLM-ассистент построения карьерной траектории. Разработай интеллекту Прими участие в хакатоне «Уральский вайб-код» 12-13 декабря в Екатеринбу",
-      "detail_error": null,
-      "first_seen": "2026-12-08",
-      "last_seen": "2026-12-08",
-      "source_domains": [
-        "t.me",
-        "xn--80aa3anexr8c.xn--p1acf"
-      ],
-      "member_urls": [
-        "https://xn--80aa3anexr8c.xn--p1acf/tpost/pxgoofdbk1-uralskii-kod",
-        "https://t.me/hackathonsrus/1652"
-      ],
-      "mention_count": 2,
-      "independent_sources_count": 1,
-      "effective_sources": 0.7,
-      "source_diversity": 2,
-      "channel_types": [
-        "aggregator",
-        "telegram"
-      ],
-      "source_families": [
-        "hackathonsrus"
-      ],
-      "credibility_score": 60,
-      "multisource_hype_score": 37,
-      "sources": [
-        {
-          "url": "https://t.me/hackathonsrus/1652",
-          "canonical_url": "https://t.me/hackathonsrus/1652",
-          "kind": "telegram",
-          "domain": "t.me",
-          "source_family": "hackathonsrus",
-          "channel_type": "telegram",
-          "trust_tier": 2,
-          "published": "2026-11-25",
-          "deadline": null,
-          "title": "Telegram Widget",
-          "state": "not_competition",
-          "contributed": [
-            "title",
-            "registration_links"
-          ]
-        },
-        {
-          "url": "https://xn--80aa3anexr8c.xn--p1acf/tpost/pxgoofdbk1-uralskii-kod",
-          "canonical_url": "https://xn--80aa3anexr8c.xn--p1acf/tpost/pxgoofdbk1-uralskii-kod",
-          "kind": "keenable",
-          "domain": "xn--80aa3anexr8c.xn--p1acf",
-          "source_family": "hackathonsrus",
-          "channel_type": "aggregator",
-          "trust_tier": 2,
-          "published": "2026-12-07",
-          "deadline": "2026-12-13",
-          "title": "УРАЛЬСКИЙ-КОД",
-          "state": "review",
-          "contributed": [
-            "canonical_url",
-            "deadline",
-            "prize",
-            "evidence_excerpt",
-            "published",
-            "registration_links"
-          ]
-        }
-      ],
-      "event_start": "2026-12-08",
-      "tier_used": "tier1_direct_go",
-      "error_class": "ok",
-      "waf_vendor": "DDoS-Guard",
-      "audience_tag": "student_adult",
-      "fingerprint": "0628dcb74b01191019e9d236d1111ea236418b89f9f6a134dfa040d5fc7cb8df",
-      "prize_display": "100 тыс. ₽",
-      "profit_score": 46,
-      "competition_score": 15,
-      "competition_level": "low",
-      "hype_score": 57,
-      "roi_score": 49,
-      "tags": [
-        "AI/LLM",
-        "ML/DS",
-        "Вуз/Регион",
-        "Очно: Екатеринбург"
-      ],
-      "ru_payout_eligible": true,
-      "is_cash_prize": true,
-      "model_version": "hgb-lcb-v2.0",
-      "rank_score": 49.26,
-      "score_median": 53.84,
-      "score_ucb": 57.36,
-      "score_ci_low": 43.7,
-      "score_ci_high": 66.32,
-      "confidence": 0.822,
-      "tier": "A",
-      "rollover_risk": false,
-      "roi_breakdown": {
-        "model": "hgb-lcb-v2.0",
-        "pillars_weighted": {
-          "econ": 0.201561,
-          "act": 0.3,
-          "fit": 0.191776
-        },
-        "mu_core": 0.693337,
-        "sigma_core": 0.039655,
-        "v_gate": 0.703872,
-        "sigma_gate_eff": 0.09744,
-        "mu_z": 0.48802,
-        "sigma_z": 0.0732,
-        "lognormal": {
-          "m_ln": -0.72852,
-          "s_ln": 0.14916,
-          "beta_lcb": 0.7,
-          "display_gamma": 0.85
-        },
-        "quantiles": {
-          "ci_low_05": 43.7,
-          "rank_lcb": 49.26,
-          "median_50": 53.84,
-          "ucb": 57.36,
-          "ci_high_95": 66.32
-        },
-        "confidence": 0.822,
-        "tier": "A",
-        "data_origin": {
-          "prize": "verified",
-          "deadline": "verified",
-          "teams": "hybrid_equilibrium_prior"
-        },
-        "multi_source": {
-          "corroborating_sources": 1,
-          "effective_sources": 0.7,
-          "credibility_score": 60.0,
-          "multisource_hype_score": 37.0
-        }
-      },
-      "explanation": {
-        "summary_ru": "Сильный кандидат (A): ~144 ₽/ч (риск-скорр.), ~6 ком., шанс топ-3 ~78.7%, дедлайн через 5 дн.",
-        "gate": {
-          "v_gate": 0.7039,
-          "p_event": 0.96,
-          "p_active": 0.94,
-          "p_fit": 0.78,
-          "passed": true
-        },
-        "pillars": {
-          "econ": {
-            "value": 0.4581,
-            "weight": 0.44,
-            "sigma": 0.078
-          },
-          "act": {
-            "value": 1.0,
-            "weight": 0.3,
-            "sigma": 0.05
-          },
-          "fit": {
-            "value": 0.7376,
-            "weight": 0.26,
-            "sigma": 0.05
-          }
-        },
-        "economics": {
-          "prize_raw_rub": 100000,
-          "prize_kind": "cash",
-          "cash_multiplier": 1.0,
-          "n_tracks": 3,
-          "prize_per_track_rub": 39305,
-          "prize_soft_capped_rub": 39305,
-          "non_cash_career_rub": 0,
-          "entry_fee_rub": null,
-          "team_size": 3.0,
-          "effort_hours": 22.0,
-          "est_teams_per_track": 6.0,
-          "teams_observed": false,
-          "win_prob_top3": 0.7874,
-          "ev_point_rub_per_hour": 170.5,
-          "ev_risk_adj_rub_per_hour": 144.2
-        },
-        "uncertainty": {
-          "sigma_total": 0.0732,
-          "s_lognormal": 0.14916,
-          "missing_fields": [
-            "teams_observed"
-          ],
-          "corroborating_sources": 1
-        },
-        "reasons": [
-          "+ Дедлайн подтверждён в прайм-окне (5 дн.) и есть прямая ссылка регистрации",
-          "+ Подтверждённый денежный фонд 100 тыс. ₽ (3 треков → 39 тыс. ₽/трек)",
-          "+ Низкая расчётная конкуренция (~6 ком./трек, шанс топ-3 ~78.7%)",
-          "+ Короткий формат (22 ч) повышает доходность на час"
-        ],
-        "warnings": []
-      },
-      "priority": "high"
-    },
-    {
-      "change": "updated",
-      "cluster_id": "evt_80c9183b8b1d",
-      "url": "https://student.csi.tsu.ru/node/2726",
-      "canonical_key": "student.csi.tsu.ru/node/2726",
-      "title": "Студенты приглашаются принять участие в межрегиональных спортивных соревнованиях «Оттиск» по виду спорта «спортивное программирование» в дисциплине «программирование систем информационной безопасности» (CTF). | Институт",
-      "published": "2026-11-25",
-      "deadline": "2026-12-18",
-      "event_end": null,
-      "state": "review",
-      "reconciled_state": "review",
-      "has_conflict_ended": false,
-      "prize_rub": null,
-      "has_prize": false,
-      "prize_type": "none",
-      "entry_fee_rub": null,
-      "format_mode": "online",
-      "source_kinds": [
-        "keenable"
-      ],
-      "registration_links": [
-        "https://caplag.ru/competitions/ottisk"
-      ],
-      "registration_checks": [
-        {
-          "url": "https://caplag.ru/competitions/ottisk",
-          "status": "no_event_evidence",
-          "title": "CTF-соревнование - Caplag",
-          "evidence": [],
-          "specificity": "concrete_registration",
-          "liveness": "alive",
-          "registration_status": "unknown",
-          "http_status": 200,
-          "has_registration_form": false,
-          "cta_buttons": [],
-          "tier_used": "tier1_direct_go"
-        }
-      ],
-      "evidence_excerpt": "студенты, Региональная физкультурно-спортивная общественная организация «Федерация спортивного программирования Республики Татарстан» приглашает студентов принять участие в межрегиональных спортивных соревнованиях «Оттиск» по виду спорта «спортивное программирование» в дисциплине «программирование систем информационной безопасности» (CTF). Подробная информация в файлах: 1. Регламент проведения межрегиональных спортивных соревнований «Оттиск». сту",
-      "detail_error": null,
-      "first_seen": "2026-12-08",
-      "last_seen": "2026-12-08",
-      "source_domains": [
-        "student.csi.tsu.ru"
-      ],
-      "member_urls": [
-        "https://student.csi.tsu.ru/node/2726"
-      ],
-      "mention_count": 1,
-      "independent_sources_count": 1,
-      "effective_sources": 0.8,
-      "source_diversity": 1,
-      "channel_types": [
-        "university"
-      ],
-      "source_families": [
-        "tsu.ru"
-      ],
-      "credibility_score": 57,
-      "multisource_hype_score": 30,
-      "sources": [
-        {
-          "url": "https://student.csi.tsu.ru/node/2726",
-          "canonical_url": "https://student.csi.tsu.ru/node/2726",
-          "kind": "keenable",
-          "domain": "student.csi.tsu.ru",
-          "source_family": "tsu.ru",
-          "channel_type": "university",
-          "trust_tier": 3,
-          "published": "2026-11-25",
-          "deadline": "2026-12-18",
-          "title": "Студенты приглашаются принять участие в межрегиональных спортивных соревнованиях «Оттиск» по виду спорта «спортивное программирование» в дисциплине «программирование систем информационной безопасности» (CTF). | Институт",
-          "state": "review",
-          "contributed": [
-            "canonical_url",
-            "title",
-            "deadline",
-            "evidence_excerpt",
-            "published",
-            "registration_links"
-          ]
-        }
-      ],
-      "tier_used": "tier1_direct_go",
-      "error_class": "ok",
-      "fingerprint": "8c1f2c4c95e2ef989c12571bf7dbea3e1a1cb07ac2bf7b04e4b7392ade7af9bf",
-      "prize_display": null,
-      "profit_score": 34,
-      "competition_score": 66,
-      "competition_level": "medium",
-      "hype_score": 42,
-      "roi_score": 48,
-      "tags": [
-        "CTF/ИБ",
-        "Algorithms/CP",
-        "Топ-бренд",
-        "Онлайн"
-      ],
-      "ru_payout_eligible": true,
-      "is_cash_prize": false,
-      "model_version": "hgb-lcb-v2.0",
-      "rank_score": 47.56,
-      "score_median": 53.19,
-      "score_ucb": 57.61,
-      "score_ci_low": 40.9,
-      "score_ci_high": 69.17,
-      "confidence": 0.786,
-      "tier": "A",
-      "rollover_risk": false,
-      "roi_breakdown": {
-        "model": "hgb-lcb-v2.0",
-        "pillars_weighted": {
-          "econ": 0.147462,
-          "act": 0.3,
-          "fit": 0.148824
-        },
-        "mu_core": 0.596286,
-        "sigma_core": 0.083218,
-        "v_gate": 0.81216,
-        "sigma_gate_eff": 0.1032,
-        "mu_z": 0.48428,
-        "sigma_z": 0.091806,
-        "lognormal": {
-          "m_ln": -0.74275,
-          "s_ln": 0.1879,
-          "beta_lcb": 0.7,
-          "display_gamma": 0.85
-        },
-        "quantiles": {
-          "ci_low_05": 40.9,
-          "rank_lcb": 47.56,
-          "median_50": 53.19,
-          "ucb": 57.61,
-          "ci_high_95": 69.17
-        },
-        "confidence": 0.786,
-        "tier": "A",
-        "data_origin": {
-          "prize": "prior_unobserved",
-          "deadline": "verified",
-          "teams": "hybrid_equilibrium_prior"
-        },
-        "multi_source": {
-          "corroborating_sources": 1,
-          "effective_sources": 0.8,
-          "credibility_score": 57.0,
-          "multisource_hype_score": 30.0
-        }
-      },
-      "explanation": {
-        "summary_ru": "Сильный кандидат (A): ~84 ₽/ч (риск-скорр.), ~111 ком., шанс топ-3 ~8.1%, дедлайн через 10 дн.",
-        "gate": {
-          "v_gate": 0.8122,
-          "p_event": 0.9,
-          "p_active": 0.94,
-          "p_fit": 0.96,
-          "passed": true
-        },
-        "pillars": {
-          "econ": {
-            "value": 0.3351,
-            "weight": 0.44,
-            "sigma": 0.1837
-          },
-          "act": {
-            "value": 1.0,
-            "weight": 0.3,
-            "sigma": 0.05
-          },
-          "fit": {
-            "value": 0.5724,
-            "weight": 0.26,
-            "sigma": 0.05
-          }
-        },
-        "economics": {
-          "prize_raw_rub": null,
-          "prize_kind": "none",
-          "cash_multiplier": 1.0,
-          "n_tracks": 1,
-          "prize_per_track_rub": null,
-          "prize_soft_capped_rub": 420000,
-          "non_cash_career_rub": 30000,
-          "entry_fee_rub": null,
-          "team_size": 3.5,
-          "effort_hours": 20.0,
-          "est_teams_per_track": 110.7,
-          "teams_observed": false,
-          "win_prob_top3": 0.0814,
-          "ev_point_rub_per_hour": 163.8,
-          "ev_risk_adj_rub_per_hour": 83.7
-        },
-        "uncertainty": {
-          "sigma_total": 0.09181,
-          "s_lognormal": 0.1879,
-          "missing_fields": [
-            "prize_rub",
-            "teams_observed"
-          ],
-          "corroborating_sources": 1
-        },
-        "reasons": [
-          "+ Дедлайн подтверждён в прайм-окне (10 дн.) и есть прямая ссылка регистрации",
-          "+ Короткий формат (20 ч) повышает доходность на час"
-        ],
-        "warnings": [
-          "Призовой фонд не указан: использован иерархический байесовский приор"
-        ]
-      },
-      "priority": "high"
-    },
-    {
-      "change": "updated",
-      "cluster_id": "evt_eb2619ce6f1a",
-      "url": "https://altai.news/2026/12/07/v-vguvt-startovala-vi-nedelya-czifrovyh-tehnologij.html",
-      "canonical_key": "altai.news/2026/12/07/v-vguvt-startovala-vi-nedelya-czifrovyh-tehnologij.html",
-      "title": "В ВГУВТ стартовала VI Неделя цифровых технологий",
-      "published": "2026-12-07",
-      "deadline": null,
-      "event_end": null,
-      "state": "review",
-      "reconciled_state": "review",
-      "has_conflict_ended": false,
-      "prize_rub": null,
-      "has_prize": false,
-      "prize_type": "none",
-      "entry_fee_rub": null,
-      "format_mode": "unknown",
-      "source_kinds": [
-        "keenable"
-      ],
-      "registration_links": [],
-      "registration_checks": [],
-      "evidence_excerpt": "В программу недели вошёл хакатон, участники которого займутся созданием чат-ботов, электронных дневников практикантов, помощников на основе искусственного интеллекта для поиска учебной литературы и мобильных гидов по университетскому кампусу. Лучшие разработки планируется интегрировать в цифровую среду вуза. Команды будут соревноваться в трёх номинациях: «Лучшее приложение или сервис цифрового университета», «Лучшее решение управленческого кейса»",
-      "detail_error": null,
-      "first_seen": "2026-12-08",
-      "last_seen": "2026-12-08",
-      "source_domains": [
-        "altai.news"
-      ],
-      "member_urls": [
-        "https://altai.news/2026/12/07/v-vguvt-startovala-vi-nedelya-czifrovyh-tehnologij.html"
-      ],
-      "mention_count": 1,
-      "independent_sources_count": 1,
-      "effective_sources": 0.65,
-      "source_diversity": 1,
-      "channel_types": [
-        "media"
-      ],
-      "source_families": [
-        "altai.news"
-      ],
-      "credibility_score": 19,
-      "multisource_hype_score": 26,
-      "sources": [
-        {
-          "url": "https://altai.news/2026/12/07/v-vguvt-startovala-vi-nedelya-czifrovyh-tehnologij.html",
-          "canonical_url": "https://altai.news/2026/12/07/v-vguvt-startovala-vi-nedelya-czifrovyh-tehnologij.html",
-          "kind": "keenable",
-          "domain": "altai.news",
-          "source_family": "altai.news",
-          "channel_type": "media",
-          "trust_tier": 2,
-          "published": "2026-12-07",
-          "deadline": null,
-          "title": "В ВГУВТ стартовала VI Неделя цифровых технологий",
-          "state": "review",
-          "contributed": [
-            "canonical_url",
-            "title",
-            "evidence_excerpt",
-            "published"
-          ]
-        }
-      ],
-      "tier_used": "tier1_direct_go",
-      "error_class": "ok",
-      "fingerprint": "32a01a30932830a9745e3e87d4d209f474fb961eb4534915ba24827660df1b3a",
-      "prize_display": null,
-      "profit_score": 55,
-      "competition_score": 15,
-      "competition_level": "low",
-      "hype_score": 50,
-      "roi_score": 28,
-      "tags": [
-        "AI/LLM",
-        "Агенты/MCP",
-        "Вуз/Регион"
-      ],
-      "ru_payout_eligible": true,
-      "is_cash_prize": false,
-      "model_version": "hgb-lcb-v2.0",
-      "rank_score": 28.23,
-      "score_median": 34.73,
-      "score_ucb": 40.26,
-      "score_ci_low": 21.35,
-      "score_ci_high": 56.49,
-      "confidence": 0.665,
-      "tier": "B",
-      "rollover_risk": false,
-      "roi_breakdown": {
-        "model": "hgb-lcb-v2.0",
-        "pillars_weighted": {
-          "econ": 0.244048,
-          "act": 0.174,
-          "fit": 0.19708
-        },
-        "mu_core": 0.615128,
-        "sigma_core": 0.100806,
-        "v_gate": 0.497664,
-        "sigma_gate_eff": 0.156768,
-        "mu_z": 0.306127,
-        "sigma_z": 0.109844,
-        "lognormal": {
-          "m_ln": -1.24431,
-          "s_ln": 0.34801,
-          "beta_lcb": 0.7,
-          "display_gamma": 0.85
-        },
-        "quantiles": {
-          "ci_low_05": 21.35,
-          "rank_lcb": 28.23,
-          "median_50": 34.73,
-          "ucb": 40.26,
-          "ci_high_95": 56.49
-        },
-        "confidence": 0.665,
-        "tier": "B",
-        "data_origin": {
-          "prize": "prior_unobserved",
-          "deadline": "unknown",
-          "teams": "observed"
-        },
-        "multi_source": {
-          "corroborating_sources": 1,
-          "effective_sources": 0.65,
-          "credibility_score": 19.0,
-          "multisource_hype_score": 26.0
-        }
-      },
-      "explanation": {
-        "summary_ru": "Перспективный вариант (B): ~211 ₽/ч (риск-скорр.), ~7 ком., шанс топ-3 ~74.5%, дедлайн не подтверждён",
-        "gate": {
-          "v_gate": 0.4977,
-          "p_event": 0.72,
-          "p_active": 0.72,
-          "p_fit": 0.96,
-          "passed": true
-        },
-        "pillars": {
-          "econ": {
-            "value": 0.5547,
-            "weight": 0.44,
-            "sigma": 0.1706
-          },
-          "act": {
-            "value": 0.58,
-            "weight": 0.3,
-            "sigma": 0.22
-          },
-          "fit": {
-            "value": 0.758,
-            "weight": 0.26,
-            "sigma": 0.05
-          }
-        },
-        "economics": {
-          "prize_raw_rub": null,
-          "prize_kind": "none",
-          "cash_multiplier": 1.0,
-          "n_tracks": 3,
-          "prize_per_track_rub": null,
-          "prize_soft_capped_rub": 70000,
-          "non_cash_career_rub": 30000,
-          "entry_fee_rub": null,
-          "team_size": 3.0,
-          "effort_hours": 36.0,
-          "est_teams_per_track": 6.7,
-          "teams_observed": true,
-          "win_prob_top3": 0.7445,
-          "ev_point_rub_per_hour": 173.9,
-          "ev_risk_adj_rub_per_hour": 211.2
-        },
-        "uncertainty": {
-          "sigma_total": 0.10984,
-          "s_lognormal": 0.34801,
-          "missing_fields": [
-            "prize_rub",
-            "deadline",
-            "registration_links"
-          ],
-          "corroborating_sources": 1
-        },
-        "reasons": [
-          "+ Низкая расчётная конкуренция (~7 ком./трек, шанс топ-3 ~74.5%)"
-        ],
-        "warnings": [
-          "Дедлайн не подтверждён (расширенный доверительный интервал) — проверьте на сайте",
-          "Призовой фонд не указан: использован иерархический байесовский приор"
-        ]
-      },
-      "priority": "normal"
-    },
-    {
-      "change": "new",
-      "cluster_id": "evt_f6df5dc918e1",
-      "url": "https://news-kemerovo.ru/society/2026/12/02/30550.html",
-      "canonical_key": "news-kemerovo.ru/society/2026/12/02/30550.html",
-      "title": "Приглашаем школьников и студентов на Первый хакатон «Код Кузбасса»",
-      "published": "2026-12-02",
-      "deadline": "2026-12-08",
-      "event_end": "2026-12-21",
-      "state": "review",
-      "reconciled_state": "review",
-      "has_conflict_ended": false,
-      "prize_rub": null,
-      "has_prize": true,
-      "prize_type": "non_cash_goods",
-      "entry_fee_rub": null,
-      "format_mode": "online",
-      "source_kinds": [
-        "keenable"
-      ],
-      "registration_links": [
-        "https://academrosta.axked.ru/quiz/d8B986EEOA",
-        "https://academrosta.axked.ru/quiz/d8B986EEOAСоревнование",
-        "https://academrosta.ru/pervyj-hakaton-kod-kuzbassa"
-      ],
-      "registration_checks": [
-        {
-          "url": "https://academrosta.axked.ru/quiz/d8B986EEOA",
-          "status": "read",
-          "title": "Записаться на ПЕРВЫЙ ХАКАТОН «КОД КУЗБАССА»",
-          "evidence": [
-            "﻿Объявляем о запуске Первый Хакатон «Код Кузбасса», который проводится с 10 декабря – 20 декабря 2026 года."
-          ],
-          "specificity": "concrete_registration",
-          "liveness": "alive",
-          "registration_status": "unknown",
-          "http_status": 200,
-          "has_registration_form": false,
-          "cta_buttons": [],
-          "tier_used": "tier1_direct_go",
-          "form_provider": "academrosta_quiz"
-        }
-      ],
-      "evidence_excerpt": "навыки, которые пригодятся при подготовке к ЕГЭ по информатике и поступлении в вуз, а также пополнить портфолио готовым цифровым продуктом. К участию приглашаются школьники в возрасте от 14 лет, студенты колледжей, техникумов и вузов. Команды могут состоять из 2-4 человек. Регистрация - до 8 декабря. Необходимо заполнить форму: Соревнование включает три э навыки, которые пригодятся при подготовке к ЕГЭ по информатике и поступлении в вуз, а также ",
-      "detail_error": null,
-      "first_seen": "2026-12-08",
-      "last_seen": "2026-12-08",
-      "source_domains": [
-        "kemerovo-news.net",
-        "news-kemerovo.ru"
-      ],
-      "member_urls": [
-        "https://kemerovo-news.net/society/2026/12/02/240715.html",
-        "https://news-kemerovo.ru/society/2026/12/02/30550.html"
-      ],
-      "mention_count": 2,
-      "independent_sources_count": 1,
-      "effective_sources": 0.45,
-      "source_diversity": 1,
-      "channel_types": [
-        "media"
-      ],
-      "source_families": [
-        "syndication:regional-lenta"
-      ],
-      "credibility_score": 49,
-      "multisource_hype_score": 19,
-      "sources": [
-        {
-          "url": "https://kemerovo-news.net/society/2026/12/02/240715.html",
-          "canonical_url": "https://kemerovo-news.net/society/2026/12/02/240715.html",
-          "kind": "keenable",
-          "domain": "kemerovo-news.net",
-          "source_family": "syndication:regional-lenta",
-          "channel_type": "media",
-          "trust_tier": 1,
-          "published": "2026-12-02",
-          "deadline": "2026-12-08",
-          "title": "Приглашаем школьников и студентов на Первый хакатон «Код Кузбасса»",
-          "state": "review",
-          "contributed": [
-            "title",
-            "deadline",
-            "published",
-            "registration_links"
-          ]
-        },
-        {
-          "url": "https://news-kemerovo.ru/society/2026/12/02/30550.html",
-          "canonical_url": "https://news-kemerovo.ru/society/2026/12/02/30550.html",
-          "kind": "keenable",
-          "domain": "news-kemerovo.ru",
-          "source_family": "syndication:regional-lenta",
-          "channel_type": "media",
-          "trust_tier": 1,
-          "published": "2026-12-02",
-          "deadline": "2026-12-08",
-          "title": "Приглашаем школьников и студентов на Первый хакатон «Код Кузбасса»",
-          "state": "review",
-          "contributed": [
-            "canonical_url",
-            "evidence_excerpt",
-            "registration_links"
-          ]
-        }
-      ],
-      "event_start": "2026-12-02",
-      "tier_used": "tier1_direct_go",
-      "error_class": "ok",
-      "fingerprint": "01e3939fa89c149da0ddb07052ecc637050a0e66896e2109cf410fbad558c57d",
-      "prize_display": "230 тыс. ₽ (техника)",
-      "profit_score": 26,
-      "competition_score": 25,
-      "competition_level": "low",
-      "hype_score": 41,
-      "roi_score": 27,
-      "tags": [
-        "AI/LLM",
-        "Вуз/Регион",
-        "Онлайн"
-      ],
-      "ru_payout_eligible": true,
-      "is_cash_prize": false,
-      "model_version": "hgb-lcb-v2.0",
-      "rank_score": 27.36,
-      "score_median": 30.73,
-      "score_ucb": 33.39,
-      "score_ci_low": 23.39,
-      "score_ci_high": 40.37,
-      "confidence": 0.78,
-      "tier": "B",
-      "rollover_risk": false,
-      "roi_breakdown": {
-        "model": "hgb-lcb-v2.0",
-        "pillars_weighted": {
-          "econ": 0.116257,
-          "act": 0.213,
-          "fit": 0.1352
-        },
-        "mu_core": 0.464457,
-        "sigma_core": 0.042494,
-        "v_gate": 0.54756,
-        "sigma_gate_eff": 0.0951,
-        "mu_z": 0.254318,
-        "sigma_z": 0.050087,
-        "lognormal": {
-          "m_ln": -1.3882,
-          "s_ln": 0.19508,
-          "beta_lcb": 0.7,
-          "display_gamma": 0.85
-        },
-        "quantiles": {
-          "ci_low_05": 23.39,
-          "rank_lcb": 27.36,
-          "median_50": 30.73,
-          "ucb": 33.39,
-          "ci_high_95": 40.37
-        },
-        "confidence": 0.78,
-        "tier": "B",
-        "data_origin": {
-          "prize": "in_kind_estimated",
-          "deadline": "verified",
-          "teams": "observed"
-        },
-        "multi_source": {
-          "corroborating_sources": 1,
-          "effective_sources": 0.45,
-          "credibility_score": 49.0,
-          "multisource_hype_score": 19.0
-        }
-      },
-      "explanation": {
-        "summary_ru": "Перспективный вариант (B): ~58 ₽/ч (риск-скорр.), ~14 ком., шанс топ-3 ~46.0%, дедлайн через 0 дн.",
-        "gate": {
-          "v_gate": 0.5476,
-          "p_event": 0.9,
-          "p_active": 0.78,
-          "p_fit": 0.78,
-          "passed": true
-        },
-        "pillars": {
-          "econ": {
-            "value": 0.2642,
-            "weight": 0.44,
-            "sigma": 0.0854
-          },
-          "act": {
-            "value": 0.71,
-            "weight": 0.3,
-            "sigma": 0.05
-          },
-          "fit": {
-            "value": 0.52,
-            "weight": 0.26,
-            "sigma": 0.05
-          }
-        },
-        "economics": {
-          "prize_raw_rub": 230000,
-          "prize_kind": "in_kind_gadgets",
-          "cash_multiplier": 0.22,
-          "n_tracks": 1,
-          "prize_per_track_rub": 50600,
-          "prize_soft_capped_rub": 50600,
-          "non_cash_career_rub": 0,
-          "entry_fee_rub": null,
-          "team_size": 3.0,
-          "effort_hours": 36.0,
-          "est_teams_per_track": 13.5,
-          "teams_observed": true,
-          "win_prob_top3": 0.46,
-          "ev_point_rub_per_hour": 74.6,
-          "ev_risk_adj_rub_per_hour": 58.0
-        },
-        "uncertainty": {
-          "sigma_total": 0.05009,
-          "s_lognormal": 0.19508,
-          "missing_fields": [],
-          "corroborating_sources": 1
-        },
-        "reasons": [
-          "+ Ценные вещевые призы (техника/гаджеты)",
-          "+ Низкая расчётная конкуренция (~14 ком./трек, шанс топ-3 ~46.0%)"
-        ],
-        "warnings": [
-          "Регистрация истекает очень скоро (0 дн.)",
-          "Приз неденежный (гаджеты): эквивалент оценён с повышенной неопределённостью"
-        ]
-      },
-      "priority": "normal"
-    }
-  ],
+  "changes": [],
   "review": [
     {
       "cluster_id": "evt_c6bbce75d788",
@@ -3581,248 +2401,6 @@
       "priority": "high"
     },
     {
-      "cluster_id": "evt_7db4847ca5a7",
-      "url": "https://xn--80aa3anexr8c.xn--p1acf/tpost/pxgoofdbk1-uralskii-kod",
-      "canonical_key": "xn--80aa3anexr8c.xn--p1acf/tpost/pxgoofdbk1-uralskii-kod",
-      "title": "Telegram Widget",
-      "published": "2026-12-07",
-      "deadline": "2026-12-13",
-      "event_end": "2026-12-13",
-      "state": "review",
-      "reconciled_state": "review",
-      "has_conflict_ended": false,
-      "prize_rub": 100000,
-      "has_prize": true,
-      "prize_type": "cash",
-      "entry_fee_rub": null,
-      "format_mode": "offline",
-      "source_kinds": [
-        "keenable",
-        "telegram"
-      ],
-      "registration_links": [
-        "https://hackrus.ru/140801",
-        "https://xn--80aa3anexr8c.xn--p1acf/platform"
-      ],
-      "registration_checks": [
-        {
-          "url": "https://xn--80aa3anexr8c.xn--p1acf/platform",
-          "status": "read",
-          "title": "Платформа для хакатонов",
-          "evidence": [
-            "Создавать команды Участники соревнования получат личный кабинет, где будут храниться данные, смогут объединяться в команды и выбирать направления разработки",
-            "Создавать команды",
-            "Отслеживать динамику Каждая команда получит персональный репозиторий на GitHub, а экcперты и члены жюри — доступ к промежуточным решениям участников",
-            "Вести таймлайн Участники получат доступ к основным этапам мероприятия, а эксперты и члены жюри смогут следить за прогрессом команд",
-            "Оценивать и награждать Платформа сформирует итоговый рейтинг на основе оценок жюри, сгенерирует сертификаты и автоматически разошлет их каждому участнику",
-            "Подключать дополнительные функции Например, для хакатонов в формате Data Science и Machine Learning доступны метрика и лидерборд"
-          ],
-          "specificity": "concrete_registration",
-          "liveness": "alive",
-          "registration_status": "unknown",
-          "http_status": 200,
-          "has_registration_form": false,
-          "cta_buttons": [],
-          "tier_used": "tier1_direct_go",
-          "waf_vendor": "DDoS-Guard"
-        }
-      ],
-      "evidence_excerpt": "Прими участие в хакатоне «Уральский-код» 12-13 декабря в Екатеринбурге, разработай ИИ-решение и выиграй 100 000 рублей! LLM-ассистент построения карьерной траектории. Разработай интеллекту Прими участие в хакатоне «Уральский-код» 12-13 декабря в Екатеринбурге, разработай ИИ-решение и выиграй 100 000 рублей! LLM-ассистент построения карьерной траектории. Разработай интеллекту Прими участие в хакатоне «Уральский вайб-код» 12-13 декабря в Екатеринбу",
-      "detail_error": null,
-      "first_seen": "2026-12-08",
-      "last_seen": "2026-12-08",
-      "source_domains": [
-        "t.me",
-        "xn--80aa3anexr8c.xn--p1acf"
-      ],
-      "member_urls": [
-        "https://xn--80aa3anexr8c.xn--p1acf/tpost/pxgoofdbk1-uralskii-kod",
-        "https://t.me/hackathonsrus/1652"
-      ],
-      "mention_count": 2,
-      "independent_sources_count": 1,
-      "effective_sources": 0.7,
-      "source_diversity": 2,
-      "channel_types": [
-        "aggregator",
-        "telegram"
-      ],
-      "source_families": [
-        "hackathonsrus"
-      ],
-      "credibility_score": 60,
-      "multisource_hype_score": 37,
-      "sources": [
-        {
-          "url": "https://t.me/hackathonsrus/1652",
-          "canonical_url": "https://t.me/hackathonsrus/1652",
-          "kind": "telegram",
-          "domain": "t.me",
-          "source_family": "hackathonsrus",
-          "channel_type": "telegram",
-          "trust_tier": 2,
-          "published": "2026-11-25",
-          "deadline": null,
-          "title": "Telegram Widget",
-          "state": "not_competition",
-          "contributed": [
-            "title",
-            "registration_links"
-          ]
-        },
-        {
-          "url": "https://xn--80aa3anexr8c.xn--p1acf/tpost/pxgoofdbk1-uralskii-kod",
-          "canonical_url": "https://xn--80aa3anexr8c.xn--p1acf/tpost/pxgoofdbk1-uralskii-kod",
-          "kind": "keenable",
-          "domain": "xn--80aa3anexr8c.xn--p1acf",
-          "source_family": "hackathonsrus",
-          "channel_type": "aggregator",
-          "trust_tier": 2,
-          "published": "2026-12-07",
-          "deadline": "2026-12-13",
-          "title": "УРАЛЬСКИЙ-КОД",
-          "state": "review",
-          "contributed": [
-            "canonical_url",
-            "deadline",
-            "prize",
-            "evidence_excerpt",
-            "published",
-            "registration_links"
-          ]
-        }
-      ],
-      "event_start": "2026-12-08",
-      "tier_used": "tier1_direct_go",
-      "error_class": "ok",
-      "waf_vendor": "DDoS-Guard",
-      "audience_tag": "student_adult",
-      "fingerprint": "0628dcb74b01191019e9d236d1111ea236418b89f9f6a134dfa040d5fc7cb8df",
-      "prize_display": "100 тыс. ₽",
-      "profit_score": 46,
-      "competition_score": 15,
-      "competition_level": "low",
-      "hype_score": 57,
-      "roi_score": 49,
-      "tags": [
-        "AI/LLM",
-        "ML/DS",
-        "Вуз/Регион",
-        "Очно: Екатеринбург"
-      ],
-      "ru_payout_eligible": true,
-      "is_cash_prize": true,
-      "model_version": "hgb-lcb-v2.0",
-      "rank_score": 49.26,
-      "score_median": 53.84,
-      "score_ucb": 57.36,
-      "score_ci_low": 43.7,
-      "score_ci_high": 66.32,
-      "confidence": 0.822,
-      "tier": "A",
-      "rollover_risk": false,
-      "roi_breakdown": {
-        "model": "hgb-lcb-v2.0",
-        "pillars_weighted": {
-          "econ": 0.201561,
-          "act": 0.3,
-          "fit": 0.191776
-        },
-        "mu_core": 0.693337,
-        "sigma_core": 0.039655,
-        "v_gate": 0.703872,
-        "sigma_gate_eff": 0.09744,
-        "mu_z": 0.48802,
-        "sigma_z": 0.0732,
-        "lognormal": {
-          "m_ln": -0.72852,
-          "s_ln": 0.14916,
-          "beta_lcb": 0.7,
-          "display_gamma": 0.85
-        },
-        "quantiles": {
-          "ci_low_05": 43.7,
-          "rank_lcb": 49.26,
-          "median_50": 53.84,
-          "ucb": 57.36,
-          "ci_high_95": 66.32
-        },
-        "confidence": 0.822,
-        "tier": "A",
-        "data_origin": {
-          "prize": "verified",
-          "deadline": "verified",
-          "teams": "hybrid_equilibrium_prior"
-        },
-        "multi_source": {
-          "corroborating_sources": 1,
-          "effective_sources": 0.7,
-          "credibility_score": 60.0,
-          "multisource_hype_score": 37.0
-        }
-      },
-      "explanation": {
-        "summary_ru": "Сильный кандидат (A): ~144 ₽/ч (риск-скорр.), ~6 ком., шанс топ-3 ~78.7%, дедлайн через 5 дн.",
-        "gate": {
-          "v_gate": 0.7039,
-          "p_event": 0.96,
-          "p_active": 0.94,
-          "p_fit": 0.78,
-          "passed": true
-        },
-        "pillars": {
-          "econ": {
-            "value": 0.4581,
-            "weight": 0.44,
-            "sigma": 0.078
-          },
-          "act": {
-            "value": 1.0,
-            "weight": 0.3,
-            "sigma": 0.05
-          },
-          "fit": {
-            "value": 0.7376,
-            "weight": 0.26,
-            "sigma": 0.05
-          }
-        },
-        "economics": {
-          "prize_raw_rub": 100000,
-          "prize_kind": "cash",
-          "cash_multiplier": 1.0,
-          "n_tracks": 3,
-          "prize_per_track_rub": 39305,
-          "prize_soft_capped_rub": 39305,
-          "non_cash_career_rub": 0,
-          "entry_fee_rub": null,
-          "team_size": 3.0,
-          "effort_hours": 22.0,
-          "est_teams_per_track": 6.0,
-          "teams_observed": false,
-          "win_prob_top3": 0.7874,
-          "ev_point_rub_per_hour": 170.5,
-          "ev_risk_adj_rub_per_hour": 144.2
-        },
-        "uncertainty": {
-          "sigma_total": 0.0732,
-          "s_lognormal": 0.14916,
-          "missing_fields": [
-            "teams_observed"
-          ],
-          "corroborating_sources": 1
-        },
-        "reasons": [
-          "+ Дедлайн подтверждён в прайм-окне (5 дн.) и есть прямая ссылка регистрации",
-          "+ Подтверждённый денежный фонд 100 тыс. ₽ (3 треков → 39 тыс. ₽/трек)",
-          "+ Низкая расчётная конкуренция (~6 ком./трек, шанс топ-3 ~78.7%)",
-          "+ Короткий формат (22 ч) повышает доходность на час"
-        ],
-        "warnings": []
-      },
-      "priority": "high"
-    },
-    {
       "cluster_id": "evt_80c9183b8b1d",
       "url": "https://student.csi.tsu.ru/node/2726",
       "canonical_key": "student.csi.tsu.ru/node/2726",
@@ -4115,7 +2693,7 @@
       "competition_metrics": {
         "registered_users": 2022,
         "active_teams": 1650,
-        "submissions_count": 14904,
+        "submissions_count": 14924,
         "hype_reactions": 149,
         "count_scope": "exact_teams"
       },
@@ -4268,7 +2846,7 @@
       ],
       "registration_links": [],
       "registration_checks": [],
-      "evidence_excerpt": "Zindi ML Competition. Prize: $40 000 USD. Dates: 2026-11-05T16:30:00.000Z .. 2026-12-14T04:59:00.000Z. Zindi ML Competition. Prize: $40 000 USD. Dates: 2026-11-05T16:30:00.000Z .. 2026-12-14T04:59:00.000Z. Phase 1 Technical Assessment of the GenAI for Good Challenge: Cities Edition: Build an AI assistant that answers municipal questions using evidence from documents, tables and maps. Join 1145 AI builders. Closing soon! (5 days left) Automated ch",
+      "evidence_excerpt": "Zindi ML Competition. Prize: $40 000 USD. Dates: 2026-11-05T16:30:00.000Z .. 2026-12-14T04:59:00.000Z. Zindi ML Competition. Prize: $40 000 USD. Dates: 2026-11-05T16:30:00.000Z .. 2026-12-14T04:59:00.000Z. Phase 1 Technical Assessment of the GenAI for Good Challenge: Cities Edition: Build an AI assistant that answers municipal questions using evidence from documents, tables and maps. Join 1146 AI builders. Closing soon! (5 days left) Automated ch",
       "detail_error": "ValueError: no usable event evidence",
       "first_seen": "2026-12-08",
       "last_seen": "2026-12-08",
@@ -4315,7 +2893,7 @@
       ],
       "event_start": "2026-12-13",
       "competition_metrics": {
-        "registered_users": 1145,
+        "registered_users": 1146,
         "count_scope": "exact_users"
       },
       "tier_used": "tier1_direct_go",
@@ -4341,25 +2919,25 @@
       "score_median": 46.5,
       "score_ucb": 50.57,
       "score_ci_low": 35.29,
-      "score_ci_high": 61.28,
+      "score_ci_high": 61.27,
       "confidence": 0.778,
       "tier": "A",
       "rollover_risk": false,
       "roi_breakdown": {
         "model": "hgb-lcb-v2.0",
         "pillars_weighted": {
-          "econ": 0.018524,
+          "econ": 0.018511,
           "act": 0.299721,
           "fit": 0.191776
         },
-        "mu_core": 0.510021,
+        "mu_core": 0.510008,
         "sigma_core": 0.077659,
         "v_gate": 0.81216,
         "sigma_gate_eff": 0.1032,
-        "mu_z": 0.414219,
-        "sigma_z": 0.082538,
+        "mu_z": 0.414208,
+        "sigma_z": 0.082537,
         "lognormal": {
-          "m_ln": -0.90083,
+          "m_ln": -0.90086,
           "s_ln": 0.19733,
           "beta_lcb": 0.7,
           "display_gamma": 0.85
@@ -4369,7 +2947,7 @@
           "rank_lcb": 41.35,
           "median_50": 46.5,
           "ucb": 50.57,
-          "ci_high_95": 61.28
+          "ci_high_95": 61.27
         },
         "confidence": 0.778,
         "tier": "A",
@@ -4422,11 +3000,11 @@
           "entry_fee_rub": null,
           "team_size": 3.0,
           "effort_hours": 36.0,
-          "est_teams_per_track": 167.2,
+          "est_teams_per_track": 167.3,
           "teams_observed": true,
           "win_prob_top3": 0.0461,
           "ev_point_rub_per_hour": 16.4,
-          "ev_risk_adj_rub_per_hour": 6.4
+          "ev_risk_adj_rub_per_hour": 6.3
         },
         "uncertainty": {
           "sigma_total": 0.08254,
@@ -5123,10 +3701,10 @@
       ],
       "event_start": "2026-10-22",
       "competition_metrics": {
-        "registered_users": 11256,
-        "active_teams": 4456,
-        "active_competitors": 4891,
-        "submissions_count": 75060,
+        "registered_users": 11257,
+        "active_teams": 4458,
+        "active_competitors": 4893,
+        "submissions_count": 75077,
         "count_scope": "exact_teams"
       },
       "tier_used": "tier1_direct_go",
@@ -5160,15 +3738,15 @@
       "roi_breakdown": {
         "model": "hgb-lcb-v2.0",
         "pillars_weighted": {
-          "econ": 0.003005,
+          "econ": 0.003003,
           "act": 0.2477,
           "fit": 0.217776
         },
-        "mu_core": 0.468481,
+        "mu_core": 0.46848,
         "sigma_core": 0.077659,
         "v_gate": 0.81216,
         "sigma_gate_eff": 0.1032,
-        "mu_z": 0.380481,
+        "mu_z": 0.38048,
         "sigma_z": 0.079873,
         "lognormal": {
           "m_ln": -0.98788,
@@ -5198,7 +3776,7 @@
         }
       },
       "explanation": {
-        "summary_ru": "Перспективный вариант (B): ~1 ₽/ч (риск-скорр.), ~1502 ком., шанс топ-3 ~0.5%, дедлайн через 43 дн.",
+        "summary_ru": "Перспективный вариант (B): ~1 ₽/ч (риск-скорр.), ~1503 ком., шанс топ-3 ~0.5%, дедлайн через 43 дн.",
         "gate": {
           "v_gate": 0.8122,
           "p_event": 0.9,
@@ -5234,7 +3812,7 @@
           "entry_fee_rub": null,
           "team_size": 3.0,
           "effort_hours": 36.0,
-          "est_teams_per_track": 1502.2,
+          "est_teams_per_track": 1502.7,
           "teams_observed": true,
           "win_prob_top3": 0.0052,
           "ev_point_rub_per_hour": 4.3,
@@ -5324,7 +3902,7 @@
       ],
       "event_start": "2026-12-11",
       "competition_metrics": {
-        "registered_users": 513,
+        "registered_users": 514,
         "count_scope": "exact_users"
       },
       "tier_used": "tier1_direct_go",
@@ -5345,7 +3923,7 @@
       "ru_payout_eligible": false,
       "is_cash_prize": false,
       "model_version": "hgb-lcb-v2.0",
-      "rank_score": 37.54,
+      "rank_score": 37.53,
       "score_median": 42.53,
       "score_ucb": 46.5,
       "score_ci_low": 31.71,
@@ -5356,25 +3934,25 @@
       "roi_breakdown": {
         "model": "hgb-lcb-v2.0",
         "pillars_weighted": {
-          "econ": 0.034475,
+          "econ": 0.034425,
           "act": 0.296018,
           "fit": 0.129896
         },
-        "mu_core": 0.460389,
+        "mu_core": 0.46034,
         "sigma_core": 0.077659,
         "v_gate": 0.81216,
         "sigma_gate_eff": 0.1032,
-        "mu_z": 0.37391,
-        "sigma_z": 0.07937,
+        "mu_z": 0.373869,
+        "sigma_z": 0.079367,
         "lognormal": {
-          "m_ln": -1.00578,
-          "s_ln": 0.20994,
+          "m_ln": -1.00589,
+          "s_ln": 0.20995,
           "beta_lcb": 0.7,
           "display_gamma": 0.85
         },
         "quantiles": {
           "ci_low_05": 31.71,
-          "rank_lcb": 37.54,
+          "rank_lcb": 37.53,
           "median_50": 42.53,
           "ucb": 46.5,
           "ci_high_95": 57.04
@@ -5404,7 +3982,7 @@
         },
         "pillars": {
           "econ": {
-            "value": 0.0784,
+            "value": 0.0782,
             "weight": 0.44,
             "sigma": 0.1706
           },
@@ -5430,15 +4008,15 @@
           "entry_fee_rub": null,
           "team_size": 3.0,
           "effort_hours": 36.0,
-          "est_teams_per_track": 92.3,
+          "est_teams_per_track": 92.4,
           "teams_observed": true,
-          "win_prob_top3": 0.0822,
-          "ev_point_rub_per_hour": 29.3,
+          "win_prob_top3": 0.0821,
+          "ev_point_rub_per_hour": 29.2,
           "ev_risk_adj_rub_per_hour": 12.5
         },
         "uncertainty": {
           "sigma_total": 0.07937,
-          "s_lognormal": 0.20994,
+          "s_lognormal": 0.20995,
           "missing_fields": [
             "registration_links"
           ],
@@ -5543,7 +4121,7 @@
       ],
       "event_start": "2026-11-09",
       "competition_metrics": {
-        "registered_users": 8128,
+        "registered_users": 8133,
         "active_teams": 216,
         "active_competitors": 219,
         "submissions_count": 216,
@@ -5744,10 +4322,10 @@
       ],
       "event_start": "2026-10-14",
       "competition_metrics": {
-        "registered_users": 20522,
-        "active_teams": 8675,
-        "active_competitors": 9606,
-        "submissions_count": 134572,
+        "registered_users": 20528,
+        "active_teams": 8677,
+        "active_competitors": 9609,
+        "submissions_count": 134654,
         "count_scope": "exact_teams"
       },
       "tier_used": "tier1_direct_go",
@@ -5854,7 +4432,7 @@
           "entry_fee_rub": null,
           "team_size": 3.0,
           "effort_hours": 36.0,
-          "est_teams_per_track": 1689.6,
+          "est_teams_per_track": 1689.9,
           "teams_observed": true,
           "win_prob_top3": 0.0046,
           "ev_point_rub_per_hour": 1.6,
@@ -6168,10 +4746,10 @@
       ],
       "event_start": "2026-09-29",
       "competition_metrics": {
-        "registered_users": 2279,
-        "active_teams": 1146,
-        "active_competitors": 1171,
-        "submissions_count": 6083,
+        "registered_users": 2285,
+        "active_teams": 1147,
+        "active_competitors": 1172,
+        "submissions_count": 6092,
         "count_scope": "exact_teams"
       },
       "tier_used": "tier1_direct_go",
@@ -6203,19 +4781,19 @@
       "roi_breakdown": {
         "model": "hgb-lcb-v2.0",
         "pillars_weighted": {
-          "econ": 0.0073,
+          "econ": 0.007294,
           "act": 0.281291,
           "fit": 0.129896
         },
-        "mu_core": 0.418487,
+        "mu_core": 0.418481,
         "sigma_core": 0.077659,
         "v_gate": 0.81216,
         "sigma_gate_eff": 0.1032,
-        "mu_z": 0.339878,
-        "sigma_z": 0.07686,
+        "mu_z": 0.339874,
+        "sigma_z": 0.076859,
         "lognormal": {
-          "m_ln": -1.1041,
-          "s_ln": 0.22332,
+          "m_ln": -1.10412,
+          "s_ln": 0.22333,
           "beta_lcb": 0.7,
           "display_gamma": 0.85
         },
@@ -6241,7 +4819,7 @@
         }
       },
       "explanation": {
-        "summary_ru": "Перспективный вариант (B): ~2 ₽/ч (риск-скорр.), ~377 ком., шанс топ-3 ~2.1%, дедлайн через 31 дн.",
+        "summary_ru": "Перспективный вариант (B): ~2 ₽/ч (риск-скорр.), ~378 ком., шанс топ-3 ~2.1%, дедлайн через 31 дн.",
         "gate": {
           "v_gate": 0.8122,
           "p_event": 0.9,
@@ -6277,7 +4855,7 @@
           "entry_fee_rub": null,
           "team_size": 3.0,
           "effort_hours": 36.0,
-          "est_teams_per_track": 377.4,
+          "est_teams_per_track": 377.7,
           "teams_observed": true,
           "win_prob_top3": 0.0206,
           "ev_point_rub_per_hour": 7.3,
@@ -6285,7 +4863,7 @@
         },
         "uncertainty": {
           "sigma_total": 0.07686,
-          "s_lognormal": 0.22332,
+          "s_lognormal": 0.22333,
           "missing_fields": [
             "prize_rub"
           ],
@@ -6559,10 +5137,10 @@
       ],
       "event_start": "2026-10-06",
       "competition_metrics": {
-        "registered_users": 14888,
-        "active_teams": 968,
-        "active_competitors": 1007,
-        "submissions_count": 968,
+        "registered_users": 14892,
+        "active_teams": 969,
+        "active_competitors": 1008,
+        "submissions_count": 969,
         "count_scope": "exact_teams"
       },
       "tier_used": "tier1_direct_go",
@@ -6594,19 +5172,19 @@
       "roi_breakdown": {
         "model": "hgb-lcb-v2.0",
         "pillars_weighted": {
-          "econ": 0.008464,
+          "econ": 0.008457,
           "act": 0.266551,
           "fit": 0.129896
         },
-        "mu_core": 0.404911,
+        "mu_core": 0.404904,
         "sigma_core": 0.077659,
         "v_gate": 0.81216,
         "sigma_gate_eff": 0.1032,
-        "mu_z": 0.328853,
+        "mu_z": 0.328847,
         "sigma_z": 0.076081,
         "lognormal": {
-          "m_ln": -1.13822,
-          "s_ln": 0.22834,
+          "m_ln": -1.13823,
+          "s_ln": 0.22835,
           "beta_lcb": 0.7,
           "display_gamma": 0.85
         },
@@ -6668,15 +5246,15 @@
           "entry_fee_rub": null,
           "team_size": 3.0,
           "effort_hours": 36.0,
-          "est_teams_per_track": 333.1,
+          "est_teams_per_track": 333.4,
           "teams_observed": true,
-          "win_prob_top3": 0.0234,
+          "win_prob_top3": 0.0233,
           "ev_point_rub_per_hour": 8.3,
           "ev_risk_adj_rub_per_hour": 2.8
         },
         "uncertainty": {
           "sigma_total": 0.07608,
-          "s_lognormal": 0.22834,
+          "s_lognormal": 0.22835,
           "missing_fields": [
             "registration_links"
           ],
@@ -6987,7 +5565,7 @@
       ],
       "event_start": "2026-11-13",
       "competition_metrics": {
-        "registered_users": 1663,
+        "registered_users": 1664,
         "count_scope": "exact_users"
       },
       "tier_used": "tier1_direct_go",
@@ -7020,18 +5598,18 @@
       "roi_breakdown": {
         "model": "hgb-lcb-v2.0",
         "pillars_weighted": {
-          "econ": 0.014855,
+          "econ": 0.014848,
           "act": 0.298909,
           "fit": 0.191776
         },
-        "mu_core": 0.50554,
+        "mu_core": 0.505533,
         "sigma_core": 0.081889,
         "v_gate": 0.62208,
         "sigma_gate_eff": 0.115296,
-        "mu_z": 0.314487,
+        "mu_z": 0.314482,
         "sigma_z": 0.077984,
         "lognormal": {
-          "m_ln": -1.18665,
+          "m_ln": -1.18667,
           "s_ln": 0.24428,
           "beta_lcb": 0.7,
           "display_gamma": 0.85
@@ -7068,7 +5646,7 @@
         },
         "pillars": {
           "econ": {
-            "value": 0.0338,
+            "value": 0.0337,
             "weight": 0.44,
             "sigma": 0.1706
           },
@@ -7094,10 +5672,10 @@
           "entry_fee_rub": null,
           "team_size": 3.0,
           "effort_hours": 36.0,
-          "est_teams_per_track": 204.2,
+          "est_teams_per_track": 204.3,
           "teams_observed": true,
           "win_prob_top3": 0.0379,
-          "ev_point_rub_per_hour": 13.5,
+          "ev_point_rub_per_hour": 13.4,
           "ev_risk_adj_rub_per_hour": 5.0
         },
         "uncertainty": {
@@ -7191,9 +5769,9 @@
       "event_start": "2026-11-18",
       "competition_metrics": {
         "registered_users": 11935,
-        "active_teams": 5068,
-        "active_competitors": 5413,
-        "submissions_count": 205222,
+        "active_teams": 5069,
+        "active_competitors": 5414,
+        "submissions_count": 205555,
         "count_scope": "exact_teams"
       },
       "tier_used": "tier1_direct_go",
@@ -7299,7 +5877,7 @@
           "entry_fee_rub": null,
           "team_size": 3.0,
           "effort_hours": 36.0,
-          "est_teams_per_track": 1134.8,
+          "est_teams_per_track": 1135.0,
           "teams_observed": true,
           "win_prob_top3": 0.0069,
           "ev_point_rub_per_hour": 2.4,
@@ -8011,10 +6589,10 @@
       ],
       "event_start": "2026-11-23",
       "competition_metrics": {
-        "registered_users": 7658,
-        "active_teams": 2074,
-        "active_competitors": 2173,
-        "submissions_count": 15789,
+        "registered_users": 7659,
+        "active_teams": 2075,
+        "active_competitors": 2174,
+        "submissions_count": 15823,
         "count_scope": "exact_teams"
       },
       "tier_used": "tier1_direct_go",
@@ -8046,15 +6624,15 @@
       "roi_breakdown": {
         "model": "hgb-lcb-v2.0",
         "pillars_weighted": {
-          "econ": 0.004287,
+          "econ": 0.004285,
           "act": 0.187343,
           "fit": 0.129896
         },
-        "mu_core": 0.321525,
+        "mu_core": 0.321523,
         "sigma_core": 0.077659,
         "v_gate": 0.81216,
         "sigma_gate_eff": 0.1032,
-        "mu_z": 0.26113,
+        "mu_z": 0.261129,
         "sigma_z": 0.071716,
         "lognormal": {
           "m_ln": -1.3791,
@@ -8120,7 +6698,7 @@
           "entry_fee_rub": null,
           "team_size": 3.0,
           "effort_hours": 36.0,
-          "est_teams_per_track": 585.6,
+          "est_teams_per_track": 585.8,
           "teams_observed": true,
           "win_prob_top3": 0.0133,
           "ev_point_rub_per_hour": 4.7,
@@ -8213,10 +6791,10 @@
       ],
       "event_start": "2026-10-21",
       "competition_metrics": {
-        "registered_users": 7753,
-        "active_teams": 2911,
-        "active_competitors": 3018,
-        "submissions_count": 48075,
+        "registered_users": 7756,
+        "active_teams": 2912,
+        "active_competitors": 3019,
+        "submissions_count": 48091,
         "count_scope": "exact_teams"
       },
       "tier_used": "tier1_direct_go",
@@ -8248,18 +6826,18 @@
       "roi_breakdown": {
         "model": "hgb-lcb-v2.0",
         "pillars_weighted": {
-          "econ": 0.003138,
+          "econ": 0.003137,
           "act": 0.132048,
           "fit": 0.129896
         },
-        "mu_core": 0.265082,
+        "mu_core": 0.265081,
         "sigma_core": 0.077659,
         "v_gate": 0.81216,
         "sigma_gate_eff": 0.1032,
-        "mu_z": 0.215289,
+        "mu_z": 0.215288,
         "sigma_z": 0.069214,
         "lognormal": {
-          "m_ln": -1.58495,
+          "m_ln": -1.58496,
           "s_ln": 0.31362,
           "beta_lcb": 0.7,
           "display_gamma": 0.85
@@ -8322,7 +6900,7 @@
           "entry_fee_rub": null,
           "team_size": 3.0,
           "effort_hours": 36.0,
-          "est_teams_per_track": 752.7,
+          "est_teams_per_track": 752.9,
           "teams_observed": true,
           "win_prob_top3": 0.0104,
           "ev_point_rub_per_hour": 3.7,
