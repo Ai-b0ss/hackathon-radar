@@ -3,454 +3,1793 @@
   "date": "2026-12-08",
   "status": "partial",
   "model_version": "hgb-lcb-v2.0",
-  "discovered": 98,
-  "detail_attempted": 98,
-  "detail_errors": 0,
-  "registration_pages_checked": 5,
+  "runner": {
+    "profile": "ci-global",
+    "engine": "go-fetcher/go1.24.13",
+    "ru_ca_bundle_loaded": true,
+    "aia_pool_loaded": true,
+    "ru_local_overlay_age_hours": null
+  },
+  "reachability_summary": {
+    "total_checks": 76,
+    "by_tier_ok": {
+      "tier1_direct_go": 211,
+      "tier1_5_curl_cffi": 15,
+      "tier2_jina": 3
+    },
+    "by_error_class": {
+      "ok": 71,
+      "http_4xx": 2,
+      "parse_error": 3
+    },
+    "waf_detected": {
+      "Qrator": 10,
+      "Cloudflare": 4
+    },
+    "gnews_batches_sent": 15,
+    "gnews_429_count": 0
+  },
+  "geo_retry_queue": [],
+  "providers": {
+    "search": {
+      "keenable": {
+        "status": "disabled",
+        "billing_class": "A",
+        "daily_budget": 0,
+        "attempted_units": 0,
+        "confirmed_units": 0,
+        "candidates": 0,
+        "stop_reason": null
+      },
+      "tavily": {
+        "status": "disabled",
+        "billing_class": "A_LITE",
+        "reason": "key_missing_or_mode_disabled",
+        "period_key": "2026-12",
+        "unit_name": "credits",
+        "daily_budget": 0.0,
+        "attempted_units": 0.0,
+        "confirmed_units": 0.0,
+        "candidates": 0,
+        "errors": {},
+        "stop_reason": null
+      },
+      "exa": {
+        "status": "disabled",
+        "billing_class": "B",
+        "reason": "key_missing_or_mode_disabled",
+        "period_key": "2026-12",
+        "unit_name": "usd",
+        "daily_budget": 0.0,
+        "attempted_units": 0.0,
+        "confirmed_units": 0.0,
+        "candidates": 0,
+        "errors": {},
+        "stop_reason": null
+      },
+      "searxng": {
+        "status": "disabled",
+        "billing_class": "D",
+        "reason": "base_url_missing",
+        "period_key": "unmetered",
+        "unit_name": "requests",
+        "daily_budget": 0.0,
+        "attempted_units": 0.0,
+        "confirmed_units": 0.0,
+        "candidates": 0,
+        "errors": {},
+        "stop_reason": null
+      },
+      "serper": {
+        "status": "disabled",
+        "billing_class": "C",
+        "reason": "key_missing_or_mode_disabled",
+        "period_key": "lifetime",
+        "unit_name": "credits",
+        "daily_budget": 0.0,
+        "attempted_units": 0.0,
+        "confirmed_units": 0.0,
+        "candidates": 0,
+        "errors": {},
+        "stop_reason": null
+      },
+      "brave": {
+        "status": "disabled",
+        "billing_class": "B_RISK",
+        "reason": "key_missing_or_mode_disabled",
+        "period_key": "2026-12",
+        "unit_name": "requests",
+        "daily_budget": 0.0,
+        "attempted_units": 0.0,
+        "confirmed_units": 0.0,
+        "candidates": 0,
+        "errors": {},
+        "stop_reason": null
+      },
+      "jina_search": {
+        "status": "disabled",
+        "billing_class": "C",
+        "reason": "key_missing_or_mode_disabled",
+        "period_key": "lifetime",
+        "unit_name": "tokens",
+        "daily_budget": 0.0,
+        "attempted_units": 0.0,
+        "confirmed_units": 0.0,
+        "candidates": 0,
+        "errors": {},
+        "stop_reason": null
+      },
+      "firecrawl_search": {
+        "status": "disabled",
+        "billing_class": "A_LITE",
+        "reason": "key_missing_or_mode_disabled",
+        "period_key": "2026-12",
+        "unit_name": "credits",
+        "daily_budget": 0.0,
+        "attempted_units": 0.0,
+        "confirmed_units": 0.0,
+        "candidates": 0,
+        "errors": {},
+        "stop_reason": null
+      }
+    },
+    "fetch": {
+      "curl_cffi": {
+        "status": "checked",
+        "available": true,
+        "reason": null,
+        "attempted": 18,
+        "ok": 15,
+        "soft_blocked": 3,
+        "captcha_blocked": 0,
+        "errors": {}
+      },
+      "jina_anon": {
+        "status": "checked",
+        "attempted": 10,
+        "ok": 5,
+        "soft_blocked": 5,
+        "captcha_blocked": 0,
+        "errors": {}
+      },
+      "markdown_new": {
+        "status": "checked",
+        "billing_class": "D",
+        "reason": null,
+        "period_key": "unmetered",
+        "unit_name": "requests",
+        "daily_budget": 12.0,
+        "attempted_units": 5.0,
+        "confirmed_units": 4.0,
+        "candidates": 0,
+        "errors": {
+          "HTTP_403": 1
+        },
+        "stop_reason": null
+      },
+      "browser_waf": {
+        "status": "disabled",
+        "backend": null,
+        "reason": "ci_auto_disabled_set_ENABLE_BROWSER_WAF_FALLBACK_1",
+        "attempted": 0,
+        "ok": 0,
+        "soft_blocked": 0,
+        "captcha_blocked": 0,
+        "errors": {}
+      },
+      "keenable": {
+        "status": "disabled",
+        "billing_class": "A",
+        "reason": "key_missing_or_mode_disabled",
+        "period_key": "",
+        "unit_name": "credits",
+        "daily_budget": 0.0,
+        "attempted_units": 0.0,
+        "confirmed_units": 0.0,
+        "candidates": 0,
+        "errors": {},
+        "stop_reason": null
+      },
+      "tavily_extract": {
+        "status": "disabled",
+        "billing_class": "A_LITE",
+        "reason": "key_missing_or_mode_disabled",
+        "period_key": "2026-12",
+        "unit_name": "credits",
+        "daily_budget": 0.0,
+        "attempted_units": 0.0,
+        "confirmed_units": 0.0,
+        "candidates": 0,
+        "errors": {},
+        "stop_reason": null
+      },
+      "exa_contents": {
+        "status": "disabled",
+        "billing_class": "B",
+        "reason": "key_missing_or_mode_disabled",
+        "period_key": "2026-12",
+        "unit_name": "usd",
+        "daily_budget": 0.0,
+        "attempted_units": 0.0,
+        "confirmed_units": 0.0,
+        "candidates": 0,
+        "errors": {},
+        "stop_reason": null
+      },
+      "firecrawl": {
+        "status": "disabled",
+        "billing_class": "A_LITE",
+        "reason": "key_missing_or_mode_disabled",
+        "period_key": "2026-12",
+        "unit_name": "credits",
+        "daily_budget": 0.0,
+        "attempted_units": 0.0,
+        "confirmed_units": 0.0,
+        "candidates": 0,
+        "errors": {},
+        "stop_reason": null
+      },
+      "crawl4ai": {
+        "status": "disabled",
+        "billing_class": "D",
+        "reason": "base_url_missing",
+        "period_key": "unmetered",
+        "unit_name": "requests",
+        "daily_budget": 0.0,
+        "attempted_units": 0.0,
+        "confirmed_units": 0.0,
+        "candidates": 0,
+        "errors": {},
+        "stop_reason": null
+      }
+    },
+    "quota_ledger_corrupt": null
+  },
+  "contract_integrity": {
+    "codenrock_api": {
+      "source": "codenrock_api",
+      "rows": 1,
+      "status": "LIVE",
+      "degraded": false,
+      "alert_triggered": false,
+      "consecutive_degraded_runs": 0,
+      "anomalies": [],
+      "fields": {
+        "url": {
+          "status": "LIVE",
+          "live_rate": 1.0,
+          "infected_rate": 0.0,
+          "dead_rate": 0.0
+        },
+        "title": {
+          "status": "LIVE",
+          "live_rate": 1.0,
+          "infected_rate": 0.0,
+          "dead_rate": 0.0
+        },
+        "deadline": {
+          "status": "LIVE",
+          "live_rate": 1.0,
+          "infected_rate": 0.0,
+          "dead_rate": 0.0
+        },
+        "prize_rub": {
+          "status": "DEAD",
+          "live_rate": 0.0,
+          "infected_rate": 0.0,
+          "dead_rate": 1.0
+        },
+        "registration_links": {
+          "status": "LIVE",
+          "live_rate": 1.0,
+          "infected_rate": 0.0,
+          "dead_rate": 0.0
+        }
+      }
+    },
+    "cups_api": {
+      "source": "cups_api",
+      "rows": 3,
+      "status": "LIVE",
+      "degraded": false,
+      "alert_triggered": false,
+      "consecutive_degraded_runs": 0,
+      "anomalies": [],
+      "fields": {
+        "url": {
+          "status": "LIVE",
+          "live_rate": 1.0,
+          "infected_rate": 0.0,
+          "dead_rate": 0.0
+        },
+        "title": {
+          "status": "LIVE",
+          "live_rate": 1.0,
+          "infected_rate": 0.0,
+          "dead_rate": 0.0
+        },
+        "deadline": {
+          "status": "LIVE",
+          "live_rate": 1.0,
+          "infected_rate": 0.0,
+          "dead_rate": 0.0
+        },
+        "prize_rub": {
+          "status": "DEAD",
+          "live_rate": 0.0,
+          "infected_rate": 0.0,
+          "dead_rate": 1.0
+        },
+        "registration_links": {
+          "status": "LIVE",
+          "live_rate": 0.3333,
+          "infected_rate": 0.0,
+          "dead_rate": 0.6667
+        }
+      }
+    },
+    "hacklist_sitemap": {
+      "source": "hacklist_sitemap",
+      "rows": 26,
+      "status": "LIVE",
+      "degraded": false,
+      "alert_triggered": false,
+      "consecutive_degraded_runs": 0,
+      "anomalies": [],
+      "fields": {
+        "url": {
+          "status": "LIVE",
+          "live_rate": 1.0,
+          "infected_rate": 0.0,
+          "dead_rate": 0.0
+        },
+        "title": {
+          "status": "LIVE",
+          "live_rate": 1.0,
+          "infected_rate": 0.0,
+          "dead_rate": 0.0
+        },
+        "deadline": {
+          "status": "LIVE",
+          "live_rate": 0.4231,
+          "infected_rate": 0.0,
+          "dead_rate": 0.5769
+        },
+        "prize_rub": {
+          "status": "LIVE",
+          "live_rate": 0.5385,
+          "infected_rate": 0.0,
+          "dead_rate": 0.4615
+        },
+        "registration_links": {
+          "status": "LIVE",
+          "live_rate": 1.0,
+          "infected_rate": 0.0,
+          "dead_rate": 0.0
+        }
+      }
+    },
+    "kaggle_rpc": {
+      "source": "kaggle_rpc",
+      "rows": 11,
+      "status": "LIVE",
+      "degraded": false,
+      "alert_triggered": false,
+      "consecutive_degraded_runs": 0,
+      "anomalies": [],
+      "fields": {
+        "url": {
+          "status": "LIVE",
+          "live_rate": 1.0,
+          "infected_rate": 0.0,
+          "dead_rate": 0.0
+        },
+        "title": {
+          "status": "LIVE",
+          "live_rate": 1.0,
+          "infected_rate": 0.0,
+          "dead_rate": 0.0
+        },
+        "deadline": {
+          "status": "LIVE",
+          "live_rate": 1.0,
+          "infected_rate": 0.0,
+          "dead_rate": 0.0
+        },
+        "prize_rub": {
+          "status": "LIVE",
+          "live_rate": 0.7273,
+          "infected_rate": 0.0,
+          "dead_rate": 0.2727
+        },
+        "registration_links": {
+          "status": "DEAD",
+          "live_rate": 0.0,
+          "infected_rate": 0.0,
+          "dead_rate": 1.0
+        }
+      }
+    },
+    "ods_nextdata": {
+      "source": "ods_nextdata",
+      "rows": 1,
+      "status": "LIVE",
+      "degraded": false,
+      "alert_triggered": false,
+      "consecutive_degraded_runs": 0,
+      "anomalies": [],
+      "fields": {
+        "url": {
+          "status": "LIVE",
+          "live_rate": 1.0,
+          "infected_rate": 0.0,
+          "dead_rate": 0.0
+        },
+        "title": {
+          "status": "LIVE",
+          "live_rate": 1.0,
+          "infected_rate": 0.0,
+          "dead_rate": 0.0
+        },
+        "deadline": {
+          "status": "LIVE",
+          "live_rate": 1.0,
+          "infected_rate": 0.0,
+          "dead_rate": 0.0
+        },
+        "prize_rub": {
+          "status": "LIVE",
+          "live_rate": 1.0,
+          "infected_rate": 0.0,
+          "dead_rate": 0.0
+        },
+        "registration_links": {
+          "status": "LIVE",
+          "live_rate": 1.0,
+          "infected_rate": 0.0,
+          "dead_rate": 0.0
+        }
+      }
+    },
+    "rss": {
+      "source": "rss",
+      "rows": 12,
+      "status": "LIVE",
+      "degraded": false,
+      "alert_triggered": false,
+      "consecutive_degraded_runs": 0,
+      "anomalies": [],
+      "fields": {
+        "url": {
+          "status": "LIVE",
+          "live_rate": 1.0,
+          "infected_rate": 0.0,
+          "dead_rate": 0.0
+        },
+        "title": {
+          "status": "LIVE",
+          "live_rate": 1.0,
+          "infected_rate": 0.0,
+          "dead_rate": 0.0
+        },
+        "deadline": {
+          "status": "LIVE",
+          "live_rate": 0.4167,
+          "infected_rate": 0.0,
+          "dead_rate": 0.5833
+        },
+        "prize_rub": {
+          "status": "LIVE",
+          "live_rate": 0.5833,
+          "infected_rate": 0.0,
+          "dead_rate": 0.4167
+        },
+        "registration_links": {
+          "status": "LIVE",
+          "live_rate": 0.5,
+          "infected_rate": 0.0,
+          "dead_rate": 0.5
+        }
+      }
+    },
+    "telegram": {
+      "source": "telegram",
+      "rows": 99,
+      "status": "INFECTED",
+      "degraded": true,
+      "alert_triggered": false,
+      "consecutive_degraded_runs": 1,
+      "anomalies": [
+        "title_collapse"
+      ],
+      "fields": {
+        "url": {
+          "status": "LIVE",
+          "live_rate": 1.0,
+          "infected_rate": 0.0,
+          "dead_rate": 0.0
+        },
+        "title": {
+          "status": "INFECTED",
+          "live_rate": 1.0,
+          "infected_rate": 0.0,
+          "dead_rate": 0.0
+        },
+        "deadline": {
+          "status": "LIVE",
+          "live_rate": 0.3636,
+          "infected_rate": 0.0,
+          "dead_rate": 0.6364
+        },
+        "prize_rub": {
+          "status": "LIVE",
+          "live_rate": 0.404,
+          "infected_rate": 0.0,
+          "dead_rate": 0.596
+        },
+        "registration_links": {
+          "status": "LIVE",
+          "live_rate": 0.798,
+          "infected_rate": 0.0,
+          "dead_rate": 0.202
+        }
+      }
+    },
+    "vk_ssr": {
+      "source": "vk_ssr",
+      "rows": 17,
+      "status": "LIVE",
+      "degraded": false,
+      "alert_triggered": false,
+      "consecutive_degraded_runs": 0,
+      "anomalies": [],
+      "fields": {
+        "url": {
+          "status": "LIVE",
+          "live_rate": 1.0,
+          "infected_rate": 0.0,
+          "dead_rate": 0.0
+        },
+        "title": {
+          "status": "LIVE",
+          "live_rate": 1.0,
+          "infected_rate": 0.0,
+          "dead_rate": 0.0
+        },
+        "deadline": {
+          "status": "LIVE",
+          "live_rate": 0.0588,
+          "infected_rate": 0.0,
+          "dead_rate": 0.9412
+        },
+        "prize_rub": {
+          "status": "LIVE",
+          "live_rate": 0.2353,
+          "infected_rate": 0.0,
+          "dead_rate": 0.7647
+        },
+        "registration_links": {
+          "status": "LIVE",
+          "live_rate": 0.8824,
+          "infected_rate": 0.0,
+          "dead_rate": 0.1176
+        }
+      }
+    },
+    "zindi_api": {
+      "source": "zindi_api",
+      "rows": 10,
+      "status": "LIVE",
+      "degraded": false,
+      "alert_triggered": false,
+      "consecutive_degraded_runs": 0,
+      "anomalies": [],
+      "fields": {
+        "url": {
+          "status": "LIVE",
+          "live_rate": 1.0,
+          "infected_rate": 0.0,
+          "dead_rate": 0.0
+        },
+        "title": {
+          "status": "LIVE",
+          "live_rate": 1.0,
+          "infected_rate": 0.0,
+          "dead_rate": 0.0
+        },
+        "deadline": {
+          "status": "LIVE",
+          "live_rate": 1.0,
+          "infected_rate": 0.0,
+          "dead_rate": 0.0
+        },
+        "prize_rub": {
+          "status": "LIVE",
+          "live_rate": 1.0,
+          "infected_rate": 0.0,
+          "dead_rate": 0.0
+        },
+        "registration_links": {
+          "status": "LIVE",
+          "live_rate": 0.1,
+          "infected_rate": 0.0,
+          "dead_rate": 0.9
+        }
+      }
+    }
+  },
+  "stage_traces": [
+    {
+      "stage": "discover",
+      "provider": "go-fetcher/go1.24.13",
+      "latency_ms": 18110,
+      "items_in": 76,
+      "items_out": 528
+    },
+    {
+      "stage": "detail",
+      "provider": "go-fetcher/go1.24.13",
+      "latency_ms": 78554,
+      "items_in": 180,
+      "items_out": 180
+    },
+    {
+      "stage": "fetch_cascade",
+      "provider": "curl_cffi",
+      "url": "https://t.me/itatmisis/1894",
+      "status": "ok",
+      "latency_ms": 584,
+      "error_class": "ok"
+    },
+    {
+      "stage": "fetch_cascade",
+      "provider": "curl_cffi",
+      "url": "https://t.me/fsprussia/2511",
+      "status": "ok",
+      "latency_ms": 422,
+      "error_class": "ok"
+    },
+    {
+      "stage": "fetch_cascade",
+      "provider": "curl_cffi",
+      "url": "https://t.me/itatmisis/1891",
+      "status": "ok",
+      "latency_ms": 414,
+      "error_class": "ok"
+    },
+    {
+      "stage": "fetch_cascade",
+      "provider": "curl_cffi",
+      "url": "https://t.me/ctfnews/1719",
+      "status": "ok",
+      "latency_ms": 422,
+      "error_class": "ok"
+    },
+    {
+      "stage": "fetch_cascade",
+      "provider": "curl_cffi",
+      "url": "https://t.me/ctfnews/1716",
+      "status": "ok",
+      "latency_ms": 418,
+      "error_class": "ok"
+    },
+    {
+      "stage": "fetch_cascade",
+      "provider": "curl_cffi",
+      "url": "https://t.me/ctfnews/1715",
+      "status": "ok",
+      "latency_ms": 408,
+      "error_class": "ok"
+    },
+    {
+      "stage": "fetch_cascade",
+      "provider": "curl_cffi",
+      "url": "https://t.me/itatmisis/1888",
+      "status": "ok",
+      "latency_ms": 421,
+      "error_class": "ok"
+    },
+    {
+      "stage": "fetch_cascade",
+      "provider": "curl_cffi",
+      "url": "https://t.me/ctfnews/1712",
+      "status": "ok",
+      "latency_ms": 401,
+      "error_class": "ok"
+    },
+    {
+      "stage": "fetch_cascade",
+      "provider": "curl_cffi",
+      "url": "https://cups.online/ru/contests/innopolis_2026_math",
+      "status": "soft_blocked",
+      "latency_ms": 2101,
+      "error_class": "soft_block_js_challenge"
+    },
+    {
+      "stage": "fetch_cascade",
+      "provider": "jina_anon",
+      "url": "https://cups.online/ru/contests/innopolis_2026_math",
+      "status": "ok",
+      "latency_ms": 9997,
+      "error_class": null
+    },
+    {
+      "stage": "fetch_cascade",
+      "provider": "curl_cffi",
+      "url": "https://t.me/ctfnews/1710",
+      "status": "ok",
+      "latency_ms": 420,
+      "error_class": "ok"
+    },
+    {
+      "stage": "fetch_cascade",
+      "provider": "curl_cffi",
+      "url": "https://t.me/ctfnews/1708",
+      "status": "ok",
+      "latency_ms": 416,
+      "error_class": "ok"
+    },
+    {
+      "stage": "fetch_cascade",
+      "provider": "curl_cffi",
+      "url": "https://t.me/ctfnews/1707",
+      "status": "ok",
+      "latency_ms": 410,
+      "error_class": "ok"
+    },
+    {
+      "stage": "fetch_cascade",
+      "provider": "curl_cffi",
+      "url": "https://cups.online/ru/contests/lovetosolve_2026_eng",
+      "status": "soft_blocked",
+      "latency_ms": 1641,
+      "error_class": "soft_block_js_challenge"
+    },
+    {
+      "stage": "fetch_cascade",
+      "provider": "jina_anon",
+      "url": "https://cups.online/ru/contests/lovetosolve_2026_eng",
+      "status": "ok",
+      "latency_ms": 9257,
+      "error_class": null
+    },
+    {
+      "stage": "fetch_cascade",
+      "provider": "curl_cffi",
+      "url": "https://t.me/mephihack/335",
+      "status": "ok",
+      "latency_ms": 412,
+      "error_class": "ok"
+    },
+    {
+      "stage": "fetch_cascade",
+      "provider": "curl_cffi",
+      "url": "https://t.me/mephihack/336",
+      "status": "ok",
+      "latency_ms": 412,
+      "error_class": "ok"
+    },
+    {
+      "stage": "fetch_cascade",
+      "provider": "curl_cffi",
+      "url": "https://t.me/mephihack/327",
+      "status": "ok",
+      "latency_ms": 410,
+      "error_class": "ok"
+    },
+    {
+      "stage": "fetch_cascade",
+      "provider": "curl_cffi",
+      "url": "https://t.me/mephihack/326",
+      "status": "ok",
+      "latency_ms": 409,
+      "error_class": "ok"
+    },
+    {
+      "stage": "fetch_cascade",
+      "provider": "curl_cffi",
+      "url": "https://cups.online/ru/contests/vserosii_2027",
+      "status": "soft_blocked",
+      "latency_ms": 1800,
+      "error_class": "soft_block_js_challenge"
+    },
+    {
+      "stage": "fetch_cascade",
+      "provider": "jina_anon",
+      "url": "https://cups.online/ru/contests/vserosii_2027",
+      "status": "ok",
+      "latency_ms": 15432,
+      "error_class": null
+    }
+  ],
   "checks": [
     {
       "kind": "hacklist",
       "url": "https://hacklist.ru/",
       "count": 7,
-      "error": null
+      "error": null,
+      "error_class": "ok",
+      "tier_used": "tier1_direct_go",
+      "http_status": 200,
+      "proto": "HTTP/1.1",
+      "latency_ms": 1146,
+      "tls_issuer": "YE1",
+      "waf_vendor": null
     },
     {
       "kind": "codenrock",
       "url": "https://codenrock.com/",
+      "count": 11,
+      "error": null,
+      "error_class": "ok",
+      "tier_used": "tier1_direct_go",
+      "http_status": 200,
+      "proto": "HTTP/2.0",
+      "latency_ms": 1774,
+      "tls_issuer": "YE2",
+      "waf_vendor": null
+    },
+    {
+      "kind": "rss",
+      "url": "https://codenrock.com/blog/category/dajdzhesty-it-meropriyatij/feed/",
       "count": 10,
-      "error": null
+      "error": null,
+      "error_class": "ok",
+      "tier_used": "tier1_direct_go",
+      "http_status": 200,
+      "proto": "HTTP/2.0",
+      "latency_ms": 1655,
+      "tls_issuer": "YE2",
+      "waf_vendor": null
     },
     {
-      "kind": "links",
-      "url": "https://codenrock.com/blog/category/dajdzhesty-it-meropriyatij/",
-      "count": 17,
-      "error": null
+      "kind": "rss",
+      "url": "https://habr.com/ru/rss/hubs/hackathons/articles/?fl=ru",
+      "count": 24,
+      "error": null,
+      "error_class": "ok",
+      "tier_used": "tier1_direct_go",
+      "http_status": 200,
+      "proto": "HTTP/2.0",
+      "latency_ms": 1040,
+      "tls_issuer": "Sectigo Public Server Authentication CA DV E36",
+      "waf_vendor": "Qrator"
     },
     {
-      "kind": "telegram",
-      "url": "https://t.me/s/hackathons",
-      "count": 9,
-      "error": null
-    },
-    {
-      "kind": "telegram",
-      "url": "https://t.me/s/codenrock",
-      "count": 4,
-      "error": null
-    },
-    {
-      "kind": "telegram",
-      "url": "https://t.me/s/rtumirea_official",
-      "count": 1,
-      "error": null
-    },
-    {
-      "kind": "telegram",
-      "url": "https://t.me/s/mintsifry",
-      "count": 0,
-      "error": null
+      "kind": "rss",
+      "url": "https://mephi.ru/rss.xml",
+      "count": 3,
+      "error": null,
+      "error_class": "ok",
+      "tier_used": "tier1_direct_go",
+      "http_status": 200,
+      "proto": "HTTP/2.0",
+      "latency_ms": 2205,
+      "tls_issuer": "GlobalSign GCC R6 AlphaSSL CA 2025",
+      "waf_vendor": null
     },
     {
       "kind": "links",
       "url": "https://news.itmo.ru/ru/",
       "count": 0,
-      "error": "ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
+      "error": null,
+      "error_class": "ok",
+      "tier_used": "tier1_direct_go",
+      "http_status": 200,
+      "proto": "HTTP/2.0",
+      "latency_ms": 2234,
+      "tls_issuer": "GlobalSign GCC R3 DV TLS CA 2020",
+      "waf_vendor": null
     },
     {
       "kind": "links",
       "url": "https://icis.mephi.ru/top-sectors/1-center-for-educational-programs-top-it",
       "count": 0,
-      "error": null
+      "error": null,
+      "error_class": "ok",
+      "tier_used": "tier1_direct_go",
+      "http_status": 200,
+      "proto": "HTTP/2.0",
+      "latency_ms": 2058,
+      "tls_issuer": "YE1",
+      "waf_vendor": null
+    },
+    {
+      "kind": "codenrock_api",
+      "url": "https://codenrock.com/api/contests?status=active",
+      "count": 28,
+      "error": null,
+      "error_class": "ok",
+      "tier_used": "tier1_direct_go",
+      "http_status": 200,
+      "proto": "HTTP/2.0",
+      "latency_ms": 3876,
+      "tls_issuer": "YE2",
+      "waf_vendor": null
+    },
+    {
+      "kind": "leaderid_api",
+      "url": "https://leader-id.ru/api/v4/events/search?typeId=88&dateFrom=2026-12-08&paginationSize=50",
+      "count": 0,
+      "error": "HTTP 403",
+      "error_class": "http_4xx",
+      "tier_used": "tier1_direct_go",
+      "http_status": 403,
+      "proto": "HTTP/1.1",
+      "latency_ms": 891,
+      "tls_issuer": "YR1",
+      "waf_vendor": null
+    },
+    {
+      "kind": "leaderid_api",
+      "url": "https://leader-id.ru/api/v4/events/search?query=%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD&dateFrom=2026-12-08&paginationSize=50",
+      "count": 0,
+      "error": "HTTP 403",
+      "error_class": "http_4xx",
+      "tier_used": "tier1_direct_go",
+      "http_status": 403,
+      "proto": "HTTP/1.1",
+      "latency_ms": 848,
+      "tls_issuer": "YR1",
+      "waf_vendor": null
+    },
+    {
+      "kind": "ods_nextdata",
+      "url": "https://ods.ai/competitions",
+      "count": 1,
+      "error": null,
+      "error_class": "ok",
+      "tier_used": "tier1_direct_go",
+      "http_status": 200,
+      "proto": "HTTP/2.0",
+      "latency_ms": 2628,
+      "tls_issuer": "YE1",
+      "waf_vendor": null
+    },
+    {
+      "kind": "devpost_api",
+      "url": "https://devpost.com/api/hackathons?per_page=25&page=1&status[]=open&status[]=upcoming&order_by=prize-amount",
+      "count": 23,
+      "error": null,
+      "error_class": "ok",
+      "tier_used": "tier1_direct_go",
+      "http_status": 200,
+      "proto": "HTTP/2.0",
+      "latency_ms": 413,
+      "tls_issuer": "YE2",
+      "waf_vendor": "Cloudflare"
+    },
+    {
+      "kind": "kaggle_rpc",
+      "url": "https://www.kaggle.com/api/i/competitions.CompetitionService/ListCompetitions",
+      "count": 22,
+      "error": null,
+      "error_class": "ok",
+      "tier_used": "tier1_direct_go",
+      "http_status": 200,
+      "proto": "HTTP/2.0",
+      "latency_ms": 294,
+      "tls_issuer": "WR3",
+      "waf_vendor": null
+    },
+    {
+      "kind": "ctftime_api",
+      "url": "https://ctftime.org/api/v1/events/?limit=50&start=1796688000&finish=1804464000",
+      "count": 22,
+      "error": null,
+      "error_class": "ok",
+      "tier_used": "tier1_direct_go",
+      "http_status": 200,
+      "proto": "HTTP/2.0",
+      "latency_ms": 622,
+      "tls_issuer": "WE1",
+      "waf_vendor": "Cloudflare"
+    },
+    {
+      "kind": "zindi_api",
+      "url": "https://api.zindi.africa/v1/competitions?page=0&per_page=20",
+      "count": 10,
+      "error": null,
+      "error_class": "ok",
+      "tier_used": "tier1_direct_go",
+      "http_status": 200,
+      "proto": "HTTP/2.0",
+      "latency_ms": 882,
+      "tls_issuer": "YR1",
+      "waf_vendor": null
+    },
+    {
+      "kind": "cups_api",
+      "url": "https://cups.online/api_v2/contests/?page=1",
+      "count": 5,
+      "error": null,
+      "error_class": "ok",
+      "tier_used": "tier1_direct_go",
+      "http_status": 200,
+      "proto": "HTTP/1.1",
+      "latency_ms": 2148,
+      "tls_issuer": "YR2",
+      "waf_vendor": null
+    },
+    {
+      "kind": "cups_api",
+      "url": "https://cups.online/api_v2/contests/?page=2",
+      "count": 5,
+      "error": null,
+      "error_class": "ok",
+      "tier_used": "tier1_direct_go",
+      "http_status": 200,
+      "proto": "HTTP/1.1",
+      "latency_ms": 2093,
+      "tls_issuer": "YR2",
+      "waf_vendor": null
+    },
+    {
+      "kind": "hacklist_sitemap",
+      "url": "https://hacklist.ru/sitemap.xml",
+      "count": 78,
+      "error": null,
+      "error_class": "ok",
+      "tier_used": "tier1_direct_go",
+      "http_status": 200,
+      "proto": "HTTP/1.1",
+      "latency_ms": 1266,
+      "tls_issuer": "YE1",
+      "waf_vendor": null
+    },
+    {
+      "kind": "ict_nextdata",
+      "url": "https://ict.moscow/events/",
+      "count": 1,
+      "error": null,
+      "error_class": "ok",
+      "tier_used": "tier1_direct_go",
+      "http_status": 200,
+      "proto": "HTTP/2.0",
+      "latency_ms": 1709,
+      "tls_issuer": "GlobalSign GCC R6 AlphaSSL CA 2025",
+      "waf_vendor": null
+    },
+    {
+      "kind": "mlh_microdata",
+      "url": "https://www.mlh.com/seasons/2026/events",
+      "count": 24,
+      "error": null,
+      "error_class": "ok",
+      "tier_used": "tier1_direct_go",
+      "http_status": 200,
+      "proto": "HTTP/2.0",
+      "latency_ms": 313,
+      "tls_issuer": "WE1",
+      "waf_vendor": "Cloudflare"
+    },
+    {
+      "kind": "mlh_microdata",
+      "url": "https://www.mlh.com/seasons/2027/events",
+      "count": 24,
+      "error": null,
+      "error_class": "ok",
+      "tier_used": "tier1_direct_go",
+      "http_status": 200,
+      "proto": "HTTP/2.0",
+      "latency_ms": 200,
+      "tls_issuer": "WE1",
+      "waf_vendor": "Cloudflare"
+    },
+    {
+      "kind": "telegram",
+      "url": "https://t.me/s/hackathonsrus",
+      "count": 13,
+      "error": null,
+      "error_class": "ok",
+      "tier_used": "tier1_direct_go",
+      "http_status": 200,
+      "proto": "HTTP/2.0",
+      "latency_ms": 746,
+      "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
+      "waf_vendor": null
+    },
+    {
+      "kind": "telegram",
+      "url": "https://t.me/s/RussianHackers_Channel",
+      "count": 20,
+      "error": null,
+      "error_class": "ok",
+      "tier_used": "tier1_direct_go",
+      "http_status": 200,
+      "proto": "HTTP/2.0",
+      "latency_ms": 3609,
+      "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
+      "waf_vendor": null
+    },
+    {
+      "kind": "telegram",
+      "url": "https://t.me/s/ctfnews",
+      "count": 13,
+      "error": null,
+      "error_class": "ok",
+      "tier_used": "tier1_direct_go",
+      "http_status": 200,
+      "proto": "HTTP/2.0",
+      "latency_ms": 776,
+      "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
+      "waf_vendor": null
+    },
+    {
+      "kind": "telegram",
+      "url": "https://t.me/s/itatmisis",
+      "count": 9,
+      "error": null,
+      "error_class": "ok",
+      "tier_used": "tier1_direct_go",
+      "http_status": 200,
+      "proto": "HTTP/2.0",
+      "latency_ms": 475,
+      "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
+      "waf_vendor": null
+    },
+    {
+      "kind": "telegram",
+      "url": "https://t.me/s/hackathons",
+      "count": 9,
+      "error": null,
+      "error_class": "ok",
+      "tier_used": "tier1_direct_go",
+      "http_status": 200,
+      "proto": "HTTP/2.0",
+      "latency_ms": 520,
+      "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
+      "waf_vendor": null
+    },
+    {
+      "kind": "telegram",
+      "url": "https://t.me/s/changellenge",
+      "count": 0,
+      "error": null,
+      "error_class": "ok",
+      "tier_used": "tier1_direct_go",
+      "http_status": 200,
+      "proto": "HTTP/2.0",
+      "latency_ms": 548,
+      "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
+      "waf_vendor": null
+    },
+    {
+      "kind": "telegram",
+      "url": "https://t.me/s/fcs_hse",
+      "count": 0,
+      "error": null,
+      "error_class": "ok",
+      "tier_used": "tier1_direct_go",
+      "http_status": 200,
+      "proto": "HTTP/2.0",
+      "latency_ms": 593,
+      "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
+      "waf_vendor": null
+    },
+    {
+      "kind": "telegram",
+      "url": "https://t.me/s/iteventsru",
+      "count": 1,
+      "error": null,
+      "error_class": "ok",
+      "tier_used": "tier1_direct_go",
+      "http_status": 200,
+      "proto": "HTTP/2.0",
+      "latency_ms": 620,
+      "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
+      "waf_vendor": null
+    },
+    {
+      "kind": "telegram",
+      "url": "https://t.me/s/t_central_university",
+      "count": 0,
+      "error": null,
+      "error_class": "ok",
+      "tier_used": "tier1_direct_go",
+      "http_status": 200,
+      "proto": "HTTP/2.0",
+      "latency_ms": 769,
+      "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
+      "waf_vendor": null
+    },
+    {
+      "kind": "telegram",
+      "url": "https://t.me/s/codenrock",
+      "count": 2,
+      "error": null,
+      "error_class": "ok",
+      "tier_used": "tier1_direct_go",
+      "http_status": 200,
+      "proto": "HTTP/2.0",
+      "latency_ms": 994,
+      "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
+      "waf_vendor": null
+    },
+    {
+      "kind": "telegram",
+      "url": "https://t.me/s/opendatascience",
+      "count": 3,
+      "error": null,
+      "error_class": "ok",
+      "tier_used": "tier1_direct_go",
+      "http_status": 200,
+      "proto": "HTTP/2.0",
+      "latency_ms": 1244,
+      "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
+      "waf_vendor": null
+    },
+    {
+      "kind": "telegram",
+      "url": "https://t.me/s/datafest",
+      "count": 1,
+      "error": null,
+      "error_class": "ok",
+      "tier_used": "tier1_direct_go",
+      "http_status": 200,
+      "proto": "HTTP/2.0",
+      "latency_ms": 1412,
+      "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
+      "waf_vendor": null
+    },
+    {
+      "kind": "telegram",
+      "url": "https://t.me/s/education_yandex",
+      "count": 1,
+      "error": null,
+      "error_class": "ok",
+      "tier_used": "tier1_direct_go",
+      "http_status": 200,
+      "proto": "HTTP/2.0",
+      "latency_ms": 1717,
+      "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
+      "waf_vendor": null
+    },
+    {
+      "kind": "telegram",
+      "url": "https://t.me/s/vkeducation_about",
+      "count": 0,
+      "error": null,
+      "error_class": "ok",
+      "tier_used": "tier1_direct_go",
+      "http_status": 200,
+      "proto": "HTTP/2.0",
+      "latency_ms": 1914,
+      "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
+      "waf_vendor": null
+    },
+    {
+      "kind": "telegram",
+      "url": "https://t.me/s/school21sber",
+      "count": 0,
+      "error": null,
+      "error_class": "ok",
+      "tier_used": "tier1_direct_go",
+      "http_status": 200,
+      "proto": "HTTP/2.0",
+      "latency_ms": 2219,
+      "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
+      "waf_vendor": null
+    },
+    {
+      "kind": "telegram",
+      "url": "https://t.me/s/universityinnopolis?q=%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD",
+      "count": 13,
+      "error": null,
+      "error_class": "ok",
+      "tier_used": "tier1_direct_go",
+      "http_status": 200,
+      "proto": "HTTP/2.0",
+      "latency_ms": 2631,
+      "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
+      "waf_vendor": null
+    },
+    {
+      "kind": "telegram",
+      "url": "https://t.me/s/universityinnopolis?q=challenge",
+      "count": 6,
+      "error": null,
+      "error_class": "ok",
+      "tier_used": "tier1_direct_go",
+      "http_status": 200,
+      "proto": "HTTP/2.0",
+      "latency_ms": 2607,
+      "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
+      "waf_vendor": null
+    },
+    {
+      "kind": "telegram",
+      "url": "https://t.me/s/aitalenthubnews",
+      "count": 1,
+      "error": null,
+      "error_class": "ok",
+      "tier_used": "tier1_direct_go",
+      "http_status": 200,
+      "proto": "HTTP/2.0",
+      "latency_ms": 2808,
+      "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
+      "waf_vendor": null
+    },
+    {
+      "kind": "telegram",
+      "url": "https://t.me/s/vibecoding_tg?q=%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD",
+      "count": 1,
+      "error": null,
+      "error_class": "ok",
+      "tier_used": "tier1_direct_go",
+      "http_status": 200,
+      "proto": "HTTP/2.0",
+      "latency_ms": 2773,
+      "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
+      "waf_vendor": null
+    },
+    {
+      "kind": "telegram",
+      "url": "https://t.me/s/vibecoding_tg?q=hackathon",
+      "count": 0,
+      "error": null,
+      "error_class": "ok",
+      "tier_used": "tier1_direct_go",
+      "http_status": 200,
+      "proto": "HTTP/2.0",
+      "latency_ms": 2927,
+      "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
+      "waf_vendor": null
+    },
+    {
+      "kind": "telegram",
+      "url": "https://t.me/s/data_secrets?q=%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD",
+      "count": 19,
+      "error": null,
+      "error_class": "ok",
+      "tier_used": "tier1_direct_go",
+      "http_status": 200,
+      "proto": "HTTP/2.0",
+      "latency_ms": 3865,
+      "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
+      "waf_vendor": null
+    },
+    {
+      "kind": "telegram",
+      "url": "https://t.me/s/data_secrets?q=%D1%81%D0%BE%D1%80%D0%B5%D0%B2%D0%BD%D0%BE%D0%B2%D0%B0%D0%BD",
+      "count": 0,
+      "error": "telegram layout / no messages",
+      "error_class": "parse_error",
+      "tier_used": "tier1_direct_go",
+      "http_status": 200,
+      "proto": "HTTP/2.0",
+      "latency_ms": 3214,
+      "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
+      "waf_vendor": null
+    },
+    {
+      "kind": "telegram",
+      "url": "https://t.me/s/fsprussia",
+      "count": 3,
+      "error": null,
+      "error_class": "ok",
+      "tier_used": "tier1_direct_go",
+      "http_status": 200,
+      "proto": "HTTP/2.0",
+      "latency_ms": 3330,
+      "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
+      "waf_vendor": null
+    },
+    {
+      "kind": "telegram",
+      "url": "https://t.me/s/rucodefestival",
+      "count": 0,
+      "error": null,
+      "error_class": "ok",
+      "tier_used": "tier1_direct_go",
+      "http_status": 200,
+      "proto": "HTTP/2.0",
+      "latency_ms": 3512,
+      "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
+      "waf_vendor": null
+    },
+    {
+      "kind": "telegram",
+      "url": "https://t.me/s/avitotech?q=cup",
+      "count": 0,
+      "error": "telegram layout / no messages",
+      "error_class": "parse_error",
+      "tier_used": "tier1_direct_go",
+      "http_status": 200,
+      "proto": "HTTP/2.0",
+      "latency_ms": 3666,
+      "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
+      "waf_vendor": null
+    },
+    {
+      "kind": "telegram",
+      "url": "https://t.me/s/avitotech?q=%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD",
+      "count": 16,
+      "error": null,
+      "error_class": "ok",
+      "tier_used": "tier1_direct_go",
+      "http_status": 200,
+      "proto": "HTTP/2.0",
+      "latency_ms": 4076,
+      "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
+      "waf_vendor": null
+    },
+    {
+      "kind": "telegram",
+      "url": "https://t.me/s/SberAIScience?q=%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD",
+      "count": 9,
+      "error": null,
+      "error_class": "ok",
+      "tier_used": "tier1_direct_go",
+      "http_status": 200,
+      "proto": "HTTP/2.0",
+      "latency_ms": 4083,
+      "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
+      "waf_vendor": null
+    },
+    {
+      "kind": "telegram",
+      "url": "https://t.me/s/SberAIScience?q=contest",
+      "count": 0,
+      "error": null,
+      "error_class": "ok",
+      "tier_used": "tier1_direct_go",
+      "http_status": 200,
+      "proto": "HTTP/2.0",
+      "latency_ms": 4546,
+      "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
+      "waf_vendor": null
+    },
+    {
+      "kind": "telegram",
+      "url": "https://t.me/s/leaders_hack",
+      "count": 0,
+      "error": null,
+      "error_class": "ok",
+      "tier_used": "tier1_direct_go",
+      "http_status": 200,
+      "proto": "HTTP/2.0",
+      "latency_ms": 4470,
+      "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
+      "waf_vendor": null
+    },
+    {
+      "kind": "telegram",
+      "url": "https://t.me/s/spbctfnews",
+      "count": 9,
+      "error": null,
+      "error_class": "ok",
+      "tier_used": "tier1_direct_go",
+      "http_status": 200,
+      "proto": "HTTP/2.0",
+      "latency_ms": 4634,
+      "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
+      "waf_vendor": null
+    },
+    {
+      "kind": "telegram",
+      "url": "https://t.me/s/mephihack",
+      "count": 6,
+      "error": null,
+      "error_class": "ok",
+      "tier_used": "tier1_direct_go",
+      "http_status": 200,
+      "proto": "HTTP/2.0",
+      "latency_ms": 4897,
+      "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
+      "waf_vendor": null
+    },
+    {
+      "kind": "telegram",
+      "url": "https://t.me/s/ozon_tech?q=%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD",
+      "count": 6,
+      "error": null,
+      "error_class": "ok",
+      "tier_used": "tier1_direct_go",
+      "http_status": 200,
+      "proto": "HTTP/2.0",
+      "latency_ms": 5178,
+      "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
+      "waf_vendor": null
+    },
+    {
+      "kind": "telegram",
+      "url": "https://t.me/s/sber_developers?q=%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD",
+      "count": 0,
+      "error": "telegram layout / no messages",
+      "error_class": "parse_error",
+      "tier_used": "tier1_direct_go",
+      "http_status": 200,
+      "proto": "HTTP/2.0",
+      "latency_ms": 5168,
+      "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
+      "waf_vendor": null
+    },
+    {
+      "kind": "telegram",
+      "url": "https://t.me/s/vtb_career?q=%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD",
+      "count": 19,
+      "error": null,
+      "error_class": "ok",
+      "tier_used": "tier1_direct_go",
+      "http_status": 200,
+      "proto": "HTTP/2.0",
+      "latency_ms": 5581,
+      "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
+      "waf_vendor": null
+    },
+    {
+      "kind": "vk_ssr",
+      "url": "https://vk.com/hackathonsrus",
+      "count": 9,
+      "error": null,
+      "error_class": "ok",
+      "tier_used": "tier1_direct_go",
+      "http_status": 200,
+      "proto": "HTTP/2.0",
+      "latency_ms": 1801,
+      "tls_issuer": "SSL.com TLS Issuing RSA CA R1",
+      "waf_vendor": null
+    },
+    {
+      "kind": "vk_ssr",
+      "url": "https://vk.com/yandex_education",
+      "count": 1,
+      "error": null,
+      "error_class": "ok",
+      "tier_used": "tier1_direct_go",
+      "http_status": 200,
+      "proto": "HTTP/2.0",
+      "latency_ms": 1801,
+      "tls_issuer": "SSL.com TLS Issuing RSA CA R1",
+      "waf_vendor": null
+    },
+    {
+      "kind": "vk_ssr",
+      "url": "https://vk.com/odsai",
+      "count": 1,
+      "error": null,
+      "error_class": "ok",
+      "tier_used": "tier1_direct_go",
+      "http_status": 200,
+      "proto": "HTTP/2.0",
+      "latency_ms": 1878,
+      "tls_issuer": "SSL.com TLS Issuing RSA CA R1",
+      "waf_vendor": null
+    },
+    {
+      "kind": "vk_ssr",
+      "url": "https://vk.com/ctfnews",
+      "count": 7,
+      "error": null,
+      "error_class": "ok",
+      "tier_used": "tier1_direct_go",
+      "http_status": 200,
+      "proto": "HTTP/2.0",
+      "latency_ms": 1603,
+      "tls_issuer": "SSL.com TLS Issuing RSA CA R1",
+      "waf_vendor": null
     },
     {
       "kind": "hacklist",
       "url": "https://hacklist.ru/events/calendar/2026-12/",
       "count": 5,
-      "error": null
+      "error": null,
+      "error_class": "ok",
+      "tier_used": "tier1_direct_go",
+      "http_status": 200,
+      "proto": "HTTP/1.1",
+      "latency_ms": 348,
+      "tls_issuer": "YE1",
+      "waf_vendor": null
     },
     {
       "kind": "hacklist",
       "url": "https://hacklist.ru/events/calendar/2027-01/",
       "count": 0,
-      "error": null
+      "error": null,
+      "error_class": "ok",
+      "tier_used": "tier1_direct_go",
+      "http_status": 200,
+      "proto": "HTTP/1.1",
+      "latency_ms": 477,
+      "tls_issuer": "YE1",
+      "waf_vendor": null
     },
     {
       "kind": "google_news",
       "url": "https://news.google.com/rss/search?q=%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%81%D1%82%D1%83%D0%B4%D0%B5%D0%BD%D1%82%D1%8B+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+%D0%BF%D1%80%D0%B8%D0%B7%D0%BE%D0%B2%D0%BE%D0%B9+%D1%84%D0%BE%D0%BD%D0%B4+2026+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
-      "count": 10,
-      "error": null
+      "count": 11,
+      "error": null,
+      "error_class": "ok",
+      "tier_used": "tier1_direct_go",
+      "http_status": 200,
+      "proto": "HTTP/2.0",
+      "latency_ms": 377,
+      "tls_issuer": "WE2",
+      "waf_vendor": null
     },
     {
       "kind": "google_news",
       "url": "https://news.google.com/rss/search?q=%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D0%98%D0%98+%D0%B0%D0%B3%D0%B5%D0%BD%D1%82%D1%8B+2027+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
-      "count": 4,
-      "error": null
+      "count": 5,
+      "error": null,
+      "error_class": "ok",
+      "tier_used": "tier1_direct_go",
+      "http_status": 200,
+      "proto": "HTTP/2.0",
+      "latency_ms": 2371,
+      "tls_issuer": "WE2",
+      "waf_vendor": null
     },
     {
       "kind": "google_news",
       "url": "https://news.google.com/rss/search?q=%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%82%D0%BE%D0%BF+%D0%B8%D1%82+%D1%82%D0%BE%D0%BF+%D0%B4%D1%81+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
-      "count": 2,
-      "error": null
+      "count": 3,
+      "error": null,
+      "error_class": "ok",
+      "tier_used": "tier1_direct_go",
+      "http_status": 200,
+      "proto": "HTTP/2.0",
+      "latency_ms": 2211,
+      "tls_issuer": "WE2",
+      "waf_vendor": null
     },
     {
       "kind": "google_news",
       "url": "https://news.google.com/rss/search?q=%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+site%3At.me+%D1%81%D1%82%D1%83%D0%B4%D0%B5%D0%BD%D1%82%D1%8B+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
       "count": 1,
-      "error": null
+      "error": null,
+      "error_class": "ok",
+      "tier_used": "tier1_direct_go",
+      "http_status": 200,
+      "proto": "HTTP/2.0",
+      "latency_ms": 4144,
+      "tls_issuer": "WE2",
+      "waf_vendor": null
     },
     {
       "kind": "google_news",
-      "url": "https://news.google.com/rss/search?q=site%3Amai.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
-      "count": 4,
-      "error": null
+      "url": "https://news.google.com/rss/search?q=%28site%3Amai.ru+OR+site%3Amephi.ru+OR+site%3Amipt.ru+OR+site%3Ahse.ru%29+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
+      "count": 12,
+      "error": null,
+      "error_class": "ok",
+      "tier_used": "tier1_direct_go",
+      "http_status": 200,
+      "proto": "HTTP/2.0",
+      "latency_ms": 4107,
+      "tls_issuer": "WE2",
+      "waf_vendor": null
     },
     {
       "kind": "google_news",
-      "url": "https://news.google.com/rss/search?q=site%3Afa.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
-      "count": 0,
-      "error": null
-    },
-    {
-      "kind": "google_news",
-      "url": "https://news.google.com/rss/search?q=site%3Amephi.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
-      "count": 2,
-      "error": null
-    },
-    {
-      "kind": "google_news",
-      "url": "https://news.google.com/rss/search?q=site%3Amipt.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
-      "count": 0,
-      "error": null
-    },
-    {
-      "kind": "google_news",
-      "url": "https://news.google.com/rss/search?q=site%3Ahse.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
-      "count": 6,
-      "error": null
-    },
-    {
-      "kind": "google_news",
-      "url": "https://news.google.com/rss/search?q=site%3Aitmo.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
-      "count": 0,
-      "error": null
-    },
-    {
-      "kind": "google_news",
-      "url": "https://news.google.com/rss/search?q=site%3Ainnopolis.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
-      "count": 0,
-      "error": null
-    },
-    {
-      "kind": "google_news",
-      "url": "https://news.google.com/rss/search?q=site%3Amirea.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
-      "count": 5,
-      "error": null
-    },
-    {
-      "kind": "google_news",
-      "url": "https://news.google.com/rss/search?q=site%3Abmstu.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
-      "count": 0,
-      "error": null
-    },
-    {
-      "kind": "google_news",
-      "url": "https://news.google.com/rss/search?q=site%3Amtuci.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
-      "count": 0,
-      "error": null
-    },
-    {
-      "kind": "google_news",
-      "url": "https://news.google.com/rss/search?q=site%3Area.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
-      "count": 0,
-      "error": null
-    },
-    {
-      "kind": "google_news",
-      "url": "https://news.google.com/rss/search?q=site%3Acu.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
-      "count": 1,
-      "error": null
-    },
-    {
-      "kind": "google_news",
-      "url": "https://news.google.com/rss/search?q=site%3Amisis.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
-      "count": 2,
-      "error": null
-    },
-    {
-      "kind": "google_news",
-      "url": "https://news.google.com/rss/search?q=site%3Atusur.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
-      "count": 1,
-      "error": null
-    },
-    {
-      "kind": "google_news",
-      "url": "https://news.google.com/rss/search?q=site%3Amsu.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
-      "count": 1,
-      "error": null
-    },
-    {
-      "kind": "google_news",
-      "url": "https://news.google.com/rss/search?q=site%3Aspbu.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
-      "count": 1,
-      "error": null
-    },
-    {
-      "kind": "google_news",
-      "url": "https://news.google.com/rss/search?q=site%3Aspbstu.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
-      "count": 3,
-      "error": null
-    },
-    {
-      "kind": "google_news",
-      "url": "https://news.google.com/rss/search?q=site%3Aetu.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
-      "count": 0,
-      "error": null
-    },
-    {
-      "kind": "google_news",
-      "url": "https://news.google.com/rss/search?q=site%3Ansu.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
-      "count": 1,
-      "error": null
-    },
-    {
-      "kind": "google_news",
-      "url": "https://news.google.com/rss/search?q=site%3Aurfu.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
-      "count": 1,
-      "error": null
-    },
-    {
-      "kind": "google_news",
-      "url": "https://news.google.com/rss/search?q=site%3Akpfu.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
-      "count": 1,
-      "error": null
+      "url": "https://news.google.com/rss/search?q=%28site%3Amirea.ru+OR+site%3Amsu.ru+OR+site%3Aspbstu.ru+OR+site%3Aurfu.ru%29+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
+      "count": 10,
+      "error": null,
+      "error_class": "ok",
+      "tier_used": "tier1_direct_go",
+      "http_status": 200,
+      "proto": "HTTP/2.0",
+      "latency_ms": 6076,
+      "tls_issuer": "WE2",
+      "waf_vendor": null
     },
     {
       "kind": "google_news",
       "url": "https://news.google.com/rss/search?q=site%3Asfedu.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
       "count": 2,
-      "error": null
+      "error": null,
+      "error_class": "ok",
+      "tier_used": "tier1_direct_go",
+      "http_status": 200,
+      "proto": "HTTP/2.0",
+      "latency_ms": 5849,
+      "tls_issuer": "WE2",
+      "waf_vendor": null
     },
     {
       "kind": "google_news",
-      "url": "https://news.google.com/rss/search?q=site%3Asfu-kras.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
-      "count": 0,
-      "error": null
-    },
-    {
-      "kind": "google_news",
-      "url": "https://news.google.com/rss/search?q=site%3Atpu.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
-      "count": 0,
-      "error": null
-    },
-    {
-      "kind": "google_news",
-      "url": "https://news.google.com/rss/search?q=site%3Atsu.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
-      "count": 0,
-      "error": null
-    },
-    {
-      "kind": "google_news",
-      "url": "https://news.google.com/rss/search?q=site%3Advfu.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
-      "count": 0,
-      "error": null
-    },
-    {
-      "kind": "google_news",
-      "url": "https://news.google.com/rss/search?q=site%3Assau.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
-      "count": 0,
-      "error": null
-    },
-    {
-      "kind": "google_news",
-      "url": "https://news.google.com/rss/search?q=site%3Anntu.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
-      "count": 0,
-      "error": null
-    },
-    {
-      "kind": "google_news",
-      "url": "https://news.google.com/rss/search?q=site%3Aunn.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
+      "url": "https://news.google.com/rss/search?q=%28site%3Afa.ru+OR+site%3Aitmo.ru+OR+site%3Ainnopolis.ru+OR+site%3Abmstu.ru+OR+site%3Amtuci.ru+OR+site%3Area.ru+OR+site%3Acu.ru%29+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
       "count": 1,
-      "error": null
+      "error": null,
+      "error_class": "ok",
+      "tier_used": "tier1_direct_go",
+      "http_status": 200,
+      "proto": "HTTP/2.0",
+      "latency_ms": 7748,
+      "tls_issuer": "WE2",
+      "waf_vendor": null
     },
     {
       "kind": "google_news",
-      "url": "https://news.google.com/rss/search?q=site%3Avsu.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
-      "count": 0,
-      "error": null
+      "url": "https://news.google.com/rss/search?q=%28site%3Amisis.ru+OR+site%3Atusur.ru+OR+site%3Aspbu.ru+OR+site%3Aetu.ru+OR+site%3Ansu.ru+OR+site%3Akpfu.ru+OR+site%3Asfu-kras.ru%29+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
+      "count": 6,
+      "error": null,
+      "error_class": "ok",
+      "tier_used": "tier1_direct_go",
+      "http_status": 200,
+      "proto": "HTTP/2.0",
+      "latency_ms": 7638,
+      "tls_issuer": "WE2",
+      "waf_vendor": null
     },
     {
       "kind": "google_news",
-      "url": "https://news.google.com/rss/search?q=site%3Avolgatech.net+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
+      "url": "https://news.google.com/rss/search?q=%28site%3Atpu.ru+OR+site%3Atsu.ru+OR+site%3Advfu.ru+OR+site%3Assau.ru+OR+site%3Anntu.ru+OR+site%3Aunn.ru+OR+site%3Avsu.ru%29+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
+      "count": 2,
+      "error": null,
+      "error_class": "ok",
+      "tier_used": "tier1_direct_go",
+      "http_status": 200,
+      "proto": "HTTP/2.0",
+      "latency_ms": 9553,
+      "tls_issuer": "WE2",
+      "waf_vendor": null
+    },
+    {
+      "kind": "google_news",
+      "url": "https://news.google.com/rss/search?q=%28site%3Avolgatech.net+OR+site%3Aistu.edu+OR+site%3Aomgtu.ru+OR+site%3Asusu.ru+OR+site%3Apetrsu.ru+OR+site%3Asevsu.ru+OR+site%3Akantiana.ru%29+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
       "count": 1,
-      "error": null
+      "error": null,
+      "error_class": "ok",
+      "tier_used": "tier1_direct_go",
+      "http_status": 200,
+      "proto": "HTTP/2.0",
+      "latency_ms": 9168,
+      "tls_issuer": "WE2",
+      "waf_vendor": null
     },
     {
       "kind": "google_news",
-      "url": "https://news.google.com/rss/search?q=site%3Aistu.edu+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
+      "url": "https://news.google.com/rss/search?q=%28site%3Akstu.ru+OR+site%3Argsu.net+OR+site%3At1.ru+OR+site%3Apsbank.ru+OR+site%3Arosatom.ru+OR+site%3Asber.ru+OR+site%3Ayandex.ru%29+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
       "count": 0,
-      "error": null
+      "error": null,
+      "error_class": "ok",
+      "tier_used": "tier1_direct_go",
+      "http_status": 200,
+      "proto": "HTTP/2.0",
+      "latency_ms": 11190,
+      "tls_issuer": "WE2",
+      "waf_vendor": null
     },
     {
       "kind": "google_news",
-      "url": "https://news.google.com/rss/search?q=site%3Aomgtu.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
+      "url": "https://news.google.com/rss/search?q=%28site%3Avk.company+OR+site%3Aavito.tech+OR+site%3Aozon.tech+OR+site%3Atbank.ru+OR+site%3Avtb.ru+OR+site%3Amts.ru+OR+site%3Amegafon.ru%29+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
+      "count": 2,
+      "error": null,
+      "error_class": "ok",
+      "tier_used": "tier1_direct_go",
+      "http_status": 200,
+      "proto": "HTTP/2.0",
+      "latency_ms": 11008,
+      "tls_issuer": "WE2",
+      "waf_vendor": null
+    },
+    {
+      "kind": "google_news",
+      "url": "https://news.google.com/rss/search?q=%28site%3Art.ru+OR+site%3Ayadro.com+OR+site%3Akaspersky.ru+OR+site%3A1c.ru+OR+site%3Antechlab.com+OR+site%3Adigital.gov.ru+OR+site%3Aac.gov.ru%29+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
       "count": 0,
-      "error": null
-    },
-    {
-      "kind": "google_news",
-      "url": "https://news.google.com/rss/search?q=site%3Asusu.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
-      "count": 0,
-      "error": null
-    },
-    {
-      "kind": "google_news",
-      "url": "https://news.google.com/rss/search?q=site%3Apetrsu.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
-      "count": 0,
-      "error": null
-    },
-    {
-      "kind": "google_news",
-      "url": "https://news.google.com/rss/search?q=site%3Asevsu.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
-      "count": 0,
-      "error": null
-    },
-    {
-      "kind": "google_news",
-      "url": "https://news.google.com/rss/search?q=site%3Abfu.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
-      "count": 0,
-      "error": null
-    },
-    {
-      "kind": "google_news",
-      "url": "https://news.google.com/rss/search?q=site%3Akstu.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
-      "count": 0,
-      "error": null
-    },
-    {
-      "kind": "google_news",
-      "url": "https://news.google.com/rss/search?q=site%3Argsu.net+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
-      "count": 0,
-      "error": null
-    },
-    {
-      "kind": "google_news",
-      "url": "https://news.google.com/rss/search?q=site%3At1.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
-      "count": 0,
-      "error": null
-    },
-    {
-      "kind": "google_news",
-      "url": "https://news.google.com/rss/search?q=site%3Apsbank.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
-      "count": 0,
-      "error": null
-    },
-    {
-      "kind": "google_news",
-      "url": "https://news.google.com/rss/search?q=site%3Arosatom.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
-      "count": 0,
-      "error": null
-    },
-    {
-      "kind": "google_news",
-      "url": "https://news.google.com/rss/search?q=site%3Asber.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
-      "count": 0,
-      "error": null
-    },
-    {
-      "kind": "google_news",
-      "url": "https://news.google.com/rss/search?q=site%3Ayandex.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
-      "count": 0,
-      "error": null
-    },
-    {
-      "kind": "google_news",
-      "url": "https://news.google.com/rss/search?q=site%3Avk.company+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
-      "count": 1,
-      "error": null
-    },
-    {
-      "kind": "google_news",
-      "url": "https://news.google.com/rss/search?q=site%3Aavito.tech+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
-      "count": 0,
-      "error": null
-    },
-    {
-      "kind": "google_news",
-      "url": "https://news.google.com/rss/search?q=site%3Aozon.tech+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
-      "count": 0,
-      "error": null
-    },
-    {
-      "kind": "google_news",
-      "url": "https://news.google.com/rss/search?q=site%3Atbank.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
-      "count": 1,
-      "error": null
-    },
-    {
-      "kind": "google_news",
-      "url": "https://news.google.com/rss/search?q=site%3Avtb.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
-      "count": 0,
-      "error": null
-    },
-    {
-      "kind": "google_news",
-      "url": "https://news.google.com/rss/search?q=site%3Amts.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
-      "count": 0,
-      "error": null
-    },
-    {
-      "kind": "google_news",
-      "url": "https://news.google.com/rss/search?q=site%3Amegafon.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
-      "count": 0,
-      "error": null
-    },
-    {
-      "kind": "google_news",
-      "url": "https://news.google.com/rss/search?q=site%3Art.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
-      "count": 0,
-      "error": null
-    },
-    {
-      "kind": "google_news",
-      "url": "https://news.google.com/rss/search?q=site%3Ayadro.com+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
-      "count": 0,
-      "error": null
-    },
-    {
-      "kind": "google_news",
-      "url": "https://news.google.com/rss/search?q=site%3Akaspersky.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
-      "count": 0,
-      "error": null
-    },
-    {
-      "kind": "google_news",
-      "url": "https://news.google.com/rss/search?q=site%3A1c.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
-      "count": 0,
-      "error": null
-    },
-    {
-      "kind": "google_news",
-      "url": "https://news.google.com/rss/search?q=site%3Antechlab.com+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
-      "count": 0,
-      "error": null
-    },
-    {
-      "kind": "google_news",
-      "url": "https://news.google.com/rss/search?q=site%3Adigital.gov.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
-      "count": 0,
-      "error": null
-    },
-    {
-      "kind": "google_news",
-      "url": "https://news.google.com/rss/search?q=site%3Aac.gov.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
-      "count": 0,
-      "error": null
+      "error": null,
+      "error_class": "ok",
+      "tier_used": "tier1_direct_go",
+      "http_status": 200,
+      "proto": "HTTP/2.0",
+      "latency_ms": 12911,
+      "tls_issuer": "WE2",
+      "waf_vendor": null
     },
     {
       "kind": "google_news",
       "url": "https://news.google.com/rss/search?q=site%3Aminobrnauki.gov.ru+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
       "count": 0,
-      "error": null
+      "error": null,
+      "error_class": "ok",
+      "tier_used": "tier1_direct_go",
+      "http_status": 200,
+      "proto": "HTTP/2.0",
+      "latency_ms": 12809,
+      "tls_issuer": "WE2",
+      "waf_vendor": null
     }
   ],
   "keenable": {
@@ -458,14 +1797,18 @@
     "reason": "key_missing_or_mode_disabled"
   },
   "dedup_stats": {
-    "raw_records_in_history": 819,
-    "total_canonical_clusters": 537,
-    "duplicates_collapsed": 282,
-    "multi_source_clusters_total": 64,
-    "review_clusters": 25,
-    "review_multi_source_clusters": 3,
+    "raw_records_in_history": 981,
+    "total_canonical_clusters": 586,
+    "duplicates_collapsed": 395,
+    "multi_source_clusters_total": 76,
+    "review_clusters": 44,
+    "review_multi_source_clusters": 5,
     "filtered_noise_clusters": 33
   },
-  "review_count": 25,
+  "discovered": 528,
+  "detail_attempted": 180,
+  "detail_errors": 22,
+  "registration_pages_checked": 25,
+  "review_count": 44,
   "filtered_noise_count": 33
 }
