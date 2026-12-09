@@ -75,6 +75,7 @@ def main() -> None:
     if args.fetch:
         env = os.environ.copy()
         env["PYTHONIOENCODING"] = "utf-8"
+        env.setdefault("RADAR_ALLOW_TUN_FAKEIP", "1")
         subprocess.run(
             [sys.executable, str(ROOT / "radar.py"), "--profile", "ru-local"],
             cwd=str(ROOT),
