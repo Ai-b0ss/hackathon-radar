@@ -65,6 +65,21 @@ def push_files_to_github(files: list[str], message: str) -> str:
     return new_commit["sha"][:7]
 
 
+def sync_state_from_main() -> None:
+    """Pull latest docs/history.json and docs/llm_cache.json from main so local runs never resurrect stale cache."""
+    for rel in ("docs/history.json", "docs/llm_cache.json"):
+        url = f"https://raw.githubusercontent.com/{REPO}/main/{rel}"
+        try:
+            raw = urllib.request.urlopen(
+                urllib.request.Request(url, headers={"User-Agent": "hackathon-radar-local-llm"}),
+                timeout=25,
+            ).read()
+            if raw.strip().startswith((b"{", b"[")):
+                (ROOT / rel).write_bytes(raw)
+        except Exception:
+            pass
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--fetch", action="store_true", help="Run radar.py --profile ru-local before LLM judge")
@@ -73,6 +88,7 @@ def main() -> None:
 
     cat_path = ROOT / "docs" / "catalog.json"
     if args.fetch:
+        sync_state_from_main()
         env = os.environ.copy()
         env["PYTHONIOENCODING"] = "utf-8"
         env.setdefault("RADAR_ALLOW_TUN_FAKEIP", "1")

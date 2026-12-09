@@ -389,6 +389,15 @@ def classify_registration_url_specificity(url: str) -> tuple[UrlSpecificity, str
     if detect_form_provider(raw):
         return "concrete_registration", "known_form_or_contest_platform"
 
+    # Root homepages of aggregator/listing portals are never concrete event registration pages
+    if path == "/" and host in {
+        "xn--80aa3anexr8c.xn--p1acf", "hackrus.ru", "hacklist.ru", "codenrock.com",
+        "ods.ai", "cups.online", "leader-id.ru", "devpost.com", "kaggle.com",
+        "zindi.africa", "zindi.world", "mlh.io", "habr.com", "ict2go.ru",
+        "all-events.ru", "timepad.ru", "networkly.app",
+    }:
+        return "non_concrete_container", "aggregator_root_homepage"
+
     # Container / aggregator hub guard (from url_canon.py + R08 Gate 0)
     if is_container_item(raw):
         return "non_concrete_container", "container_or_aggregator_hub"
