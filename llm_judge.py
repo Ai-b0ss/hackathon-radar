@@ -29,9 +29,11 @@ DEFAULT_MODEL = "gemini-web-neon-chat"
 DEFAULT_CACHE_PATH = ROOT / "docs" / "llm_cache.json"
 
 SYSTEM_PROMPT = (
-    "Ты строгий редактор каталога IT-хакатонов в РФ. Сегодня {today}.\n"
-    "Для каждого элемента верни объект JSON в массиве (СТРОГО JSON-массив без markdown и пояснений):\n"
+    "Ты строгий NLU-редактор каталога IT-хакатонов в РФ. Сегодня {today}.\n"
+    "Для каждого элемента ты получаешь ПОЛНЫЙ текст страницы события и (если есть) страницы регистрации. "
+    "Внимательно анализируй весь текст целиком и верни объект JSON в массиве (СТРОГО JSON-массив без markdown и пояснений):\n"
     '[{{"i": int, "clean_title": str, "is_it_hackathon": bool, "reject_reason": str|null, '
+    '"eligibility_quote": str|null, '
     '"reg_status": "open"|"closed"|"selection_in_progress"|"unknown", "reg_deadline": "YYYY-MM-DD"|null, '
     '"prize_rub": int|null, "prize_type": "cash"|"gadgets"|"none", '
     '"format": "online"|"offline"|"hybrid"|"unknown", "city": str|null, '
@@ -39,18 +41,26 @@ SYSTEM_PROMPT = (
     "Правила:\n"
     "- is_it_hackathon=false для статей (Хабр), новостей конференций/недель, страниц-заглушек ('О хакатоне'), "
     "управленческих/бизнес/приборостроительных не-IT конкурсов, иностранных мероприятий не для РФ (Азербайджан и т.п.), "
-    "битых постов без смысла, а также олимпиад по спортивному программированию ФСП (ai_allowed='no_proctored_cp').\n"
+    "битых постов без смысла, страниц 404/заглушек, а также олимпиад по спортивному программированию ФСП (ai_allowed='no_proctored_cp').\n"
     "- prize_rub бери ТОЛЬКО если сумма явно подтверждена в тексте; НЕ выдумывай приз. Если приз не указан — prize_rub=null, prize_type='none'.\n"
     "- reg_status='closed' если дедлайн регистрации < {today}, или уже идёт проверка отборочных / подведение итогов, или старый архивный лендинг.\n"
     "- city указывай только реальный город очного проведения (не путай Пермь и Екатеринбург).\n"
-    "- Профиль участника: студент 1 курса бакалавриата НИТУ МИСИС (Москва). Ставь is_it_hackathon=false, если хакатон строго для 3-4 курса/магистратуры/аспирантуры/выпускников, либо строго только для студентов другого конкретного вуза (например, только НГУ/МГУ/ВШЭ), либо страница является 404/заглушкой (Страница не найдена, ссылка устарела).\n"
+    "- Профиль участника: студент 1 курса бакалавриата НИТУ МИСИС (Москва), гражданин РФ. "
+    "ВАЖНО: участник МОЖЕТ и готов участвовать в региональных и даже очных хакатонах в других городах РФ (Владивосток, Казань, СПб и т.д.), "
+    "поэтому НИКОГДА не ставь is_it_hackathon=false просто из-за другого города или очного формата!\n"
+    "- Ставь is_it_hackathon=false ТОЛЬКО если в тексте есть ЯВНЫЙ ЗАПРЕТ допуска для нашего профиля:\n"
+    "  1) Запрет 1 курса: строго для 2-4 / 3-4 курса, магистратуры, аспирантуры, выпускников, либо строго только для школьников (без студентов вузов).\n"
+    "  2) Запрет по региону проживания / резидентству: участвовать могут ТОЛЬКО жители / обучающиеся / резиденты конкретного другого региона РФ "
+    "(например: 'Живёте в Калининградской области?', 'только для жителей Краснодарского края / Приамурья / Татарстана' — то есть резидент Москвы/МО не допускается).\n"
+    "  3) Вузовский ценз: строго только для студентов другого конкретного вуза (только НГУ/МГУ/ВШЭ/ИТМО и т.п.).\n"
+    "- Если банишь по одному из этих запретов, ОБЯЗАТЕЛЬНО приведи дословную короткую цитату запрета из текста в поле eligibility_quote.\n"
     "- Если форма регистрации закрыта или в тексте указана прошедшая дата (например, до 11 ноября) или сломанный таймер (NaN/aN) — ставь reg_status='closed'."
 )
 
 
 def content_hash(item: dict[str, Any]) -> str:
     raw = "|".join([
-        "v2_freshman_strict",
+        "v3_fulltext_nlu_restrictions",
         str(item.get("title") or ""),
         str(item.get("deadline") or ""),
         str(item.get("prize_display") or ""),
@@ -89,6 +99,65 @@ def _gateway_available(key_path: Path = DEFAULT_KEY_PATH) -> str | None:
         return None
 
 
+MAX_LLM_TEXT_CHARS = 4200
+MAX_BATCH_USER_CHARS = 11500
+
+
+def _html_to_clean_text(raw: bytes) -> str:
+    txt = raw.decode("utf-8", errors="replace")
+    txt = re.sub(r"(?is)<(script|style|noscript|svg|head)[^>]*>.*?</\1>", " ", txt)
+    txt = re.sub(r"(?s)<[^>]+>", " ", txt)
+    txt = re.sub(r"&nbsp;|&#160;", " ", txt)
+    txt = re.sub(r"&amp;", "&", txt)
+    txt = re.sub(r"&quot;", '"', txt)
+    txt = re.sub(r"&lt;", "<", txt)
+    txt = re.sub(r"&gt;", ">", txt)
+    return re.sub(r"\s+", " ", txt).strip()
+
+
+def _fetch_url_text(url: str, timeout: int = 8) -> str:
+    if not url or not url.startswith(("http://", "https://")):
+        return ""
+    try:
+        req = urllib.request.Request(
+            url,
+            headers={
+                "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+                "Accept-Language": "ru-RU,ru;q=0.9,en;q=0.8",
+            },
+        )
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            ctype = (r.headers.get("Content-Type") or "").lower()
+            if "pdf" in ctype or "image" in ctype or "octet-stream" in ctype:
+                return ""
+            raw = r.read(350_000)
+        return _html_to_clean_text(raw)
+    except Exception:
+        return ""
+
+
+def _build_full_text_for_llm(item: dict[str, Any], *, fetch_live: bool = True, max_chars: int = MAX_LLM_TEXT_CHARS) -> str:
+    parts: list[str] = []
+    base = str(item.get("evidence_full") or item.get("evidence_excerpt") or "").strip()
+    if base:
+        parts.append(base)
+    if fetch_live:
+        urls_to_try: list[str] = []
+        u = str(item.get("url") or "").strip()
+        if u and len(base) < 4000 and "t.me/" not in u:
+            urls_to_try.append(u)
+        for rl in (item.get("registration_links") or [])[:2]:
+            rl_s = str(rl or "").strip()
+            if rl_s and rl_s not in urls_to_try and "t.me/" not in rl_s:
+                urls_to_try.append(rl_s)
+        for target_u in urls_to_try:
+            fetched = _fetch_url_text(target_u)
+            if fetched and len(fetched) > 120:
+                parts.append(f"[PAGE {target_u}]: {fetched[:3600]}")
+    combined = "\n\n".join(parts)
+    return combined[:max_chars]
+
+
 def _call_gateway_batch(
     batch: list[tuple[int, dict[str, Any]]],
     *,
@@ -108,7 +177,7 @@ def _call_gateway_batch(
             "event_start": x.get("event_start"),
             "event_end": x.get("event_end"),
             "reg_checks": [((rc.get("status") or "") + ": " + " ".join(rc.get("evidence") or [])[:180]) for rc in (x.get("registration_checks") or [])[:2]],
-            "excerpt": (x.get("evidence_excerpt") or "")[:900],
+            "full_page_text": (x.pop("_llm_full_text", None) or _build_full_text_for_llm(x, fetch_live=False))[:MAX_LLM_TEXT_CHARS],
         }
         for idx, x in batch
     ]
@@ -295,7 +364,7 @@ def curate_catalog(
     live: bool = True,
     cache_path: Path = DEFAULT_CACHE_PATH,
     model: str = DEFAULT_MODEL,
-    batch_size: int = 9,
+    batch_size: int = 6,
     max_workers: int = 3,
 ) -> dict[str, Any]:
     today = today or dt.date.today()
@@ -320,10 +389,24 @@ def curate_catalog(
     llm_errors: list[str] = []
 
     if api_key and to_judge:
-        batches = [
-            [(idx, item) for idx, item, _, _ in to_judge[s : s + batch_size]]
-            for s in range(0, len(to_judge), batch_size)
-        ]
+        # Pre-fetch full page texts in parallel and pack batches under gateway 16k char limit
+        with cf.ThreadPoolExecutor(max_workers=6) as pex:
+            full_texts = list(pex.map(lambda t: _build_full_text_for_llm(t[1], fetch_live=True), to_judge))
+        for (_, item, _, _), ft in zip(to_judge, full_texts):
+            item["_llm_full_text"] = ft
+        batches: list[list[tuple[int, dict[str, Any]]]] = []
+        cur_batch: list[tuple[int, dict[str, Any]]] = []
+        cur_chars = 0
+        for idx, item, _, _ in to_judge:
+            est = len(item.get("_llm_full_text") or "") + 350
+            if cur_batch and (len(cur_batch) >= batch_size or cur_chars + est > MAX_BATCH_USER_CHARS):
+                batches.append(cur_batch)
+                cur_batch = []
+                cur_chars = 0
+            cur_batch.append((idx, item))
+            cur_chars += est
+        if cur_batch:
+            batches.append(cur_batch)
         by_idx = {idx: (url, ch) for idx, _, url, ch in to_judge}
         with cf.ThreadPoolExecutor(max_workers=max_workers) as ex:
             futs = [
@@ -367,6 +450,7 @@ def curate_catalog(
             "reg_status": verdict.get("reg_status"),
             "ai_allowed": verdict.get("ai_allowed"),
             "reject_reason": verdict.get("reject_reason"),
+            "eligibility_quote": verdict.get("eligibility_quote"),
         }
         if verdict.get("clean_title"):
             item["title"] = str(verdict["clean_title"])[:220]

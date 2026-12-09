@@ -1,20 +1,21 @@
 {
   "hacklist.ru/itevents/keep-alive-sorevnovanie-po-podderzhke-servisov": {
-    "content_hash": "7b70fa27e771148a",
+    "content_hash": "4b93e039b0196d75",
     "judged_at": "2026-12-09",
     "model": "gemini-web-neon-chat",
     "verdict": {
-      "i": 0,
+      "i": 9,
       "clean_title": "Keep-Alive 12.12",
       "is_it_hackathon": true,
       "reject_reason": null,
-      "reg_status": "unknown",
+      "eligibility_quote": null,
+      "reg_status": "open",
       "reg_deadline": null,
       "prize_rub": 300000,
       "prize_type": "cash",
-      "format": "unknown",
+      "format": "hybrid",
       "city": null,
-      "ai_allowed": "unknown"
+      "ai_allowed": "yes"
     }
   },
   "hacklist.ru/itevents/geymton-datsecape-ot-datsteam": {
@@ -648,16 +649,17 @@
     }
   },
   "t.me/hackathons/960": {
-    "content_hash": "eaedb508031df15a",
+    "content_hash": "89c4ba84c15e0c35",
     "judged_at": "2026-12-09",
     "model": "gemini-web-neon-chat",
     "verdict": {
-      "i": 23,
+      "i": 8,
       "clean_title": "Геймтон DatsEscape от DatsTeam",
       "is_it_hackathon": true,
       "reject_reason": null,
+      "eligibility_quote": null,
       "reg_status": "open",
-      "reg_deadline": null,
+      "reg_deadline": "2026-12-11",
       "prize_rub": null,
       "prize_type": "gadgets",
       "format": "online",
@@ -1134,16 +1136,17 @@
     }
   },
   "ctftime.org/event/3522": {
-    "content_hash": "d00b55f8e765be9a",
+    "content_hash": "eedcf599be7f0bf5",
     "judged_at": "2026-12-09",
     "model": "gemini-web-neon-chat",
     "verdict": {
-      "i": 3,
-      "clean_title": "GaianSpace Perihelion CTF 2027",
+      "i": 10,
+      "clean_title": "EHAX CTF 2027",
       "is_it_hackathon": true,
       "reject_reason": null,
+      "eligibility_quote": null,
       "reg_status": "unknown",
-      "reg_deadline": "2027-02-27",
+      "reg_deadline": null,
       "prize_rub": null,
       "prize_type": "none",
       "format": "online",
@@ -1152,14 +1155,15 @@
     }
   },
   "ctftime.org/event/3508": {
-    "content_hash": "68e72a906c6cb003",
+    "content_hash": "4478ca46a9aa43c4",
     "judged_at": "2026-12-09",
     "model": "gemini-web-neon-chat",
     "verdict": {
-      "i": 4,
+      "i": 11,
       "clean_title": "UofTCTF 2027",
       "is_it_hackathon": true,
       "reject_reason": null,
+      "eligibility_quote": null,
       "reg_status": "unknown",
       "reg_deadline": "2027-01-09",
       "prize_rub": null,
@@ -1170,19 +1174,20 @@
     }
   },
   "leader-id.ru/events/607588": {
-    "content_hash": "e096b2ef2ad75d96",
+    "content_hash": "a4c75a2415055926",
     "judged_at": "2026-12-09",
     "model": "gemini-web-neon-chat",
     "verdict": {
-      "i": 5,
+      "i": 4,
       "clean_title": "ПИКСЕЛИ",
       "is_it_hackathon": true,
       "reject_reason": null,
+      "eligibility_quote": null,
       "reg_status": "open",
       "reg_deadline": "2027-06-02",
       "prize_rub": null,
       "prize_type": "none",
-      "format": "offline",
+      "format": "hybrid",
       "city": "Казань",
       "ai_allowed": "unknown"
     }
@@ -1206,14 +1211,15 @@
     }
   },
   "ctftime.org/event/3533": {
-    "content_hash": "f5c76b444b3cd751",
+    "content_hash": "922850daa95d9c58",
     "judged_at": "2026-12-09",
     "model": "gemini-web-neon-chat",
     "verdict": {
-      "i": 7,
+      "i": 5,
       "clean_title": "BITSCTF 2027",
       "is_it_hackathon": true,
       "reject_reason": null,
+      "eligibility_quote": null,
       "reg_status": "open",
       "reg_deadline": "2027-02-05",
       "prize_rub": null,
@@ -1242,50 +1248,53 @@
     }
   },
   "t.me/hackathonsrus/1669": {
-    "content_hash": "e22b71c30ad1ee6c",
+    "content_hash": "0c95a416fa29c886",
     "judged_at": "2026-12-09",
     "model": "gemini-web-neon-chat",
     "verdict": {
-      "i": 9,
+      "i": 0,
       "clean_title": "Первый ИИ-хакатон Калининградской области",
-      "is_it_hackathon": true,
-      "reject_reason": null,
+      "is_it_hackathon": false,
+      "reject_reason": "Только для жителей Калининградской области",
+      "eligibility_quote": "Живёте в Калининградской области и вам 14 лет или больше?",
       "reg_status": "open",
       "reg_deadline": null,
-      "prize_rub": 300000,
-      "prize_type": "cash",
+      "prize_rub": null,
+      "prize_type": "none",
       "format": "hybrid",
       "city": "Калининград",
       "ai_allowed": "yes"
     }
   },
   "ctftime.org/event/3367": {
-    "content_hash": "4696a492b6e306ce",
+    "content_hash": "afb516e15fdea141",
     "judged_at": "2026-12-09",
     "model": "gemini-web-neon-chat",
     "verdict": {
-      "i": 10,
+      "i": 1,
       "clean_title": "niteCTF 2026",
       "is_it_hackathon": true,
       "reject_reason": null,
+      "eligibility_quote": null,
       "reg_status": "open",
-      "reg_deadline": "2026-12-26",
-      "prize_rub": 142000,
+      "reg_deadline": "2026-12-11",
+      "prize_rub": 142500,
       "prize_type": "cash",
       "format": "online",
       "city": null,
-      "ai_allowed": "unknown"
+      "ai_allowed": "yes"
     }
   },
   "ctftime.org/event/3472": {
-    "content_hash": "43e059c0f788f147",
+    "content_hash": "ee9783509c7050fd",
     "judged_at": "2026-12-09",
     "model": "gemini-web-neon-chat",
     "verdict": {
-      "i": 11,
+      "i": 6,
       "clean_title": "BackdoorCTF 2026",
       "is_it_hackathon": true,
       "reject_reason": null,
+      "eligibility_quote": null,
       "reg_status": "open",
       "reg_deadline": "2026-12-19",
       "prize_rub": null,
@@ -1296,32 +1305,34 @@
     }
   },
   "ctftime.org/event/3498": {
-    "content_hash": "ad82e8642565b0a6",
+    "content_hash": "ddcbe4356050f02f",
     "judged_at": "2026-12-09",
     "model": "gemini-web-neon-chat",
     "verdict": {
-      "i": 12,
+      "i": 2,
       "clean_title": "Leo's 20th Birthday Bash",
       "is_it_hackathon": true,
       "reject_reason": null,
+      "eligibility_quote": null,
       "reg_status": "open",
       "reg_deadline": "2026-12-12",
-      "prize_rub": 48000,
+      "prize_rub": 91200,
       "prize_type": "cash",
       "format": "online",
       "city": null,
-      "ai_allowed": "unknown"
+      "ai_allowed": "no_proctored_cp"
     }
   },
   "ctftime.org/event/3475": {
-    "content_hash": "ad0531bcc3215345",
+    "content_hash": "84481d9579bd81e8",
     "judged_at": "2026-12-09",
     "model": "gemini-web-neon-chat",
     "verdict": {
-      "i": 13,
+      "i": 7,
       "clean_title": "BSides Algiers 2026 CTF",
       "is_it_hackathon": true,
       "reject_reason": null,
+      "eligibility_quote": null,
       "reg_status": "open",
       "reg_deadline": "2026-12-17",
       "prize_rub": null,
@@ -1350,18 +1361,19 @@
     }
   },
   "leader-id.ru/events/626100": {
-    "content_hash": "d3fdca70a4a6268a",
+    "content_hash": "484cd1becc6c626b",
     "judged_at": "2026-12-09",
     "model": "gemini-web-neon-chat",
     "verdict": {
-      "i": 15,
+      "i": 3,
       "clean_title": "Хакатон МерчОтдел: веб",
       "is_it_hackathon": true,
       "reject_reason": null,
+      "eligibility_quote": null,
       "reg_status": "open",
       "reg_deadline": "2026-12-11",
-      "prize_rub": 175000,
-      "prize_type": "gadgets",
+      "prize_rub": null,
+      "prize_type": "none",
       "format": "offline",
       "city": "Владивосток",
       "ai_allowed": "unknown"

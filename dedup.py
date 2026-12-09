@@ -1586,7 +1586,7 @@ def fuse_cluster(members: list[_Node], today: dt.date) -> dict[str, Any]:
             if m.clean_excerpt
         )
     )
-    evidence_full = " | ".join(merged_excerpts)[:4000]
+    evidence_full = " | ".join(merged_excerpts)[:16000]
     evidence_excerpt = best_ev_node.clean_excerpt[:450]
 
     # 8. Layer 4: Multi-source Credibility & Hype
