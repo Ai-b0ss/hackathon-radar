@@ -1,19 +1,19 @@
 {
   "hacklist.ru/itevents/keep-alive-sorevnovanie-po-podderzhke-servisov": {
-    "content_hash": "cd93dc15830fc470",
-    "judged_at": "2026-12-08",
+    "content_hash": "7b70fa27e771148a",
+    "judged_at": "2026-12-09",
     "model": "gemini-web-neon-chat",
     "verdict": {
-      "i": 1,
+      "i": 0,
       "clean_title": "Keep-Alive 12.12",
       "is_it_hackathon": true,
       "reject_reason": null,
-      "reg_status": "open",
+      "reg_status": "unknown",
       "reg_deadline": null,
       "prize_rub": 300000,
       "prize_type": "cash",
-      "format": "hybrid",
-      "city": "Екатеринбург, Новосибирск, Ижевск",
+      "format": "unknown",
+      "city": null,
       "ai_allowed": "unknown"
     }
   },
@@ -648,11 +648,11 @@
     }
   },
   "t.me/hackathons/960": {
-    "content_hash": "65799df05e1e5877",
+    "content_hash": "eaedb508031df15a",
     "judged_at": "2026-12-09",
     "model": "gemini-web-neon-chat",
     "verdict": {
-      "i": 0,
+      "i": 23,
       "clean_title": "Геймтон DatsEscape от DatsTeam",
       "is_it_hackathon": true,
       "reject_reason": null,
@@ -969,6 +969,438 @@
       "format": "offline",
       "city": "Дубай",
       "ai_allowed": "no_proctored_cp"
+    }
+  },
+  "codenrock.com/contests/vk-midsprint": {
+    "content_hash": "f7a22c1588018a84",
+    "judged_at": "2026-12-09",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 18,
+      "clean_title": "VK MidSprint",
+      "is_it_hackathon": false,
+      "reject_reason": "Оплачиваемая программа развития и стажировка, а не хакатон",
+      "reg_status": "open",
+      "reg_deadline": "2026-12-15",
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "hybrid",
+      "city": "Москва, Санкт-Петербург",
+      "ai_allowed": "unknown"
+    }
+  },
+  "codenrock.com/contests/ya-vybirayu-alfu": {
+    "content_hash": "19b70b26d84f130f",
+    "judged_at": "2026-12-09",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 19,
+      "clean_title": "Я выбираю Альфу (Стажировки в Альфа-Банке)",
+      "is_it_hackathon": false,
+      "reject_reason": "Программа стажировок, а не хакатон",
+      "reg_status": "open",
+      "reg_deadline": "2026-12-31",
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "hybrid",
+      "city": null,
+      "ai_allowed": "unknown"
+    }
+  },
+  "t.me/hackathonsrus/1662": {
+    "content_hash": "7d6c638860975039",
+    "judged_at": "2026-12-09",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 20,
+      "clean_title": "Уральский вайб код",
+      "is_it_hackathon": true,
+      "reject_reason": null,
+      "reg_status": "closed",
+      "reg_deadline": "2026-12-07",
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "unknown",
+      "city": null,
+      "ai_allowed": "unknown"
+    }
+  },
+  "leader-id.ru/events/607587": {
+    "content_hash": "cd46cf967adfae72",
+    "judged_at": "2026-12-09",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 21,
+      "clean_title": "АРКТИЧЕСКИЙ ПРОТОКОЛ",
+      "is_it_hackathon": false,
+      "reject_reason": "Креативная резиденция для дизайнеров, медиахудожников и музыкантов, а не профильный IT-хакатон",
+      "reg_status": "open",
+      "reg_deadline": "2028-08-26",
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "offline",
+      "city": "Мурманск",
+      "ai_allowed": "unknown"
+    }
+  },
+  "leader-id.ru/events/622036": {
+    "content_hash": "37c4dd1fd32c4b30",
+    "judged_at": "2026-12-09",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 22,
+      "clean_title": "Современные исследования в фотонике",
+      "is_it_hackathon": false,
+      "reject_reason": "Научное мероприятие по фотонике, а не IT-хакатон",
+      "reg_status": "open",
+      "reg_deadline": "2026-12-28",
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "offline",
+      "city": "Пермь",
+      "ai_allowed": "unknown"
+    }
+  },
+  "cups.online/ru/contests/demo_techcup": {
+    "content_hash": "ff6d7f80b45ec0fa",
+    "judged_at": "2026-12-09",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 24,
+      "clean_title": "ДЕМО Технокубок",
+      "is_it_hackathon": false,
+      "reject_reason": "Архивный демо-раунд олимпиады по программированию, соревнование завершено",
+      "reg_status": "closed",
+      "reg_deadline": null,
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "online",
+      "city": null,
+      "ai_allowed": "unknown"
+    }
+  },
+  "vk.com/wall-205349947_3531": {
+    "content_hash": "04f65497a60a3755",
+    "judged_at": "2026-12-09",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 25,
+      "clean_title": "Повреждённый пост (ошибка кодировки)",
+      "is_it_hackathon": false,
+      "reject_reason": "Битый пост с повреждённой кодировкой текста",
+      "reg_status": "unknown",
+      "reg_deadline": null,
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "unknown",
+      "city": null,
+      "ai_allowed": "unknown"
+    }
+  },
+  "ctftime.org/event/3490": {
+    "content_hash": "535ea858ea5975e8",
+    "judged_at": "2026-12-09",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 1,
+      "clean_title": "Cyber Ninja CTF 2026 - BLACKOUT",
+      "is_it_hackathon": false,
+      "reject_reason": "Иностранное мероприятие только для школьников Франции (lycéens)",
+      "reg_status": "unknown",
+      "reg_deadline": "2026-12-19",
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "unknown",
+      "city": null,
+      "ai_allowed": "unknown"
+    }
+  },
+  "codenrock.com/contests/data-science-bootcamp-v-avito": {
+    "content_hash": "7136f1b4ca8457c2",
+    "judged_at": "2026-12-09",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 2,
+      "clean_title": "Data Science Bootcamp в Авито",
+      "is_it_hackathon": false,
+      "reject_reason": "12-месячная программа стажировки, а не хакатон",
+      "reg_status": "open",
+      "reg_deadline": "2026-12-10",
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "unknown",
+      "city": null,
+      "ai_allowed": "unknown"
+    }
+  },
+  "ctftime.org/event/3522": {
+    "content_hash": "d00b55f8e765be9a",
+    "judged_at": "2026-12-09",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 3,
+      "clean_title": "GaianSpace Perihelion CTF 2027",
+      "is_it_hackathon": true,
+      "reject_reason": null,
+      "reg_status": "unknown",
+      "reg_deadline": "2027-02-27",
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "online",
+      "city": null,
+      "ai_allowed": "unknown"
+    }
+  },
+  "ctftime.org/event/3508": {
+    "content_hash": "68e72a906c6cb003",
+    "judged_at": "2026-12-09",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 4,
+      "clean_title": "UofTCTF 2027",
+      "is_it_hackathon": true,
+      "reject_reason": null,
+      "reg_status": "unknown",
+      "reg_deadline": "2027-01-09",
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "online",
+      "city": null,
+      "ai_allowed": "unknown"
+    }
+  },
+  "leader-id.ru/events/607588": {
+    "content_hash": "e096b2ef2ad75d96",
+    "judged_at": "2026-12-09",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 5,
+      "clean_title": "ПИКСЕЛИ",
+      "is_it_hackathon": true,
+      "reject_reason": null,
+      "reg_status": "open",
+      "reg_deadline": "2027-06-02",
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "offline",
+      "city": "Казань",
+      "ai_allowed": "unknown"
+    }
+  },
+  "ctftime.org/event/3523": {
+    "content_hash": "52d3aad9f3fcd4ec",
+    "judged_at": "2026-12-09",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 6,
+      "clean_title": "Root the Night: OffSec Dubai Chapter CTF 2026",
+      "is_it_hackathon": false,
+      "reject_reason": "Иностранное очное мероприятие в Дубае (ОАЭ), не для РФ",
+      "reg_status": "unknown",
+      "reg_deadline": null,
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "offline",
+      "city": "Дубай",
+      "ai_allowed": "unknown"
+    }
+  },
+  "ctftime.org/event/3533": {
+    "content_hash": "f5c76b444b3cd751",
+    "judged_at": "2026-12-09",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 7,
+      "clean_title": "BITSCTF 2027",
+      "is_it_hackathon": true,
+      "reject_reason": null,
+      "reg_status": "open",
+      "reg_deadline": "2027-02-05",
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "online",
+      "city": null,
+      "ai_allowed": "unknown"
+    }
+  },
+  "ctftime.org/event/3511": {
+    "content_hash": "d864326a30473d36",
+    "judged_at": "2026-12-09",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 8,
+      "clean_title": "ASIS CTF Finals 2026",
+      "is_it_hackathon": false,
+      "reject_reason": "Иностранное мероприятие с очным финалом за рубежом и несоответствием названия и описания",
+      "reg_status": "unknown",
+      "reg_deadline": "2027-01-23",
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "hybrid",
+      "city": null,
+      "ai_allowed": "unknown"
+    }
+  },
+  "t.me/hackathonsrus/1669": {
+    "content_hash": "e22b71c30ad1ee6c",
+    "judged_at": "2026-12-09",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 9,
+      "clean_title": "Первый ИИ-хакатон Калининградской области",
+      "is_it_hackathon": true,
+      "reject_reason": null,
+      "reg_status": "open",
+      "reg_deadline": null,
+      "prize_rub": 300000,
+      "prize_type": "cash",
+      "format": "hybrid",
+      "city": "Калининград",
+      "ai_allowed": "yes"
+    }
+  },
+  "ctftime.org/event/3367": {
+    "content_hash": "4696a492b6e306ce",
+    "judged_at": "2026-12-09",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 10,
+      "clean_title": "niteCTF 2026",
+      "is_it_hackathon": true,
+      "reject_reason": null,
+      "reg_status": "open",
+      "reg_deadline": "2026-12-26",
+      "prize_rub": 142000,
+      "prize_type": "cash",
+      "format": "online",
+      "city": null,
+      "ai_allowed": "unknown"
+    }
+  },
+  "ctftime.org/event/3472": {
+    "content_hash": "43e059c0f788f147",
+    "judged_at": "2026-12-09",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 11,
+      "clean_title": "BackdoorCTF 2026",
+      "is_it_hackathon": true,
+      "reject_reason": null,
+      "reg_status": "open",
+      "reg_deadline": "2026-12-19",
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "online",
+      "city": null,
+      "ai_allowed": "unknown"
+    }
+  },
+  "ctftime.org/event/3498": {
+    "content_hash": "ad82e8642565b0a6",
+    "judged_at": "2026-12-09",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 12,
+      "clean_title": "Leo's 20th Birthday Bash",
+      "is_it_hackathon": true,
+      "reject_reason": null,
+      "reg_status": "open",
+      "reg_deadline": "2026-12-12",
+      "prize_rub": 48000,
+      "prize_type": "cash",
+      "format": "online",
+      "city": null,
+      "ai_allowed": "unknown"
+    }
+  },
+  "ctftime.org/event/3475": {
+    "content_hash": "ad0531bcc3215345",
+    "judged_at": "2026-12-09",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 13,
+      "clean_title": "BSides Algiers 2026 CTF",
+      "is_it_hackathon": true,
+      "reject_reason": null,
+      "reg_status": "open",
+      "reg_deadline": "2026-12-17",
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "online",
+      "city": null,
+      "ai_allowed": "unknown"
+    }
+  },
+  "codenrock.com/contests/tech-arena-arts-design-2026": {
+    "content_hash": "ec972d7dbd1ae0b9",
+    "judged_at": "2026-12-09",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 14,
+      "clean_title": "Tech Arena Arts & Design 2026",
+      "is_it_hackathon": false,
+      "reject_reason": "Не-IT конкурс (дизайн и UX-анимации), строго для студентов дизайн-вузов Москвы",
+      "reg_status": "open",
+      "reg_deadline": "2026-12-20",
+      "prize_rub": 875000,
+      "prize_type": "cash",
+      "format": "online",
+      "city": null,
+      "ai_allowed": "unknown"
+    }
+  },
+  "leader-id.ru/events/626100": {
+    "content_hash": "d3fdca70a4a6268a",
+    "judged_at": "2026-12-09",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 15,
+      "clean_title": "Хакатон МерчОтдел: веб",
+      "is_it_hackathon": true,
+      "reject_reason": null,
+      "reg_status": "open",
+      "reg_deadline": "2026-12-11",
+      "prize_rub": 175000,
+      "prize_type": "gadgets",
+      "format": "offline",
+      "city": "Владивосток",
+      "ai_allowed": "unknown"
+    }
+  },
+  "cups.online/ru/contests/php": {
+    "content_hash": "1f97e001bce9cf91",
+    "judged_at": "2026-12-09",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 16,
+      "clean_title": "Финал мини-курса «Внутри LLM» (НИУ ВШЭ)",
+      "is_it_hackathon": false,
+      "reject_reason": "Учебный финал мини-курса магистратуры НИУ ВШЭ, не открытый хакатон для 1 курса МИСИС",
+      "reg_status": "open",
+      "reg_deadline": "2027-05-31",
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "online",
+      "city": null,
+      "ai_allowed": "yes"
+    }
+  },
+  "hackbi.org/": {
+    "content_hash": "c3d1cd68cba4c7bf",
+    "judged_at": "2026-12-09",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 17,
+      "clean_title": "Hack BI 2027",
+      "is_it_hackathon": false,
+      "reject_reason": "Иностранное очное мероприятие (США, Вирджиния) только для школьников",
+      "reg_status": "open",
+      "reg_deadline": "2027-01-16",
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "offline",
+      "city": "Александрия",
+      "ai_allowed": "unknown"
     }
   }
 }

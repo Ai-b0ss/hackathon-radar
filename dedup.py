@@ -1506,9 +1506,32 @@ def fuse_cluster(members: list[_Node], today: dt.date) -> dict[str, Any]:
         and not has_explicit_ended_text
     )
     has_future_event_end = any(
-        bool(m.raw.get("event_end") and str(m.raw.get("event_end"))[:10] >= today.isoformat())
+        bool(
+            (m.raw.get("event_end") and str(m.raw.get("event_end"))[:10] >= today.isoformat())
+            or (m.raw.get("event_start") and str(m.raw.get("event_start"))[:10] >= today.isoformat())
+        )
         for m in members
         if m.state == "review"
+    )
+    max_future_review_tier = max(
+        (
+            m.trust_tier
+            for m in members
+            if m.state == "review"
+            and (
+                (m.raw.get("event_end") and str(m.raw.get("event_end"))[:10] >= today.isoformat())
+                or (m.raw.get("event_start") and str(m.raw.get("event_start"))[:10] >= today.isoformat())
+            )
+        ),
+        default=0,
+    )
+    max_closed_tier = max((m.trust_tier for m in members if m.state == "closed"), default=0)
+    has_higher_tier_future_event = bool(
+        has_future_event_end
+        and max_future_review_tier > max_closed_tier
+        and not has_conflict_ended
+        and not has_explicit_ended_text
+        and not valid_restricted
     )
     closed_higher_or_equal_tier = any(
         m.state == "closed" and (best_dl_node is None or m.trust_tier >= best_dl_node.trust_tier)
@@ -1534,6 +1557,10 @@ def fuse_cluster(members: list[_Node], today: dt.date) -> dict[str, Any]:
         reconciled_state = "not_competition"
     elif has_strong_future_dl and not closed_higher_or_equal_tier and not valid_restricted:
         reconciled_state = "review"
+    elif has_higher_tier_future_event:
+        reconciled_state = "review"
+        if best_deadline is not None and best_deadline < today.isoformat():
+            best_deadline = None
     elif n_closed > 0 or has_explicit_ended_text or has_conflict_ended or (best_deadline is not None and best_deadline < today.isoformat()):
         reconciled_state = "closed"
     elif valid_restricted:

@@ -666,6 +666,61 @@ def parse_vk_ssr(raw: bytes, slug: str = "") -> list[dict]:
     return out
 
 
+ICT_COMPETITION_RE = re.compile(
+    r"хакатон|hackathon|соревнован|чемпионат|кейс-?чемпионат|геймтон|дататон|ctf|цтф|олимпиад|challenge",
+    re.I,
+)
+
+
+def parse_ict_nextdata(raw: bytes) -> list[dict]:
+    """Parse https://ict.moscow/events/ Next.js __NEXT_DATA__ for IT hackathons & competitions."""
+    text = raw.decode("utf-8", errors="ignore")
+    m = re.search(r'<script[^>]+id=["\']__NEXT_DATA__["\'][^>]*>(.*?)</script>', text, re.S)
+    if not m:
+        return []
+    try:
+        nd = json.loads(m.group(1))
+    except Exception:
+        return []
+    days = (((nd.get("props") or {}).get("pageProps") or {}).get("events") or {}).get("items") or []
+    out: list[dict] = []
+    seen: set[str] = set()
+    for day in days:
+        if not isinstance(day, dict):
+            continue
+        for ev in day.get("items") or []:
+            if not isinstance(ev, dict) or ev.get("is_hide"):
+                continue
+            url = (ev.get("url") or "").strip()
+            if not url or url in seen:
+                continue
+            title = norm_text(str(ev.get("title") or ""))
+            ev_type = norm_text(str(((ev.get("type") or {}).get("name")) or ""))
+            desc = norm_text(strip_html(str(ev.get("short_description") or ev.get("description") or "")))
+            if not ICT_COMPETITION_RE.search(f"{title} {ev_type} {desc}"):
+                continue
+            seen.add(url)
+            dr = ev.get("date_range") or {}
+            start = _iso_date(dr.get("start"))
+            end = _iso_date(dr.get("finish"))
+            pub = _iso_date(ev.get("published"))
+            org = norm_text(str(((ev.get("organizer") or {}).get("name")) or ""))
+            src_url = ((ev.get("source") or {}).get("url") or "").strip()
+            ctx_parts = [p for p in [ev_type, org, f"Даты: {start}..{end}" if start else "", desc] if p]
+            rec = {
+                "url": url,
+                "title": title or url,
+                "published": pub,
+                "event_start": start,
+                "event_end": end,
+                "context": " | ".join(ctx_parts)[:500],
+            }
+            if src_url.startswith(("http://", "https://")):
+                rec["registration_links"] = [src_url]
+            out.append(rec)
+    return out
+
+
 def parse_structured_source(kind: str, final_url: str, raw: bytes, **kwargs) -> list[dict]:
     """Routes structured source kinds to their Python fallback parser."""
     if kind == "codenrock_api":
@@ -674,6 +729,8 @@ def parse_structured_source(kind: str, final_url: str, raw: bytes, **kwargs) -> 
         return parse_leaderid_api(raw)
     if kind == "ods_nextdata":
         return parse_ods_nextdata(raw)
+    if kind == "ict_nextdata":
+        return parse_ict_nextdata(raw)
     if kind == "devpost_api":
         return parse_devpost_api(raw)
     if kind == "kaggle_rpc":

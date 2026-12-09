@@ -152,9 +152,14 @@ def fetch(
     headers: dict[str, str] | None = None,
 ) -> tuple[str, bytes]:
     """SSRF-validated Python fallback fetcher with browser UA, IDN Location normalization, and Referer stripping."""
+    is_api_url = "/api/" in url or "api." in (urlsplit(url).hostname or "")
     req_headers = {
         "User-Agent": UA,
-        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,application/json;q=0.8,*/*;q=0.7",
+        "Accept": (
+            "application/json,text/plain;q=0.9,*/*;q=0.8"
+            if is_api_url
+            else "text/html,application/xhtml+xml,application/xml;q=0.9,application/json;q=0.8,*/*;q=0.7"
+        ),
         "Accept-Language": "ru-RU,ru;q=0.9,en-US;q=0.8,en;q=0.7",
     }
     if headers:
@@ -1603,7 +1608,7 @@ def run(
     config: dict[str, Any],
     output: Path,
     today: dt.date,
-    limit: int = 180,
+    limit: int = 260,
     *,
     runner_profile: str = "ci-global",
     overlay_path: Path | None = None,
@@ -1784,13 +1789,21 @@ def run(
             }
             recheck_added += 1
 
+    LIVE_STRUCTURED_PRIORITY_KINDS = frozenset({
+        "codenrock_api", "leaderid_api", "ods_nextdata", "devpost_api",
+        "kaggle_rpc", "ctftime_api", "zindi_api", "cups_api", "ict_nextdata",
+        "mlh_microdata", "hacklist", "codenrock", "lotva_api",
+    })
+    today_int = int(today.strftime("%Y%m%d"))
     ranked = sorted(
         cand.values(),
         key=lambda c: (
-            0 if (c.get("recheck") or (c["sources"] & TRUSTED_DIRECT_KINDS)) else 1,
-            -int((c.get("published") or "2000-01-01").replace("-", "")[:8])
-            if (c.get("published") or "").replace("-", "").isdigit()
-            else 0,
+            0 if (c["sources"] & LIVE_STRUCTURED_PRIORITY_KINDS) else (
+                1 if (c.get("recheck") or (c["sources"] & TRUSTED_DIRECT_KINDS)) else 2
+            ),
+            -int((c.get("published") or "").replace("-", "")[:8])
+            if (c.get("published") or "").replace("-", "")[:8].isdigit()
+            else (-today_int if (c["sources"] & LIVE_STRUCTURED_PRIORITY_KINDS) else 0),
             c["url"],
         ),
     )
@@ -2035,7 +2048,7 @@ def run_geo_overlay(health_path: Path, overlay_out: Path, allow_tun_fakeip: bool
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description="Hackathon Radar v2 Polyglot Discovery, Dedup & Math Ranking Engine")
     p.add_argument("--output", type=Path, default=ROOT / "docs")
-    p.add_argument("--limit", type=int, default=180)
+    p.add_argument("--limit", type=int, default=260)
     p.add_argument("--profile", choices=["ci-global", "ru-local", "kz-relay"], default="ci-global")
     p.add_argument("--overlay", type=Path, default=None)
     p.add_argument("--only-geo-blocked", action="store_true")

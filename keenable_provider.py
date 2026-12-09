@@ -47,6 +47,7 @@ JUNK_PATH = re.compile(
     re.I,
 )
 TG_MIRRORS = ("xn--r1a.website", "tgstat.ru", "telemetr.me")
+JUNK_HOSTS = ("consent.google.com", "consent.youtube.com")
 
 def junk_url(url):
     try:
@@ -55,7 +56,7 @@ def junk_url(url):
         return True
     host = (p.hostname or "").lower()
     path = p.path or ""
-    if host in TG_MIRRORS:
+    if host in TG_MIRRORS or host in JUNK_HOSTS:
         return True
     if host == "t.me" and (path.startswith("/s/") and not re.fullmatch(r"/s/[^/]+/\d+/?", path)):
         return True
