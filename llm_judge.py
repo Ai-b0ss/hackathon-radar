@@ -99,8 +99,8 @@ def _gateway_available(key_path: Path = DEFAULT_KEY_PATH) -> str | None:
         return None
 
 
-MAX_LLM_TEXT_CHARS = 4200
-MAX_BATCH_USER_CHARS = 11500
+MAX_LLM_TEXT_CHARS = 24000
+MAX_BATCH_USER_CHARS = 120000
 
 
 def _html_to_clean_text(raw: bytes) -> str:
@@ -153,7 +153,7 @@ def _build_full_text_for_llm(item: dict[str, Any], *, fetch_live: bool = True, m
         for target_u in urls_to_try:
             fetched = _fetch_url_text(target_u)
             if fetched and len(fetched) > 120:
-                parts.append(f"[PAGE {target_u}]: {fetched[:3600]}")
+                parts.append(f"[PAGE {target_u}]: {fetched[:14000]}")
     combined = "\n\n".join(parts)
     return combined[:max_chars]
 
@@ -364,7 +364,7 @@ def curate_catalog(
     live: bool = True,
     cache_path: Path = DEFAULT_CACHE_PATH,
     model: str = DEFAULT_MODEL,
-    batch_size: int = 6,
+    batch_size: int = 8,
     max_workers: int = 3,
 ) -> dict[str, Any]:
     today = today or dt.date.today()
