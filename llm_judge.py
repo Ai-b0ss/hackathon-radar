@@ -42,12 +42,15 @@ SYSTEM_PROMPT = (
     "битых постов без смысла, а также олимпиад по спортивному программированию ФСП (ai_allowed='no_proctored_cp').\n"
     "- prize_rub бери ТОЛЬКО если сумма явно подтверждена в тексте; НЕ выдумывай приз. Если приз не указан — prize_rub=null, prize_type='none'.\n"
     "- reg_status='closed' если дедлайн регистрации < {today}, или уже идёт проверка отборочных / подведение итогов, или старый архивный лендинг.\n"
-    "- city указывай только реальный город очного проведения (не путай Пермь и Екатеринбург)."
+    "- city указывай только реальный город очного проведения (не путай Пермь и Екатеринбург).\n"
+    "- Профиль участника: студент 1 курса бакалавриата НИТУ МИСИС (Москва). Ставь is_it_hackathon=false, если хакатон строго для 3-4 курса/магистратуры/аспирантуры/выпускников, либо строго только для студентов другого конкретного вуза (например, только НГУ/МГУ/ВШЭ), либо страница является 404/заглушкой (Страница не найдена, ссылка устарела).\n"
+    "- Если форма регистрации закрыта или в тексте указана прошедшая дата (например, до 11 ноября) или сломанный таймер (NaN/aN) — ставь reg_status='closed'."
 )
 
 
 def content_hash(item: dict[str, Any]) -> str:
     raw = "|".join([
+        "v2_freshman_strict",
         str(item.get("title") or ""),
         str(item.get("deadline") or ""),
         str(item.get("prize_display") or ""),
@@ -102,7 +105,10 @@ def _call_gateway_batch(
             "published": x.get("published"),
             "extracted_deadline": x.get("deadline"),
             "extracted_prize": x.get("prize_display"),
-            "excerpt": (x.get("evidence_excerpt") or "")[:650],
+            "event_start": x.get("event_start"),
+            "event_end": x.get("event_end"),
+            "reg_checks": [((rc.get("status") or "") + ": " + " ".join(rc.get("evidence") or [])[:180]) for rc in (x.get("registration_checks") or [])[:2]],
+            "excerpt": (x.get("evidence_excerpt") or "")[:900],
         }
         for idx, x in batch
     ]
@@ -226,6 +232,62 @@ def _apply_format_and_city_tags(item: dict[str, Any], verdict: dict[str, Any]) -
     item["tags"] = list(dict.fromkeys(tags))[:6]
 
 
+
+SOFT_404_RE = re.compile(
+    r"(?:страница\s+не\s+найдена|page\s+not\s+found|ссылка\s+устарела|ошибка\s+404|\b404\s+not\s+found\b)",
+    re.I,
+)
+CLOSED_FORM_RE = re.compile(
+    r"(?:регистрация[^.]{0,60}закрыт|больше\s+не\s+принимает\s+ответ|no\s+longer\s+accepting\s+responses|при[её]м\s+заявок\s+(?:закрыт|заверш[её]н))",
+    re.I,
+)
+
+
+def _hard_reject_reason(item: dict[str, Any], verdict: dict[str, Any], today: dt.date) -> str | None:
+    """Deterministic guard against soft-404s, closed registration forms, past deadlines, and undated zombies."""
+    blob_parts = [
+        str(item.get("title") or ""),
+        str(item.get("evidence_excerpt") or ""),
+    ]
+    for rc in item.get("registration_checks") or []:
+        if isinstance(rc, dict):
+            if rc.get("registration_status") == "closed":
+                return "closed_registration_form"
+            blob_parts.append(str(rc.get("title") or ""))
+            blob_parts.extend(str(e) for e in (rc.get("evidence") or []))
+    blob = " ".join(blob_parts)
+    if SOFT_404_RE.search(blob):
+        return "soft_404_page"
+    if CLOSED_FORM_RE.search(blob):
+        return "closed_registration_form"
+
+    # Past deadline check
+    dl_str = str(item.get("deadline") or verdict.get("reg_deadline") or "")[:10]
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", dl_str):
+        try:
+            if dt.date.fromisoformat(dl_str) < today:
+                return f"deadline_passed:{dl_str}"
+        except ValueError:
+            pass
+
+    # For RU items: require either a confirmed future date (deadline/event_start/event_end >= today)
+    # or an explicitly verified open registration status
+    if item.get("ru_payout_eligible", True) is not False:
+        future_date = False
+        for k in ("deadline", "event_start", "event_end"):
+            ds = str(item.get(k) or "")[:10]
+            if re.fullmatch(r"\d{4}-\d{2}-\d{2}", ds):
+                try:
+                    if dt.date.fromisoformat(ds) >= today:
+                        future_date = True
+                except ValueError:
+                    pass
+        reg_st = str(verdict.get("reg_status") or "unknown")
+        if (not future_date) and reg_st != "open":
+            return "undated_unverified_zombie"
+    return None
+
+
 def curate_catalog(
     catalog: dict[str, Any],
     *,
@@ -313,7 +375,10 @@ def curate_catalog(
 
         is_it = bool(verdict.get("is_it_hackathon", True))
         reg_st = str(verdict.get("reg_status") or "unknown")
-        if (not is_it) or reg_st in ("closed", "selection_in_progress"):
+        hard_reason = _hard_reject_reason(item, verdict, today)
+        if (not is_it) or reg_st in ("closed", "selection_in_progress") or hard_reason:
+            if hard_reason and not item["llm_verdict"].get("reject_reason"):
+                item["llm_verdict"]["reject_reason"] = hard_reason
             item["state"] = "closed" if reg_st in ("closed", "selection_in_progress") else "not_competition"
             item["tier"] = "filtered_noise"
             item["llm_rejected"] = True
