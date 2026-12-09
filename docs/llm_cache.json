@@ -54,16 +54,16 @@
     }
   },
   "ods.ai/competitions/avitotechrecsys2026": {
-    "content_hash": "31e36e3702653f96",
+    "content_hash": "1ef94a1b4ca34521",
     "judged_at": "2026-12-09",
     "model": "gemini-web-neon-chat",
     "verdict": {
-      "i": 11,
+      "i": 2,
       "clean_title": "Avito ML Cup 2026: Персональное ранжирование",
       "is_it_hackathon": true,
       "reject_reason": null,
-      "reg_status": "open",
-      "reg_deadline": null,
+      "reg_status": "closed",
+      "reg_deadline": "2026-12-09",
       "prize_rub": 750000,
       "prize_type": "cash",
       "format": "online",
@@ -648,11 +648,11 @@
     }
   },
   "t.me/hackathons/960": {
-    "content_hash": "ad9ebfde1b8fe7ff",
+    "content_hash": "83eb8f0a80e5f0f4",
     "judged_at": "2026-12-09",
     "model": "gemini-web-neon-chat",
     "verdict": {
-      "i": 0,
+      "i": 1,
       "clean_title": "Геймтон DatsEscape от DatsTeam",
       "is_it_hackathon": true,
       "reject_reason": null,
@@ -951,6 +951,24 @@
       "format": "unknown",
       "city": null,
       "ai_allowed": "unknown"
+    }
+  },
+  "t.me/fsprussia/2512": {
+    "content_hash": "cd3b000792a0c2c5",
+    "judged_at": "2026-12-09",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 0,
+      "clean_title": "Global Coding Championship Cybersecurity 2026",
+      "is_it_hackathon": false,
+      "reject_reason": "Международный турнир ФСП России по спортивному программированию для национальных сборных в Дубае",
+      "reg_status": "closed",
+      "reg_deadline": null,
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "offline",
+      "city": "Дубай",
+      "ai_allowed": "no_proctored_cp"
     }
   }
 }
