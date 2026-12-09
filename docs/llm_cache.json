@@ -180,15 +180,15 @@
     }
   },
   "tbank.ru/solutioncup": {
-    "content_hash": "39cb8f146d556d2e",
+    "content_hash": "40ab738d04af98d3",
     "judged_at": "2026-12-09",
     "model": "gemini-web-neon-chat",
     "verdict": {
-      "i": 13,
+      "i": 1,
       "clean_title": "IT’s T-Bank Solution Cup",
       "is_it_hackathon": true,
       "reject_reason": null,
-      "reg_status": "open",
+      "reg_status": "unknown",
       "reg_deadline": null,
       "prize_rub": null,
       "prize_type": "none",
@@ -234,14 +234,14 @@
     }
   },
   "cs.hse.ru/sber/hack-lab": {
-    "content_hash": "5668b9ebfd34435d",
+    "content_hash": "206f384b51879e8c",
     "judged_at": "2026-12-09",
     "model": "gemini-web-neon-chat",
     "verdict": {
-      "i": 16,
+      "i": 2,
       "clean_title": "Хакатон Hack Lab",
-      "is_it_hackathon": true,
-      "reject_reason": null,
+      "is_it_hackathon": false,
+      "reject_reason": "Строго для студентов 3-4 курсов бакалавриата и магистратуры",
       "reg_status": "unknown",
       "reg_deadline": null,
       "prize_rub": null,
@@ -252,11 +252,11 @@
     }
   },
   "events.nsu.ru/page3957687.html": {
-    "content_hash": "1f08ca947f8acb41",
+    "content_hash": "29c1a2f6660b2517",
     "judged_at": "2026-12-09",
     "model": "gemini-web-neon-chat",
     "verdict": {
-      "i": 17,
+      "i": 3,
       "clean_title": "Хакатон «Оракул цен на нефтехимические продукты»",
       "is_it_hackathon": true,
       "reject_reason": null,
@@ -360,11 +360,11 @@
     }
   },
   "event.cu.ru/master-hackathon-ml2026": {
-    "content_hash": "14eea59d1a883881",
-    "judged_at": "2026-12-08",
+    "content_hash": "8deeea8a5acbbd64",
+    "judged_at": "2026-12-09",
     "model": "gemini-web-neon-chat",
     "verdict": {
-      "i": 21,
+      "i": 4,
       "clean_title": "ИИ ЧЕМП | Центральный университет × ИТМО",
       "is_it_hackathon": true,
       "reject_reason": null,
@@ -374,7 +374,7 @@
       "prize_type": "none",
       "format": "unknown",
       "city": null,
-      "ai_allowed": "yes"
+      "ai_allowed": "unknown"
     }
   },
   "developers.sber.ru/kak-v-sbere/events/hack_rzn_2026": {
@@ -648,11 +648,11 @@
     }
   },
   "t.me/hackathons/960": {
-    "content_hash": "83eb8f0a80e5f0f4",
+    "content_hash": "65799df05e1e5877",
     "judged_at": "2026-12-09",
     "model": "gemini-web-neon-chat",
     "verdict": {
-      "i": 1,
+      "i": 0,
       "clean_title": "Геймтон DatsEscape от DatsTeam",
       "is_it_hackathon": true,
       "reject_reason": null,

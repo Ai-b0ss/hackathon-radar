@@ -1454,8 +1454,8 @@
   "detail_attempted": 180,
   "detail_errors": 21,
   "registration_pages_checked": 25,
-  "review_count": 19,
-  "filtered_noise_count": 68,
+  "review_count": 15,
+  "filtered_noise_count": 72,
   "changes": [
     {
       "change": "updated",
@@ -8106,896 +8106,6 @@
         "is_it_hackathon": true,
         "reg_status": "open",
         "ai_allowed": "unknown",
-        "reject_reason": null
-      }
-    },
-    {
-      "cluster_id": "evt_d0bb6fde44c9",
-      "url": "https://tbank.ru/solutioncup",
-      "canonical_key": "tbank.ru/solutioncup",
-      "title": "IT’s T-Bank Solution Cup",
-      "published": null,
-      "deadline": null,
-      "event_end": null,
-      "state": "review",
-      "reconciled_state": "review",
-      "has_conflict_ended": false,
-      "prize_rub": null,
-      "has_prize": false,
-      "prize_type": "none",
-      "entry_fee_rub": null,
-      "format_mode": "hybrid",
-      "source_kinds": [
-        "keenable"
-      ],
-      "registration_links": [
-        "https://tbank.ru/solutioncup",
-        "https://tbank.ru/solutioncup/backend",
-        "https://tbank.ru/solutioncup/sre",
-        "https://tbank.ru/solutioncup/system-analytics"
-      ],
-      "registration_checks": [],
-      "evidence_excerpt": "- Выберите интересные вам направления - Решите задачи онлайн или офлайн, если вы находитесь в одном из 13 городов с очными площадками. Если участвуете очно, не забудьте взять с собой на площадку ноутбук и зарядку - Дождитесь результатов. Лучшие участники по каждому треку пройдут в финал Регистрируйтесь, решайте сложные задачи и побеждайте Перейдите на страницу трека и заполните форму. Если вы укажете город, где есть офлайн-площадка, мы сможем при",
-      "detail_error": null,
-      "first_seen": "2026-12-08",
-      "last_seen": "2026-12-08",
-      "source_domains": [
-        "tbank.ru"
-      ],
-      "member_urls": [
-        "https://tbank.ru/solutioncup",
-        "https://tbank.ru/solutioncup/backend",
-        "https://tbank.ru/solutioncup/sre",
-        "https://tbank.ru/solutioncup/system-analytics"
-      ],
-      "mention_count": 4,
-      "independent_sources_count": 1,
-      "effective_sources": 1.0,
-      "source_diversity": 1,
-      "channel_types": [
-        "official"
-      ],
-      "source_families": [
-        "tbank.ru"
-      ],
-      "credibility_score": 46,
-      "multisource_hype_score": 36,
-      "sources": [
-        {
-          "url": "https://tbank.ru/solutioncup",
-          "canonical_url": "https://tbank.ru/solutioncup",
-          "kind": "keenable",
-          "domain": "tbank.ru",
-          "source_family": "tbank.ru",
-          "channel_type": "official",
-          "trust_tier": 4,
-          "published": null,
-          "deadline": null,
-          "title": "IT’s T‑Bank Solution Cup — соревнования для опытных разработчиков и аналитиков",
-          "state": "review",
-          "contributed": [
-            "canonical_url",
-            "title",
-            "evidence_excerpt",
-            "registration_links"
-          ]
-        },
-        {
-          "url": "https://tbank.ru/solutioncup/backend",
-          "canonical_url": "https://tbank.ru/solutioncup/backend",
-          "kind": "keenable",
-          "domain": "tbank.ru",
-          "source_family": "tbank.ru",
-          "channel_type": "official",
-          "trust_tier": 4,
-          "published": null,
-          "deadline": null,
-          "title": "IT's T‑Bank Solution Cup. Backend — соревнования для опытных разработчиков",
-          "state": "review",
-          "contributed": [
-            "registration_links"
-          ]
-        },
-        {
-          "url": "https://tbank.ru/solutioncup/sre",
-          "canonical_url": "https://tbank.ru/solutioncup/sre",
-          "kind": "keenable",
-          "domain": "tbank.ru",
-          "source_family": "tbank.ru",
-          "channel_type": "official",
-          "trust_tier": 4,
-          "published": null,
-          "deadline": null,
-          "title": "IT's T‑Bank Solution Cup. SRE — соревнования для опытных разработчиков и инженеров",
-          "state": "review",
-          "contributed": [
-            "registration_links"
-          ]
-        },
-        {
-          "url": "https://tbank.ru/solutioncup/system-analytics",
-          "canonical_url": "https://tbank.ru/solutioncup/system-analytics",
-          "kind": "keenable",
-          "domain": "tbank.ru",
-          "source_family": "tbank.ru",
-          "channel_type": "official",
-          "trust_tier": 4,
-          "published": null,
-          "deadline": null,
-          "title": "IT's T‑Bank Solution Cup. Системный анализ — соревнования для опытных разработчиков и аналитиков",
-          "state": "review",
-          "contributed": [
-            "registration_links"
-          ]
-        }
-      ],
-      "fingerprint": "6b570dd15d9d1b7014b74259efe5140c2b84b6ae97ce9ee66d377b9fb233ebe9",
-      "prize_display": null,
-      "profit_score": 0,
-      "competition_score": 53,
-      "competition_level": "medium",
-      "hype_score": 39,
-      "roi_score": 21,
-      "tags": [
-        "SRE/Dev/Code",
-        "DevOps/SRE",
-        "Web/Frontend",
-        "Топ-бренд",
-        "Гибрид"
-      ],
-      "ru_payout_eligible": true,
-      "is_cash_prize": false,
-      "model_version": "hgb-lcb-v2.0",
-      "rank_score": 20.52,
-      "score_median": 28.46,
-      "score_ucb": 35.96,
-      "score_ci_low": 13.19,
-      "score_ci_high": 61.42,
-      "confidence": 0.556,
-      "tier": "C",
-      "rollover_risk": false,
-      "roi_breakdown": {
-        "model": "hgb-lcb-v2.0",
-        "pillars_weighted": {
-          "econ": 0.2469,
-          "act": 0.156,
-          "fit": 0.145288
-        },
-        "mu_core": 0.548188,
-        "sigma_core": 0.105149,
-        "v_gate": 0.48384,
-        "sigma_gate_eff": 0.26736,
-        "mu_z": 0.265235,
-        "sigma_z": 0.157669,
-        "lognormal": {
-          "m_ln": -1.47844,
-          "s_ln": 0.55009,
-          "beta_lcb": 0.7,
-          "display_gamma": 0.85
-        },
-        "quantiles": {
-          "ci_low_05": 13.19,
-          "rank_lcb": 20.52,
-          "median_50": 28.46,
-          "ucb": 35.96,
-          "ci_high_95": 61.42
-        },
-        "confidence": 0.556,
-        "tier": "C",
-        "data_origin": {
-          "prize": "none_verified_by_llm",
-          "deadline": "unknown",
-          "teams": "hybrid_equilibrium_prior"
-        },
-        "multi_source": {
-          "corroborating_sources": 1,
-          "effective_sources": 1.0,
-          "credibility_score": 46.0,
-          "multisource_hype_score": 36.0
-        }
-      },
-      "explanation": {
-        "summary_ru": "Без подтверждённого приза (C): регистрация открыта, дедлайн не указан",
-        "gate": {
-          "v_gate": 0.4838,
-          "p_event": 0.9,
-          "p_active": 0.56,
-          "p_fit": 0.96,
-          "passed": true
-        },
-        "pillars": {
-          "econ": {
-            "value": 0.5611,
-            "weight": 0.44,
-            "sigma": 0.1837
-          },
-          "act": {
-            "value": 0.52,
-            "weight": 0.3,
-            "sigma": 0.22
-          },
-          "fit": {
-            "value": 0.5588,
-            "weight": 0.26,
-            "sigma": 0.05
-          }
-        },
-        "economics": {
-          "prize_raw_rub": null,
-          "prize_kind": "none",
-          "cash_multiplier": 1.0,
-          "n_tracks": 1,
-          "prize_per_track_rub": null,
-          "prize_soft_capped_rub": 0,
-          "non_cash_career_rub": 0,
-          "entry_fee_rub": null,
-          "team_size": 3.0,
-          "effort_hours": 18.0,
-          "est_teams_per_track": 57.7,
-          "teams_observed": false,
-          "win_prob_top3": 0.151,
-          "ev_point_rub_per_hour": 0.0,
-          "ev_risk_adj_rub_per_hour": 0.0
-        },
-        "uncertainty": {
-          "sigma_total": 0.15767,
-          "s_lognormal": 0.55009,
-          "missing_fields": [
-            "prize_rub",
-            "deadline",
-            "teams_observed"
-          ],
-          "corroborating_sources": 1
-        },
-        "reasons": [
-          "+ Короткий формат (18 ч) повышает доходность на час"
-        ],
-        "warnings": [
-          "Призовой фонд не указан (оценка без выдуманного приора)",
-          "Дедлайн не подтверждён (расширенный доверительный интервал) — проверьте на сайте"
-        ]
-      },
-      "priority": "normal",
-      "llm_verdict": {
-        "model": "gemini-web-neon-chat",
-        "judged_at": "2026-12-09",
-        "is_it_hackathon": true,
-        "reg_status": "open",
-        "ai_allowed": "unknown",
-        "reject_reason": null
-      }
-    },
-    {
-      "cluster_id": "evt_69923d817441",
-      "url": "https://cs.hse.ru/sber/hack-lab",
-      "canonical_key": "cs.hse.ru/sber/hack-lab",
-      "title": "Хакатон Hack Lab",
-      "published": "2026-11-14",
-      "deadline": null,
-      "event_end": null,
-      "state": "review",
-      "reconciled_state": "review",
-      "has_conflict_ended": false,
-      "prize_rub": null,
-      "has_prize": false,
-      "prize_type": "none",
-      "entry_fee_rub": null,
-      "format_mode": "unknown",
-      "source_kinds": [
-        "google_news",
-        "keenable"
-      ],
-      "registration_links": [],
-      "registration_checks": [],
-      "evidence_excerpt": "Мы ждем команды по 2-3 человека из студентов 3-4 курсов бакалавриата и студентов магистратуры с техническим бэкграундом. Знание нейронных сетей и методов машинного обучения обязательно, опыт работы с графовыми нейросетями или компиляторами станет серьезным преимуществом. Неважно, пишете вы на Python или C++ - главное, чтобы вы умели видеть структуру за массивом данных. ### Призы Игровые клавиатуры, наушники, колонки SberBoom и корпоративный мерч",
-      "detail_error": null,
-      "first_seen": "2026-12-08",
-      "last_seen": "2026-12-09",
-      "source_domains": [
-        "consent.google.com",
-        "cs.hse.ru",
-        "news.google.com"
-      ],
-      "member_urls": [
-        "https://news.google.com/rss/articles/CBMiR0FVX3lxTFBmaDE2T2E0SDA5Y0FUbGFVazlhZFUtRl9pT0xzRTF0UFBqQWNNNzdLQVFZTjhHR0xlWExQQW5xVnFBWU01ZTkw?oc=5",
-        "https://cs.hse.ru/sber/hack-lab",
-        "https://consent.google.com/m?cm=2&continue=https%3A%2F%2Fnews.google.com%2Frss%2Farticles%2FCBMiR0FVX3lxTFBmaDE2T2E0SDA5Y0FUbGFVazlhZFUtRl9pT0xzRTF0UFBqQWNNNzdLQVFZTjhHR0xlWExQQW5xVnFBWU01ZTkw&gl=DE&hl=ru&m=0&pc=n&src=1"
-      ],
-      "mention_count": 3,
-      "independent_sources_count": 1,
-      "effective_sources": 0.8,
-      "source_diversity": 1,
-      "channel_types": [
-        "university"
-      ],
-      "source_families": [
-        "hse.ru"
-      ],
-      "credibility_score": 22,
-      "multisource_hype_score": 30,
-      "sources": [
-        {
-          "url": "https://cs.hse.ru/sber/hack-lab",
-          "canonical_url": "https://cs.hse.ru/sber/hack-lab",
-          "kind": "keenable",
-          "domain": "cs.hse.ru",
-          "source_family": "hse.ru",
-          "channel_type": "university",
-          "trust_tier": 3,
-          "published": null,
-          "deadline": null,
-          "title": "Хакатон Hack Lab",
-          "state": "review",
-          "contributed": [
-            "canonical_url",
-            "title",
-            "evidence_excerpt"
-          ]
-        },
-        {
-          "url": "https://consent.google.com/m?cm=2&continue=https%3A%2F%2Fnews.google.com%2Frss%2Farticles%2FCBMiR0FVX3lxTFBmaDE2T2E0SDA5Y0FUbGFVazlhZFUtRl9pT0xzRTF0UFBqQWNNNzdLQVFZTjhHR0xlWExQQW5xVnFBWU01ZTkw&gl=DE&hl=ru&m=0&pc=n&src=1",
-          "canonical_url": "https://consent.google.com/m?cm=2&continue=https%3A%2F%2Fnews.google.com%2Frss%2Farticles%2FCBMiR0FVX3lxTFBmaDE2T2E0SDA5Y0FUbGFVazlhZFUtRl9pT0xzRTF0UFBqQWNNNzdLQVFZTjhHR0xlWExQQW5xVnFBWU01ZTkw&gl=DE&hl=ru&m=0&pc=n&src=1",
-          "kind": "google_news",
-          "domain": "consent.google.com",
-          "source_family": "hse.ru",
-          "channel_type": "university",
-          "trust_tier": 1,
-          "published": "2026-11-14",
-          "deadline": null,
-          "title": "Хакатон Hack Lab - Высшая школа экономики",
-          "state": "review",
-          "contributed": []
-        },
-        {
-          "url": "https://news.google.com/rss/articles/CBMiR0FVX3lxTFBmaDE2T2E0SDA5Y0FUbGFVazlhZFUtRl9pT0xzRTF0UFBqQWNNNzdLQVFZTjhHR0xlWExQQW5xVnFBWU01ZTkw?oc=5",
-          "canonical_url": "https://news.google.com/rss/articles/CBMiR0FVX3lxTFBmaDE2T2E0SDA5Y0FUbGFVazlhZFUtRl9pT0xzRTF0UFBqQWNNNzdLQVFZTjhHR0xlWExQQW5xVnFBWU01ZTkw",
-          "kind": "google_news",
-          "domain": "news.google.com",
-          "source_family": "hse.ru",
-          "channel_type": "university",
-          "trust_tier": 1,
-          "published": "2026-11-14",
-          "deadline": null,
-          "title": "Хакатон Hack Lab - Высшая школа экономики",
-          "state": "review",
-          "contributed": [
-            "published"
-          ]
-        }
-      ],
-      "tier_used": "tier1_direct_python",
-      "error_class": "ok",
-      "fingerprint": "940d1524378ca2de477b0cc94662c028ccd425dfa4cb0c157a7b77af39521f5f",
-      "prize_display": null,
-      "profit_score": 0,
-      "competition_score": 19,
-      "competition_level": "low",
-      "hype_score": 36,
-      "roi_score": 16,
-      "tags": [
-        "AI/LLM",
-        "Вуз/Регион"
-      ],
-      "ru_payout_eligible": true,
-      "is_cash_prize": false,
-      "model_version": "hgb-lcb-v2.0",
-      "rank_score": 16.0,
-      "score_median": 21.54,
-      "score_ucb": 26.46,
-      "score_ci_low": 10.95,
-      "score_ci_high": 42.38,
-      "confidence": 0.588,
-      "tier": "C",
-      "rollover_risk": false,
-      "roi_breakdown": {
-        "model": "hgb-lcb-v2.0",
-        "pillars_weighted": {
-          "econ": 0.198011,
-          "act": 0.144,
-          "fit": 0.1352
-        },
-        "mu_core": 0.477211,
-        "sigma_core": 0.08265,
-        "v_gate": 0.387072,
-        "sigma_gate_eff": 0.184416,
-        "mu_z": 0.184715,
-        "sigma_z": 0.094872,
-        "lognormal": {
-          "m_ln": -1.806,
-          "s_ln": 0.48386,
-          "beta_lcb": 0.7,
-          "display_gamma": 0.85
-        },
-        "quantiles": {
-          "ci_low_05": 10.95,
-          "rank_lcb": 16.0,
-          "median_50": 21.54,
-          "ucb": 26.46,
-          "ci_high_95": 42.38
-        },
-        "confidence": 0.588,
-        "tier": "C",
-        "data_origin": {
-          "prize": "none_verified_by_llm",
-          "deadline": "unknown",
-          "teams": "hybrid_equilibrium_prior"
-        },
-        "multi_source": {
-          "corroborating_sources": 1,
-          "effective_sources": 0.8,
-          "credibility_score": 22.0,
-          "multisource_hype_score": 30.0
-        }
-      },
-      "explanation": {
-        "summary_ru": "Без подтверждённого приза (C): статус регистрации не подтверждён, дедлайн не указан",
-        "gate": {
-          "v_gate": 0.3871,
-          "p_event": 0.72,
-          "p_active": 0.56,
-          "p_fit": 0.96,
-          "passed": true
-        },
-        "pillars": {
-          "econ": {
-            "value": 0.45,
-            "weight": 0.44,
-            "sigma": 0.1091
-          },
-          "act": {
-            "value": 0.48,
-            "weight": 0.3,
-            "sigma": 0.22
-          },
-          "fit": {
-            "value": 0.52,
-            "weight": 0.26,
-            "sigma": 0.05
-          }
-        },
-        "economics": {
-          "prize_raw_rub": null,
-          "prize_kind": "none",
-          "cash_multiplier": 0.22,
-          "n_tracks": 1,
-          "prize_per_track_rub": null,
-          "prize_soft_capped_rub": 0,
-          "non_cash_career_rub": 0,
-          "entry_fee_rub": null,
-          "team_size": 2.5,
-          "effort_hours": 36.0,
-          "est_teams_per_track": 9.9,
-          "teams_observed": false,
-          "win_prob_top3": 0.6347,
-          "ev_point_rub_per_hour": 0.0,
-          "ev_risk_adj_rub_per_hour": 0.0
-        },
-        "uncertainty": {
-          "sigma_total": 0.09487,
-          "s_lognormal": 0.48386,
-          "missing_fields": [
-            "deadline",
-            "teams_observed",
-            "registration_links"
-          ],
-          "corroborating_sources": 1
-        },
-        "reasons": [
-          "+ Ценные вещевые призы (техника/гаджеты)",
-          "+ Низкая расчётная конкуренция (~10 ком./трек, шанс топ-3 ~63.5%)"
-        ],
-        "warnings": [
-          "Призовой фонд не указан (оценка без выдуманного приора)",
-          "Дедлайн не подтверждён (расширенный доверительный интервал) — проверьте на сайте",
-          "Приз неденежный (гаджеты): эквивалент оценён с повышенной неопределённостью"
-        ]
-      },
-      "priority": "normal",
-      "llm_verdict": {
-        "model": "gemini-web-neon-chat",
-        "judged_at": "2026-12-09",
-        "is_it_hackathon": true,
-        "reg_status": "unknown",
-        "ai_allowed": "unknown",
-        "reject_reason": null
-      }
-    },
-    {
-      "cluster_id": "evt_5513f7635bcc",
-      "url": "https://events.nsu.ru/page3957687.html",
-      "canonical_key": "events.nsu.ru/page3957687.html",
-      "title": "Хакатон «Оракул цен на нефтехимические продукты»",
-      "published": null,
-      "deadline": null,
-      "event_end": null,
-      "state": "review",
-      "reconciled_state": "review",
-      "has_conflict_ended": false,
-      "prize_rub": 50000,
-      "has_prize": true,
-      "prize_type": "cash",
-      "entry_fee_rub": null,
-      "format_mode": "unknown",
-      "source_kinds": [
-        "keenable"
-      ],
-      "registration_links": [
-        "https://events.nsu.ru/page3957687.html"
-      ],
-      "registration_checks": [],
-      "evidence_excerpt": "Хочешь получить опыт решения реальной практической задачи, прокачать свои навыки в анализе данных, Machine and Deep Learning и выиграть до 50 000 рублей? Собери команду и прими участие в хакатоне «Оракул цен на нефтехимические продукты», организованным Новосибирским государственным университетом. Это конкурс, направленный на решение практических задач в области IT. Он ориентирован на студентов, заинтересованных в анализе данных, прогнозировании и",
-      "detail_error": null,
-      "first_seen": "2026-12-08",
-      "last_seen": "2026-12-08",
-      "source_domains": [
-        "events.nsu.ru"
-      ],
-      "member_urls": [
-        "https://events.nsu.ru/page3957687.html"
-      ],
-      "mention_count": 1,
-      "independent_sources_count": 1,
-      "effective_sources": 1.0,
-      "source_diversity": 1,
-      "channel_types": [
-        "official"
-      ],
-      "source_families": [
-        "nsu.ru"
-      ],
-      "credibility_score": 46,
-      "multisource_hype_score": 36,
-      "sources": [
-        {
-          "url": "https://events.nsu.ru/page3957687.html",
-          "canonical_url": "https://events.nsu.ru/page3957687.html",
-          "kind": "keenable",
-          "domain": "events.nsu.ru",
-          "source_family": "nsu.ru",
-          "channel_type": "official",
-          "trust_tier": 4,
-          "published": null,
-          "deadline": null,
-          "title": "Хакатон \"Оракул цен на нефтехимические продукты\"",
-          "state": "review",
-          "contributed": [
-            "canonical_url",
-            "title",
-            "prize",
-            "evidence_excerpt",
-            "registration_links"
-          ]
-        }
-      ],
-      "fingerprint": "e313097138650593a2ebfea8ec6bf26ae93705caa9976521f62c8bad5090663c",
-      "prize_display": "50 тыс. ₽",
-      "profit_score": 33,
-      "competition_score": 18,
-      "competition_level": "low",
-      "hype_score": 38,
-      "roi_score": 16,
-      "tags": [
-        "ML/DS",
-        "Вуз/Регион"
-      ],
-      "ru_payout_eligible": true,
-      "is_cash_prize": true,
-      "model_version": "hgb-lcb-v2.0",
-      "rank_score": 15.52,
-      "score_median": 21.53,
-      "score_ucb": 27.2,
-      "score_ci_low": 9.98,
-      "score_ci_high": 46.45,
-      "confidence": 0.556,
-      "tier": "C",
-      "rollover_risk": false,
-      "roi_breakdown": {
-        "model": "hgb-lcb-v2.0",
-        "pillars_weighted": {
-          "econ": 0.14487,
-          "act": 0.12,
-          "fit": 0.129896
-        },
-        "mu_core": 0.394766,
-        "sigma_core": 0.075522,
-        "v_gate": 0.48384,
-        "sigma_gate_eff": 0.26736,
-        "mu_z": 0.191003,
-        "sigma_z": 0.113501,
-        "lognormal": {
-          "m_ln": -1.80667,
-          "s_ln": 0.54992,
-          "beta_lcb": 0.7,
-          "display_gamma": 0.85
-        },
-        "quantiles": {
-          "ci_low_05": 9.98,
-          "rank_lcb": 15.52,
-          "median_50": 21.53,
-          "ucb": 27.2,
-          "ci_high_95": 46.45
-        },
-        "confidence": 0.556,
-        "tier": "C",
-        "data_origin": {
-          "prize": "verified",
-          "deadline": "unknown",
-          "teams": "hybrid_equilibrium_prior"
-        },
-        "multi_source": {
-          "corroborating_sources": 1,
-          "effective_sources": 1.0,
-          "credibility_score": 46.0,
-          "multisource_hype_score": 36.0
-        }
-      },
-      "explanation": {
-        "summary_ru": "Низкий приоритет / мало данных (C): ~81 ₽/ч (риск-скорр.), ~9 ком., шанс топ-3 ~60.8%, дедлайн не подтверждён",
-        "gate": {
-          "v_gate": 0.4838,
-          "p_event": 0.9,
-          "p_active": 0.56,
-          "p_fit": 0.96,
-          "passed": true
-        },
-        "pillars": {
-          "econ": {
-            "value": 0.3292,
-            "weight": 0.44,
-            "sigma": 0.078
-          },
-          "act": {
-            "value": 0.4,
-            "weight": 0.3,
-            "sigma": 0.22
-          },
-          "fit": {
-            "value": 0.4996,
-            "weight": 0.26,
-            "sigma": 0.05
-          }
-        },
-        "economics": {
-          "prize_raw_rub": 50000,
-          "prize_kind": "cash",
-          "cash_multiplier": 1.0,
-          "n_tracks": 1,
-          "prize_per_track_rub": 50000,
-          "prize_soft_capped_rub": 50000,
-          "non_cash_career_rub": 0,
-          "entry_fee_rub": null,
-          "team_size": 3.0,
-          "effort_hours": 36.0,
-          "est_teams_per_track": 9.2,
-          "teams_observed": false,
-          "win_prob_top3": 0.6084,
-          "ev_point_rub_per_hour": 99.2,
-          "ev_risk_adj_rub_per_hour": 81.3
-        },
-        "uncertainty": {
-          "sigma_total": 0.1135,
-          "s_lognormal": 0.54992,
-          "missing_fields": [
-            "deadline",
-            "teams_observed",
-            "registration_links"
-          ],
-          "corroborating_sources": 1
-        },
-        "reasons": [
-          "+ Подтверждённый денежный фонд 50 тыс. ₽",
-          "+ Низкая расчётная конкуренция (~9 ком./трек, шанс топ-3 ~60.8%)"
-        ],
-        "warnings": [
-          "Дедлайн не подтверждён (расширенный доверительный интервал) — проверьте на сайте"
-        ]
-      },
-      "priority": "normal",
-      "llm_verdict": {
-        "model": "gemini-web-neon-chat",
-        "judged_at": "2026-12-09",
-        "is_it_hackathon": true,
-        "reg_status": "unknown",
-        "ai_allowed": "unknown",
-        "reject_reason": null
-      }
-    },
-    {
-      "cluster_id": "evt_1e2050eae779",
-      "url": "https://event.cu.ru/master-hackathon-ml2026",
-      "canonical_key": "event.cu.ru/master-hackathon-ml2026",
-      "title": "ИИ ЧЕМП | Центральный университет × ИТМО",
-      "published": null,
-      "deadline": null,
-      "event_end": null,
-      "state": "review",
-      "reconciled_state": "review",
-      "has_conflict_ended": false,
-      "prize_rub": null,
-      "has_prize": false,
-      "prize_type": "none",
-      "entry_fee_rub": null,
-      "format_mode": "unknown",
-      "source_kinds": [
-        "keenable"
-      ],
-      "registration_links": [],
-      "registration_checks": [],
-      "evidence_excerpt": "# ИИ ЧЕМП Командный 24-часовой хакатон для студентов и выпускников технических специальностей, интересующихся машинным обучением, анализом данных и ИИ. сущностью - мастер-комнатой. Эту задачу решает ML-модель, а при неуверенных предсказаниях подключается краудсорсинг Разработать прототип, который сможет в real time определять в запросах к большим языковым моделям (LLM) наличие персональных данных, маскировать их и отправлять запрос в LLM. При",
-      "detail_error": null,
-      "first_seen": "2026-12-08",
-      "last_seen": "2026-12-08",
-      "source_domains": [
-        "event.cu.ru"
-      ],
-      "member_urls": [
-        "https://event.cu.ru/master-hackathon-ml2026"
-      ],
-      "mention_count": 1,
-      "independent_sources_count": 1,
-      "effective_sources": 0.8,
-      "source_diversity": 1,
-      "channel_types": [
-        "university"
-      ],
-      "source_families": [
-        "cu.ru"
-      ],
-      "credibility_score": 22,
-      "multisource_hype_score": 30,
-      "sources": [
-        {
-          "url": "https://event.cu.ru/master-hackathon-ml2026",
-          "canonical_url": "https://event.cu.ru/master-hackathon-ml2026",
-          "kind": "keenable",
-          "domain": "event.cu.ru",
-          "source_family": "cu.ru",
-          "channel_type": "university",
-          "trust_tier": 3,
-          "published": null,
-          "deadline": null,
-          "title": "ИИ ЧЕМП | Центральный университет × ИТМО",
-          "state": "review",
-          "contributed": [
-            "canonical_url",
-            "title",
-            "evidence_excerpt"
-          ]
-        }
-      ],
-      "fingerprint": "61498d5dc1c794829d1a4668ef4535be96ef02713c915bd1e4bf15ff4fc886f9",
-      "prize_display": null,
-      "profit_score": 0,
-      "competition_score": 17,
-      "competition_level": "low",
-      "hype_score": 42,
-      "roi_score": 9,
-      "tags": [
-        "AI/LLM",
-        "ML/DS",
-        "Вуз/Регион"
-      ],
-      "ru_payout_eligible": true,
-      "is_cash_prize": false,
-      "model_version": "hgb-lcb-v2.0",
-      "rank_score": 9.04,
-      "score_median": 14.1,
-      "score_ucb": 19.37,
-      "score_ci_low": 4.96,
-      "score_ci_high": 40.09,
-      "confidence": 0.48,
-      "tier": "C",
-      "rollover_risk": false,
-      "roi_breakdown": {
-        "model": "hgb-lcb-v2.0",
-        "pillars_weighted": {
-          "econ": 0.165384,
-          "act": 0.12,
-          "fit": 0.191776
-        },
-        "mu_core": 0.47716,
-        "sigma_core": 0.105149,
-        "v_gate": 0.27648,
-        "sigma_gate_eff": 0.225888,
-        "mu_z": 0.131925,
-        "sigma_z": 0.114135,
-        "lognormal": {
-          "m_ln": -2.30489,
-          "s_ln": 0.7475,
-          "beta_lcb": 0.7,
-          "display_gamma": 0.85
-        },
-        "quantiles": {
-          "ci_low_05": 4.96,
-          "rank_lcb": 9.04,
-          "median_50": 14.1,
-          "ucb": 19.37,
-          "ci_high_95": 40.09
-        },
-        "confidence": 0.48,
-        "tier": "C",
-        "data_origin": {
-          "prize": "none_verified_by_llm",
-          "deadline": "unknown",
-          "teams": "hybrid_equilibrium_prior"
-        },
-        "multi_source": {
-          "corroborating_sources": 1,
-          "effective_sources": 0.8,
-          "credibility_score": 22.0,
-          "multisource_hype_score": 30.0
-        }
-      },
-      "explanation": {
-        "summary_ru": "Без подтверждённого приза (C): статус регистрации не подтверждён, дедлайн не указан",
-        "gate": {
-          "v_gate": 0.2765,
-          "p_event": 0.72,
-          "p_active": 0.4,
-          "p_fit": 0.96,
-          "passed": true
-        },
-        "pillars": {
-          "econ": {
-            "value": 0.3759,
-            "weight": 0.44,
-            "sigma": 0.1837
-          },
-          "act": {
-            "value": 0.4,
-            "weight": 0.3,
-            "sigma": 0.22
-          },
-          "fit": {
-            "value": 0.7376,
-            "weight": 0.26,
-            "sigma": 0.05
-          }
-        },
-        "economics": {
-          "prize_raw_rub": null,
-          "prize_kind": "none",
-          "cash_multiplier": 1.0,
-          "n_tracks": 1,
-          "prize_per_track_rub": null,
-          "prize_soft_capped_rub": 0,
-          "non_cash_career_rub": 0,
-          "entry_fee_rub": null,
-          "team_size": 3.0,
-          "effort_hours": 18.0,
-          "est_teams_per_track": 9.0,
-          "teams_observed": false,
-          "win_prob_top3": 0.671,
-          "ev_point_rub_per_hour": 0.0,
-          "ev_risk_adj_rub_per_hour": 0.0
-        },
-        "uncertainty": {
-          "sigma_total": 0.11414,
-          "s_lognormal": 0.7475,
-          "missing_fields": [
-            "prize_rub",
-            "deadline",
-            "teams_observed",
-            "registration_links"
-          ],
-          "corroborating_sources": 1
-        },
-        "reasons": [
-          "+ Низкая расчётная конкуренция (~9 ком./трек, шанс топ-3 ~67.1%)",
-          "+ Короткий формат (18 ч) повышает доходность на час"
-        ],
-        "warnings": [
-          "Призовой фонд не указан (оценка без выдуманного приора)",
-          "Дедлайн не подтверждён (расширенный доверительный интервал) — проверьте на сайте"
-        ]
-      },
-      "priority": "normal",
-      "llm_verdict": {
-        "model": "gemini-web-neon-chat",
-        "judged_at": "2026-12-08",
-        "is_it_hackathon": true,
-        "reg_status": "unknown",
-        "ai_allowed": "yes",
         "reject_reason": null
       }
     },
@@ -25545,15 +24655,909 @@
         "reject_reason": null
       },
       "llm_rejected": true
+    },
+    {
+      "cluster_id": "evt_d0bb6fde44c9",
+      "url": "https://tbank.ru/solutioncup",
+      "canonical_key": "tbank.ru/solutioncup",
+      "title": "IT’s T-Bank Solution Cup",
+      "published": null,
+      "deadline": null,
+      "event_end": null,
+      "state": "not_competition",
+      "reconciled_state": "review",
+      "has_conflict_ended": false,
+      "prize_rub": null,
+      "has_prize": false,
+      "prize_type": "none",
+      "entry_fee_rub": null,
+      "format_mode": "hybrid",
+      "source_kinds": [
+        "keenable"
+      ],
+      "registration_links": [
+        "https://tbank.ru/solutioncup",
+        "https://tbank.ru/solutioncup/backend",
+        "https://tbank.ru/solutioncup/sre",
+        "https://tbank.ru/solutioncup/system-analytics"
+      ],
+      "registration_checks": [],
+      "evidence_excerpt": "- Выберите интересные вам направления - Решите задачи онлайн или офлайн, если вы находитесь в одном из 13 городов с очными площадками. Если участвуете очно, не забудьте взять с собой на площадку ноутбук и зарядку - Дождитесь результатов. Лучшие участники по каждому треку пройдут в финал Регистрируйтесь, решайте сложные задачи и побеждайте Перейдите на страницу трека и заполните форму. Если вы укажете город, где есть офлайн-площадка, мы сможем при",
+      "detail_error": null,
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-08",
+      "source_domains": [
+        "tbank.ru"
+      ],
+      "member_urls": [
+        "https://tbank.ru/solutioncup",
+        "https://tbank.ru/solutioncup/backend",
+        "https://tbank.ru/solutioncup/sre",
+        "https://tbank.ru/solutioncup/system-analytics"
+      ],
+      "mention_count": 4,
+      "independent_sources_count": 1,
+      "effective_sources": 1.0,
+      "source_diversity": 1,
+      "channel_types": [
+        "official"
+      ],
+      "source_families": [
+        "tbank.ru"
+      ],
+      "credibility_score": 46,
+      "multisource_hype_score": 36,
+      "sources": [
+        {
+          "url": "https://tbank.ru/solutioncup",
+          "canonical_url": "https://tbank.ru/solutioncup",
+          "kind": "keenable",
+          "domain": "tbank.ru",
+          "source_family": "tbank.ru",
+          "channel_type": "official",
+          "trust_tier": 4,
+          "published": null,
+          "deadline": null,
+          "title": "IT’s T‑Bank Solution Cup — соревнования для опытных разработчиков и аналитиков",
+          "state": "review",
+          "contributed": [
+            "canonical_url",
+            "title",
+            "evidence_excerpt",
+            "registration_links"
+          ]
+        },
+        {
+          "url": "https://tbank.ru/solutioncup/backend",
+          "canonical_url": "https://tbank.ru/solutioncup/backend",
+          "kind": "keenable",
+          "domain": "tbank.ru",
+          "source_family": "tbank.ru",
+          "channel_type": "official",
+          "trust_tier": 4,
+          "published": null,
+          "deadline": null,
+          "title": "IT's T‑Bank Solution Cup. Backend — соревнования для опытных разработчиков",
+          "state": "review",
+          "contributed": [
+            "registration_links"
+          ]
+        },
+        {
+          "url": "https://tbank.ru/solutioncup/sre",
+          "canonical_url": "https://tbank.ru/solutioncup/sre",
+          "kind": "keenable",
+          "domain": "tbank.ru",
+          "source_family": "tbank.ru",
+          "channel_type": "official",
+          "trust_tier": 4,
+          "published": null,
+          "deadline": null,
+          "title": "IT's T‑Bank Solution Cup. SRE — соревнования для опытных разработчиков и инженеров",
+          "state": "review",
+          "contributed": [
+            "registration_links"
+          ]
+        },
+        {
+          "url": "https://tbank.ru/solutioncup/system-analytics",
+          "canonical_url": "https://tbank.ru/solutioncup/system-analytics",
+          "kind": "keenable",
+          "domain": "tbank.ru",
+          "source_family": "tbank.ru",
+          "channel_type": "official",
+          "trust_tier": 4,
+          "published": null,
+          "deadline": null,
+          "title": "IT's T‑Bank Solution Cup. Системный анализ — соревнования для опытных разработчиков и аналитиков",
+          "state": "review",
+          "contributed": [
+            "registration_links"
+          ]
+        }
+      ],
+      "fingerprint": "6b570dd15d9d1b7014b74259efe5140c2b84b6ae97ce9ee66d377b9fb233ebe9",
+      "prize_display": null,
+      "profit_score": 0,
+      "competition_score": 53,
+      "competition_level": "medium",
+      "hype_score": 39,
+      "roi_score": 21,
+      "tags": [
+        "SRE/Dev/Code",
+        "DevOps/SRE",
+        "Web/Frontend",
+        "Топ-бренд",
+        "Гибрид"
+      ],
+      "ru_payout_eligible": true,
+      "is_cash_prize": false,
+      "model_version": "hgb-lcb-v2.0",
+      "rank_score": 20.52,
+      "score_median": 28.46,
+      "score_ucb": 35.96,
+      "score_ci_low": 13.19,
+      "score_ci_high": 61.42,
+      "confidence": 0.556,
+      "tier": "filtered_noise",
+      "rollover_risk": false,
+      "roi_breakdown": {
+        "model": "hgb-lcb-v2.0",
+        "pillars_weighted": {
+          "econ": 0.2469,
+          "act": 0.156,
+          "fit": 0.145288
+        },
+        "mu_core": 0.548188,
+        "sigma_core": 0.105149,
+        "v_gate": 0.48384,
+        "sigma_gate_eff": 0.26736,
+        "mu_z": 0.265235,
+        "sigma_z": 0.157669,
+        "lognormal": {
+          "m_ln": -1.47844,
+          "s_ln": 0.55009,
+          "beta_lcb": 0.7,
+          "display_gamma": 0.85
+        },
+        "quantiles": {
+          "ci_low_05": 13.19,
+          "rank_lcb": 20.52,
+          "median_50": 28.46,
+          "ucb": 35.96,
+          "ci_high_95": 61.42
+        },
+        "confidence": 0.556,
+        "tier": "C",
+        "data_origin": {
+          "prize": "none_verified_by_llm",
+          "deadline": "unknown",
+          "teams": "hybrid_equilibrium_prior"
+        },
+        "multi_source": {
+          "corroborating_sources": 1,
+          "effective_sources": 1.0,
+          "credibility_score": 46.0,
+          "multisource_hype_score": 36.0
+        }
+      },
+      "explanation": {
+        "summary_ru": "Без подтверждённого приза (C): регистрация открыта, дедлайн не указан",
+        "gate": {
+          "v_gate": 0.4838,
+          "p_event": 0.9,
+          "p_active": 0.56,
+          "p_fit": 0.96,
+          "passed": true
+        },
+        "pillars": {
+          "econ": {
+            "value": 0.5611,
+            "weight": 0.44,
+            "sigma": 0.1837
+          },
+          "act": {
+            "value": 0.52,
+            "weight": 0.3,
+            "sigma": 0.22
+          },
+          "fit": {
+            "value": 0.5588,
+            "weight": 0.26,
+            "sigma": 0.05
+          }
+        },
+        "economics": {
+          "prize_raw_rub": null,
+          "prize_kind": "none",
+          "cash_multiplier": 1.0,
+          "n_tracks": 1,
+          "prize_per_track_rub": null,
+          "prize_soft_capped_rub": 0,
+          "non_cash_career_rub": 0,
+          "entry_fee_rub": null,
+          "team_size": 3.0,
+          "effort_hours": 18.0,
+          "est_teams_per_track": 57.7,
+          "teams_observed": false,
+          "win_prob_top3": 0.151,
+          "ev_point_rub_per_hour": 0.0,
+          "ev_risk_adj_rub_per_hour": 0.0
+        },
+        "uncertainty": {
+          "sigma_total": 0.15767,
+          "s_lognormal": 0.55009,
+          "missing_fields": [
+            "prize_rub",
+            "deadline",
+            "teams_observed"
+          ],
+          "corroborating_sources": 1
+        },
+        "reasons": [
+          "+ Короткий формат (18 ч) повышает доходность на час"
+        ],
+        "warnings": [
+          "Призовой фонд не указан (оценка без выдуманного приора)",
+          "Дедлайн не подтверждён (расширенный доверительный интервал) — проверьте на сайте"
+        ]
+      },
+      "priority": "normal",
+      "llm_verdict": {
+        "model": "gemini-web-neon-chat",
+        "judged_at": "2026-12-09",
+        "is_it_hackathon": true,
+        "reg_status": "unknown",
+        "ai_allowed": "unknown",
+        "reject_reason": "undated_unverified_zombie"
+      },
+      "llm_rejected": true
+    },
+    {
+      "cluster_id": "evt_69923d817441",
+      "url": "https://cs.hse.ru/sber/hack-lab",
+      "canonical_key": "cs.hse.ru/sber/hack-lab",
+      "title": "Хакатон Hack Lab",
+      "published": "2026-11-14",
+      "deadline": null,
+      "event_end": null,
+      "state": "not_competition",
+      "reconciled_state": "review",
+      "has_conflict_ended": false,
+      "prize_rub": null,
+      "has_prize": false,
+      "prize_type": "none",
+      "entry_fee_rub": null,
+      "format_mode": "unknown",
+      "source_kinds": [
+        "google_news",
+        "keenable"
+      ],
+      "registration_links": [],
+      "registration_checks": [],
+      "evidence_excerpt": "Мы ждем команды по 2-3 человека из студентов 3-4 курсов бакалавриата и студентов магистратуры с техническим бэкграундом. Знание нейронных сетей и методов машинного обучения обязательно, опыт работы с графовыми нейросетями или компиляторами станет серьезным преимуществом. Неважно, пишете вы на Python или C++ - главное, чтобы вы умели видеть структуру за массивом данных. ### Призы Игровые клавиатуры, наушники, колонки SberBoom и корпоративный мерч",
+      "detail_error": null,
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-09",
+      "source_domains": [
+        "consent.google.com",
+        "cs.hse.ru",
+        "news.google.com"
+      ],
+      "member_urls": [
+        "https://news.google.com/rss/articles/CBMiR0FVX3lxTFBmaDE2T2E0SDA5Y0FUbGFVazlhZFUtRl9pT0xzRTF0UFBqQWNNNzdLQVFZTjhHR0xlWExQQW5xVnFBWU01ZTkw?oc=5",
+        "https://cs.hse.ru/sber/hack-lab",
+        "https://consent.google.com/m?cm=2&continue=https%3A%2F%2Fnews.google.com%2Frss%2Farticles%2FCBMiR0FVX3lxTFBmaDE2T2E0SDA5Y0FUbGFVazlhZFUtRl9pT0xzRTF0UFBqQWNNNzdLQVFZTjhHR0xlWExQQW5xVnFBWU01ZTkw&gl=DE&hl=ru&m=0&pc=n&src=1"
+      ],
+      "mention_count": 3,
+      "independent_sources_count": 1,
+      "effective_sources": 0.8,
+      "source_diversity": 1,
+      "channel_types": [
+        "university"
+      ],
+      "source_families": [
+        "hse.ru"
+      ],
+      "credibility_score": 22,
+      "multisource_hype_score": 30,
+      "sources": [
+        {
+          "url": "https://cs.hse.ru/sber/hack-lab",
+          "canonical_url": "https://cs.hse.ru/sber/hack-lab",
+          "kind": "keenable",
+          "domain": "cs.hse.ru",
+          "source_family": "hse.ru",
+          "channel_type": "university",
+          "trust_tier": 3,
+          "published": null,
+          "deadline": null,
+          "title": "Хакатон Hack Lab",
+          "state": "review",
+          "contributed": [
+            "canonical_url",
+            "title",
+            "evidence_excerpt"
+          ]
+        },
+        {
+          "url": "https://consent.google.com/m?cm=2&continue=https%3A%2F%2Fnews.google.com%2Frss%2Farticles%2FCBMiR0FVX3lxTFBmaDE2T2E0SDA5Y0FUbGFVazlhZFUtRl9pT0xzRTF0UFBqQWNNNzdLQVFZTjhHR0xlWExQQW5xVnFBWU01ZTkw&gl=DE&hl=ru&m=0&pc=n&src=1",
+          "canonical_url": "https://consent.google.com/m?cm=2&continue=https%3A%2F%2Fnews.google.com%2Frss%2Farticles%2FCBMiR0FVX3lxTFBmaDE2T2E0SDA5Y0FUbGFVazlhZFUtRl9pT0xzRTF0UFBqQWNNNzdLQVFZTjhHR0xlWExQQW5xVnFBWU01ZTkw&gl=DE&hl=ru&m=0&pc=n&src=1",
+          "kind": "google_news",
+          "domain": "consent.google.com",
+          "source_family": "hse.ru",
+          "channel_type": "university",
+          "trust_tier": 1,
+          "published": "2026-11-14",
+          "deadline": null,
+          "title": "Хакатон Hack Lab - Высшая школа экономики",
+          "state": "review",
+          "contributed": []
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMiR0FVX3lxTFBmaDE2T2E0SDA5Y0FUbGFVazlhZFUtRl9pT0xzRTF0UFBqQWNNNzdLQVFZTjhHR0xlWExQQW5xVnFBWU01ZTkw?oc=5",
+          "canonical_url": "https://news.google.com/rss/articles/CBMiR0FVX3lxTFBmaDE2T2E0SDA5Y0FUbGFVazlhZFUtRl9pT0xzRTF0UFBqQWNNNzdLQVFZTjhHR0xlWExQQW5xVnFBWU01ZTkw",
+          "kind": "google_news",
+          "domain": "news.google.com",
+          "source_family": "hse.ru",
+          "channel_type": "university",
+          "trust_tier": 1,
+          "published": "2026-11-14",
+          "deadline": null,
+          "title": "Хакатон Hack Lab - Высшая школа экономики",
+          "state": "review",
+          "contributed": [
+            "published"
+          ]
+        }
+      ],
+      "tier_used": "tier1_direct_python",
+      "error_class": "ok",
+      "fingerprint": "940d1524378ca2de477b0cc94662c028ccd425dfa4cb0c157a7b77af39521f5f",
+      "prize_display": null,
+      "profit_score": 0,
+      "competition_score": 19,
+      "competition_level": "low",
+      "hype_score": 36,
+      "roi_score": 16,
+      "tags": [
+        "AI/LLM",
+        "Вуз/Регион"
+      ],
+      "ru_payout_eligible": true,
+      "is_cash_prize": false,
+      "model_version": "hgb-lcb-v2.0",
+      "rank_score": 16.0,
+      "score_median": 21.54,
+      "score_ucb": 26.46,
+      "score_ci_low": 10.95,
+      "score_ci_high": 42.38,
+      "confidence": 0.588,
+      "tier": "filtered_noise",
+      "rollover_risk": false,
+      "roi_breakdown": {
+        "model": "hgb-lcb-v2.0",
+        "pillars_weighted": {
+          "econ": 0.198011,
+          "act": 0.144,
+          "fit": 0.1352
+        },
+        "mu_core": 0.477211,
+        "sigma_core": 0.08265,
+        "v_gate": 0.387072,
+        "sigma_gate_eff": 0.184416,
+        "mu_z": 0.184715,
+        "sigma_z": 0.094872,
+        "lognormal": {
+          "m_ln": -1.806,
+          "s_ln": 0.48386,
+          "beta_lcb": 0.7,
+          "display_gamma": 0.85
+        },
+        "quantiles": {
+          "ci_low_05": 10.95,
+          "rank_lcb": 16.0,
+          "median_50": 21.54,
+          "ucb": 26.46,
+          "ci_high_95": 42.38
+        },
+        "confidence": 0.588,
+        "tier": "C",
+        "data_origin": {
+          "prize": "none_verified_by_llm",
+          "deadline": "unknown",
+          "teams": "hybrid_equilibrium_prior"
+        },
+        "multi_source": {
+          "corroborating_sources": 1,
+          "effective_sources": 0.8,
+          "credibility_score": 22.0,
+          "multisource_hype_score": 30.0
+        }
+      },
+      "explanation": {
+        "summary_ru": "Без подтверждённого приза (C): статус регистрации не подтверждён, дедлайн не указан",
+        "gate": {
+          "v_gate": 0.3871,
+          "p_event": 0.72,
+          "p_active": 0.56,
+          "p_fit": 0.96,
+          "passed": true
+        },
+        "pillars": {
+          "econ": {
+            "value": 0.45,
+            "weight": 0.44,
+            "sigma": 0.1091
+          },
+          "act": {
+            "value": 0.48,
+            "weight": 0.3,
+            "sigma": 0.22
+          },
+          "fit": {
+            "value": 0.52,
+            "weight": 0.26,
+            "sigma": 0.05
+          }
+        },
+        "economics": {
+          "prize_raw_rub": null,
+          "prize_kind": "none",
+          "cash_multiplier": 0.22,
+          "n_tracks": 1,
+          "prize_per_track_rub": null,
+          "prize_soft_capped_rub": 0,
+          "non_cash_career_rub": 0,
+          "entry_fee_rub": null,
+          "team_size": 2.5,
+          "effort_hours": 36.0,
+          "est_teams_per_track": 9.9,
+          "teams_observed": false,
+          "win_prob_top3": 0.6347,
+          "ev_point_rub_per_hour": 0.0,
+          "ev_risk_adj_rub_per_hour": 0.0
+        },
+        "uncertainty": {
+          "sigma_total": 0.09487,
+          "s_lognormal": 0.48386,
+          "missing_fields": [
+            "deadline",
+            "teams_observed",
+            "registration_links"
+          ],
+          "corroborating_sources": 1
+        },
+        "reasons": [
+          "+ Ценные вещевые призы (техника/гаджеты)",
+          "+ Низкая расчётная конкуренция (~10 ком./трек, шанс топ-3 ~63.5%)"
+        ],
+        "warnings": [
+          "Призовой фонд не указан (оценка без выдуманного приора)",
+          "Дедлайн не подтверждён (расширенный доверительный интервал) — проверьте на сайте",
+          "Приз неденежный (гаджеты): эквивалент оценён с повышенной неопределённостью"
+        ]
+      },
+      "priority": "normal",
+      "llm_verdict": {
+        "model": "gemini-web-neon-chat",
+        "judged_at": "2026-12-09",
+        "is_it_hackathon": false,
+        "reg_status": "unknown",
+        "ai_allowed": "unknown",
+        "reject_reason": "Строго для студентов 3-4 курсов бакалавриата и магистратуры"
+      },
+      "llm_rejected": true
+    },
+    {
+      "cluster_id": "evt_5513f7635bcc",
+      "url": "https://events.nsu.ru/page3957687.html",
+      "canonical_key": "events.nsu.ru/page3957687.html",
+      "title": "Хакатон «Оракул цен на нефтехимические продукты»",
+      "published": null,
+      "deadline": null,
+      "event_end": null,
+      "state": "not_competition",
+      "reconciled_state": "review",
+      "has_conflict_ended": false,
+      "prize_rub": 50000,
+      "has_prize": true,
+      "prize_type": "cash",
+      "entry_fee_rub": null,
+      "format_mode": "unknown",
+      "source_kinds": [
+        "keenable"
+      ],
+      "registration_links": [
+        "https://events.nsu.ru/page3957687.html"
+      ],
+      "registration_checks": [],
+      "evidence_excerpt": "Хочешь получить опыт решения реальной практической задачи, прокачать свои навыки в анализе данных, Machine and Deep Learning и выиграть до 50 000 рублей? Собери команду и прими участие в хакатоне «Оракул цен на нефтехимические продукты», организованным Новосибирским государственным университетом. Это конкурс, направленный на решение практических задач в области IT. Он ориентирован на студентов, заинтересованных в анализе данных, прогнозировании и",
+      "detail_error": null,
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-08",
+      "source_domains": [
+        "events.nsu.ru"
+      ],
+      "member_urls": [
+        "https://events.nsu.ru/page3957687.html"
+      ],
+      "mention_count": 1,
+      "independent_sources_count": 1,
+      "effective_sources": 1.0,
+      "source_diversity": 1,
+      "channel_types": [
+        "official"
+      ],
+      "source_families": [
+        "nsu.ru"
+      ],
+      "credibility_score": 46,
+      "multisource_hype_score": 36,
+      "sources": [
+        {
+          "url": "https://events.nsu.ru/page3957687.html",
+          "canonical_url": "https://events.nsu.ru/page3957687.html",
+          "kind": "keenable",
+          "domain": "events.nsu.ru",
+          "source_family": "nsu.ru",
+          "channel_type": "official",
+          "trust_tier": 4,
+          "published": null,
+          "deadline": null,
+          "title": "Хакатон \"Оракул цен на нефтехимические продукты\"",
+          "state": "review",
+          "contributed": [
+            "canonical_url",
+            "title",
+            "prize",
+            "evidence_excerpt",
+            "registration_links"
+          ]
+        }
+      ],
+      "fingerprint": "e313097138650593a2ebfea8ec6bf26ae93705caa9976521f62c8bad5090663c",
+      "prize_display": "50 тыс. ₽",
+      "profit_score": 33,
+      "competition_score": 18,
+      "competition_level": "low",
+      "hype_score": 38,
+      "roi_score": 16,
+      "tags": [
+        "ML/DS",
+        "Вуз/Регион"
+      ],
+      "ru_payout_eligible": true,
+      "is_cash_prize": true,
+      "model_version": "hgb-lcb-v2.0",
+      "rank_score": 15.52,
+      "score_median": 21.53,
+      "score_ucb": 27.2,
+      "score_ci_low": 9.98,
+      "score_ci_high": 46.45,
+      "confidence": 0.556,
+      "tier": "filtered_noise",
+      "rollover_risk": false,
+      "roi_breakdown": {
+        "model": "hgb-lcb-v2.0",
+        "pillars_weighted": {
+          "econ": 0.14487,
+          "act": 0.12,
+          "fit": 0.129896
+        },
+        "mu_core": 0.394766,
+        "sigma_core": 0.075522,
+        "v_gate": 0.48384,
+        "sigma_gate_eff": 0.26736,
+        "mu_z": 0.191003,
+        "sigma_z": 0.113501,
+        "lognormal": {
+          "m_ln": -1.80667,
+          "s_ln": 0.54992,
+          "beta_lcb": 0.7,
+          "display_gamma": 0.85
+        },
+        "quantiles": {
+          "ci_low_05": 9.98,
+          "rank_lcb": 15.52,
+          "median_50": 21.53,
+          "ucb": 27.2,
+          "ci_high_95": 46.45
+        },
+        "confidence": 0.556,
+        "tier": "C",
+        "data_origin": {
+          "prize": "verified",
+          "deadline": "unknown",
+          "teams": "hybrid_equilibrium_prior"
+        },
+        "multi_source": {
+          "corroborating_sources": 1,
+          "effective_sources": 1.0,
+          "credibility_score": 46.0,
+          "multisource_hype_score": 36.0
+        }
+      },
+      "explanation": {
+        "summary_ru": "Низкий приоритет / мало данных (C): ~81 ₽/ч (риск-скорр.), ~9 ком., шанс топ-3 ~60.8%, дедлайн не подтверждён",
+        "gate": {
+          "v_gate": 0.4838,
+          "p_event": 0.9,
+          "p_active": 0.56,
+          "p_fit": 0.96,
+          "passed": true
+        },
+        "pillars": {
+          "econ": {
+            "value": 0.3292,
+            "weight": 0.44,
+            "sigma": 0.078
+          },
+          "act": {
+            "value": 0.4,
+            "weight": 0.3,
+            "sigma": 0.22
+          },
+          "fit": {
+            "value": 0.4996,
+            "weight": 0.26,
+            "sigma": 0.05
+          }
+        },
+        "economics": {
+          "prize_raw_rub": 50000,
+          "prize_kind": "cash",
+          "cash_multiplier": 1.0,
+          "n_tracks": 1,
+          "prize_per_track_rub": 50000,
+          "prize_soft_capped_rub": 50000,
+          "non_cash_career_rub": 0,
+          "entry_fee_rub": null,
+          "team_size": 3.0,
+          "effort_hours": 36.0,
+          "est_teams_per_track": 9.2,
+          "teams_observed": false,
+          "win_prob_top3": 0.6084,
+          "ev_point_rub_per_hour": 99.2,
+          "ev_risk_adj_rub_per_hour": 81.3
+        },
+        "uncertainty": {
+          "sigma_total": 0.1135,
+          "s_lognormal": 0.54992,
+          "missing_fields": [
+            "deadline",
+            "teams_observed",
+            "registration_links"
+          ],
+          "corroborating_sources": 1
+        },
+        "reasons": [
+          "+ Подтверждённый денежный фонд 50 тыс. ₽",
+          "+ Низкая расчётная конкуренция (~9 ком./трек, шанс топ-3 ~60.8%)"
+        ],
+        "warnings": [
+          "Дедлайн не подтверждён (расширенный доверительный интервал) — проверьте на сайте"
+        ]
+      },
+      "priority": "normal",
+      "llm_verdict": {
+        "model": "gemini-web-neon-chat",
+        "judged_at": "2026-12-09",
+        "is_it_hackathon": true,
+        "reg_status": "unknown",
+        "ai_allowed": "unknown",
+        "reject_reason": "undated_unverified_zombie"
+      },
+      "llm_rejected": true
+    },
+    {
+      "cluster_id": "evt_1e2050eae779",
+      "url": "https://event.cu.ru/master-hackathon-ml2026",
+      "canonical_key": "event.cu.ru/master-hackathon-ml2026",
+      "title": "ИИ ЧЕМП | Центральный университет × ИТМО",
+      "published": null,
+      "deadline": null,
+      "event_end": null,
+      "state": "not_competition",
+      "reconciled_state": "review",
+      "has_conflict_ended": false,
+      "prize_rub": null,
+      "has_prize": false,
+      "prize_type": "none",
+      "entry_fee_rub": null,
+      "format_mode": "unknown",
+      "source_kinds": [
+        "keenable"
+      ],
+      "registration_links": [],
+      "registration_checks": [],
+      "evidence_excerpt": "# ИИ ЧЕМП Командный 24-часовой хакатон для студентов и выпускников технических специальностей, интересующихся машинным обучением, анализом данных и ИИ. сущностью - мастер-комнатой. Эту задачу решает ML-модель, а при неуверенных предсказаниях подключается краудсорсинг Разработать прототип, который сможет в real time определять в запросах к большим языковым моделям (LLM) наличие персональных данных, маскировать их и отправлять запрос в LLM. При",
+      "detail_error": null,
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-08",
+      "source_domains": [
+        "event.cu.ru"
+      ],
+      "member_urls": [
+        "https://event.cu.ru/master-hackathon-ml2026"
+      ],
+      "mention_count": 1,
+      "independent_sources_count": 1,
+      "effective_sources": 0.8,
+      "source_diversity": 1,
+      "channel_types": [
+        "university"
+      ],
+      "source_families": [
+        "cu.ru"
+      ],
+      "credibility_score": 22,
+      "multisource_hype_score": 30,
+      "sources": [
+        {
+          "url": "https://event.cu.ru/master-hackathon-ml2026",
+          "canonical_url": "https://event.cu.ru/master-hackathon-ml2026",
+          "kind": "keenable",
+          "domain": "event.cu.ru",
+          "source_family": "cu.ru",
+          "channel_type": "university",
+          "trust_tier": 3,
+          "published": null,
+          "deadline": null,
+          "title": "ИИ ЧЕМП | Центральный университет × ИТМО",
+          "state": "review",
+          "contributed": [
+            "canonical_url",
+            "title",
+            "evidence_excerpt"
+          ]
+        }
+      ],
+      "fingerprint": "61498d5dc1c794829d1a4668ef4535be96ef02713c915bd1e4bf15ff4fc886f9",
+      "prize_display": null,
+      "profit_score": 0,
+      "competition_score": 17,
+      "competition_level": "low",
+      "hype_score": 42,
+      "roi_score": 9,
+      "tags": [
+        "AI/LLM",
+        "ML/DS",
+        "Вуз/Регион"
+      ],
+      "ru_payout_eligible": true,
+      "is_cash_prize": false,
+      "model_version": "hgb-lcb-v2.0",
+      "rank_score": 9.04,
+      "score_median": 14.1,
+      "score_ucb": 19.37,
+      "score_ci_low": 4.96,
+      "score_ci_high": 40.09,
+      "confidence": 0.48,
+      "tier": "filtered_noise",
+      "rollover_risk": false,
+      "roi_breakdown": {
+        "model": "hgb-lcb-v2.0",
+        "pillars_weighted": {
+          "econ": 0.165384,
+          "act": 0.12,
+          "fit": 0.191776
+        },
+        "mu_core": 0.47716,
+        "sigma_core": 0.105149,
+        "v_gate": 0.27648,
+        "sigma_gate_eff": 0.225888,
+        "mu_z": 0.131925,
+        "sigma_z": 0.114135,
+        "lognormal": {
+          "m_ln": -2.30489,
+          "s_ln": 0.7475,
+          "beta_lcb": 0.7,
+          "display_gamma": 0.85
+        },
+        "quantiles": {
+          "ci_low_05": 4.96,
+          "rank_lcb": 9.04,
+          "median_50": 14.1,
+          "ucb": 19.37,
+          "ci_high_95": 40.09
+        },
+        "confidence": 0.48,
+        "tier": "C",
+        "data_origin": {
+          "prize": "none_verified_by_llm",
+          "deadline": "unknown",
+          "teams": "hybrid_equilibrium_prior"
+        },
+        "multi_source": {
+          "corroborating_sources": 1,
+          "effective_sources": 0.8,
+          "credibility_score": 22.0,
+          "multisource_hype_score": 30.0
+        }
+      },
+      "explanation": {
+        "summary_ru": "Без подтверждённого приза (C): статус регистрации не подтверждён, дедлайн не указан",
+        "gate": {
+          "v_gate": 0.2765,
+          "p_event": 0.72,
+          "p_active": 0.4,
+          "p_fit": 0.96,
+          "passed": true
+        },
+        "pillars": {
+          "econ": {
+            "value": 0.3759,
+            "weight": 0.44,
+            "sigma": 0.1837
+          },
+          "act": {
+            "value": 0.4,
+            "weight": 0.3,
+            "sigma": 0.22
+          },
+          "fit": {
+            "value": 0.7376,
+            "weight": 0.26,
+            "sigma": 0.05
+          }
+        },
+        "economics": {
+          "prize_raw_rub": null,
+          "prize_kind": "none",
+          "cash_multiplier": 1.0,
+          "n_tracks": 1,
+          "prize_per_track_rub": null,
+          "prize_soft_capped_rub": 0,
+          "non_cash_career_rub": 0,
+          "entry_fee_rub": null,
+          "team_size": 3.0,
+          "effort_hours": 18.0,
+          "est_teams_per_track": 9.0,
+          "teams_observed": false,
+          "win_prob_top3": 0.671,
+          "ev_point_rub_per_hour": 0.0,
+          "ev_risk_adj_rub_per_hour": 0.0
+        },
+        "uncertainty": {
+          "sigma_total": 0.11414,
+          "s_lognormal": 0.7475,
+          "missing_fields": [
+            "prize_rub",
+            "deadline",
+            "teams_observed",
+            "registration_links"
+          ],
+          "corroborating_sources": 1
+        },
+        "reasons": [
+          "+ Низкая расчётная конкуренция (~9 ком./трек, шанс топ-3 ~67.1%)",
+          "+ Короткий формат (18 ч) повышает доходность на час"
+        ],
+        "warnings": [
+          "Призовой фонд не указан (оценка без выдуманного приора)",
+          "Дедлайн не подтверждён (расширенный доверительный интервал) — проверьте на сайте"
+        ]
+      },
+      "priority": "normal",
+      "llm_verdict": {
+        "model": "gemini-web-neon-chat",
+        "judged_at": "2026-12-09",
+        "is_it_hackathon": true,
+        "reg_status": "unknown",
+        "ai_allowed": "unknown",
+        "reject_reason": "undated_unverified_zombie"
+      },
+      "llm_rejected": true
     }
   ],
   "llm_judge": {
     "model": "gemini-web-neon-chat",
     "today": "2026-12-09",
     "live_mode": true,
-    "newly_judged": 3,
-    "cache_applied": 7,
-    "rejected_to_noise": 2,
+    "newly_judged": 5,
+    "cache_applied": 5,
+    "rejected_to_noise": 4,
     "errors": []
   }
 }
