@@ -99,8 +99,8 @@ def _gateway_available(key_path: Path = DEFAULT_KEY_PATH) -> str | None:
         return None
 
 
-MAX_LLM_TEXT_CHARS = 24000
-MAX_BATCH_USER_CHARS = 120000
+MAX_LLM_TEXT_CHARS = 10000
+MAX_BATCH_USER_CHARS = 22000
 
 
 def _html_to_clean_text(raw: bytes) -> str:
@@ -153,7 +153,7 @@ def _build_full_text_for_llm(item: dict[str, Any], *, fetch_live: bool = True, m
         for target_u in urls_to_try:
             fetched = _fetch_url_text(target_u)
             if fetched and len(fetched) > 120:
-                parts.append(f"[PAGE {target_u}]: {fetched[:14000]}")
+                parts.append(f"[PAGE {target_u}]: {fetched[:7000]}")
     combined = "\n\n".join(parts)
     return combined[:max_chars]
 
