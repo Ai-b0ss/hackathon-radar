@@ -442,3 +442,25 @@ func contextAround(text, needle string) string {
 	end := min(len(text), idx+len(needle)+100)
 	return text[start:end]
 }
+
+var dataPostAttrRE = regexp.MustCompile(`data-post="([A-Za-z][A-Za-z0-9_]{3,31})/([1-9][0-9]{0,12})"`)
+
+// ExtractTelegramMinMsgID returns the smallest message ID present in a t.me/s/<channel> HTML page
+// so callers can paginate older posts via ?before=<minID>. Returns 0 when no messages are found.
+func ExtractTelegramMinMsgID(raw []byte) int64 {
+	matches := dataPostAttrRE.FindAllSubmatch(raw, -1)
+	var minID int64
+	for _, m := range matches {
+		if len(m) != 3 {
+			continue
+		}
+		id, err := strconv.ParseInt(string(m[2]), 10, 64)
+		if err != nil || id <= 0 {
+			continue
+		}
+		if minID == 0 || id < minID {
+			minID = id
+		}
+	}
+	return minID
+}

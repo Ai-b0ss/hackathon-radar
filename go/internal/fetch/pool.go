@@ -4,6 +4,7 @@ import (
 	"context"
 	"net/url"
 	"runtime"
+	"strconv"
 	"strings"
 	"sync"
 	"time"
@@ -175,6 +176,12 @@ func (f *Fetcher) ExecuteJob(ctx context.Context, job schema.Job) schema.FetchRe
 	if job.Kind == "codenrock_api" && len(entries) > 0 {
 		f.enrichCodenrockStats(ctx, entries, 15)
 	}
+	// Honor MaxPages pagination for Telegram channels via ?before=<min_msg_id>.
+	if job.Kind == "telegram" && job.MaxPages > 1 {
+		var extraBytes int
+		entries, extraBytes = f.paginateTelegram(ctx, job, rawOut.Body, entries)
+		res.Bytes += extraBytes
+	}
 	if job.Kind == "telegram" && job.ParseICS && len(entries) > 0 {
 		f.enrichTelegramICS(ctx, entries, 10)
 	}
@@ -230,4 +237,56 @@ func (f *Fetcher) enrichTelegramICS(ctx context.Context, entries []schema.Entry,
 			}
 		}
 	}
+}
+
+func (f *Fetcher) paginateTelegram(ctx context.Context, job schema.Job, firstBody []byte, entries []schema.Entry) ([]schema.Entry, int) {
+	maxPages := job.MaxPages
+	if maxPages > 5 {
+		maxPages = 5
+	}
+	baseURL, err := url.Parse(job.URL)
+	if err != nil || baseURL.Query().Get("before") != "" {
+		return entries, 0
+	}
+	seen := make(map[string]bool, len(entries))
+	for _, e := range entries {
+		seen[e.URL] = true
+	}
+	curBody := firstBody
+	var prevMinID int64
+	extraBytes := 0
+
+	for page := 2; page <= maxPages; page++ {
+		minID := parse.ExtractTelegramMinMsgID(curBody)
+		if minID <= 1 || (prevMinID > 0 && minID >= prevMinID) {
+			break
+		}
+		prevMinID = minID
+
+		nextU := *baseURL
+		q := nextU.Query()
+		q.Set("before", strconv.FormatInt(minID, 10))
+		nextU.RawQuery = q.Encode()
+
+		pageJob := job
+		pageJob.URL = nextU.String()
+		pageJob.MaxPages = 1
+		nextOut := f.fetchRaw(ctx, pageJob, f.opts.MaxBytes)
+		if nextOut.Err != nil || len(nextOut.Body) == 0 {
+			break
+		}
+		extraBytes += len(nextOut.Body)
+		more, _, _, err2 := parse.Route(pageJob, nextOut.FinalURL, nextOut.ContentType, nextOut.Body)
+		if err2 != nil {
+			break
+		}
+		for _, e := range more {
+			if !seen[e.URL] {
+				seen[e.URL] = true
+				entries = append(entries, e)
+			}
+		}
+		curBody = nextOut.Body
+	}
+	return entries, extraBytes
 }

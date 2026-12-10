@@ -301,3 +301,13 @@ func TestParseDetailWindows1251AndJSONLDAndMetaRefresh(t *testing.T) {
 	}
 	_ = bytes.NewReader
 }
+
+func TestExtractTelegramMinMsgID(t *testing.T) {
+	html := []byte(`<div class="tgme_widget_message" data-post="fcs_hse/4502"></div><div class="tgme_widget_message" data-post="fcs_hse/4481"></div><div class="tgme_widget_message" data-post="fcs_hse/4490"></div>`)
+	if got := ExtractTelegramMinMsgID(html); got != 4481 {
+		t.Fatalf("expected min msg id 4481, got %d", got)
+	}
+	if got := ExtractTelegramMinMsgID([]byte(`<html>no posts</html>`)); got != 0 {
+		t.Fatalf("expected 0 for empty html, got %d", got)
+	}
+}

@@ -42,6 +42,7 @@ import keenable_provider as keen
 import registration_verifier as reg_verifier
 import scoring
 import source_contracts
+import telegram_discovery
 import source_parsers
 from extractor import enrich_from_registration_page, extract_event
 from providers.router import ProviderRegistry
@@ -338,7 +339,15 @@ def _expand_url_template(url_tmpl: str, today: dt.date) -> str:
     )
 
 
-def build_discovery_jobs(config: dict[str, Any], today: dt.date) -> list[dict[str, Any]]:
+def build_discovery_jobs(
+    config: dict[str, Any],
+    today: dt.date,
+    *,
+    channel_state: dict[str, Any] | None = None,
+    discovered_channels: dict[str, Any] | None = None,
+    now_utc: dt.datetime | None = None,
+    max_telegram_channels: int = 80,
+) -> list[dict[str, Any]]:
     """Builds rich Job specs for Go radar-fetcher (and Python fallback) from sources.json."""
     include_disabled = os.environ.get("RADAR_INCLUDE_DISABLED_SOURCES", "") == "1"
     jobs: list[dict[str, Any]] = []
@@ -372,10 +381,24 @@ def build_discovery_jobs(config: dict[str, Any], today: dt.date) -> list[dict[st
             today_iso=today.isoformat(),
         )
 
-    # 3. Audited R05 TOP Telegram channels (stream & query modes)
-    for ch in config.get("telegram_channels") or []:
-        if ch.get("enabled") is False and not include_disabled:
-            continue
+    # 3. Audited R05 + Snowball Telegram channels (stream, query, and hybrid modes with poll_hours sharding)
+    seed_tg = config.get("telegram_channels") or []
+    if channel_state is not None or discovered_channels is not None:
+        selected_tg = telegram_discovery.select_due_channels(
+            seed_tg,
+            discovered_channels,
+            channel_state,
+            now_utc=now_utc,
+            max_per_run=max_telegram_channels,
+            include_disabled=include_disabled,
+        )
+    else:
+        selected_tg = [
+            ch for ch in seed_tg
+            if not (ch.get("enabled") is False and not include_disabled)
+        ]
+
+    for ch in selected_tg:
         handle = ch["handle"].lstrip("@")
         mode = ch.get("mode", "stream")
         opts = {
@@ -391,6 +414,11 @@ def build_discovery_jobs(config: dict[str, Any], today: dt.date) -> list[dict[st
         if mode == "query":
             for q_term in ch.get("queries") or ["хакатон"]:
                 add_job("telegram", f"https://t.me/s/{handle}?{urlencode({'q': q_term})}", **opts)
+        elif mode == "hybrid":
+            add_job("telegram", f"https://t.me/s/{handle}", **opts)
+            q_opts = dict(opts, max_pages=1)
+            for q_term in ch.get("queries") or ["хакатон"]:
+                add_job("telegram", f"https://t.me/s/{handle}?{urlencode({'q': q_term})}", **q_opts)
         else:
             add_job("telegram", f"https://t.me/s/{handle}", **opts)
 
@@ -1627,7 +1655,20 @@ def run(
         and go_bridge.find_go_binary() is not None
     )
 
-    disc_jobs = build_discovery_jobs(config, today)
+    channel_state_path = output / "channel_state.json"
+    discovered_channels_path = output / "discovered_channels.json"
+    now_utc = dt.datetime.now(dt.timezone.utc)
+    now_iso = now_utc.replace(microsecond=0).isoformat().replace("+00:00", "Z")
+    channel_state = telegram_discovery.load_channel_state(channel_state_path)
+    discovered_channels = telegram_discovery.load_discovered_channels(discovered_channels_path)
+
+    disc_jobs = build_discovery_jobs(
+        config,
+        today,
+        channel_state=channel_state,
+        discovered_channels=discovered_channels,
+        now_utc=now_utc,
+    )
     pol = config.get("domain_policies") or {}
     host_policies = {
         h: {"min_delay_ms": int(ms)}
@@ -1980,6 +2021,26 @@ def run(
         "review": review,
         "filtered_noise": noise,
     }
+    seed_handles = {
+        h
+        for ch in (config.get("telegram_channels") or [])
+        if (h := telegram_discovery.normalize_handle(ch.get("handle")))
+    }
+    newly_discovered_channels = telegram_discovery.harvest_snowball_channels(
+        cand,
+        seed_handles,
+        discovered_channels,
+        now_iso=now_iso,
+    )
+    telegram_discovery.update_channel_state(channel_state, checks, now_iso=now_iso)
+    report["telegram_discovery"] = {
+        "seed_channels": len(seed_handles),
+        "discovered_channels_total": len(discovered_channels.get("channels") or {}),
+        "polled_telegram_jobs": sum(1 for c in checks if c.get("kind") == "telegram"),
+        "newly_discovered_channels": newly_discovered_channels,
+    }
+    write_json(channel_state_path, channel_state)
+    write_json(discovered_channels_path, discovered_channels)
     write_json(history, state)
     try:
         import llm_judge as _llm_judge
