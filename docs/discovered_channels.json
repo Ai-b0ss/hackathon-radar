@@ -1,0 +1,227 @@
+{
+  "version": 1,
+  "channels": {
+    "hack_misis": {
+      "handle": "hack_misis",
+      "tier": 3,
+      "category": "snowball",
+      "mode": "query",
+      "queries": [
+        "хакатон",
+        "чемпионат"
+      ],
+      "poll_hours": 24,
+      "max_pages": 1,
+      "trust": 0.72,
+      "discovered_at": "2026-12-10T12:41:10Z",
+      "discovered_via": "forward_origin_url",
+      "origin_post": "t.me/itatmisis/1883",
+      "enabled": true
+    },
+    "robolabmisis": {
+      "handle": "robolabmisis",
+      "tier": 3,
+      "category": "snowball",
+      "mode": "query",
+      "queries": [
+        "хакатон",
+        "чемпионат"
+      ],
+      "poll_hours": 24,
+      "max_pages": 1,
+      "trust": 0.72,
+      "discovered_at": "2026-12-10T12:41:10Z",
+      "discovered_via": "forward_origin_url",
+      "origin_post": "t.me/itatmisis/1853",
+      "enabled": true
+    },
+    "yandex": {
+      "handle": "yandex",
+      "tier": 3,
+      "category": "snowball",
+      "mode": "query",
+      "queries": [
+        "хакатон",
+        "чемпионат"
+      ],
+      "poll_hours": 24,
+      "max_pages": 1,
+      "trust": 0.72,
+      "discovered_at": "2026-12-10T12:41:10Z",
+      "discovered_via": "forward_origin_url",
+      "origin_post": "t.me/young_and_yandex/90",
+      "enabled": true
+    },
+    "idel_rus": {
+      "handle": "idel_rus",
+      "tier": 3,
+      "category": "snowball",
+      "mode": "query",
+      "queries": [
+        "хакатон",
+        "чемпионат"
+      ],
+      "poll_hours": 24,
+      "max_pages": 1,
+      "trust": 0.72,
+      "discovered_at": "2026-12-10T12:41:10Z",
+      "discovered_via": "forward_origin_url",
+      "origin_post": "t.me/universityinnopolis/3809",
+      "enabled": true
+    },
+    "data_secrets_career": {
+      "handle": "data_secrets_career",
+      "tier": 3,
+      "category": "snowball",
+      "mode": "query",
+      "queries": [
+        "хакатон",
+        "чемпионат"
+      ],
+      "poll_hours": 24,
+      "max_pages": 1,
+      "trust": 0.72,
+      "discovered_at": "2026-12-10T12:41:10Z",
+      "discovered_via": "forward_origin_url",
+      "origin_post": "t.me/data_secrets/5857",
+      "enabled": true
+    },
+    "kaspersky4media": {
+      "handle": "Kaspersky4media",
+      "tier": 3,
+      "category": "snowball",
+      "mode": "query",
+      "queries": [
+        "хакатон",
+        "чемпионат"
+      ],
+      "poll_hours": 24,
+      "max_pages": 1,
+      "trust": 0.72,
+      "discovered_at": "2026-12-10T12:41:10Z",
+      "discovered_via": "forward_origin_url",
+      "origin_post": "t.me/kasperskylab_ru/6171",
+      "enabled": true
+    },
+    "kasperskyb2b": {
+      "handle": "kasperskyb2b",
+      "tier": 3,
+      "category": "snowball",
+      "mode": "query",
+      "queries": [
+        "хакатон",
+        "чемпионат"
+      ],
+      "poll_hours": 24,
+      "max_pages": 1,
+      "trust": 0.72,
+      "discovered_at": "2026-12-10T12:41:10Z",
+      "discovered_via": "forward_origin_url",
+      "origin_post": "t.me/kasperskylab_ru/7349",
+      "enabled": true
+    },
+    "cybersec_atom": {
+      "handle": "cybersec_atom",
+      "tier": 3,
+      "category": "snowball",
+      "mode": "query",
+      "queries": [
+        "хакатон",
+        "чемпионат"
+      ],
+      "poll_hours": 24,
+      "max_pages": 1,
+      "trust": 0.72,
+      "discovered_at": "2026-12-10T12:41:10Z",
+      "discovered_via": "context_link",
+      "origin_post": "t.me/reastudents/2552",
+      "enabled": true
+    },
+    "nti2035ru": {
+      "handle": "nti2035ru",
+      "tier": 3,
+      "category": "snowball",
+      "mode": "query",
+      "queries": [
+        "хакатон",
+        "чемпионат"
+      ],
+      "poll_hours": 24,
+      "max_pages": 1,
+      "trust": 0.72,
+      "discovered_at": "2026-12-10T12:41:10Z",
+      "discovered_via": "forward_origin_url",
+      "origin_post": "t.me/asi_ru/4569",
+      "enabled": true
+    },
+    "chupshevasv": {
+      "handle": "chupshevasv",
+      "tier": 3,
+      "category": "snowball",
+      "mode": "query",
+      "queries": [
+        "хакатон",
+        "чемпионат"
+      ],
+      "poll_hours": 24,
+      "max_pages": 1,
+      "trust": 0.72,
+      "discovered_at": "2026-12-10T12:41:10Z",
+      "discovered_via": "forward_origin_url",
+      "origin_post": "t.me/asi_ru/9160",
+      "enabled": true
+    },
+    "bankvtb": {
+      "handle": "bankvtb",
+      "tier": 3,
+      "category": "snowball",
+      "mode": "query",
+      "queries": [
+        "хакатон",
+        "чемпионат"
+      ],
+      "poll_hours": 24,
+      "max_pages": 1,
+      "trust": 0.72,
+      "discovered_at": "2026-12-10T12:41:10Z",
+      "discovered_via": "forward_origin_url",
+      "origin_post": "t.me/vtb_career/1309",
+      "enabled": true
+    },
+    "mash_milash_tg": {
+      "handle": "mash_milash_tg",
+      "tier": 3,
+      "category": "snowball",
+      "mode": "query",
+      "queries": [
+        "хакатон",
+        "чемпионат"
+      ],
+      "poll_hours": 24,
+      "max_pages": 1,
+      "trust": 0.72,
+      "discovered_at": "2026-12-10T12:41:10Z",
+      "discovered_via": "forward_origin_url",
+      "origin_post": "t.me/vtb_career/1574",
+      "enabled": true
+    },
+    "dvfu2030": {
+      "handle": "dvfu2030",
+      "tier": 3,
+      "category": "snowball",
+      "mode": "query",
+      "queries": [
+        "хакатон",
+        "чемпионат"
+      ],
+      "poll_hours": 24,
+      "max_pages": 1,
+      "trust": 0.72,
+      "discovered_at": "2026-12-10T12:41:10Z",
+      "discovered_via": "forward_origin_url",
+      "origin_post": "t.me/fefudvfu/6875",
+      "enabled": true
+    }
+  },
+  "updated_at": "2026-12-10T12:41:10Z"
+}
