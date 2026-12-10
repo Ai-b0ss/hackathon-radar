@@ -1267,22 +1267,22 @@
     }
   },
   "ctftime.org/event/3367": {
-    "content_hash": "afb516e15fdea141",
-    "judged_at": "2026-12-09",
+    "content_hash": "ba6b5cb1783eeebf",
+    "judged_at": "2026-12-10",
     "model": "gemini-web-neon-chat",
     "verdict": {
-      "i": 1,
+      "i": 3,
       "clean_title": "niteCTF 2026",
       "is_it_hackathon": true,
       "reject_reason": null,
       "eligibility_quote": null,
       "reg_status": "open",
       "reg_deadline": "2026-12-11",
-      "prize_rub": 142500,
+      "prize_rub": null,
       "prize_type": "cash",
       "format": "online",
       "city": null,
-      "ai_allowed": "yes"
+      "ai_allowed": "unknown"
     }
   },
   "ctftime.org/event/3472": {
@@ -1305,18 +1305,18 @@
     }
   },
   "ctftime.org/event/3498": {
-    "content_hash": "ddcbe4356050f02f",
-    "judged_at": "2026-12-09",
+    "content_hash": "f1d7b016d0b41818",
+    "judged_at": "2026-12-10",
     "model": "gemini-web-neon-chat",
     "verdict": {
-      "i": 2,
+      "i": 4,
       "clean_title": "Leo's 20th Birthday Bash",
       "is_it_hackathon": true,
       "reject_reason": null,
       "eligibility_quote": null,
       "reg_status": "open",
       "reg_deadline": "2026-12-12",
-      "prize_rub": 91200,
+      "prize_rub": null,
       "prize_type": "cash",
       "format": "online",
       "city": null,
@@ -1361,11 +1361,11 @@
     }
   },
   "leader-id.ru/events/626100": {
-    "content_hash": "484cd1becc6c626b",
-    "judged_at": "2026-12-09",
+    "content_hash": "a0339ef76f0a731e",
+    "judged_at": "2026-12-10",
     "model": "gemini-web-neon-chat",
     "verdict": {
-      "i": 3,
+      "i": 10,
       "clean_title": "Хакатон МерчОтдел: веб",
       "is_it_hackathon": true,
       "reject_reason": null,
@@ -1412,6 +1412,82 @@
       "prize_type": "none",
       "format": "offline",
       "city": "Александрия",
+      "ai_allowed": "unknown"
+    }
+  },
+  "codenrock.com/contests/keep-alive": {
+    "content_hash": "59073b2a098e1c28",
+    "judged_at": "2026-12-10",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 0,
+      "clean_title": "Keep-Alive 12.12 от Контура",
+      "is_it_hackathon": true,
+      "reject_reason": null,
+      "eligibility_quote": null,
+      "reg_status": "open",
+      "reg_deadline": "2026-12-12",
+      "prize_rub": 300000,
+      "prize_type": "cash",
+      "format": "hybrid",
+      "city": null,
+      "ai_allowed": "unknown"
+    }
+  },
+  "codenrock.com/contests/geymton-datsescape": {
+    "content_hash": "5d70ea90d82ae2fb",
+    "judged_at": "2026-12-10",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 1,
+      "clean_title": "Геймтон DatsEscape от DatsTeam",
+      "is_it_hackathon": true,
+      "reject_reason": null,
+      "eligibility_quote": null,
+      "reg_status": "open",
+      "reg_deadline": "2026-12-11",
+      "prize_rub": null,
+      "prize_type": "gadgets",
+      "format": "online",
+      "city": null,
+      "ai_allowed": "unknown"
+    }
+  },
+  "codenrock.com/contests/ai-khakaton-po-perenosimosti-ml-modeley": {
+    "content_hash": "0cc2b8450c3829d2",
+    "judged_at": "2026-12-10",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 2,
+      "clean_title": "AI-хакатон по переносимости ML-моделей от Сколтеха и Сбера",
+      "is_it_hackathon": true,
+      "reject_reason": null,
+      "eligibility_quote": null,
+      "reg_status": "open",
+      "reg_deadline": "2026-12-16",
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "hybrid",
+      "city": "Москва",
+      "ai_allowed": "unknown"
+    }
+  },
+  "codenrock.com/contests/coderun-winter-challenge-2026": {
+    "content_hash": "d2694703e577ec79",
+    "judged_at": "2026-12-10",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 5,
+      "clean_title": "CodeRun Snow Challenge от Яндекса",
+      "is_it_hackathon": true,
+      "reject_reason": null,
+      "eligibility_quote": null,
+      "reg_status": "open",
+      "reg_deadline": "2026-12-18",
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "online",
+      "city": null,
       "ai_allowed": "unknown"
     }
   }
