@@ -1174,12 +1174,12 @@
     }
   },
   "leader-id.ru/events/607588": {
-    "content_hash": "a4c75a2415055926",
-    "judged_at": "2026-12-09",
+    "content_hash": "33a58a6a054e3fed",
+    "judged_at": "2026-12-10",
     "model": "gemini-web-neon-chat",
     "verdict": {
-      "i": 4,
-      "clean_title": "ПИКСЕЛИ",
+      "i": 10,
+      "clean_title": "Геймджем «ПИКСЕЛИ»",
       "is_it_hackathon": true,
       "reject_reason": null,
       "eligibility_quote": null,
@@ -1267,11 +1267,11 @@
     }
   },
   "ctftime.org/event/3367": {
-    "content_hash": "ba6b5cb1783eeebf",
+    "content_hash": "8c5792b43088d898",
     "judged_at": "2026-12-10",
     "model": "gemini-web-neon-chat",
     "verdict": {
-      "i": 3,
+      "i": 15,
       "clean_title": "niteCTF 2026",
       "is_it_hackathon": true,
       "reject_reason": null,
@@ -1282,7 +1282,7 @@
       "prize_type": "cash",
       "format": "online",
       "city": null,
-      "ai_allowed": "unknown"
+      "ai_allowed": "yes"
     }
   },
   "ctftime.org/event/3472": {
@@ -1305,14 +1305,14 @@
     }
   },
   "ctftime.org/event/3498": {
-    "content_hash": "f1d7b016d0b41818",
+    "content_hash": "537490c0a6e276f4",
     "judged_at": "2026-12-10",
     "model": "gemini-web-neon-chat",
     "verdict": {
-      "i": 4,
+      "i": 13,
       "clean_title": "Leo's 20th Birthday Bash",
-      "is_it_hackathon": true,
-      "reject_reason": null,
+      "is_it_hackathon": false,
+      "reject_reason": "Любительский контест по спортивному программированию и пазл-ханту на DMOJ с запретом генеративного ИИ, не хакатон",
       "eligibility_quote": null,
       "reg_status": "open",
       "reg_deadline": "2026-12-12",
@@ -1361,12 +1361,12 @@
     }
   },
   "leader-id.ru/events/626100": {
-    "content_hash": "a0339ef76f0a731e",
+    "content_hash": "7a331d5071470ca1",
     "judged_at": "2026-12-10",
     "model": "gemini-web-neon-chat",
     "verdict": {
-      "i": 10,
-      "clean_title": "Хакатон МерчОтдел: веб",
+      "i": 14,
+      "clean_title": "Хакатон «МерчОтдел: веб»",
       "is_it_hackathon": true,
       "reject_reason": null,
       "eligibility_quote": null,
@@ -1416,7 +1416,7 @@
     }
   },
   "codenrock.com/contests/keep-alive": {
-    "content_hash": "59073b2a098e1c28",
+    "content_hash": "734bfb08d37d3465",
     "judged_at": "2026-12-10",
     "model": "gemini-web-neon-chat",
     "verdict": {
@@ -1435,11 +1435,11 @@
     }
   },
   "codenrock.com/contests/geymton-datsescape": {
-    "content_hash": "5d70ea90d82ae2fb",
+    "content_hash": "52b75e5271268336",
     "judged_at": "2026-12-10",
     "model": "gemini-web-neon-chat",
     "verdict": {
-      "i": 1,
+      "i": 9,
       "clean_title": "Геймтон DatsEscape от DatsTeam",
       "is_it_hackathon": true,
       "reject_reason": null,
@@ -1454,11 +1454,11 @@
     }
   },
   "codenrock.com/contests/ai-khakaton-po-perenosimosti-ml-modeley": {
-    "content_hash": "0cc2b8450c3829d2",
+    "content_hash": "f836c0ed304acaca",
     "judged_at": "2026-12-10",
     "model": "gemini-web-neon-chat",
     "verdict": {
-      "i": 2,
+      "i": 11,
       "clean_title": "AI-хакатон по переносимости ML-моделей от Сколтеха и Сбера",
       "is_it_hackathon": true,
       "reject_reason": null,
@@ -1466,7 +1466,7 @@
       "reg_status": "open",
       "reg_deadline": "2026-12-16",
       "prize_rub": null,
-      "prize_type": "none",
+      "prize_type": "gadgets",
       "format": "hybrid",
       "city": "Москва",
       "ai_allowed": "unknown"
@@ -1487,6 +1487,253 @@
       "prize_rub": null,
       "prize_type": "none",
       "format": "online",
+      "city": null,
+      "ai_allowed": "unknown"
+    }
+  },
+  "ctftime.org/event/3492": {
+    "content_hash": "49aa3c18d3ddb5f5",
+    "judged_at": "2026-12-10",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 1,
+      "clean_title": "GaianSpace Perihelion CTF 2027",
+      "is_it_hackathon": true,
+      "reject_reason": null,
+      "eligibility_quote": null,
+      "reg_status": "open",
+      "reg_deadline": "2026-12-30",
+      "prize_rub": null,
+      "prize_type": "cash",
+      "format": "online",
+      "city": null,
+      "ai_allowed": "unknown"
+    }
+  },
+  "ctftime.org/event/3429": {
+    "content_hash": "1dab4799c0d19e8e",
+    "judged_at": "2026-12-10",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 2,
+      "clean_title": "idktheCTF 2026",
+      "is_it_hackathon": true,
+      "reject_reason": null,
+      "eligibility_quote": null,
+      "reg_status": "open",
+      "reg_deadline": null,
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "online",
+      "city": null,
+      "ai_allowed": "unknown"
+    }
+  },
+  "vk.com/wall-81868406_2546": {
+    "content_hash": "6f7c0782e8a186ff",
+    "judged_at": "2026-12-10",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 3,
+      "clean_title": "CTF Attack-Defense",
+      "is_it_hackathon": false,
+      "reject_reason": "Битый текст поста VK с нарушенной кодировкой; привязанная страница Securinets CTF 2026 относится к очному финалу в Тунисе только для прошедших отбор команд",
+      "eligibility_quote": "The top 10 teams of the international bracket and the top 10 of the MENA bracket of the qualifiers.",
+      "reg_status": "closed",
+      "reg_deadline": null,
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "unknown",
+      "city": null,
+      "ai_allowed": "unknown"
+    }
+  },
+  "leader-id.ru/events/626430": {
+    "content_hash": "43e0a626a80d5b96",
+    "judged_at": "2026-12-10",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 4,
+      "clean_title": "Межрегиональный хакатон «Экологический суверенитет и низкоуглеродное будущее России»",
+      "is_it_hackathon": false,
+      "reject_reason": "Экологический и экономико-управленческий кейс-хакатон без IT-разработки",
+      "eligibility_quote": null,
+      "reg_status": "open",
+      "reg_deadline": "2026-12-11",
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "online",
+      "city": null,
+      "ai_allowed": "unknown"
+    }
+  },
+  "leader-id.ru/events/626476": {
+    "content_hash": "65a8c21e0537b9ad",
+    "judged_at": "2026-12-10",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 5,
+      "clean_title": "Хакатон «Единый код»",
+      "is_it_hackathon": true,
+      "reject_reason": null,
+      "eligibility_quote": null,
+      "reg_status": "open",
+      "reg_deadline": "2026-12-24",
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "offline",
+      "city": "Калуга",
+      "ai_allowed": "unknown"
+    }
+  },
+  "t.me/hack_misis/53": {
+    "content_hash": "8829e1ccf09c16ad",
+    "judged_at": "2026-12-10",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 6,
+      "clean_title": "Хакатон ITAM.Courses",
+      "is_it_hackathon": true,
+      "reject_reason": null,
+      "eligibility_quote": null,
+      "reg_status": "closed",
+      "reg_deadline": null,
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "unknown",
+      "city": null,
+      "ai_allowed": "unknown"
+    }
+  },
+  "t.me/russiauniversities/21873": {
+    "content_hash": "64830cfd700941db",
+    "judged_at": "2026-12-10",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 7,
+      "clean_title": "ИИ, учебные проекты и стажировки: как студенты готовятся к началу карьеры",
+      "is_it_hackathon": false,
+      "reject_reason": "Новостной пост об опросе VK Education, не хакатон",
+      "eligibility_quote": null,
+      "reg_status": "unknown",
+      "reg_deadline": null,
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "unknown",
+      "city": null,
+      "ai_allowed": "unknown"
+    }
+  },
+  "cups.online/ru/contests/lovetosolve_2026_eng": {
+    "content_hash": "868672e50d0b6232",
+    "judged_at": "2026-12-10",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 8,
+      "clean_title": "Международная часть контрольной «Выходи решать!»",
+      "is_it_hackathon": false,
+      "reject_reason": "Физико-техническая контрольная, не IT-хакатон",
+      "eligibility_quote": null,
+      "reg_status": "open",
+      "reg_deadline": "2026-12-20",
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "online",
+      "city": null,
+      "ai_allowed": "unknown"
+    }
+  },
+  "t.me/ctfnews/1707": {
+    "content_hash": "f675c6f5d5a20642",
+    "judged_at": "2026-12-10",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 16,
+      "clean_title": "Пост @ctfnews о мобильных тасках на CTF",
+      "is_it_hackathon": false,
+      "reject_reason": "Статья / анонс интервью в Telegram, не хакатон",
+      "eligibility_quote": null,
+      "reg_status": "unknown",
+      "reg_deadline": null,
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "unknown",
+      "city": null,
+      "ai_allowed": "unknown"
+    }
+  },
+  "consent.google.com/m?cm=2&continue=https%3A%2F%2Fnews.google.com%2Frss%2Farticles%2FCBMi2wFBVV95cUxPSk80WWhxU0E1YTItTG9FUVZPYXlGT2pVSUdwNDdiaXZtU1RERVk1QVRXNkpvb0V4RmZVeVZBaURQbXNPNDY3UGQwaWtKamtVYUtqRXlqWjg1cHppSGw4aGQ2a3FrQXkwOWNVYnluME9YZXlzZDlCd0ZCSnkyZk5GbWhIODBrbFg5WXRNelI1dnQ3UmktalpWVWdMSmRmUUhoM25EV3JHVk1Ga1l0SFh4cDVsMTljbkgydTdPTlBadmFZUnlCVTgxLXBtVFNLTEcwNktTX1ZqZWw3QWs&gl=DE&hl=ru&m=0&pc=n&src=1": {
+    "content_hash": "68351f943841d020",
+    "judged_at": "2026-12-10",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 17,
+      "clean_title": "Хакатон «FireWall 2026» (Azercell и Центр кибербезопасности Азербайджана)",
+      "is_it_hackathon": false,
+      "reject_reason": "Иностранное мероприятие (Азербайджан), не для РФ; кроме того, хакатон уже стартовал",
+      "eligibility_quote": null,
+      "reg_status": "closed",
+      "reg_deadline": null,
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "unknown",
+      "city": null,
+      "ai_allowed": "unknown"
+    }
+  },
+  "t.me/fefudvfu/15815": {
+    "content_hash": "dfa589cb8100f504",
+    "judged_at": "2026-12-10",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 19,
+      "clean_title": "Выставка видеоигр ДВФУ",
+      "is_it_hackathon": false,
+      "reject_reason": "Анонс выставки видеоигр, не хакатон",
+      "eligibility_quote": null,
+      "reg_status": "unknown",
+      "reg_deadline": null,
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "offline",
+      "city": null,
+      "ai_allowed": "unknown"
+    }
+  },
+  "t.me/itatmisis/1894": {
+    "content_hash": "152a50459af339fd",
+    "judged_at": "2026-12-10",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 20,
+      "clean_title": "Презентация решений финалистов дататона",
+      "is_it_hackathon": false,
+      "reject_reason": "Короткий новостной пост о финале уже прошедшего/идущего дататона",
+      "eligibility_quote": null,
+      "reg_status": "closed",
+      "reg_deadline": null,
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "unknown",
+      "city": null,
+      "ai_allowed": "unknown"
+    }
+  },
+  "t.me/idel_rus/15773": {
+    "content_hash": "7f231701fe2eecd1",
+    "judged_at": "2026-12-10",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 21,
+      "clean_title": "Как студент вырос в основателя GameDev-сообщества",
+      "is_it_hackathon": false,
+      "reject_reason": "Статья/выпуск об основателе GameDev-сообщества, не хакатон",
+      "eligibility_quote": null,
+      "reg_status": "unknown",
+      "reg_deadline": null,
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "unknown",
       "city": null,
       "ai_allowed": "unknown"
     }
