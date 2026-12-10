@@ -442,7 +442,24 @@
       "discovered_via": "forward_origin_chan",
       "origin_post": "https://t.me/cuponimaliexpress/1",
       "enabled": true
+    },
+    "cuprtc": {
+      "handle": "cuprtc",
+      "tier": 3,
+      "category": "snowball",
+      "mode": "query",
+      "queries": [
+        "хакатон",
+        "чемпионат"
+      ],
+      "poll_hours": 24,
+      "max_pages": 1,
+      "trust": 0.72,
+      "discovered_at": "2026-12-10T15:18:21Z",
+      "discovered_via": "forward_origin_url",
+      "origin_post": "t.me/robolabmisis/29",
+      "enabled": true
     }
   },
-  "updated_at": "2026-12-10T15:17:33Z"
+  "updated_at": "2026-12-10T15:18:21Z"
 }

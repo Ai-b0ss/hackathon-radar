@@ -308,7 +308,105 @@
       "total_hits": 20,
       "consecutive_empty": 0,
       "last_run_hits": 20
+    },
+    "hack_misis": {
+      "last_polled_at": "2026-12-10T15:18:21Z",
+      "last_hit_at": "2026-12-10T15:18:21Z",
+      "total_hits": 18,
+      "consecutive_empty": 0,
+      "last_run_hits": 18
+    },
+    "robolabmisis": {
+      "last_polled_at": "2026-12-10T15:18:21Z",
+      "last_hit_at": "2026-12-10T15:18:21Z",
+      "total_hits": 6,
+      "consecutive_empty": 0,
+      "last_run_hits": 6
+    },
+    "yandex": {
+      "last_polled_at": "2026-12-10T15:18:21Z",
+      "last_hit_at": "2026-12-10T15:18:21Z",
+      "total_hits": 7,
+      "consecutive_empty": 0,
+      "last_run_hits": 7
+    },
+    "idel_rus": {
+      "last_polled_at": "2026-12-10T15:18:21Z",
+      "last_hit_at": "2026-12-10T15:18:21Z",
+      "total_hits": 7,
+      "consecutive_empty": 0,
+      "last_run_hits": 7
+    },
+    "data_secrets_career": {
+      "last_polled_at": "2026-12-10T15:18:21Z",
+      "last_hit_at": "2026-12-10T15:18:21Z",
+      "total_hits": 12,
+      "consecutive_empty": 0,
+      "last_run_hits": 12
+    },
+    "kaspersky4media": {
+      "last_polled_at": "2026-12-10T15:18:21Z",
+      "last_hit_at": "2026-12-10T15:18:21Z",
+      "total_hits": 3,
+      "consecutive_empty": 0,
+      "last_run_hits": 3
+    },
+    "cybersec_atom": {
+      "last_polled_at": "2026-12-10T15:18:21Z",
+      "last_hit_at": "2026-12-10T15:18:21Z",
+      "total_hits": 16,
+      "consecutive_empty": 0,
+      "last_run_hits": 16
+    },
+    "nti2035ru": {
+      "last_polled_at": "2026-12-10T15:18:21Z",
+      "last_hit_at": "2026-12-10T15:18:21Z",
+      "total_hits": 24,
+      "consecutive_empty": 0,
+      "last_run_hits": 24
+    },
+    "chupshevasv": {
+      "last_polled_at": "2026-12-10T15:18:21Z",
+      "last_hit_at": "2026-12-10T15:18:21Z",
+      "total_hits": 1,
+      "consecutive_empty": 0,
+      "last_run_hits": 1
+    },
+    "bankvtb": {
+      "last_polled_at": "2026-12-10T15:18:21Z",
+      "last_hit_at": "2026-12-10T15:18:21Z",
+      "total_hits": 4,
+      "consecutive_empty": 0,
+      "last_run_hits": 4
+    },
+    "mash_milash_tg": {
+      "last_polled_at": "2026-12-10T15:18:21Z",
+      "last_hit_at": "2026-12-10T15:18:21Z",
+      "total_hits": 1,
+      "consecutive_empty": 0,
+      "last_run_hits": 1
+    },
+    "dvfu2030": {
+      "last_polled_at": "2026-12-10T15:18:21Z",
+      "last_hit_at": "2026-12-10T15:18:21Z",
+      "total_hits": 1,
+      "consecutive_empty": 0,
+      "last_run_hits": 1
+    },
+    "hackathonhawk": {
+      "last_polled_at": "2026-12-10T15:18:21Z",
+      "last_hit_at": "2026-12-10T15:18:21Z",
+      "total_hits": 11,
+      "consecutive_empty": 0,
+      "last_run_hits": 11
+    },
+    "datatoncu": {
+      "last_polled_at": "2026-12-10T15:18:21Z",
+      "last_hit_at": "2026-12-10T15:18:21Z",
+      "total_hits": 3,
+      "consecutive_empty": 0,
+      "last_run_hits": 3
     }
   },
-  "updated_at": "2026-12-10T12:41:10Z"
+  "updated_at": "2026-12-10T15:18:21Z"
 }
