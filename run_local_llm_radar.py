@@ -15,6 +15,8 @@ import urllib.request
 from pathlib import Path
 
 import llm_judge
+import telegram_discovery
+import tg_mtproto_radar
 
 ROOT = Path(__file__).resolve().parent
 REPO = "Ai-b0ss/hackathon-radar"
@@ -67,7 +69,7 @@ def push_files_to_github(files: list[str], message: str) -> str:
 
 def sync_state_from_main() -> None:
     """Pull latest docs/history.json and docs/llm_cache.json from main so local runs never resurrect stale cache."""
-    for rel in ("docs/history.json", "docs/llm_cache.json"):
+    for rel in ("docs/history.json", "docs/llm_cache.json", "docs/channel_state.json", "docs/discovered_channels.json"):
         url = f"https://raw.githubusercontent.com/{REPO}/main/{rel}"
         try:
             raw = urllib.request.urlopen(
@@ -89,11 +91,22 @@ def main() -> None:
     cat_path = ROOT / "docs" / "catalog.json"
     if args.fetch:
         sync_state_from_main()
+        src_cfg = json.loads((ROOT / "sources.json").read_text(encoding="utf-8"))
+        seed_handles = {
+            h for ch in (src_cfg.get("telegram_channels") or [])
+            if (h := telegram_discovery.normalize_handle(ch.get("handle")))
+        }
+        tg_rep = tg_mtproto_radar.collect_mtproto_overlay(ROOT / "docs", seed_handles)
+        print(json.dumps({"tg_mtproto_radar": tg_rep}, ensure_ascii=True))
         env = os.environ.copy()
         env["PYTHONIOENCODING"] = "utf-8"
         env.setdefault("RADAR_ALLOW_TUN_FAKEIP", "1")
+        radar_cmd = [sys.executable, str(ROOT / "radar.py"), "--profile", "ru-local"]
+        overlay_file = ROOT / "docs" / "ru_local_overlay.json"
+        if tg_rep.get("status") == "ok" and overlay_file.exists():
+            radar_cmd.extend(["--overlay", str(overlay_file)])
         subprocess.run(
-            [sys.executable, str(ROOT / "radar.py"), "--profile", "ru-local"],
+            radar_cmd,
             cwd=str(ROOT),
             env=env,
             check=True,
@@ -116,7 +129,7 @@ def main() -> None:
 
     if args.push:
         sha = push_files_to_github(
-            ["docs/catalog.json", "docs/llm_cache.json"],
+            [f for f in ("docs/catalog.json", "docs/llm_cache.json", "docs/channel_state.json", "docs/discovered_channels.json") if (ROOT / f).exists()],
             f"Local LLM curation via GeminiTaskGateway (review={updated['review_count']}, rejected={meta['rejected_to_noise']})",
         )
         print("PUSHED:", sha)

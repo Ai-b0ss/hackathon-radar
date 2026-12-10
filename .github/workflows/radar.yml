@@ -83,7 +83,7 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add docs/catalog.json docs/history.json docs/health.json docs/digest.md
-          for opt in state/notify_state.json docs/quota_state.json; do
+          for opt in state/notify_state.json docs/quota_state.json docs/channel_state.json docs/discovered_channels.json; do
             if [ -f "$opt" ]; then
               git add "$opt"
             fi
