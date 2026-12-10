@@ -2,18 +2,18 @@
   "version": 1,
   "channels": {
     "hackathonsrus": {
-      "last_polled_at": "2026-12-10T15:48:10Z",
-      "last_hit_at": "2026-12-10T15:48:10Z",
-      "total_hits": 59,
+      "last_polled_at": "2026-12-10T22:40:10Z",
+      "last_hit_at": "2026-12-10T22:40:10Z",
+      "total_hits": 105,
       "consecutive_empty": 0,
-      "last_run_hits": 13
+      "last_run_hits": 46
     },
     "russianhackers_channel": {
-      "last_polled_at": "2026-12-10T15:48:10Z",
-      "last_hit_at": "2026-12-10T15:48:10Z",
-      "total_hits": 60,
+      "last_polled_at": "2026-12-10T22:40:10Z",
+      "last_hit_at": "2026-12-10T22:40:10Z",
+      "total_hits": 100,
       "consecutive_empty": 0,
-      "last_run_hits": 20
+      "last_run_hits": 40
     },
     "ctfnews": {
       "last_polled_at": "2026-12-10T15:48:10Z",
@@ -406,7 +406,14 @@
       "total_hits": 3,
       "consecutive_empty": 0,
       "last_run_hits": 3
+    },
+    "cuprtc": {
+      "last_polled_at": "2026-12-10T22:40:10Z",
+      "last_hit_at": "2026-12-10T22:40:10Z",
+      "total_hits": 21,
+      "consecutive_empty": 0,
+      "last_run_hits": 21
     }
   },
-  "updated_at": "2026-12-10T15:48:10Z"
+  "updated_at": "2026-12-10T22:40:10Z"
 }

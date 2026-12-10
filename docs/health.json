@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0",
-  "date": "2026-12-10",
+  "date": "2026-12-11",
   "status": "partial",
   "model_version": "hgb-lcb-v2.0",
   "runner": {
@@ -11,27 +11,36 @@
     "ru_local_overlay_age_hours": null
   },
   "reachability_summary": {
-    "total_checks": 103,
+    "total_checks": 80,
     "by_tier_ok": {
-      "tier1_direct_go": 198,
-      "tier2_jina": 29,
-      "tier1_5_curl_cffi": 10,
-      "tier2b_markdown_new": 11
+      "tier1_direct_go": 175,
+      "tier2_jina": 32,
+      "tier2b_markdown_new": 11,
+      "tier1_5_curl_cffi": 4,
+      "tier0_prefetched": 641
     },
     "by_error_class": {
-      "ok": 65,
+      "ok": 43,
       "http_4xx": 2,
       "geo_block_suspected": 1,
-      "parse_error": 35
+      "parse_error": 33,
+      "network_or_parse_error": 1
     },
     "waf_detected": {
-      "Qrator": 12,
+      "Qrator": 7,
       "Cloudflare": 68
     },
     "gnews_batches_sent": 15,
     "gnews_429_count": 0
   },
   "geo_retry_queue": [
+    {
+      "url": "https://cups.online/ru/contests/system_programming",
+      "reason": "soft_block_spa_shell",
+      "failed_tiers": [
+        "tier1_direct_go"
+      ]
+    },
     {
       "url": "https://cups.online/ru/contests/algorythms",
       "reason": "soft_block_spa_shell",
@@ -43,12 +52,12 @@
   "providers": {
     "search": {
       "keenable": {
-        "status": "disabled",
+        "status": "partial",
         "billing_class": "A",
-        "daily_budget": 0,
-        "attempted_units": 0,
-        "confirmed_units": 0,
-        "candidates": 0,
+        "daily_budget": 4000,
+        "attempted_units": 1953,
+        "confirmed_units": 1878,
+        "candidates": 1533,
         "stop_reason": null
       },
       "tavily": {
@@ -148,19 +157,19 @@
         "status": "checked",
         "available": true,
         "reason": null,
-        "attempted": 52,
-        "ok": 10,
-        "soft_blocked": 41,
+        "attempted": 50,
+        "ok": 4,
+        "soft_blocked": 44,
         "captcha_blocked": 0,
         "errors": {
-          "timeout": 1
+          "timeout": 2
         }
       },
       "jina_anon": {
         "status": "checked",
         "attempted": 35,
-        "ok": 29,
-        "soft_blocked": 5,
+        "ok": 32,
+        "soft_blocked": 2,
         "captcha_blocked": 0,
         "errors": {
           "HTTP_422": 1
@@ -192,16 +201,18 @@
         "errors": {}
       },
       "keenable": {
-        "status": "disabled",
+        "status": "partial",
         "billing_class": "A",
-        "reason": "key_missing_or_mode_disabled",
-        "period_key": "",
+        "reason": null,
+        "period_key": "2026-11-29..2026-12-29",
         "unit_name": "credits",
-        "daily_budget": 0.0,
-        "attempted_units": 0.0,
-        "confirmed_units": 0.0,
-        "candidates": 0,
-        "errors": {},
+        "daily_budget": 4000,
+        "attempted_units": 1953,
+        "confirmed_units": 1878,
+        "candidates": 1533,
+        "errors": {
+          "network_or_schema_error": 7
+        },
         "stop_reason": null
       },
       "tavily_extract": {
@@ -262,7 +273,7 @@
   "contract_integrity": {
     "codenrock": {
       "source": "codenrock",
-      "rows": 11,
+      "rows": 12,
       "status": "LIVE",
       "degraded": false,
       "alert_triggered": false,
@@ -289,9 +300,9 @@
         },
         "prize_rub": {
           "status": "LIVE",
-          "live_rate": 0.2727,
+          "live_rate": 0.25,
           "infected_rate": 0.0,
-          "dead_rate": 0.7273
+          "dead_rate": 0.75
         },
         "registration_links": {
           "status": "LIVE",
@@ -303,7 +314,7 @@
     },
     "codenrock_api": {
       "source": "codenrock_api",
-      "rows": 33,
+      "rows": 31,
       "status": "LIVE",
       "degraded": false,
       "alert_triggered": false,
@@ -330,9 +341,9 @@
         },
         "prize_rub": {
           "status": "LIVE",
-          "live_rate": 0.2727,
+          "live_rate": 0.2581,
           "infected_rate": 0.0,
-          "dead_rate": 0.7273
+          "dead_rate": 0.7419
         },
         "registration_links": {
           "status": "LIVE",
@@ -418,9 +429,9 @@
         },
         "registration_links": {
           "status": "LIVE",
-          "live_rate": 0.2,
+          "live_rate": 0.1,
           "infected_rate": 0.0,
-          "dead_rate": 0.8
+          "dead_rate": 0.9
         }
       }
     },
@@ -447,15 +458,15 @@
         },
         "deadline": {
           "status": "LIVE",
-          "live_rate": 0.9167,
-          "infected_rate": 0.0,
-          "dead_rate": 0.0833
-        },
-        "prize_rub": {
-          "status": "LIVE",
           "live_rate": 1.0,
           "infected_rate": 0.0,
           "dead_rate": 0.0
+        },
+        "prize_rub": {
+          "status": "LIVE",
+          "live_rate": 0.9583,
+          "infected_rate": 0.0,
+          "dead_rate": 0.0417
         },
         "registration_links": {
           "status": "LIVE",
@@ -467,7 +478,7 @@
     },
     "google_news": {
       "source": "google_news",
-      "rows": 16,
+      "rows": 13,
       "status": "LIVE",
       "degraded": false,
       "alert_triggered": false,
@@ -494,15 +505,15 @@
         },
         "prize_rub": {
           "status": "LIVE",
-          "live_rate": 0.0625,
+          "live_rate": 0.0769,
           "infected_rate": 0.0,
-          "dead_rate": 0.9375
+          "dead_rate": 0.9231
         },
         "registration_links": {
           "status": "LIVE",
-          "live_rate": 0.0625,
+          "live_rate": 0.0769,
           "infected_rate": 0.0,
-          "dead_rate": 0.9375
+          "dead_rate": 0.9231
         }
       }
     },
@@ -541,9 +552,9 @@
         },
         "registration_links": {
           "status": "LIVE",
-          "live_rate": 1.0,
+          "live_rate": 0.3333,
           "infected_rate": 0.0,
-          "dead_rate": 0.0
+          "dead_rate": 0.6667
         }
       }
     },
@@ -570,21 +581,21 @@
         },
         "deadline": {
           "status": "LIVE",
-          "live_rate": 0.3529,
+          "live_rate": 0.4706,
           "infected_rate": 0.0,
-          "dead_rate": 0.6471
+          "dead_rate": 0.5294
         },
         "prize_rub": {
           "status": "LIVE",
-          "live_rate": 0.3529,
+          "live_rate": 0.4706,
           "infected_rate": 0.0,
-          "dead_rate": 0.6471
+          "dead_rate": 0.5294
         },
         "registration_links": {
           "status": "LIVE",
-          "live_rate": 1.0,
+          "live_rate": 0.2353,
           "infected_rate": 0.0,
-          "dead_rate": 0.0
+          "dead_rate": 0.7647
         }
       }
     },
@@ -631,7 +642,7 @@
     },
     "keenable": {
       "source": "keenable",
-      "rows": 6,
+      "rows": 646,
       "status": "LIVE",
       "degraded": false,
       "alert_triggered": false,
@@ -651,22 +662,22 @@
           "dead_rate": 0.0
         },
         "deadline": {
-          "status": "DEAD",
-          "live_rate": 0.0,
+          "status": "LIVE",
+          "live_rate": 0.3591,
           "infected_rate": 0.0,
-          "dead_rate": 1.0
+          "dead_rate": 0.6409
         },
         "prize_rub": {
           "status": "LIVE",
-          "live_rate": 0.1667,
+          "live_rate": 0.3885,
           "infected_rate": 0.0,
-          "dead_rate": 0.8333
+          "dead_rate": 0.6115
         },
         "registration_links": {
           "status": "LIVE",
-          "live_rate": 0.3333,
+          "live_rate": 0.4799,
           "infected_rate": 0.0,
-          "dead_rate": 0.6667
+          "dead_rate": 0.5201
         }
       }
     },
@@ -705,15 +716,15 @@
         },
         "registration_links": {
           "status": "LIVE",
-          "live_rate": 0.5,
+          "live_rate": 0.5208,
           "infected_rate": 0.0,
-          "dead_rate": 0.5
+          "dead_rate": 0.4792
         }
       }
     },
     "rss": {
       "source": "rss",
-      "rows": 11,
+      "rows": 5,
       "status": "LIVE",
       "degraded": false,
       "alert_triggered": false,
@@ -734,27 +745,27 @@
         },
         "deadline": {
           "status": "LIVE",
-          "live_rate": 0.2727,
+          "live_rate": 0.2,
           "infected_rate": 0.0,
-          "dead_rate": 0.7273
+          "dead_rate": 0.8
         },
         "prize_rub": {
           "status": "LIVE",
-          "live_rate": 0.4545,
+          "live_rate": 0.4,
           "infected_rate": 0.0,
-          "dead_rate": 0.5455
+          "dead_rate": 0.6
         },
         "registration_links": {
           "status": "LIVE",
-          "live_rate": 0.4545,
+          "live_rate": 0.6,
           "infected_rate": 0.0,
-          "dead_rate": 0.5455
+          "dead_rate": 0.4
         }
       }
     },
     "telegram": {
       "source": "telegram",
-      "rows": 23,
+      "rows": 43,
       "status": "LIVE",
       "degraded": false,
       "alert_triggered": false,
@@ -775,27 +786,27 @@
         },
         "deadline": {
           "status": "LIVE",
-          "live_rate": 0.2174,
+          "live_rate": 0.3023,
           "infected_rate": 0.0,
-          "dead_rate": 0.7826
+          "dead_rate": 0.6977
         },
         "prize_rub": {
           "status": "LIVE",
-          "live_rate": 0.1304,
+          "live_rate": 0.3256,
           "infected_rate": 0.0,
-          "dead_rate": 0.8696
+          "dead_rate": 0.6744
         },
         "registration_links": {
           "status": "LIVE",
-          "live_rate": 0.5217,
+          "live_rate": 1.0,
           "infected_rate": 0.0,
-          "dead_rate": 0.4783
+          "dead_rate": 0.0
         }
       }
     },
     "vk_ssr": {
       "source": "vk_ssr",
-      "rows": 17,
+      "rows": 14,
       "status": "LIVE",
       "degraded": false,
       "alert_triggered": false,
@@ -822,15 +833,15 @@
         },
         "prize_rub": {
           "status": "LIVE",
-          "live_rate": 0.1765,
+          "live_rate": 0.0714,
           "infected_rate": 0.0,
-          "dead_rate": 0.8235
+          "dead_rate": 0.9286
         },
         "registration_links": {
           "status": "LIVE",
-          "live_rate": 0.8824,
+          "live_rate": 0.8571,
           "infected_rate": 0.0,
-          "dead_rate": 0.1176
+          "dead_rate": 0.1429
         }
       }
     },
@@ -880,23 +891,23 @@
     {
       "stage": "discover",
       "provider": "go-fetcher/go1.24.13",
-      "latency_ms": 28513,
-      "items_in": 103,
-      "items_out": 469
+      "latency_ms": 22190,
+      "items_in": 79,
+      "items_out": 465
     },
     {
       "stage": "detail",
       "provider": "go-fetcher/go1.24.13",
-      "latency_ms": 336755,
-      "items_in": 260,
-      "items_out": 260
+      "latency_ms": 389150,
+      "items_in": 892,
+      "items_out": 892
     },
     {
       "stage": "fetch_cascade",
       "provider": "curl_cffi",
       "url": "https://2027.uottahack.ca/",
       "status": "soft_blocked",
-      "latency_ms": 244,
+      "latency_ms": 157,
       "error_class": "waf_cloudflare"
     },
     {
@@ -904,7 +915,7 @@
       "provider": "jina_anon",
       "url": "https://2027.uottahack.ca/",
       "status": "ok",
-      "latency_ms": 5554,
+      "latency_ms": 4790,
       "error_class": null
     },
     {
@@ -912,31 +923,47 @@
       "provider": "curl_cffi",
       "url": "https://accessed-hacks.devpost.com/",
       "status": "soft_blocked",
-      "latency_ms": 179,
+      "latency_ms": 90,
       "error_class": "waf_cloudflare"
     },
     {
       "stage": "fetch_cascade",
       "provider": "jina_anon",
       "url": "https://accessed-hacks.devpost.com/",
+      "status": "soft_blocked",
+      "latency_ms": 2739,
+      "error_class": "soft_block_spa_shell"
+    },
+    {
+      "stage": "fetch_cascade",
+      "provider": "markdown_new",
+      "url": "https://accessed-hacks.devpost.com/",
       "status": "ok",
-      "latency_ms": 6428,
+      "latency_ms": 3782,
       "error_class": null
     },
     {
       "stage": "fetch_cascade",
       "provider": "curl_cffi",
       "url": "https://ai-agents-founders-hetic-26.devpost.com/",
+      "status": "soft_blocked",
+      "latency_ms": 77,
+      "error_class": "waf_cloudflare"
+    },
+    {
+      "stage": "fetch_cascade",
+      "provider": "jina_anon",
+      "url": "https://ai-agents-founders-hetic-26.devpost.com/",
       "status": "ok",
-      "latency_ms": 458,
-      "error_class": "ok"
+      "latency_ms": 4267,
+      "error_class": null
     },
     {
       "stage": "fetch_cascade",
       "provider": "curl_cffi",
       "url": "https://ai-openbuild.devpost.com/",
       "status": "soft_blocked",
-      "latency_ms": 182,
+      "latency_ms": 90,
       "error_class": "waf_cloudflare"
     },
     {
@@ -944,7 +971,7 @@
       "provider": "jina_anon",
       "url": "https://ai-openbuild.devpost.com/",
       "status": "ok",
-      "latency_ms": 4884,
+      "latency_ms": 4602,
       "error_class": null
     },
     {
@@ -952,7 +979,7 @@
       "provider": "curl_cffi",
       "url": "https://arbiter-hacks-v1.devpost.com/",
       "status": "soft_blocked",
-      "latency_ms": 188,
+      "latency_ms": 75,
       "error_class": "waf_cloudflare"
     },
     {
@@ -960,7 +987,7 @@
       "provider": "jina_anon",
       "url": "https://arbiter-hacks-v1.devpost.com/",
       "status": "ok",
-      "latency_ms": 7589,
+      "latency_ms": 5036,
       "error_class": null
     },
     {
@@ -968,7 +995,7 @@
       "provider": "curl_cffi",
       "url": "https://aws-agentic-msp.devpost.com/",
       "status": "soft_blocked",
-      "latency_ms": 160,
+      "latency_ms": 83,
       "error_class": "waf_cloudflare"
     },
     {
@@ -976,7 +1003,7 @@
       "provider": "jina_anon",
       "url": "https://aws-agentic-msp.devpost.com/",
       "status": "ok",
-      "latency_ms": 5706,
+      "latency_ms": 4667,
       "error_class": null
     },
     {
@@ -984,7 +1011,7 @@
       "provider": "curl_cffi",
       "url": "https://bearhacks.com/",
       "status": "soft_blocked",
-      "latency_ms": 132,
+      "latency_ms": 109,
       "error_class": "soft_block_spa_shell"
     },
     {
@@ -992,7 +1019,7 @@
       "provider": "jina_anon",
       "url": "https://bearhacks.com/",
       "status": "ok",
-      "latency_ms": 7730,
+      "latency_ms": 4554,
       "error_class": null
     },
     {
@@ -1000,7 +1027,7 @@
       "provider": "curl_cffi",
       "url": "https://broncohacks.org/",
       "status": "soft_blocked",
-      "latency_ms": 538,
+      "latency_ms": 406,
       "error_class": "soft_block_spa_shell"
     },
     {
@@ -1008,7 +1035,7 @@
       "provider": "jina_anon",
       "url": "https://broncohacks.org/",
       "status": "ok",
-      "latency_ms": 3473,
+      "latency_ms": 1960,
       "error_class": null
     },
     {
@@ -1016,23 +1043,15 @@
       "provider": "curl_cffi",
       "url": "https://cloud9.devpost.com/",
       "status": "soft_blocked",
-      "latency_ms": 156,
+      "latency_ms": 94,
       "error_class": "waf_cloudflare"
     },
     {
       "stage": "fetch_cascade",
       "provider": "jina_anon",
       "url": "https://cloud9.devpost.com/",
-      "status": "soft_blocked",
-      "latency_ms": 3363,
-      "error_class": "soft_block_spa_shell"
-    },
-    {
-      "stage": "fetch_cascade",
-      "provider": "markdown_new",
-      "url": "https://cloud9.devpost.com/",
       "status": "ok",
-      "latency_ms": 2313,
+      "latency_ms": 5773,
       "error_class": null
     },
     {
@@ -1040,7 +1059,7 @@
       "provider": "curl_cffi",
       "url": "https://code-4-change.com/",
       "status": "soft_blocked",
-      "latency_ms": 473,
+      "latency_ms": 527,
       "error_class": "soft_block_js_challenge"
     },
     {
@@ -1048,7 +1067,7 @@
       "provider": "jina_anon",
       "url": "https://code-4-change.com/",
       "status": "ok",
-      "latency_ms": 2863,
+      "latency_ms": 2957,
       "error_class": null
     },
     {
@@ -1056,7 +1075,7 @@
       "provider": "curl_cffi",
       "url": "https://codegeist2026.devpost.com/",
       "status": "soft_blocked",
-      "latency_ms": 165,
+      "latency_ms": 86,
       "error_class": "waf_cloudflare"
     },
     {
@@ -1064,7 +1083,7 @@
       "provider": "jina_anon",
       "url": "https://codegeist2026.devpost.com/",
       "status": "ok",
-      "latency_ms": 4230,
+      "latency_ms": 7812,
       "error_class": null
     },
     {
@@ -1072,23 +1091,31 @@
       "provider": "curl_cffi",
       "url": "https://cognizant-agenticweb.devpost.com/",
       "status": "soft_blocked",
-      "latency_ms": 153,
+      "latency_ms": 94,
       "error_class": "waf_cloudflare"
     },
     {
       "stage": "fetch_cascade",
       "provider": "jina_anon",
       "url": "https://cognizant-agenticweb.devpost.com/",
-      "status": "soft_blocked",
-      "latency_ms": 3680,
-      "error_class": "soft_block_spa_shell"
+      "status": "ok",
+      "latency_ms": 6024,
+      "error_class": null
     },
     {
       "stage": "fetch_cascade",
-      "provider": "markdown_new",
-      "url": "https://cognizant-agenticweb.devpost.com/",
+      "provider": "curl_cffi",
+      "url": "https://conhacks.io/",
+      "status": "network_error",
+      "latency_ms": 28106,
+      "error_class": "timeout"
+    },
+    {
+      "stage": "fetch_cascade",
+      "provider": "jina_anon",
+      "url": "https://conhacks.io/",
       "status": "ok",
-      "latency_ms": 3282,
+      "latency_ms": 2600,
       "error_class": null
     },
     {
@@ -1096,7 +1123,7 @@
       "provider": "curl_cffi",
       "url": "https://constructed-2026.devpost.com/",
       "status": "soft_blocked",
-      "latency_ms": 208,
+      "latency_ms": 91,
       "error_class": "waf_cloudflare"
     },
     {
@@ -1104,7 +1131,7 @@
       "provider": "jina_anon",
       "url": "https://constructed-2026.devpost.com/",
       "status": "soft_blocked",
-      "latency_ms": 3228,
+      "latency_ms": 3178,
       "error_class": "soft_block_spa_shell"
     },
     {
@@ -1112,7 +1139,7 @@
       "provider": "markdown_new",
       "url": "https://constructed-2026.devpost.com/",
       "status": "ok",
-      "latency_ms": 2279,
+      "latency_ms": 2763,
       "error_class": null
     },
     {
@@ -1120,7 +1147,7 @@
       "provider": "curl_cffi",
       "url": "https://csai-research-winter-26.devpost.com/",
       "status": "soft_blocked",
-      "latency_ms": 174,
+      "latency_ms": 85,
       "error_class": "waf_cloudflare"
     },
     {
@@ -1128,7 +1155,7 @@
       "provider": "jina_anon",
       "url": "https://csai-research-winter-26.devpost.com/",
       "status": "ok",
-      "latency_ms": 4325,
+      "latency_ms": 3894,
       "error_class": null
     },
     {
@@ -1136,7 +1163,7 @@
       "provider": "curl_cffi",
       "url": "https://datahacks.ds3ucsd.com/",
       "status": "soft_blocked",
-      "latency_ms": 73,
+      "latency_ms": 124,
       "error_class": "soft_block_spa_shell"
     },
     {
@@ -1144,7 +1171,7 @@
       "provider": "jina_anon",
       "url": "https://datahacks.ds3ucsd.com/",
       "status": "ok",
-      "latency_ms": 3150,
+      "latency_ms": 3138,
       "error_class": null
     },
     {
@@ -1152,7 +1179,7 @@
       "provider": "curl_cffi",
       "url": "https://ellehacks.com/",
       "status": "soft_blocked",
-      "latency_ms": 336,
+      "latency_ms": 190,
       "error_class": "soft_block_spa_shell"
     },
     {
@@ -1160,7 +1187,7 @@
       "provider": "jina_anon",
       "url": "https://ellehacks.com/",
       "status": "ok",
-      "latency_ms": 9640,
+      "latency_ms": 7733,
       "error_class": null
     },
     {
@@ -1168,7 +1195,7 @@
       "provider": "curl_cffi",
       "url": "https://genhacks-open.devpost.com/",
       "status": "soft_blocked",
-      "latency_ms": 161,
+      "latency_ms": 83,
       "error_class": "waf_cloudflare"
     },
     {
@@ -1176,23 +1203,7 @@
       "provider": "jina_anon",
       "url": "https://genhacks-open.devpost.com/",
       "status": "ok",
-      "latency_ms": 4327,
-      "error_class": null
-    },
-    {
-      "stage": "fetch_cascade",
-      "provider": "curl_cffi",
-      "url": "https://green-shift-hacks.devpost.com/",
-      "status": "soft_blocked",
-      "latency_ms": 203,
-      "error_class": "waf_cloudflare"
-    },
-    {
-      "stage": "fetch_cascade",
-      "provider": "jina_anon",
-      "url": "https://green-shift-hacks.devpost.com/",
-      "status": "ok",
-      "latency_ms": 4748,
+      "latency_ms": 4760,
       "error_class": null
     },
     {
@@ -1200,7 +1211,7 @@
       "provider": "curl_cffi",
       "url": "https://hackcanada.org/",
       "status": "ok",
-      "latency_ms": 368,
+      "latency_ms": 147,
       "error_class": "ok"
     },
     {
@@ -1208,23 +1219,15 @@
       "provider": "curl_cffi",
       "url": "https://hackout-branchout.devpost.com/",
       "status": "soft_blocked",
-      "latency_ms": 172,
+      "latency_ms": 78,
       "error_class": "waf_cloudflare"
     },
     {
       "stage": "fetch_cascade",
       "provider": "jina_anon",
       "url": "https://hackout-branchout.devpost.com/",
-      "status": "soft_blocked",
-      "latency_ms": 5613,
-      "error_class": "soft_block_spa_shell"
-    },
-    {
-      "stage": "fetch_cascade",
-      "provider": "markdown_new",
-      "url": "https://hackout-branchout.devpost.com/",
       "status": "ok",
-      "latency_ms": 3308,
+      "latency_ms": 3452,
       "error_class": null
     },
     {
@@ -1232,7 +1235,7 @@
       "provider": "curl_cffi",
       "url": "https://hackstead.devpost.com/",
       "status": "soft_blocked",
-      "latency_ms": 147,
+      "latency_ms": 84,
       "error_class": "waf_cloudflare"
     },
     {
@@ -1240,23 +1243,31 @@
       "provider": "jina_anon",
       "url": "https://hackstead.devpost.com/",
       "status": "ok",
-      "latency_ms": 4600,
+      "latency_ms": 3641,
       "error_class": null
     },
     {
       "stage": "fetch_cascade",
       "provider": "curl_cffi",
       "url": "https://hackthefashion-global-26.devpost.com/",
+      "status": "soft_blocked",
+      "latency_ms": 83,
+      "error_class": "waf_cloudflare"
+    },
+    {
+      "stage": "fetch_cascade",
+      "provider": "jina_anon",
+      "url": "https://hackthefashion-global-26.devpost.com/",
       "status": "ok",
-      "latency_ms": 403,
-      "error_class": "ok"
+      "latency_ms": 21687,
+      "error_class": null
     },
     {
       "stage": "fetch_cascade",
       "provider": "curl_cffi",
       "url": "https://hoyahacks.com/",
       "status": "network_error",
-      "latency_ms": 28074,
+      "latency_ms": 28007,
       "error_class": "timeout"
     },
     {
@@ -1264,7 +1275,7 @@
       "provider": "jina_anon",
       "url": "https://hoyahacks.com/",
       "status": "http_error",
-      "latency_ms": 23173,
+      "latency_ms": 23625,
       "error_class": null
     },
     {
@@ -1272,14 +1283,14 @@
       "provider": "markdown_new",
       "url": "https://hoyahacks.com/",
       "status": "network_error",
-      "latency_ms": 20051,
+      "latency_ms": 20044,
       "error_class": null
     },
     {
       "stage": "fetch_cascade",
       "provider": "keenable",
       "url": "https://hoyahacks.com/",
-      "status": "budget_exhausted",
+      "status": "empty",
       "latency_ms": 0,
       "error_class": null
     },
@@ -1302,20 +1313,20 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/1.1",
-      "latency_ms": 921,
+      "latency_ms": 1343,
       "tls_issuer": "YE1",
       "waf_vendor": null
     },
     {
       "kind": "codenrock",
       "url": "https://codenrock.com/",
-      "count": 11,
+      "count": 12,
       "error": null,
       "error_class": "ok",
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 980,
+      "latency_ms": 1074,
       "tls_issuer": "YE1",
       "waf_vendor": null
     },
@@ -1328,7 +1339,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 2007,
+      "latency_ms": 2142,
       "tls_issuer": "YE1",
       "waf_vendor": null
     },
@@ -1341,7 +1352,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 1157,
+      "latency_ms": 899,
       "tls_issuer": "Sectigo Public Server Authentication CA DV E36",
       "waf_vendor": "Qrator"
     },
@@ -1354,7 +1365,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 2101,
+      "latency_ms": 2213,
       "tls_issuer": "GlobalSign GCC R6 AlphaSSL CA 2025",
       "waf_vendor": null
     },
@@ -1367,7 +1378,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 1506,
+      "latency_ms": 1212,
       "tls_issuer": "GlobalSign GCC R3 DV TLS CA 2020",
       "waf_vendor": null
     },
@@ -1380,46 +1391,46 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 1628,
+      "latency_ms": 1571,
       "tls_issuer": "YE2",
       "waf_vendor": null
     },
     {
       "kind": "codenrock_api",
       "url": "https://codenrock.com/api/contests?status=active",
-      "count": 33,
+      "count": 31,
       "error": null,
       "error_class": "ok",
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 2612,
+      "latency_ms": 2689,
       "tls_issuer": "YE1",
       "waf_vendor": null
     },
     {
       "kind": "leaderid_api",
-      "url": "https://leader-id.ru/api/v4/events/search?typeId=88&dateFrom=2026-12-10&paginationSize=50",
+      "url": "https://leader-id.ru/api/v4/events/search?typeId=88&dateFrom=2026-12-11&paginationSize=50",
       "count": 0,
       "error": "HTTP 403",
       "error_class": "http_4xx",
       "tier_used": "tier1_direct_go",
       "http_status": 403,
       "proto": "HTTP/1.1",
-      "latency_ms": 781,
+      "latency_ms": 807,
       "tls_issuer": "YR1",
       "waf_vendor": null
     },
     {
       "kind": "leaderid_api",
-      "url": "https://leader-id.ru/api/v4/events/search?query=%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD&dateFrom=2026-12-10&paginationSize=50",
+      "url": "https://leader-id.ru/api/v4/events/search?query=%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD&dateFrom=2026-12-11&paginationSize=50",
       "count": 0,
       "error": "HTTP 403",
       "error_class": "http_4xx",
       "tier_used": "tier1_direct_go",
       "http_status": 403,
       "proto": "HTTP/1.1",
-      "latency_ms": 950,
+      "latency_ms": 875,
       "tls_issuer": "YR1",
       "waf_vendor": null
     },
@@ -1432,7 +1443,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 2847,
+      "latency_ms": 2951,
       "tls_issuer": "YE1",
       "waf_vendor": null
     },
@@ -1445,7 +1456,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 306,
+      "latency_ms": 444,
       "tls_issuer": "YE2",
       "waf_vendor": "Cloudflare"
     },
@@ -1458,20 +1469,20 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 315,
+      "latency_ms": 300,
       "tls_issuer": "WR3",
       "waf_vendor": null
     },
     {
       "kind": "ctftime_api",
-      "url": "https://ctftime.org/api/v1/events/?limit=50&start=1796860800&finish=1804636800",
+      "url": "https://ctftime.org/api/v1/events/?limit=50&start=1796947200&finish=1804723200",
       "count": 22,
       "error": null,
       "error_class": "ok",
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 404,
+      "latency_ms": 564,
       "tls_issuer": "WE1",
       "waf_vendor": "Cloudflare"
     },
@@ -1484,7 +1495,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 723,
+      "latency_ms": 871,
       "tls_issuer": "YR1",
       "waf_vendor": null
     },
@@ -1497,7 +1508,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/1.1",
-      "latency_ms": 1917,
+      "latency_ms": 2095,
       "tls_issuer": "YR2",
       "waf_vendor": null
     },
@@ -1510,7 +1521,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/1.1",
-      "latency_ms": 2103,
+      "latency_ms": 2125,
       "tls_issuer": "YR2",
       "waf_vendor": null
     },
@@ -1523,7 +1534,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/1.1",
-      "latency_ms": 1518,
+      "latency_ms": 1453,
       "tls_issuer": "YE1",
       "waf_vendor": null
     },
@@ -1536,7 +1547,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": null,
       "proto": null,
-      "latency_ms": 12701,
+      "latency_ms": 12703,
       "tls_issuer": null,
       "waf_vendor": null
     },
@@ -1549,7 +1560,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 559,
+      "latency_ms": 72,
       "tls_issuer": "WE1",
       "waf_vendor": "Cloudflare"
     },
@@ -1562,7 +1573,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 1019,
+      "latency_ms": 73,
       "tls_issuer": "WE1",
       "waf_vendor": "Cloudflare"
     },
@@ -1575,7 +1586,33 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 584,
+      "latency_ms": 652,
+      "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
+      "waf_vendor": null
+    },
+    {
+      "kind": "telegram",
+      "url": "https://t.me/s/hackathonsrus",
+      "count": 46,
+      "error": null,
+      "error_class": "ok",
+      "tier_used": "tier1_direct_go",
+      "http_status": 200,
+      "proto": "HTTP/2.0",
+      "latency_ms": 12085,
+      "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
+      "waf_vendor": null
+    },
+    {
+      "kind": "telegram",
+      "url": "https://t.me/s/RussianHackers_Channel",
+      "count": 40,
+      "error": null,
+      "error_class": "ok",
+      "tier_used": "tier1_direct_go",
+      "http_status": 200,
+      "proto": "HTTP/2.0",
+      "latency_ms": 9115,
       "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
       "waf_vendor": null
     },
@@ -1588,7 +1625,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 631,
+      "latency_ms": 1047,
       "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
       "waf_vendor": null
     },
@@ -1601,7 +1638,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 1067,
+      "latency_ms": 1477,
       "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
       "waf_vendor": null
     },
@@ -1614,7 +1651,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 866,
+      "latency_ms": 1604,
       "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
       "waf_vendor": null
     },
@@ -1627,7 +1664,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 1520,
+      "latency_ms": 1788,
       "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
       "waf_vendor": null
     },
@@ -1640,7 +1677,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 1209,
+      "latency_ms": 2115,
       "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
       "waf_vendor": null
     },
@@ -1653,7 +1690,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 1721,
+      "latency_ms": 2241,
       "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
       "waf_vendor": null
     },
@@ -1666,7 +1703,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 1814,
+      "latency_ms": 2403,
       "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
       "waf_vendor": null
     },
@@ -1679,163 +1716,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 2226,
-      "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
-      "waf_vendor": null
-    },
-    {
-      "kind": "telegram",
-      "url": "https://t.me/s/hack_misis?q=%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD",
-      "count": 17,
-      "error": null,
-      "error_class": "ok",
-      "tier_used": "tier1_direct_go",
-      "http_status": 200,
-      "proto": "HTTP/2.0",
-      "latency_ms": 2703,
-      "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
-      "waf_vendor": null
-    },
-    {
-      "kind": "telegram",
-      "url": "https://t.me/s/hack_misis?q=%D1%87%D0%B5%D0%BC%D0%BF%D0%B8%D0%BE%D0%BD%D0%B0%D1%82",
-      "count": 1,
-      "error": null,
-      "error_class": "ok",
-      "tier_used": "tier1_direct_go",
-      "http_status": 200,
-      "proto": "HTTP/2.0",
-      "latency_ms": 2654,
-      "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
-      "waf_vendor": null
-    },
-    {
-      "kind": "telegram",
-      "url": "https://t.me/s/robolabmisis?q=%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD",
-      "count": 5,
-      "error": null,
-      "error_class": "ok",
-      "tier_used": "tier1_direct_go",
-      "http_status": 200,
-      "proto": "HTTP/2.0",
-      "latency_ms": 3385,
-      "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
-      "waf_vendor": null
-    },
-    {
-      "kind": "telegram",
-      "url": "https://t.me/s/robolabmisis?q=%D1%87%D0%B5%D0%BC%D0%BF%D0%B8%D0%BE%D0%BD%D0%B0%D1%82",
-      "count": 1,
-      "error": null,
-      "error_class": "ok",
-      "tier_used": "tier1_direct_go",
-      "http_status": 200,
-      "proto": "HTTP/2.0",
-      "latency_ms": 3029,
-      "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
-      "waf_vendor": null
-    },
-    {
-      "kind": "telegram",
-      "url": "https://t.me/s/yandex?q=%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD",
-      "count": 6,
-      "error": null,
-      "error_class": "ok",
-      "tier_used": "tier1_direct_go",
-      "http_status": 200,
-      "proto": "HTTP/2.0",
-      "latency_ms": 3659,
-      "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
-      "waf_vendor": null
-    },
-    {
-      "kind": "telegram",
-      "url": "https://t.me/s/yandex?q=%D1%87%D0%B5%D0%BC%D0%BF%D0%B8%D0%BE%D0%BD%D0%B0%D1%82",
-      "count": 1,
-      "error": null,
-      "error_class": "ok",
-      "tier_used": "tier1_direct_go",
-      "http_status": 200,
-      "proto": "HTTP/2.0",
-      "latency_ms": 4128,
-      "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
-      "waf_vendor": null
-    },
-    {
-      "kind": "telegram",
-      "url": "https://t.me/s/idel_rus?q=%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD",
-      "count": 7,
-      "error": null,
-      "error_class": "ok",
-      "tier_used": "tier1_direct_go",
-      "http_status": 200,
-      "proto": "HTTP/2.0",
-      "latency_ms": 4360,
-      "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
-      "waf_vendor": null
-    },
-    {
-      "kind": "telegram",
-      "url": "https://t.me/s/idel_rus?q=%D1%87%D0%B5%D0%BC%D0%BF%D0%B8%D0%BE%D0%BD%D0%B0%D1%82",
-      "count": 0,
-      "error": null,
-      "error_class": "ok",
-      "tier_used": "tier1_direct_go",
-      "http_status": 200,
-      "proto": "HTTP/2.0",
-      "latency_ms": 5330,
-      "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
-      "waf_vendor": null
-    },
-    {
-      "kind": "telegram",
-      "url": "https://t.me/s/data_secrets_career?q=%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD",
-      "count": 12,
-      "error": null,
-      "error_class": "ok",
-      "tier_used": "tier1_direct_go",
-      "http_status": 200,
-      "proto": "HTTP/2.0",
-      "latency_ms": 4631,
-      "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
-      "waf_vendor": null
-    },
-    {
-      "kind": "telegram",
-      "url": "https://t.me/s/data_secrets_career?q=%D1%87%D0%B5%D0%BC%D0%BF%D0%B8%D0%BE%D0%BD%D0%B0%D1%82",
-      "count": 0,
-      "error": null,
-      "error_class": "ok",
-      "tier_used": "tier1_direct_go",
-      "http_status": 200,
-      "proto": "HTTP/2.0",
-      "latency_ms": 4691,
-      "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
-      "waf_vendor": null
-    },
-    {
-      "kind": "telegram",
-      "url": "https://t.me/s/Kaspersky4media?q=%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD",
-      "count": 3,
-      "error": null,
-      "error_class": "ok",
-      "tier_used": "tier1_direct_go",
-      "http_status": 200,
-      "proto": "HTTP/2.0",
-      "latency_ms": 5175,
-      "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
-      "waf_vendor": null
-    },
-    {
-      "kind": "telegram",
-      "url": "https://t.me/s/Kaspersky4media?q=%D1%87%D0%B5%D0%BC%D0%BF%D0%B8%D0%BE%D0%BD%D0%B0%D1%82",
-      "count": 0,
-      "error": null,
-      "error_class": "ok",
-      "tier_used": "tier1_direct_go",
-      "http_status": 200,
-      "proto": "HTTP/2.0",
-      "latency_ms": 5343,
+      "latency_ms": 2566,
       "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
       "waf_vendor": null
     },
@@ -1848,7 +1729,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 5543,
+      "latency_ms": 2888,
       "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
       "waf_vendor": null
     },
@@ -1861,189 +1742,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 5557,
-      "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
-      "waf_vendor": null
-    },
-    {
-      "kind": "telegram",
-      "url": "https://t.me/s/cybersec_atom?q=%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD",
-      "count": 7,
-      "error": null,
-      "error_class": "ok",
-      "tier_used": "tier1_direct_go",
-      "http_status": 200,
-      "proto": "HTTP/2.0",
-      "latency_ms": 5984,
-      "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
-      "waf_vendor": null
-    },
-    {
-      "kind": "telegram",
-      "url": "https://t.me/s/cybersec_atom?q=%D1%87%D0%B5%D0%BC%D0%BF%D0%B8%D0%BE%D0%BD%D0%B0%D1%82",
-      "count": 9,
-      "error": null,
-      "error_class": "ok",
-      "tier_used": "tier1_direct_go",
-      "http_status": 200,
-      "proto": "HTTP/2.0",
-      "latency_ms": 6378,
-      "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
-      "waf_vendor": null
-    },
-    {
-      "kind": "telegram",
-      "url": "https://t.me/s/nti2035ru?q=%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD",
-      "count": 20,
-      "error": null,
-      "error_class": "ok",
-      "tier_used": "tier1_direct_go",
-      "http_status": 200,
-      "proto": "HTTP/2.0",
-      "latency_ms": 6886,
-      "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
-      "waf_vendor": null
-    },
-    {
-      "kind": "telegram",
-      "url": "https://t.me/s/nti2035ru?q=%D1%87%D0%B5%D0%BC%D0%BF%D0%B8%D0%BE%D0%BD%D0%B0%D1%82",
-      "count": 4,
-      "error": null,
-      "error_class": "ok",
-      "tier_used": "tier1_direct_go",
-      "http_status": 200,
-      "proto": "HTTP/2.0",
-      "latency_ms": 7172,
-      "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
-      "waf_vendor": null
-    },
-    {
-      "kind": "telegram",
-      "url": "https://t.me/s/chupshevasv?q=%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD",
-      "count": 1,
-      "error": null,
-      "error_class": "ok",
-      "tier_used": "tier1_direct_go",
-      "http_status": 200,
-      "proto": "HTTP/2.0",
-      "latency_ms": 7087,
-      "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
-      "waf_vendor": null
-    },
-    {
-      "kind": "telegram",
-      "url": "https://t.me/s/chupshevasv?q=%D1%87%D0%B5%D0%BC%D0%BF%D0%B8%D0%BE%D0%BD%D0%B0%D1%82",
-      "count": 0,
-      "error": null,
-      "error_class": "ok",
-      "tier_used": "tier1_direct_go",
-      "http_status": 200,
-      "proto": "HTTP/2.0",
-      "latency_ms": 7973,
-      "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
-      "waf_vendor": null
-    },
-    {
-      "kind": "telegram",
-      "url": "https://t.me/s/bankvtb?q=%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD",
-      "count": 2,
-      "error": null,
-      "error_class": "ok",
-      "tier_used": "tier1_direct_go",
-      "http_status": 200,
-      "proto": "HTTP/2.0",
-      "latency_ms": 7399,
-      "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
-      "waf_vendor": null
-    },
-    {
-      "kind": "telegram",
-      "url": "https://t.me/s/bankvtb?q=%D1%87%D0%B5%D0%BC%D0%BF%D0%B8%D0%BE%D0%BD%D0%B0%D1%82",
-      "count": 2,
-      "error": null,
-      "error_class": "ok",
-      "tier_used": "tier1_direct_go",
-      "http_status": 200,
-      "proto": "HTTP/2.0",
-      "latency_ms": 7533,
-      "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
-      "waf_vendor": null
-    },
-    {
-      "kind": "telegram",
-      "url": "https://t.me/s/mash_milash_tg?q=%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD",
-      "count": 1,
-      "error": null,
-      "error_class": "ok",
-      "tier_used": "tier1_direct_go",
-      "http_status": 200,
-      "proto": "HTTP/2.0",
-      "latency_ms": 7822,
-      "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
-      "waf_vendor": null
-    },
-    {
-      "kind": "telegram",
-      "url": "https://t.me/s/mash_milash_tg?q=%D1%87%D0%B5%D0%BC%D0%BF%D0%B8%D0%BE%D0%BD%D0%B0%D1%82",
-      "count": 0,
-      "error": "telegram layout / no messages",
-      "error_class": "parse_error",
-      "tier_used": "tier1_direct_go",
-      "http_status": 200,
-      "proto": "HTTP/2.0",
-      "latency_ms": 7333,
-      "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
-      "waf_vendor": null
-    },
-    {
-      "kind": "telegram",
-      "url": "https://t.me/s/dvfu2030?q=%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD",
-      "count": 1,
-      "error": null,
-      "error_class": "ok",
-      "tier_used": "tier1_direct_go",
-      "http_status": 200,
-      "proto": "HTTP/2.0",
-      "latency_ms": 7790,
-      "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
-      "waf_vendor": null
-    },
-    {
-      "kind": "telegram",
-      "url": "https://t.me/s/dvfu2030?q=%D1%87%D0%B5%D0%BC%D0%BF%D0%B8%D0%BE%D0%BD%D0%B0%D1%82",
-      "count": 0,
-      "error": null,
-      "error_class": "ok",
-      "tier_used": "tier1_direct_go",
-      "http_status": 200,
-      "proto": "HTTP/2.0",
-      "latency_ms": 7460,
-      "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
-      "waf_vendor": null
-    },
-    {
-      "kind": "telegram",
-      "url": "https://t.me/s/hackathonhawk?q=%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD",
-      "count": 11,
-      "error": null,
-      "error_class": "ok",
-      "tier_used": "tier1_direct_go",
-      "http_status": 200,
-      "proto": "HTTP/2.0",
-      "latency_ms": 7768,
-      "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
-      "waf_vendor": null
-    },
-    {
-      "kind": "telegram",
-      "url": "https://t.me/s/hackathonhawk?q=%D1%87%D0%B5%D0%BC%D0%BF%D0%B8%D0%BE%D0%BD%D0%B0%D1%82",
-      "count": 0,
-      "error": "telegram layout / no messages",
-      "error_class": "parse_error",
-      "tier_used": "tier1_direct_go",
-      "http_status": 200,
-      "proto": "HTTP/2.0",
-      "latency_ms": 7440,
+      "latency_ms": 3530,
       "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
       "waf_vendor": null
     },
@@ -2056,7 +1755,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 7488,
+      "latency_ms": 3943,
       "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
       "waf_vendor": null
     },
@@ -2069,7 +1768,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 7430,
+      "latency_ms": 4112,
       "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
       "waf_vendor": null
     },
@@ -2082,7 +1781,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 7725,
+      "latency_ms": 4478,
       "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
       "waf_vendor": null
     },
@@ -2095,7 +1794,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 7112,
+      "latency_ms": 5009,
       "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
       "waf_vendor": null
     },
@@ -2108,7 +1807,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 7610,
+      "latency_ms": 4980,
       "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
       "waf_vendor": null
     },
@@ -2121,7 +1820,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 7198,
+      "latency_ms": 5561,
       "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
       "waf_vendor": null
     },
@@ -2134,7 +1833,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 7573,
+      "latency_ms": 5452,
       "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
       "waf_vendor": null
     },
@@ -2147,7 +1846,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 7691,
+      "latency_ms": 5778,
       "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
       "waf_vendor": null
     },
@@ -2160,7 +1859,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 7793,
+      "latency_ms": 5808,
       "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
       "waf_vendor": null
     },
@@ -2173,7 +1872,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 7617,
+      "latency_ms": 6440,
       "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
       "waf_vendor": null
     },
@@ -2186,7 +1885,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 7477,
+      "latency_ms": 6213,
       "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
       "waf_vendor": null
     },
@@ -2199,7 +1898,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 7199,
+      "latency_ms": 7018,
       "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
       "waf_vendor": null
     },
@@ -2212,7 +1911,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 7258,
+      "latency_ms": 6789,
       "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
       "waf_vendor": null
     },
@@ -2225,7 +1924,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 7493,
+      "latency_ms": 7004,
       "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
       "waf_vendor": null
     },
@@ -2238,7 +1937,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 7066,
+      "latency_ms": 7074,
       "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
       "waf_vendor": null
     },
@@ -2251,7 +1950,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 7035,
+      "latency_ms": 7317,
       "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
       "waf_vendor": null
     },
@@ -2264,7 +1963,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 7362,
+      "latency_ms": 7491,
       "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
       "waf_vendor": null
     },
@@ -2277,33 +1976,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 7391,
-      "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
-      "waf_vendor": null
-    },
-    {
-      "kind": "telegram",
-      "url": "https://t.me/s/datatoncu?q=%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD",
-      "count": 1,
-      "error": null,
-      "error_class": "ok",
-      "tier_used": "tier1_direct_go",
-      "http_status": 200,
-      "proto": "HTTP/2.0",
-      "latency_ms": 7684,
-      "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
-      "waf_vendor": null
-    },
-    {
-      "kind": "telegram",
-      "url": "https://t.me/s/datatoncu?q=%D1%87%D0%B5%D0%BC%D0%BF%D0%B8%D0%BE%D0%BD%D0%B0%D1%82",
-      "count": 2,
-      "error": null,
-      "error_class": "ok",
-      "tier_used": "tier1_direct_go",
-      "http_status": 200,
-      "proto": "HTTP/2.0",
-      "latency_ms": 7565,
+      "latency_ms": 7546,
       "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
       "waf_vendor": null
     },
@@ -2316,7 +1989,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 7758,
+      "latency_ms": 7800,
       "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
       "waf_vendor": null
     },
@@ -2329,7 +2002,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 7452,
+      "latency_ms": 7805,
       "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
       "waf_vendor": null
     },
@@ -2342,7 +2015,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 7672,
+      "latency_ms": 7689,
       "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
       "waf_vendor": null
     },
@@ -2355,7 +2028,33 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 7441,
+      "latency_ms": 7534,
+      "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
+      "waf_vendor": null
+    },
+    {
+      "kind": "telegram",
+      "url": "https://t.me/s/cuprtc?q=%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD",
+      "count": 19,
+      "error": null,
+      "error_class": "ok",
+      "tier_used": "tier1_direct_go",
+      "http_status": 200,
+      "proto": "HTTP/2.0",
+      "latency_ms": 8353,
+      "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
+      "waf_vendor": null
+    },
+    {
+      "kind": "telegram",
+      "url": "https://t.me/s/cuprtc?q=%D1%87%D0%B5%D0%BC%D0%BF%D0%B8%D0%BE%D0%BD%D0%B0%D1%82",
+      "count": 2,
+      "error": null,
+      "error_class": "ok",
+      "tier_used": "tier1_direct_go",
+      "http_status": 200,
+      "proto": "HTTP/2.0",
+      "latency_ms": 7931,
       "tls_issuer": "GoDaddy TLS Intermediate CA DV - R1v1",
       "waf_vendor": null
     },
@@ -2368,7 +2067,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 1721,
+      "latency_ms": 1534,
       "tls_issuer": "SSL.com TLS Issuing RSA CA R1",
       "waf_vendor": null
     },
@@ -2381,7 +2080,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 1700,
+      "latency_ms": 1622,
       "tls_issuer": "SSL.com TLS Issuing RSA CA R1",
       "waf_vendor": null
     },
@@ -2394,7 +2093,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 1623,
+      "latency_ms": 1395,
       "tls_issuer": "SSL.com TLS Issuing RSA CA R1",
       "waf_vendor": null
     },
@@ -2407,7 +2106,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 1499,
+      "latency_ms": 1453,
       "tls_issuer": "SSL.com TLS Issuing RSA CA R1",
       "waf_vendor": null
     },
@@ -2420,7 +2119,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/1.1",
-      "latency_ms": 362,
+      "latency_ms": 411,
       "tls_issuer": "YE1",
       "waf_vendor": null
     },
@@ -2433,46 +2132,46 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/1.1",
-      "latency_ms": 276,
+      "latency_ms": 314,
       "tls_issuer": "YE1",
       "waf_vendor": null
     },
     {
       "kind": "google_news",
       "url": "https://news.google.com/rss/search?q=%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%81%D1%82%D1%83%D0%B4%D0%B5%D0%BD%D1%82%D1%8B+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+%D0%BF%D1%80%D0%B8%D0%B7%D0%BE%D0%B2%D0%BE%D0%B9+%D1%84%D0%BE%D0%BD%D0%B4+2026+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
-      "count": 12,
+      "count": 13,
       "error": null,
       "error_class": "ok",
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 399,
+      "latency_ms": 274,
       "tls_issuer": "WE2",
       "waf_vendor": null
     },
     {
       "kind": "google_news",
       "url": "https://news.google.com/rss/search?q=%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D0%98%D0%98+%D0%B0%D0%B3%D0%B5%D0%BD%D1%82%D1%8B+2027+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
-      "count": 4,
+      "count": 5,
       "error": null,
       "error_class": "ok",
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 2318,
+      "latency_ms": 2191,
       "tls_issuer": "WE2",
       "waf_vendor": null
     },
     {
       "kind": "google_news",
       "url": "https://news.google.com/rss/search?q=%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%82%D0%BE%D0%BF+%D0%B8%D1%82+%D1%82%D0%BE%D0%BF+%D0%B4%D1%81+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
-      "count": 1,
+      "count": 2,
       "error": null,
       "error_class": "ok",
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 2232,
+      "latency_ms": 2032,
       "tls_issuer": "WE2",
       "waf_vendor": null
     },
@@ -2485,7 +2184,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 4069,
+      "latency_ms": 3906,
       "tls_issuer": "WE2",
       "waf_vendor": null
     },
@@ -2498,20 +2197,20 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 4115,
+      "latency_ms": 3970,
       "tls_issuer": "WE2",
       "waf_vendor": null
     },
     {
       "kind": "google_news",
       "url": "https://news.google.com/rss/search?q=%28site%3Amirea.ru+OR+site%3Amsu.ru+OR+site%3Aspbstu.ru+OR+site%3Aurfu.ru%29+%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD+%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F+when%3A45d&hl=ru&gl=RU&ceid=RU%3Aru",
-      "count": 13,
+      "count": 12,
       "error": null,
       "error_class": "ok",
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 5989,
+      "latency_ms": 5897,
       "tls_issuer": "WE2",
       "waf_vendor": null
     },
@@ -2524,7 +2223,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 5689,
+      "latency_ms": 5664,
       "tls_issuer": "WE2",
       "waf_vendor": null
     },
@@ -2537,7 +2236,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 7779,
+      "latency_ms": 7613,
       "tls_issuer": "WE2",
       "waf_vendor": null
     },
@@ -2550,7 +2249,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 7725,
+      "latency_ms": 7619,
       "tls_issuer": "WE2",
       "waf_vendor": null
     },
@@ -2563,7 +2262,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 9389,
+      "latency_ms": 9154,
       "tls_issuer": "WE2",
       "waf_vendor": null
     },
@@ -2576,7 +2275,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 9006,
+      "latency_ms": 8992,
       "tls_issuer": "WE2",
       "waf_vendor": null
     },
@@ -2589,7 +2288,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 10732,
+      "latency_ms": 10924,
       "tls_issuer": "WE2",
       "waf_vendor": null
     },
@@ -2602,7 +2301,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 10359,
+      "latency_ms": 10470,
       "tls_issuer": "WE2",
       "waf_vendor": null
     },
@@ -2615,7 +2314,7 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 11930,
+      "latency_ms": 12383,
       "tls_issuer": "WE2",
       "waf_vendor": null
     },
@@ -2628,45 +2327,70 @@
       "tier_used": "tier1_direct_go",
       "http_status": 200,
       "proto": "HTTP/2.0",
-      "latency_ms": 11788,
+      "latency_ms": 11910,
       "tls_issuer": "WE2",
       "waf_vendor": null
+    },
+    {
+      "kind": "keenable",
+      "url": "https://api.keenable.ai/v1/search",
+      "count": 1533,
+      "error": "provider_errors"
     }
   ],
   "keenable": {
-    "status": "disabled",
-    "reason": "key_missing_or_mode_disabled"
+    "status": "partial",
+    "period_start": "2026-11-29",
+    "period_end": "2026-12-29",
+    "days_left": 19,
+    "target": 80000,
+    "reserve": 20000,
+    "account_used_estimate": 3845,
+    "available_estimate": 96155,
+    "daily_budget": 4000,
+    "attempted_units": 1953,
+    "confirmed_free_credits": 1878,
+    "successful_units": 1878,
+    "errors": {
+      "network_or_schema_error": 7
+    },
+    "stop_reason": null,
+    "search_queries_planned": 1188,
+    "unique_candidates": 1533,
+    "pages_with_content": 641
   },
   "dedup_stats": {
-    "raw_records_in_history": 1171,
-    "total_canonical_clusters": 652,
-    "duplicates_collapsed": 519,
-    "multi_source_clusters_total": 95,
-    "review_clusters": 47,
-    "review_multi_source_clusters": 4,
-    "filtered_noise_clusters": 54
+    "raw_records_in_history": 1518,
+    "total_canonical_clusters": 795,
+    "duplicates_collapsed": 723,
+    "multi_source_clusters_total": 146,
+    "review_clusters": 54,
+    "review_multi_source_clusters": 6,
+    "filtered_noise_clusters": 52
   },
-  "discovered": 514,
-  "detail_attempted": 260,
-  "detail_errors": 77,
+  "discovered": 2029,
+  "detail_attempted": 892,
+  "detail_errors": 72,
   "registration_pages_checked": 25,
-  "review_count": 22,
-  "filtered_noise_count": 79,
+  "review_count": 31,
+  "filtered_noise_count": 75,
   "telegram_discovery": {
     "seed_channels": 51,
-    "discovered_channels_total": 27,
-    "polled_telegram_jobs": 61,
+    "discovered_channels_total": 30,
+    "polled_telegram_jobs": 37,
     "newly_discovered_channels": [
-      "cuprtc"
+      "msutstankin",
+      "universityNeimark",
+      "anohin67"
     ]
   },
   "llm_judge": {
     "model": "gemini-web-neon-chat",
-    "today": "2026-12-10",
+    "today": "2026-12-11",
     "live_mode": false,
     "newly_judged": 0,
-    "cache_applied": 29,
-    "rejected_to_noise": 25,
+    "cache_applied": 27,
+    "rejected_to_noise": 23,
     "errors": []
   }
 }
