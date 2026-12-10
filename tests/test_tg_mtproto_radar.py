@@ -51,5 +51,31 @@ class TestTgMtprotoRadar(unittest.TestCase):
         self.assertIn("docs/discovered_channels.json", wf)
 
 
+
+    def test_extract_channels_from_contacts_search_filters_noise_and_small_chats(self):
+        chats = [
+            {"username": "hackathonhawk", "title": "Хоккейный хакатон DATA MATCH", "participants_count": 193},
+            {"username": "tiny_chat", "title": "Хакатон мини", "participants_count": 5},
+            {"username": "weather_msk", "title": "Погода в Москве", "participants_count": 50000},
+            {"username": "hack_bot", "title": "Хакатон бот", "participants_count": 500},
+        ]
+        got = tmr.extract_channels_from_contacts_search(chats, min_participants=30)
+        self.assertEqual(got, ["hackathonhawk"])
+
+    def test_radar_never_overwrites_telegram_post_title_with_telegram_widget(self):
+        import radar
+        self.assertTrue(radar._is_generic_telegram_title("Telegram Widget"))
+        self.assertTrue(radar._is_generic_telegram_title("Telegram: View @fcs_hse"))
+        self.assertFalse(radar._is_generic_telegram_title("Хакатон ШАД x Яндекс Игры"))
+        self.assertEqual(
+            radar._pick_better_title("Хакатон ШАД x Яндекс Игры", "Telegram Widget", "Полный текст поста"),
+            "Хакатон ШАД x Яндекс Игры",
+        )
+        self.assertEqual(
+            radar._pick_better_title("Telegram Widget", "Telegram Widget", "Открыта регистрация на Хакатон МИСИС\nДетали внутри"),
+            "Открыта регистрация на Хакатон МИСИС",
+        )
+
+
 if __name__ == "__main__":
     unittest.main()

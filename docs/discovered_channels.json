@@ -221,7 +221,228 @@
       "discovered_via": "forward_origin_url",
       "origin_post": "t.me/fefudvfu/6875",
       "enabled": true
+    },
+    "hackathonhawk": {
+      "handle": "hackathonhawk",
+      "tier": 3,
+      "category": "snowball",
+      "mode": "query",
+      "queries": [
+        "хакатон",
+        "чемпионат"
+      ],
+      "poll_hours": 24,
+      "max_pages": 1,
+      "trust": 0.72,
+      "discovered_at": "2026-12-10T15:17:33Z",
+      "discovered_via": "forward_origin_chan",
+      "origin_post": "https://t.me/hackathonhawk/1",
+      "enabled": true
+    },
+    "leaders_talk": {
+      "handle": "leaders_talk",
+      "tier": 3,
+      "category": "snowball",
+      "mode": "query",
+      "queries": [
+        "хакатон",
+        "чемпионат"
+      ],
+      "poll_hours": 24,
+      "max_pages": 1,
+      "trust": 0.72,
+      "discovered_at": "2026-12-10T15:17:33Z",
+      "discovered_via": "forward_origin_chan",
+      "origin_post": "https://t.me/leaders_talk/1",
+      "enabled": true
+    },
+    "khakaton": {
+      "handle": "khakaton",
+      "tier": 3,
+      "category": "snowball",
+      "mode": "query",
+      "queries": [
+        "хакатон",
+        "чемпионат"
+      ],
+      "poll_hours": 24,
+      "max_pages": 1,
+      "trust": 0.72,
+      "discovered_at": "2026-12-10T15:17:33Z",
+      "discovered_via": "forward_origin_chan",
+      "origin_post": "https://t.me/khakaton/1",
+      "enabled": true
+    },
+    "khakatony": {
+      "handle": "khakatony",
+      "tier": 3,
+      "category": "snowball",
+      "mode": "query",
+      "queries": [
+        "хакатон",
+        "чемпионат"
+      ],
+      "poll_hours": 24,
+      "max_pages": 1,
+      "trust": 0.72,
+      "discovered_at": "2026-12-10T15:17:33Z",
+      "discovered_via": "forward_origin_chan",
+      "origin_post": "https://t.me/khakatony/1",
+      "enabled": true
+    },
+    "solana_ai_hackathon": {
+      "handle": "solana_ai_hackathon",
+      "tier": 3,
+      "category": "snowball",
+      "mode": "query",
+      "queries": [
+        "хакатон",
+        "чемпионат"
+      ],
+      "poll_hours": 24,
+      "max_pages": 1,
+      "trust": 0.72,
+      "discovered_at": "2026-12-10T15:17:33Z",
+      "discovered_via": "forward_origin_chan",
+      "origin_post": "https://t.me/solana_ai_hackathon/1",
+      "enabled": true
+    },
+    "pennblockchainconference": {
+      "handle": "pennblockchainconference",
+      "tier": 3,
+      "category": "snowball",
+      "mode": "query",
+      "queries": [
+        "хакатон",
+        "чемпионат"
+      ],
+      "poll_hours": 24,
+      "max_pages": 1,
+      "trust": 0.72,
+      "discovered_at": "2026-12-10T15:17:33Z",
+      "discovered_via": "forward_origin_chan",
+      "origin_post": "https://t.me/pennblockchainconference/1",
+      "enabled": true
+    },
+    "hackathongermany": {
+      "handle": "hackathongermany",
+      "tier": 3,
+      "category": "snowball",
+      "mode": "query",
+      "queries": [
+        "хакатон",
+        "чемпионат"
+      ],
+      "poll_hours": 24,
+      "max_pages": 1,
+      "trust": 0.72,
+      "discovered_at": "2026-12-10T15:17:33Z",
+      "discovered_via": "forward_origin_chan",
+      "origin_post": "https://t.me/hackathongermany/1",
+      "enabled": true
+    },
+    "hackathon4": {
+      "handle": "hackathon4",
+      "tier": 3,
+      "category": "snowball",
+      "mode": "query",
+      "queries": [
+        "хакатон",
+        "чемпионат"
+      ],
+      "poll_hours": 24,
+      "max_pages": 1,
+      "trust": 0.72,
+      "discovered_at": "2026-12-10T15:17:33Z",
+      "discovered_via": "forward_origin_chan",
+      "origin_post": "https://t.me/hackathon4/1",
+      "enabled": true
+    },
+    "hackathon1": {
+      "handle": "hackathon1",
+      "tier": 3,
+      "category": "snowball",
+      "mode": "query",
+      "queries": [
+        "хакатон",
+        "чемпионат"
+      ],
+      "poll_hours": 24,
+      "max_pages": 1,
+      "trust": 0.72,
+      "discovered_at": "2026-12-10T15:17:33Z",
+      "discovered_via": "forward_origin_chan",
+      "origin_post": "https://t.me/hackathon1/1",
+      "enabled": true
+    },
+    "hackathonx": {
+      "handle": "hackathonx",
+      "tier": 3,
+      "category": "snowball",
+      "mode": "query",
+      "queries": [
+        "хакатон",
+        "чемпионат"
+      ],
+      "poll_hours": 24,
+      "max_pages": 1,
+      "trust": 0.72,
+      "discovered_at": "2026-12-10T15:17:33Z",
+      "discovered_via": "forward_origin_chan",
+      "origin_post": "https://t.me/hackathonx/1",
+      "enabled": true
+    },
+    "datatoncu": {
+      "handle": "datatoncu",
+      "tier": 3,
+      "category": "snowball",
+      "mode": "query",
+      "queries": [
+        "хакатон",
+        "чемпионат"
+      ],
+      "poll_hours": 24,
+      "max_pages": 1,
+      "trust": 0.72,
+      "discovered_at": "2026-12-10T15:17:33Z",
+      "discovered_via": "forward_origin_chan",
+      "origin_post": "https://t.me/datatoncu/1",
+      "enabled": true
+    },
+    "avt_global_chat": {
+      "handle": "avt_global_chat",
+      "tier": 3,
+      "category": "snowball",
+      "mode": "query",
+      "queries": [
+        "хакатон",
+        "чемпионат"
+      ],
+      "poll_hours": 24,
+      "max_pages": 1,
+      "trust": 0.72,
+      "discovered_at": "2026-12-10T15:17:33Z",
+      "discovered_via": "forward_origin_chan",
+      "origin_post": "https://t.me/avt_global_chat/1",
+      "enabled": true
+    },
+    "cuponimaliexpress": {
+      "handle": "cuponimaliexpress",
+      "tier": 3,
+      "category": "snowball",
+      "mode": "query",
+      "queries": [
+        "хакатон",
+        "чемпионат"
+      ],
+      "poll_hours": 24,
+      "max_pages": 1,
+      "trust": 0.72,
+      "discovered_at": "2026-12-10T15:17:33Z",
+      "discovered_via": "forward_origin_chan",
+      "origin_post": "https://t.me/cuponimaliexpress/1",
+      "enabled": true
     }
   },
-  "updated_at": "2026-12-10T12:41:10Z"
+  "updated_at": "2026-12-10T15:17:33Z"
 }

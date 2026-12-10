@@ -1,8 +1,8 @@
-"""Optional local Telegram MTProto global discovery via isolated TelegramBridge (:39087).
+r"""Optional local Telegram MTProto global discovery via isolated TelegramBridge (:39087).
 
 Uses the dedicated second-account radar profile (K:\AgentInfra\TelegramBridge\state_radar)
 so the owner's primary personal Telegram account (:39085) is never used for bulk search.
-Gracefully degrades to a no-op if the radar bridge is offline or awaiting QR authorization.
+Gracefully degrades to a no-op if the radar bridge is offline or awaiting authorization.
 """
 from __future__ import annotations
 
@@ -24,9 +24,17 @@ DEFAULT_QUERIES = [
     "геймтон регистрация",
     "ml cup регистрация",
 ]
+DEFAULT_CHANNEL_SEARCH_QUERIES = [
+    "хакатон",
+    "hackathon",
+    "геймтон",
+    "дататон",
+    "ml cup",
+    "ctf",
+]
 
 TOPIC_RE = re.compile(
-    r"хакатон|hackathon|геймтон|геймджем|game\s*jam|ml\s*cup|дататон|кейс[- ]чемпионат|хак[- ]контест|ctf",
+    r"хакатон|hackathon|геймтон|геймджем|game\s*jam|ml\s*cup|дататон|кейс[- ]чемпионат|хак[- ]контест|\bctf\b",
     re.IGNORECASE,
 )
 
@@ -110,6 +118,31 @@ def normalize_mtproto_matches(
     return entries, handles
 
 
+def extract_channels_from_contacts_search(
+    chats: list[dict[str, Any]],
+    *,
+    min_participants: int = 30,
+) -> list[str]:
+    """Filters global MTProto contacts.SearchRequest chats to relevant public channels."""
+    handles: list[str] = []
+    seen: set[str] = set()
+    for ch in chats or []:
+        if not isinstance(ch, dict):
+            continue
+        handle = telegram_discovery.normalize_handle(ch.get("username"))
+        if not handle or handle.lower() in seen:
+            continue
+        title = str(ch.get("title") or "")
+        participants = ch.get("participants_count")
+        if isinstance(participants, int) and participants < min_participants:
+            continue
+        if not TOPIC_RE.search(f"{title} {handle}"):
+            continue
+        seen.add(handle.lower())
+        handles.append(handle)
+    return handles
+
+
 def collect_mtproto_overlay(
     output_dir: Path,
     seed_handles: set[str],
@@ -117,6 +150,7 @@ def collect_mtproto_overlay(
     bridge_url: str | None = None,
     state_dir: Path | None = None,
     queries: list[str] | None = None,
+    channel_queries: list[str] | None = None,
     limit_per_query: int = 30,
 ) -> dict[str, Any]:
     """Queries the isolated radar TelegramBridge (:39087) and writes ru_local_overlay.json + discovered_channels.json."""
@@ -137,6 +171,7 @@ def collect_mtproto_overlay(
 
     now_iso = dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
     all_matches: list[dict[str, Any]] = []
+    global_chats: list[dict[str, Any]] = []
     errors: list[str] = []
 
     for q in queries or DEFAULT_QUERIES:
@@ -145,19 +180,43 @@ def collect_mtproto_overlay(
             if resp.get("ok"):
                 all_matches.extend((resp.get("result") or {}).get("matches") or [])
             else:
-                errors.append(f"{q}: {resp.get('error')}")
+                errors.append(f"search_live:{q}: {resp.get('error')}")
         except Exception as e:
-            errors.append(f"{q}: {type(e).__name__}")
+            errors.append(f"search_live:{q}: {type(e).__name__}")
+
+    for cq in channel_queries or DEFAULT_CHANNEL_SEARCH_QUERIES:
+        try:
+            resp = _rpc(
+                url,
+                token,
+                "mtproto_call",
+                {"method": "contacts.SearchRequest", "params": {"q": cq, "limit": 20}},
+                timeout=20.0,
+            )
+            if resp.get("ok"):
+                inner = (resp.get("result") or {}).get("response") or {}
+                global_chats.extend(inner.get("chats") or [])
+            else:
+                errors.append(f"contacts.Search:{cq}: {resp.get('error')}")
+        except Exception as e:
+            errors.append(f"contacts.Search:{cq}: {type(e).__name__}")
 
     entries, found_handles = normalize_mtproto_matches(all_matches, now_iso=now_iso)
+    global_handles = extract_channels_from_contacts_search(global_chats)
 
-    # Merge discovered channels into docs/discovered_channels.json
+    # Merge discovered channels from both search_live and global contacts.Search into docs/discovered_channels.json
     disc_path = output_dir / "discovered_channels.json"
     disc_data = telegram_discovery.load_discovered_channels(disc_path)
-    fake_cands = {
+    fake_cands: dict[str, dict[str, Any]] = {
         e["url"]: {"sources": ["telegram"], "forward": {"origin_chan": e["canonical_channel"]}, "context": e["context"]}
         for e in entries
     }
+    for gh in global_handles:
+        fake_cands[f"https://t.me/{gh}/1"] = {
+            "sources": ["telegram"],
+            "forward": {"origin_chan": gh},
+            "context": f"https://t.me/{gh}",
+        }
     newly_added = telegram_discovery.harvest_snowball_channels(
         fake_cands, seed_handles, disc_data, now_iso=now_iso
     )
@@ -170,6 +229,7 @@ def collect_mtproto_overlay(
         "generated_at": now_iso,
         "source": "telegram_mtproto_radar_39087",
         "entries": entries,
+        "discovered_global_channels": global_handles,
     }
     overlay_path.write_text(json.dumps(overlay_payload, ensure_ascii=False, indent=2), encoding="utf-8")
 
@@ -177,6 +237,8 @@ def collect_mtproto_overlay(
         "status": "ok",
         "entries": len(entries),
         "found_handles": len(found_handles),
+        "global_channels": len(global_handles),
+        "global_sample": global_handles[:15],
         "new_channels": len(newly_added),
         "newly_added": newly_added[:20],
         "errors": errors,

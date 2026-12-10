@@ -678,6 +678,32 @@ def _smart_excerpt(base: str, full_text: str, limit: int = 900) -> str:
     return norm(head + " | " + " ".join(tail_chunks))[:limit]
 
 
+
+_GENERIC_TG_TITLE_RE = re.compile(
+    r"^(?:telegram(?:\s+widget)?|telegram:\s*(?:view|contact|launch|join)\b.*)$",
+    re.IGNORECASE,
+)
+
+
+def _is_generic_telegram_title(t: str | None) -> bool:
+    s = norm(t or "")
+    return not s or bool(_GENERIC_TG_TITLE_RE.match(s))
+
+
+def _pick_better_title(current: str | None, candidate: str | None, context: str = "") -> str:
+    cur = norm(current or "")
+    cand = norm(candidate or "")
+    if cand and not _is_generic_telegram_title(cand):
+        return cand
+    if cur and not _is_generic_telegram_title(cur):
+        return cur
+    for ln in (context or "").splitlines():
+        s = norm(ln)
+        if len(s) >= 8 and not _is_generic_telegram_title(s):
+            return s[:220]
+    return cur or cand
+
+
 def _finalize_detail_record(
     c: dict[str, Any],
     today: dt.date,
@@ -709,6 +735,7 @@ def _finalize_detail_record(
         extra_reg.append(canonical(str(ics["event_url"])))
         extra_reg = list(dict.fromkeys(extra_reg))
 
+    title = _pick_better_title(c.get("title"), title, context)
     ev = extract_event(
         url=url_str,
         title=title,
@@ -719,6 +746,8 @@ def _finalize_detail_record(
         extra_reg_links=extra_reg,
     )
 
+    if _is_generic_telegram_title(ev.title) and not _is_generic_telegram_title(title):
+        ev.title = title
     if not error and not ev.clean_excerpt and not source_text:
         error = "ValueError: no usable event evidence"
     elif not error and html_raw is not None and not TOPIC.search(f"{ev.title} {ev.clean_excerpt} {source_text}"):
@@ -872,7 +901,7 @@ def detail(
         if not go_result.get("error") and det and cq == "ok":
             if go_result.get("final_url") and urlsplit(url_str).netloc != "t.me":
                 url_str = canonical(go_result["final_url"])
-            title = det.get("title") or title
+            title = _pick_better_title(title, det.get("title"), context)
             parts = [context]
             if det.get("meta_description"):
                 parts.append(det["meta_description"])
@@ -947,7 +976,7 @@ def detail(
             if fb_doc.final_url and urlsplit(url_str).netloc != "t.me":
                 url_str = canonical(fb_doc.final_url)
             source_text = f"{context}\n{fb_doc.content}"[:12000] if fb_doc.content else context
-            title = fb_doc.title or title
+            title = _pick_better_title(title, fb_doc.title, context)
             tier_used = fb_doc.tier_used or f"tier2_{fb_doc.provider}"
             html_raw = fb_doc.raw_html
             waf_vendor = fb_doc.waf_vendor or waf_vendor
