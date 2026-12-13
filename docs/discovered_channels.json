@@ -510,7 +510,75 @@
       "discovered_via": "forward_origin_url",
       "origin_post": "t.me/cuprtc/1470",
       "enabled": true
+    },
+    "pseudolabeling": {
+      "handle": "pseudolabeling",
+      "tier": 3,
+      "category": "snowball",
+      "mode": "query",
+      "queries": [
+        "хакатон",
+        "чемпионат"
+      ],
+      "poll_hours": 24,
+      "max_pages": 1,
+      "trust": 0.72,
+      "discovered_at": "2026-12-13T21:32:44Z",
+      "discovered_via": "forward_origin_url",
+      "origin_post": "t.me/opendatascience/3463",
+      "enabled": true
+    },
+    "datastorieslanguages": {
+      "handle": "datastorieslanguages",
+      "tier": 3,
+      "category": "snowball",
+      "mode": "query",
+      "queries": [
+        "хакатон",
+        "чемпионат"
+      ],
+      "poll_hours": 24,
+      "max_pages": 1,
+      "trust": 0.72,
+      "discovered_at": "2026-12-13T21:32:44Z",
+      "discovered_via": "forward_origin_url",
+      "origin_post": "t.me/opendatascience/3466",
+      "enabled": true
+    },
+    "sberlogabig": {
+      "handle": "sberlogabig",
+      "tier": 3,
+      "category": "snowball",
+      "mode": "query",
+      "queries": [
+        "хакатон",
+        "чемпионат"
+      ],
+      "poll_hours": 24,
+      "max_pages": 1,
+      "trust": 0.72,
+      "discovered_at": "2026-12-13T21:32:44Z",
+      "discovered_via": "forward_origin_url",
+      "origin_post": "t.me/opendatascience/3469",
+      "enabled": true
+    },
+    "dx_itmo": {
+      "handle": "dx_itmo",
+      "tier": 3,
+      "category": "snowball",
+      "mode": "query",
+      "queries": [
+        "хакатон",
+        "чемпионат"
+      ],
+      "poll_hours": 24,
+      "max_pages": 1,
+      "trust": 0.72,
+      "discovered_at": "2026-12-13T21:32:44Z",
+      "discovered_via": "context_link",
+      "origin_post": "t.me/dx_itmo/827",
+      "enabled": true
     }
   },
-  "updated_at": "2026-12-10T22:40:10Z"
+  "updated_at": "2026-12-13T21:32:44Z"
 }
