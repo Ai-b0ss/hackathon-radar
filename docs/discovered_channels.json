@@ -578,7 +578,245 @@
       "discovered_via": "context_link",
       "origin_post": "t.me/dx_itmo/827",
       "enabled": true
+    },
+    "media1337": {
+      "handle": "media1337",
+      "tier": 3,
+      "category": "snowball",
+      "mode": "query",
+      "queries": [
+        "хакатон",
+        "чемпионат"
+      ],
+      "poll_hours": 24,
+      "max_pages": 1,
+      "trust": 0.72,
+      "discovered_at": "2026-12-16T02:19:19Z",
+      "discovered_via": "context_link",
+      "origin_post": "t.me/fsprussia/2598",
+      "enabled": true
+    },
+    "business_trends": {
+      "handle": "business_trends",
+      "tier": 3,
+      "category": "snowball",
+      "mode": "query",
+      "queries": [
+        "хакатон",
+        "чемпионат"
+      ],
+      "poll_hours": 24,
+      "max_pages": 1,
+      "trust": 0.72,
+      "discovered_at": "2026-12-16T02:19:19Z",
+      "discovered_via": "context_link",
+      "origin_post": "t.me/fsprussia/2598",
+      "enabled": true
+    },
+    "github": {
+      "handle": "github",
+      "tier": 3,
+      "category": "snowball",
+      "mode": "query",
+      "queries": [
+        "хакатон",
+        "чемпионат"
+      ],
+      "poll_hours": 24,
+      "max_pages": 1,
+      "trust": 0.72,
+      "discovered_at": "2026-12-16T02:19:19Z",
+      "discovered_via": "context_link",
+      "origin_post": "t.me/fsprussia/2598",
+      "enabled": true
+    },
+    "media_apple": {
+      "handle": "media_apple",
+      "tier": 3,
+      "category": "snowball",
+      "mode": "query",
+      "queries": [
+        "хакатон",
+        "чемпионат"
+      ],
+      "poll_hours": 24,
+      "max_pages": 1,
+      "trust": 0.72,
+      "discovered_at": "2026-12-16T02:19:19Z",
+      "discovered_via": "context_link",
+      "origin_post": "t.me/fsprussia/2598",
+      "enabled": true
+    },
+    "itmemes": {
+      "handle": "itmemes",
+      "tier": 3,
+      "category": "snowball",
+      "mode": "query",
+      "queries": [
+        "хакатон",
+        "чемпионат"
+      ],
+      "poll_hours": 24,
+      "max_pages": 1,
+      "trust": 0.72,
+      "discovered_at": "2026-12-16T02:19:19Z",
+      "discovered_via": "context_link",
+      "origin_post": "t.me/fsprussia/2598",
+      "enabled": true
+    },
+    "pda_4": {
+      "handle": "pda_4",
+      "tier": 3,
+      "category": "snowball",
+      "mode": "query",
+      "queries": [
+        "хакатон",
+        "чемпионат"
+      ],
+      "poll_hours": 24,
+      "max_pages": 1,
+      "trust": 0.72,
+      "discovered_at": "2026-12-16T02:19:19Z",
+      "discovered_via": "context_link",
+      "origin_post": "t.me/fsprussia/2598",
+      "enabled": true
+    },
+    "programmer_memes": {
+      "handle": "programmer_memes",
+      "tier": 3,
+      "category": "snowball",
+      "mode": "query",
+      "queries": [
+        "хакатон",
+        "чемпионат"
+      ],
+      "poll_hours": 24,
+      "max_pages": 1,
+      "trust": 0.72,
+      "discovered_at": "2026-12-16T02:19:19Z",
+      "discovered_via": "context_link",
+      "origin_post": "t.me/fsprussia/2598",
+      "enabled": true
+    },
+    "mediatrends": {
+      "handle": "mediatrends",
+      "tier": 3,
+      "category": "snowball",
+      "mode": "query",
+      "queries": [
+        "хакатон",
+        "чемпионат"
+      ],
+      "poll_hours": 24,
+      "max_pages": 1,
+      "trust": 0.72,
+      "discovered_at": "2026-12-16T02:19:19Z",
+      "discovered_via": "context_link",
+      "origin_post": "t.me/fsprussia/2598",
+      "enabled": true
+    },
+    "techno_media": {
+      "handle": "techno_media",
+      "tier": 3,
+      "category": "snowball",
+      "mode": "query",
+      "queries": [
+        "хакатон",
+        "чемпионат"
+      ],
+      "poll_hours": 24,
+      "max_pages": 1,
+      "trust": 0.72,
+      "discovered_at": "2026-12-16T02:19:19Z",
+      "discovered_via": "context_link",
+      "origin_post": "t.me/fsprussia/2598",
+      "enabled": true
+    },
+    "sberlogabio": {
+      "handle": "sberlogabio",
+      "tier": 3,
+      "category": "snowball",
+      "mode": "query",
+      "queries": [
+        "хакатон",
+        "чемпионат"
+      ],
+      "poll_hours": 24,
+      "max_pages": 1,
+      "trust": 0.72,
+      "discovered_at": "2026-12-16T02:19:19Z",
+      "discovered_via": "context_link",
+      "origin_post": "t.me/sberlogabig/64",
+      "enabled": true
+    },
+    "blastim": {
+      "handle": "blastim",
+      "tier": 3,
+      "category": "snowball",
+      "mode": "query",
+      "queries": [
+        "хакатон",
+        "чемпионат"
+      ],
+      "poll_hours": 24,
+      "max_pages": 1,
+      "trust": 0.72,
+      "discovered_at": "2026-12-16T02:19:19Z",
+      "discovered_via": "forward_origin_url",
+      "origin_post": "t.me/sberlogabig/194",
+      "enabled": true
+    },
+    "sberlogacompete": {
+      "handle": "sberlogacompete",
+      "tier": 3,
+      "category": "snowball",
+      "mode": "query",
+      "queries": [
+        "хакатон",
+        "чемпионат"
+      ],
+      "poll_hours": 24,
+      "max_pages": 1,
+      "trust": 0.72,
+      "discovered_at": "2026-12-16T02:19:19Z",
+      "discovered_via": "context_link",
+      "origin_post": "t.me/sberlogabig/305",
+      "enabled": true
+    },
+    "rascar_hack": {
+      "handle": "RASCAR_HACK",
+      "tier": 3,
+      "category": "snowball",
+      "mode": "query",
+      "queries": [
+        "хакатон",
+        "чемпионат"
+      ],
+      "poll_hours": 24,
+      "max_pages": 1,
+      "trust": 0.72,
+      "discovered_at": "2026-12-16T02:19:19Z",
+      "discovered_via": "forward_origin_url",
+      "origin_post": "t.me/dx_itmo/814",
+      "enabled": true
+    },
+    "sverk_official": {
+      "handle": "sverk_official",
+      "tier": 3,
+      "category": "snowball",
+      "mode": "query",
+      "queries": [
+        "хакатон",
+        "чемпионат"
+      ],
+      "poll_hours": 24,
+      "max_pages": 1,
+      "trust": 0.72,
+      "discovered_at": "2026-12-16T02:19:19Z",
+      "discovered_via": "forward_origin_url",
+      "origin_post": "t.me/robolabmisis/78",
+      "enabled": true
     }
   },
-  "updated_at": "2026-12-13T21:32:44Z"
+  "updated_at": "2026-12-16T02:19:19Z"
 }
