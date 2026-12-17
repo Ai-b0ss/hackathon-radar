@@ -670,6 +670,14 @@ def extract_temporal_and_lifecycle(
             ):
                 reg_in_left = False
 
+        # Skip past-tense recap mentions (e.g. "21 ноября прошёл первый онлайн-раунд")
+        # when not explicitly bound as a deadline ("до 21 ноября")
+        if (
+            re.match(r"^\s*(?:прош[её]л|прошла|прошло|прошли|состоял(?:ся|ась|ось|ись)|завершил(?:ся|ась|ось|ись)|took\s+place|concluded|ended)\b", right, re.I)
+            and not re.search(r"(?:до|по|until|by|before)\s*$", left[-18:], re.I)
+        ):
+            continue
+
         # Date to the LEFT of registration cue: "12 - 26 октября - регистрация участников"
         reg_in_right_start = bool(REG_RIGHT_START_RE.match(right))
 
@@ -776,7 +784,7 @@ def extract_temporal_and_lifecycle(
     ):
         state = "closed"
         reasons.append("selection_review_started")
-    elif (CLOSED_OR_PAST_CUE_RE.search(full_text) or started_old) and not has_future_dl:
+    elif (CLOSED_OR_PAST_CUE_RE.search(full_text) or started_old) and not has_future_dl and not has_future_ev:
         state = "closed"
         reasons.append("past_tense_or_winners_report")
     elif leap_anomaly:
