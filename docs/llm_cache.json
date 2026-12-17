@@ -1174,11 +1174,11 @@
     }
   },
   "leader-id.ru/events/607588": {
-    "content_hash": "087db790fe1db0c2",
+    "content_hash": "bdc9d7c74f305d7c",
     "judged_at": "2026-12-17",
     "model": "gemini-web-neon-chat",
     "verdict": {
-      "i": 10,
+      "i": 4,
       "clean_title": "Геймджем «ПИКСЕЛИ»",
       "is_it_hackathon": true,
       "reject_reason": null,
@@ -1739,11 +1739,11 @@
     }
   },
   "ctftime.org/event/3458": {
-    "content_hash": "602d2056f6c74b30",
+    "content_hash": "9f22fdf42c376a31",
     "judged_at": "2026-12-17",
     "model": "gemini-web-neon-chat",
     "verdict": {
-      "i": 4,
+      "i": 8,
       "clean_title": "JerseyCTF VII",
       "is_it_hackathon": true,
       "reject_reason": null,
@@ -1834,11 +1834,11 @@
     }
   },
   "t.me/hackathonsrus/1674": {
-    "content_hash": "6d1a67465758855a",
+    "content_hash": "58171baffaf4a570",
     "judged_at": "2026-12-17",
     "model": "gemini-web-neon-chat",
     "verdict": {
-      "i": 0,
+      "i": 5,
       "clean_title": "Speed Demon II: Golden Gate Grand Prix",
       "is_it_hackathon": true,
       "reject_reason": null,
@@ -1853,11 +1853,11 @@
     }
   },
   "ctftime.org/event/3542": {
-    "content_hash": "969d4156d5832f1a",
+    "content_hash": "717f11c752421a96",
     "judged_at": "2026-12-17",
     "model": "gemini-web-neon-chat",
     "verdict": {
-      "i": 1,
+      "i": 10,
       "clean_title": "BearcatCTF 2027",
       "is_it_hackathon": true,
       "reject_reason": null,
@@ -2146,6 +2146,101 @@
       "clean_title": "Александр Власюк - новый ассоциированный партнёр Физтех-Союза",
       "is_it_hackathon": false,
       "reject_reason": "Новость о партнёре Физтех-Союза, не хакатон",
+      "eligibility_quote": null,
+      "reg_status": "unknown",
+      "reg_deadline": null,
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "unknown",
+      "city": null,
+      "ai_allowed": "unknown"
+    }
+  },
+  "hackbu.org/": {
+    "content_hash": "872b5035d52abaaa",
+    "judged_at": "2026-12-17",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 0,
+      "clean_title": "HackBU 2027",
+      "is_it_hackathon": false,
+      "reject_reason": "Иностранное очное мероприятие в США (Vestal, NY, US), не для РФ",
+      "eligibility_quote": null,
+      "reg_status": "open",
+      "reg_deadline": "2027-01-30",
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "offline",
+      "city": "Vestal, NY",
+      "ai_allowed": "unknown"
+    }
+  },
+  "vk.com/wall-81868406_2559": {
+    "content_hash": "379f7b1e45d0c2ee",
+    "judged_at": "2026-12-17",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 1,
+      "clean_title": "В CTF хитрость - часть стратегии, но где проходит граница между находчивостью и нарушением правил?",
+      "is_it_hackathon": false,
+      "reject_reason": "Статья/новостной пост в VK с битой кодировкой, не хакатон",
+      "eligibility_quote": null,
+      "reg_status": "unknown",
+      "reg_deadline": null,
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "unknown",
+      "city": null,
+      "ai_allowed": "unknown"
+    }
+  },
+  "vk.com/wall-205349947_3539": {
+    "content_hash": "305bbaee44646645",
+    "judged_at": "2026-12-17",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 9,
+      "clean_title": "Битый пост VK (1 200 000 ₽)",
+      "is_it_hackathon": false,
+      "reject_reason": "Битый пост с нечитаемой кодировкой и JS-заглушкой VK без текста события",
+      "eligibility_quote": null,
+      "reg_status": "closed",
+      "reg_deadline": null,
+      "prize_rub": 1200000,
+      "prize_type": "cash",
+      "format": "unknown",
+      "city": null,
+      "ai_allowed": "unknown"
+    }
+  },
+  "t.me/baum_storage_ai/727": {
+    "content_hash": "96bf22395a86b25f",
+    "judged_at": "2026-12-17",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 11,
+      "clean_title": "Создание статистических клонов DWH (TabuSDE)",
+      "is_it_hackathon": false,
+      "reject_reason": "Статья о технологии генерации синтетических табличных данных TabuSDE, не хакатон",
+      "eligibility_quote": null,
+      "reg_status": "unknown",
+      "reg_deadline": null,
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "unknown",
+      "city": null,
+      "ai_allowed": "unknown"
+    }
+  },
+  "t.me/ctfnews/1702": {
+    "content_hash": "e3ddb0ed9829e637",
+    "judged_at": "2026-12-17",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 12,
+      "clean_title": "Подборка площадок и тренажёров для подготовки к CTF",
+      "is_it_hackathon": false,
+      "reject_reason": "Информационная подборка тренажёров и курсов по CTF, не соревнование",
       "eligibility_quote": null,
       "reg_status": "unknown",
       "reg_deadline": null,

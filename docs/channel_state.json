@@ -567,7 +567,21 @@
       "total_hits": 20,
       "consecutive_empty": 0,
       "last_run_hits": 20
+    },
+    "tarkhov_ae": {
+      "last_polled_at": "2026-12-17T12:06:50Z",
+      "last_hit_at": "2026-12-17T12:06:50Z",
+      "total_hits": 13,
+      "consecutive_empty": 0,
+      "last_run_hits": 13
+    },
+    "longecon": {
+      "last_polled_at": "2026-12-17T12:06:50Z",
+      "last_hit_at": "2026-12-17T12:06:50Z",
+      "total_hits": 15,
+      "consecutive_empty": 0,
+      "last_run_hits": 15
     }
   },
-  "updated_at": "2026-12-17T11:57:51Z"
+  "updated_at": "2026-12-17T12:06:50Z"
 }

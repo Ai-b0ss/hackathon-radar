@@ -918,7 +918,41 @@
       "discovered_via": "forward_origin_url",
       "origin_post": "t.me/transposables/1549",
       "enabled": true
+    },
+    "simplehumanism": {
+      "handle": "simplehumanism",
+      "tier": 3,
+      "category": "snowball",
+      "mode": "query",
+      "queries": [
+        "хакатон",
+        "чемпионат"
+      ],
+      "poll_hours": 24,
+      "max_pages": 1,
+      "trust": 0.72,
+      "discovered_at": "2026-12-17T12:06:50Z",
+      "discovered_via": "forward_origin_url",
+      "origin_post": "t.me/tarkhov_ae/153",
+      "enabled": true
+    },
+    "memortalism": {
+      "handle": "memortalism",
+      "tier": 3,
+      "category": "snowball",
+      "mode": "query",
+      "queries": [
+        "хакатон",
+        "чемпионат"
+      ],
+      "poll_hours": 24,
+      "max_pages": 1,
+      "trust": 0.72,
+      "discovered_at": "2026-12-17T12:06:50Z",
+      "discovered_via": "forward_origin_url",
+      "origin_post": "t.me/longecon/131",
+      "enabled": true
     }
   },
-  "updated_at": "2026-12-17T11:57:51Z"
+  "updated_at": "2026-12-17T12:06:50Z"
 }
