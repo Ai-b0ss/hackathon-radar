@@ -106,7 +106,7 @@ def _is_allowed_ip(ip_str: str, allow_tun_fakeip: bool = False) -> bool:
 
 def validate(url: str, *, allow_tun_fakeip: bool | None = None) -> None:
     if allow_tun_fakeip is None:
-        allow_tun_fakeip = os.environ.get("RADAR_ALLOW_TUN_FAKEIP", "") == "1"
+        allow_tun_fakeip = os.environ.get("RADAR_ALLOW_TUN_FAKEIP", "").strip() == "1"
     p = urlsplit(url)
     host = p.hostname or ""
     if "%" in host:

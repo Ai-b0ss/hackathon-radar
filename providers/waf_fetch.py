@@ -174,7 +174,7 @@ def validate_public_url(
 ) -> str:
     """Validate URL scheme, credentials, port, IDN hostname, and public DNS resolution (SSRF guard)."""
     if allow_tun_fakeip is None:
-        allow_tun_fakeip = os.environ.get("RADAR_ALLOW_TUN_FAKEIP", "") == "1"
+        allow_tun_fakeip = os.environ.get("RADAR_ALLOW_TUN_FAKEIP", "").strip() == "1"
     p = urlsplit((url or "").strip())
     host = p.hostname or ""
     if "%" in host:

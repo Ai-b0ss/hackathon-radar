@@ -100,7 +100,7 @@ def main() -> None:
         print(json.dumps({"tg_mtproto_radar": tg_rep}, ensure_ascii=True))
         env = os.environ.copy()
         env["PYTHONIOENCODING"] = "utf-8"
-        env.setdefault("RADAR_ALLOW_TUN_FAKEIP", "1")
+        env["RADAR_ALLOW_TUN_FAKEIP"] = (env.get("RADAR_ALLOW_TUN_FAKEIP") or "1").strip() or "1"
         radar_cmd = [sys.executable, str(ROOT / "radar.py"), "--profile", "ru-local"]
         overlay_file = ROOT / "docs" / "ru_local_overlay.json"
         if tg_rep.get("status") == "ok" and overlay_file.exists():

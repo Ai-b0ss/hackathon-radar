@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"strings"
 	"time"
 
 	"github.com/ai-b0ss/hackathon-radar/fetcher/internal/fetch"
@@ -70,7 +71,7 @@ func main() {
 		profile = "browser"
 	}
 
-	tunAllowed := req.AllowTunFakeIP || *allowTunFakeIP || os.Getenv("RADAR_ALLOW_TUN_FAKEIP") == "1"
+	tunAllowed := req.AllowTunFakeIP || *allowTunFakeIP || strings.TrimSpace(os.Getenv("RADAR_ALLOW_TUN_FAKEIP")) == "1"
 
 	f, err := fetch.New(fetch.Options{
 		DefaultPerHost:    2,
