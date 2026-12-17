@@ -1,6 +1,6 @@
-# Hackathon Radar — Аналитический дайджест (2026-12-16)
+# Hackathon Radar — Аналитический дайджест (2026-12-17)
 
-> **Статус сбора:** частичное покрытие · **Актуальных событий:** 26 · **Золотых жил:** 4 · **Срочных дедлайнов (≤7д):** 0 · **Отфильтровано шума:** 83  
+> **Статус сбора:** частичное покрытие · **Актуальных событий:** 19 · **Золотых жил:** 1 · **Срочных дедлайнов (≤7д):** 0 · **Отфильтровано шума:** 93  
 > 📊 **[Открыть интерактивный дашборд](https://ai-b0ss.github.io/hackathon-radar/)** · Модель ранжирования: `HGB-LCB v2.0`
 
 ## 🔥 Срочные дедлайны (≤ 7 дней)
@@ -11,30 +11,24 @@ _Нет подтверждённых срочных дедлайнов в бли
 
 | # | Событие | Тир | Скор [90% ДИ] | EV/час | Приз / трек | Конкуренция (топ-3%) | Увер. | Дедлайн | Источн. |
 |---:|---|:---:|---:|---:|---:|---:|---:|---|---:|
-| 1 | [🏁 Speed Demon II: Golden Gate Grand Prix, онлайн-хакатон по оптимизации…](https://t.me/hackathonsrus/1674) | `S` | **62.0** `[56–80]` | 454 ₽/ч | 3.4 млн ₽ | ~131 ком. (5.9%) | 84% | — | 2 |
-| 2 | [BearcatCTF 2027](https://ctftime.org/event/3542) | `A` | **53.3** `[46–76]` | 157 ₽/ч | Приор | ~15 ком. (48.0%) | 79% | 2027-01-06 | 1 |
-| 3 | [Dev-to-Dev: Agentic Engineering Challenge](https://networkly.app/event/5966) | `A` | **52.7** `[46–75]` | 94 ₽/ч | Приор | ~55 ком. (13.4%) | 79% | 2027-02-26 | 1 |
-| 4 | [pothloe CTF 2026](https://ctftime.org/event/3516) | `A` | **52.1** `[45–74]` | 133 ₽/ч | Приор | ~20 ком. (38.7%) | 80% | 2026-12-27 | 1 |
-| 5 | [CTFtime.org / JerseyCTF VII](https://ctftime.org/event/3458) | `A` | **45.5** `[39–67]` | 157 ₽/ч | Приор | ~15 ком. (48.0%) | 78% | 2027-03-13 | 1 |
-| 6 | [Generalist Gaming Agent](https://kaggle.com/competitions/generalist-gaming-agent) | `A` | **42.2** `[37–59]` | 12 ₽/ч | — | ~1051 ком. (0.8%) | 81% | 2027-03-01 | 4 |
-| 7 | [Contradictory, My Dear Watson](https://kaggle.com/competitions/petfinder-ai-fur-good) | `B` | **38.9** `[33–56]` | 21 ₽/ч | — | ~59 ком. (12.7%) | 79% | 2027-02-28 | 2 |
-| 8 | [Google Quantum AI - Verifiable Quantum Circuit Compilation](https://kaggle.com/competitions/google-verifiable-quantum-circuit-compilation) | `B` | **38.9** `[33–59]` | 1 ₽/ч | — | ~1623 ком. (0.5%) | 77% | 2027-01-20 | 1 |
-| 9 | [Welcome to HackBU](https://hackbu.org/) | `B` | **38.5** `[33–58]` | 106 ₽/ч | Приор | ~25 ком. (27.3%) | 77% | 2027-01-30 | 1 |
-| 10 | [Petals to the Metal - Flower Classification on TPU](https://kaggle.com/competitions/physical-engineerings-last-exam) | `B` | **37.1** `[31–57]` | 12 ₽/ч | — | ~195 ком. (4.0%) | 76% | 2027-01-29 | 1 |
+| 1 | [Generalist Gaming Agent](https://kaggle.com/competitions/generalist-gaming-agent) | `A` | **42.2** `[37–59]` | 12 ₽/ч | — | ~1090 ком. (0.7%) | 81% | 2027-03-01 | 4 |
+| 2 | [Google Quantum AI - Verifiable Quantum Circuit Compilation](https://kaggle.com/competitions/google-verifiable-quantum-circuit-compilation) | `B` | **39.0** `[33–59]` | 1 ₽/ч | — | ~1649 ком. (0.5%) | 77% | 2027-01-20 | 1 |
+| 3 | [Contradictory, My Dear Watson](https://kaggle.com/competitions/petfinder-ai-fur-good) | `B` | **38.9** `[34–57]` | 20 ₽/ч | — | ~60 ком. (12.5%) | 79% | 2027-02-28 | 2 |
+| 4 | [Welcome to HackBU](https://hackbu.org/) | `B` | **38.5** `[33–58]` | 106 ₽/ч | Приор | ~25 ком. (27.3%) | 77% | 2027-01-30 | 1 |
+| 5 | [\|Connect With Us](https://kaggle.com/competitions/connectx) | `B` | **38.5** `[33–56]` | 7 ₽/ч | — | ~160 ком. (4.8%) | 78% | 2027-01-08 | 2 |
+| 6 | [Petals to the Metal - Flower Classification on TPU](https://kaggle.com/competitions/physical-engineerings-last-exam) | `B` | **37.0** `[31–56]` | 12 ₽/ч | — | ~206 ком. (3.8%) | 76% | 2027-01-29 | 1 |
+| 7 | [Predicting Employee Attrition](https://kaggle.com/competitions/playground-series-s6e12) | `B` | **35.3** `[30–55]` | 1 ₽/ч | Приор | ~574 ком. (1.4%) | 76% | 2027-01-08 | 1 |
+| 8 | [NFL Big Data Bowl 2027](https://kaggle.com/competitions/nfl-big-data-bowl-2027) | `B` | **34.4** `[29–54]` | 2 ₽/ч | — | ~385 ком. (2.0%) | 76% | 2027-01-06 | 1 |
+| 9 | [В CTF хитрость - часть стратегии, но где проходит граница между находчи…](https://vk.com/wall-81868406_2559) | `B` | **32.4** `[26–57]` | 139 ₽/ч | Приор | ~17 ком. (43.3%) | 71% | — | 2 |
+| 10 | [Santa 2026 - The Elf Calculator](https://kaggle.com/competitions/santa-2026) | `B` | **31.2** `[26–50]` | 0 ₽/ч | — | ~1340 ком. (0.6%) | 74% | 2027-01-28 | 1 |
 
 ## 🆕 Новые и обновлённые события за сегодня (прошедшие фильтр шума)
 
-- **[A · 53.3]** [BearcatCTF 2027](https://ctftime.org/event/3542) — _Сильный кандидат (A): ~157 ₽/ч (риск-скорр.), ~15 ком., шанс топ-3 ~48.0%, дедлайн через 21 дн._
-- **[A · 45.5]** [CTFtime.org / JerseyCTF VII](https://ctftime.org/event/3458) — _Сильный кандидат (A): ~157 ₽/ч (риск-скорр.), ~15 ком., шанс топ-3 ~48.0%, дедлайн через 87 дн._
-- **[A · 44.2]** [До окончания регистрации на CTF «Оттиск» осталось 3 дня!](https://student.csi.tsu.ru/node/2726) — _Сильный кандидат (A): ~25 ₽/ч (риск-скорр.), ~30 ком., шанс топ-3 ~26.9%, дедлайн через 2 дн._
-- **[A · 42.2]** [Generalist Gaming Agent](https://kaggle.com/competitions/generalist-gaming-agent) — _Сильный кандидат (A): ~12 ₽/ч (риск-скорр.), ~1051 ком., шанс топ-3 ~0.7%, дедлайн через 75 дн._
-- **[B · 38.9]** [Contradictory, My Dear Watson](https://kaggle.com/competitions/petfinder-ai-fur-good) — _Перспективный вариант (B): ~21 ₽/ч (риск-скорр.), ~59 ком., шанс топ-3 ~12.7%, дедлайн через 74 дн._
-- **[B · 32.4]** [В CTF хитрость - часть стратегии, но где проходит граница между находчивостью и нарушением пра…](https://vk.com/wall-81868406_2559) — _Перспективный вариант (B): ~139 ₽/ч (риск-скорр.), ~17 ком., шанс топ-3 ~43.3%, дедлайн не подтверждён_
-- **[C · 21.7]** [Программы ТОП-ИТ \| ИТ-Академия](https://it-hub.tusur.ru/academy/top-it) — _Низкий приоритет / мало данных (C): ~38 ₽/ч (риск-скорр.), ~68 ком., шанс топ-3 ~11.1%, дедлайн не подтверждён_
+- **[B · 38.5]** [\|Connect With Us](https://kaggle.com/competitions/connectx) — _Перспективный вариант (B): ~7 ₽/ч (риск-скорр.), ~160 ком., шанс топ-3 ~4.8%, дедлайн через 22 дн._
 
 ## 📡 Покрытие источников и сводка алертов
 
-- Проверено источников: `177` (ошибок: `43` — `api.keenable.ai`, `ict.moscow`, `leader-id.ru`, `t.me`).
-- Квота Keenable: `partial` (резерв 20 000 кредитов защищён).
-- Дедупликация (EventCluster v2): `1792` записей → `887` кластеров (−`905` дублей, мульти-источниковых: `178`).
-- Отобрано алертов Telegram: `8` (подавлено антиспамом: `3`, ниже порога: `15`, отфильтровано как шум: `8`).
+- Проверено источников: `117` (ошибок: `47` — `ict.moscow`, `leader-id.ru`, `t.me`).
+- Квота Keenable: `disabled` (резерв 20 000 кредитов защищён).
+- Дедупликация (EventCluster v2): `1810` записей → `888` кластеров (−`922` дублей, мульти-источниковых: `179`).
+- Отобрано алертов Telegram: `6` (подавлено антиспамом: `0`, ниже порога: `13`, отфильтровано как шум: `3`).

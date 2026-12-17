@@ -884,7 +884,41 @@
       "discovered_via": "forward_origin_url",
       "origin_post": "t.me/blastim/3093",
       "enabled": true
+    },
+    "tarkhov_ae": {
+      "handle": "tarkhov_ae",
+      "tier": 3,
+      "category": "snowball",
+      "mode": "query",
+      "queries": [
+        "хакатон",
+        "чемпионат"
+      ],
+      "poll_hours": 24,
+      "max_pages": 1,
+      "trust": 0.72,
+      "discovered_at": "2026-12-17T11:57:51Z",
+      "discovered_via": "forward_origin_url",
+      "origin_post": "t.me/transposables/1544",
+      "enabled": true
+    },
+    "longecon": {
+      "handle": "longecon",
+      "tier": 3,
+      "category": "snowball",
+      "mode": "query",
+      "queries": [
+        "хакатон",
+        "чемпионат"
+      ],
+      "poll_hours": 24,
+      "max_pages": 1,
+      "trust": 0.72,
+      "discovered_at": "2026-12-17T11:57:51Z",
+      "discovered_via": "forward_origin_url",
+      "origin_post": "t.me/transposables/1549",
+      "enabled": true
     }
   },
-  "updated_at": "2026-12-17T11:01:46Z"
+  "updated_at": "2026-12-17T11:57:51Z"
 }
