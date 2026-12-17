@@ -1155,16 +1155,16 @@
     }
   },
   "ctftime.org/event/3508": {
-    "content_hash": "4478ca46a9aa43c4",
-    "judged_at": "2026-12-09",
+    "content_hash": "f58dfad4c4861e22",
+    "judged_at": "2026-12-17",
     "model": "gemini-web-neon-chat",
     "verdict": {
-      "i": 11,
+      "i": 15,
       "clean_title": "UofTCTF 2027",
       "is_it_hackathon": true,
       "reject_reason": null,
       "eligibility_quote": null,
-      "reg_status": "unknown",
+      "reg_status": "open",
       "reg_deadline": "2027-01-09",
       "prize_rub": null,
       "prize_type": "none",
@@ -1174,8 +1174,8 @@
     }
   },
   "leader-id.ru/events/607588": {
-    "content_hash": "33a58a6a054e3fed",
-    "judged_at": "2026-12-10",
+    "content_hash": "087db790fe1db0c2",
+    "judged_at": "2026-12-17",
     "model": "gemini-web-neon-chat",
     "verdict": {
       "i": 10,
@@ -1511,22 +1511,22 @@
     }
   },
   "ctftime.org/event/3429": {
-    "content_hash": "1dab4799c0d19e8e",
-    "judged_at": "2026-12-10",
+    "content_hash": "5065f41dc7af7b6e",
+    "judged_at": "2026-12-17",
     "model": "gemini-web-neon-chat",
     "verdict": {
-      "i": 2,
+      "i": 9,
       "clean_title": "idktheCTF 2026",
       "is_it_hackathon": true,
       "reject_reason": null,
       "eligibility_quote": null,
       "reg_status": "open",
-      "reg_deadline": null,
+      "reg_deadline": "2026-12-26",
       "prize_rub": null,
-      "prize_type": "none",
+      "prize_type": "gadgets",
       "format": "online",
       "city": null,
-      "ai_allowed": "unknown"
+      "ai_allowed": "yes"
     }
   },
   "vk.com/wall-81868406_2546": {
@@ -1728,6 +1728,424 @@
       "clean_title": "Как студент вырос в основателя GameDev-сообщества",
       "is_it_hackathon": false,
       "reject_reason": "Статья/выпуск об основателе GameDev-сообщества, не хакатон",
+      "eligibility_quote": null,
+      "reg_status": "unknown",
+      "reg_deadline": null,
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "unknown",
+      "city": null,
+      "ai_allowed": "unknown"
+    }
+  },
+  "ctftime.org/event/3458": {
+    "content_hash": "602d2056f6c74b30",
+    "judged_at": "2026-12-17",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 4,
+      "clean_title": "JerseyCTF VII",
+      "is_it_hackathon": true,
+      "reject_reason": null,
+      "eligibility_quote": null,
+      "reg_status": "open",
+      "reg_deadline": "2027-03-13",
+      "prize_rub": null,
+      "prize_type": "cash",
+      "format": "hybrid",
+      "city": "Newark",
+      "ai_allowed": "unknown"
+    }
+  },
+  "research.spbstu.ru/print/events/biohack.pdf": {
+    "content_hash": "22bbfeb9501a1ab5",
+    "judged_at": "2026-12-17",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 5,
+      "clean_title": "Хакатон по биоинформатике BioHack",
+      "is_it_hackathon": false,
+      "reject_reason": "Требуется наличие высшего образования (не подходит для студента 1 курса бакалавриата)",
+      "eligibility_quote": "иметь высшее образование",
+      "reg_status": "open",
+      "reg_deadline": "2027-02-11",
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "offline",
+      "city": null,
+      "ai_allowed": "unknown"
+    }
+  },
+  "hackhive.ca/": {
+    "content_hash": "85a50f5f4b44130c",
+    "judged_at": "2026-12-17",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 6,
+      "clean_title": "HackHive 2027",
+      "is_it_hackathon": false,
+      "reject_reason": "Иностранное очное мероприятие в Канаде (требуется обязательное очное присутствие)",
+      "eligibility_quote": "every team member needs to have attended at least one of the days in-person",
+      "reg_status": "open",
+      "reg_deadline": "2027-01-29",
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "offline",
+      "city": "Oshawa",
+      "ai_allowed": "unknown"
+    }
+  },
+  "research.spbstu.ru/print/events/hakaton_mashinnogo_obucheniya_dlya_grazghdanskih_proektov_4spb.pdf": {
+    "content_hash": "fa2a5451e5430c91",
+    "judged_at": "2026-12-17",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 7,
+      "clean_title": "Хакатон машинного обучения для гражданских проектов 4SPB",
+      "is_it_hackathon": true,
+      "reject_reason": null,
+      "eligibility_quote": null,
+      "reg_status": "unknown",
+      "reg_deadline": null,
+      "prize_rub": 60000,
+      "prize_type": "cash",
+      "format": "unknown",
+      "city": "Санкт-Петербург",
+      "ai_allowed": "unknown"
+    }
+  },
+  "t.me/sverk_official/248": {
+    "content_hash": "973083d540591e2f",
+    "judged_at": "2026-12-17",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 8,
+      "clean_title": "Новогодний Хакатон",
+      "is_it_hackathon": true,
+      "reject_reason": null,
+      "eligibility_quote": null,
+      "reg_status": "open",
+      "reg_deadline": "2026-12-19",
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "unknown",
+      "city": null,
+      "ai_allowed": "unknown"
+    }
+  },
+  "t.me/hackathonsrus/1674": {
+    "content_hash": "6d1a67465758855a",
+    "judged_at": "2026-12-17",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 0,
+      "clean_title": "Speed Demon II: Golden Gate Grand Prix",
+      "is_it_hackathon": true,
+      "reject_reason": null,
+      "eligibility_quote": null,
+      "reg_status": "open",
+      "reg_deadline": "2027-01-29",
+      "prize_rub": null,
+      "prize_type": "cash",
+      "format": "online",
+      "city": null,
+      "ai_allowed": "yes"
+    }
+  },
+  "ctftime.org/event/3542": {
+    "content_hash": "969d4156d5832f1a",
+    "judged_at": "2026-12-17",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 1,
+      "clean_title": "BearcatCTF 2027",
+      "is_it_hackathon": true,
+      "reject_reason": null,
+      "eligibility_quote": null,
+      "reg_status": "unknown",
+      "reg_deadline": "2027-02-06",
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "hybrid",
+      "city": "Цинциннати",
+      "ai_allowed": "unknown"
+    }
+  },
+  "networkly.app/event/5966": {
+    "content_hash": "6334231e9b87a473",
+    "judged_at": "2026-12-17",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 2,
+      "clean_title": "Dev-to-Dev: Agentic Engineering Challenge",
+      "is_it_hackathon": true,
+      "reject_reason": null,
+      "eligibility_quote": null,
+      "reg_status": "open",
+      "reg_deadline": "2027-02-26",
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "unknown",
+      "city": null,
+      "ai_allowed": "yes"
+    }
+  },
+  "ctftime.org/event/3516": {
+    "content_hash": "beceb240960ff841",
+    "judged_at": "2026-12-17",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 3,
+      "clean_title": "pothloe CTF 2026",
+      "is_it_hackathon": true,
+      "reject_reason": null,
+      "eligibility_quote": null,
+      "reg_status": "open",
+      "reg_deadline": "2026-12-27",
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "hybrid",
+      "city": "Гамбург",
+      "ai_allowed": "no_proctored_cp"
+    }
+  },
+  "it-hub.tusur.ru/academy/top-it": {
+    "content_hash": "bbebd29ea143d1cf",
+    "judged_at": "2026-12-17",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 11,
+      "clean_title": "Программы ТОП-ИТ | ИТ-Академия ТУСУР",
+      "is_it_hackathon": false,
+      "reject_reason": "Страница образовательной программы вуза, а не хакатон",
+      "eligibility_quote": null,
+      "reg_status": "unknown",
+      "reg_deadline": null,
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "unknown",
+      "city": null,
+      "ai_allowed": "unknown"
+    }
+  },
+  "t.me/robolabmisis/72": {
+    "content_hash": "c44a325b6defde08",
+    "judged_at": "2026-12-17",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 12,
+      "clean_title": "Анкета базы хакатонщиков Robolab",
+      "is_it_hackathon": false,
+      "reject_reason": "Анкета для поиска команды и знакомства в комьюнити, а не конкретный хакатон",
+      "eligibility_quote": null,
+      "reg_status": "open",
+      "reg_deadline": null,
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "unknown",
+      "city": null,
+      "ai_allowed": "unknown"
+    }
+  },
+  "tbank.ru/solutioncup/frontend": {
+    "content_hash": "a7bd91e20e6f0684",
+    "judged_at": "2026-12-17",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 13,
+      "clean_title": "IT’s T-Bank Solution Cup. Frontend",
+      "is_it_hackathon": true,
+      "reject_reason": null,
+      "eligibility_quote": null,
+      "reg_status": "closed",
+      "reg_deadline": null,
+      "prize_rub": 200000,
+      "prize_type": "cash",
+      "format": "hybrid",
+      "city": "Москва",
+      "ai_allowed": "unknown"
+    }
+  },
+  "susu.ru/ru/news/2026/11/10/studenty-ne-boyatsya-trudnostey-direktor-vshekn-aleksandr-gollay-rasskazal-o": {
+    "content_hash": "96a8f2df715ed580",
+    "judged_at": "2026-12-17",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 14,
+      "clean_title": "«Студенты не боятся трудностей»: директор ВШЭКН Александр Голлай",
+      "is_it_hackathon": false,
+      "reject_reason": "Новостная статья и интервью о студенческих успехах, а не хакатон",
+      "eligibility_quote": null,
+      "reg_status": "unknown",
+      "reg_deadline": null,
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "unknown",
+      "city": null,
+      "ai_allowed": "unknown"
+    }
+  },
+  "cs.hse.ru/sber/mobile-hack/abouthack": {
+    "content_hash": "0f81b81b6ba8a248",
+    "judged_at": "2026-12-17",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 16,
+      "clean_title": "HSE Sber Mobile Hack",
+      "is_it_hackathon": true,
+      "reject_reason": null,
+      "eligibility_quote": null,
+      "reg_status": "closed",
+      "reg_deadline": "2026-10-16",
+      "prize_rub": null,
+      "prize_type": "gadgets",
+      "format": "hybrid",
+      "city": "Москва",
+      "ai_allowed": "unknown"
+    }
+  },
+  "istu.edu/novosti/pub/83314": {
+    "content_hash": "9b7de6f11091bab0",
+    "judged_at": "2026-12-17",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 17,
+      "clean_title": "Открытая ИТ лаба (Байкальский центр ИИ, ИРНИТУ)",
+      "is_it_hackathon": false,
+      "reject_reason": "Новость от 25.09.2025 о запуске образовательного проекта, а не конкретный ИТ-хакатон",
+      "eligibility_quote": null,
+      "reg_status": "closed",
+      "reg_deadline": null,
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "unknown",
+      "city": null,
+      "ai_allowed": "unknown"
+    }
+  },
+  "t.me/weton/2401": {
+    "content_hash": "d6f506dd35e0f38e",
+    "judged_at": "2026-12-17",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 18,
+      "clean_title": "Heads Up Hackathon (TVM Ventures / Even Realities / Daos Hub)",
+      "is_it_hackathon": true,
+      "reject_reason": null,
+      "eligibility_quote": null,
+      "reg_status": "unknown",
+      "reg_deadline": null,
+      "prize_rub": null,
+      "prize_type": "cash",
+      "format": "online",
+      "city": null,
+      "ai_allowed": "unknown"
+    }
+  },
+  "inno.hse.ru/announcements/1223021616.html": {
+    "content_hash": "6ea0bcde666c97d8",
+    "judged_at": "2026-12-17",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 19,
+      "clean_title": "Inno Case Hack 2027 (НИУ ВШЭ)",
+      "is_it_hackathon": false,
+      "reject_reason": "Управленческо-предпринимательский кейс-чемпионат Школы инноватики и предпринимательства НИУ ВШЭ, а не ИТ-хакатон",
+      "eligibility_quote": null,
+      "reg_status": "open",
+      "reg_deadline": "2027-01-27",
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "offline",
+      "city": "Москва",
+      "ai_allowed": "unknown"
+    }
+  },
+  "career.t1.ru/debut/hackathon/datafusion_contest": {
+    "content_hash": "a4fd102caf3eaeb9",
+    "judged_at": "2026-12-17",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 20,
+      "clean_title": "Data Fusion Contest (Т1 и ВТБ)",
+      "is_it_hackathon": true,
+      "reject_reason": null,
+      "eligibility_quote": null,
+      "reg_status": "unknown",
+      "reg_deadline": null,
+      "prize_rub": 3000000,
+      "prize_type": "cash",
+      "format": "online",
+      "city": null,
+      "ai_allowed": "unknown"
+    }
+  },
+  "cs.hse.ru/sberhack/abouthack": {
+    "content_hash": "2edd3e2e98bf26a5",
+    "judged_at": "2026-12-17",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 21,
+      "clean_title": "HSE Sber ML Hack",
+      "is_it_hackathon": true,
+      "reject_reason": null,
+      "eligibility_quote": null,
+      "reg_status": "closed",
+      "reg_deadline": null,
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "hybrid",
+      "city": "Москва",
+      "ai_allowed": "unknown"
+    }
+  },
+  "mirea.ru/eventspage/ii-vserossiyskaya-konferentsiya-po-proektirovaniyu-razrabotke-materialam-i-tekhnologiyam-proizvodstv": {
+    "content_hash": "17c97beb97e960ea",
+    "judged_at": "2026-12-17",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 22,
+      "clean_title": "II Всероссийская конференция по проектированию, разработке, материалам и технологиям производства печатных плат",
+      "is_it_hackathon": false,
+      "reject_reason": "Страница научно-практической конференции по производству печатных плат (приборостроение/электроника), а не IT-хакатон",
+      "eligibility_quote": null,
+      "reg_status": "closed",
+      "reg_deadline": null,
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "offline",
+      "city": "Москва",
+      "ai_allowed": "unknown"
+    }
+  },
+  "t.me/postypashki_old/2039": {
+    "content_hash": "5c1e33f8af65b76e",
+    "judged_at": "2026-12-17",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 23,
+      "clean_title": "Как составить портфолио для магистратур, лабораторий и ресерч вакансий",
+      "is_it_hackathon": false,
+      "reject_reason": "Информационный пост/статья о составлении портфолио, не хакатон",
+      "eligibility_quote": null,
+      "reg_status": "unknown",
+      "reg_deadline": null,
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "unknown",
+      "city": null,
+      "ai_allowed": "unknown"
+    }
+  },
+  "appadmin.mipt.ru/news/view/18383": {
+    "content_hash": "750e6ed5e7769cf5",
+    "judged_at": "2026-12-17",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 24,
+      "clean_title": "Александр Власюк - новый ассоциированный партнёр Физтех-Союза",
+      "is_it_hackathon": false,
+      "reject_reason": "Новость о партнёре Физтех-Союза, не хакатон",
       "eligibility_quote": null,
       "reg_status": "unknown",
       "reg_deadline": null,
