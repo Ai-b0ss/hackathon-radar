@@ -1174,11 +1174,11 @@
     }
   },
   "leader-id.ru/events/607588": {
-    "content_hash": "bdc9d7c74f305d7c",
-    "judged_at": "2026-12-17",
+    "content_hash": "9fee43f65f6a19ce",
+    "judged_at": "2026-12-18",
     "model": "gemini-web-neon-chat",
     "verdict": {
-      "i": 4,
+      "i": 3,
       "clean_title": "Геймджем «ПИКСЕЛИ»",
       "is_it_hackathon": true,
       "reject_reason": null,
@@ -1511,11 +1511,11 @@
     }
   },
   "ctftime.org/event/3429": {
-    "content_hash": "5065f41dc7af7b6e",
-    "judged_at": "2026-12-17",
+    "content_hash": "727f1d481faecd3f",
+    "judged_at": "2026-12-18",
     "model": "gemini-web-neon-chat",
     "verdict": {
-      "i": 9,
+      "i": 1,
       "clean_title": "idktheCTF 2026",
       "is_it_hackathon": true,
       "reject_reason": null,
@@ -1834,11 +1834,11 @@
     }
   },
   "t.me/hackathonsrus/1674": {
-    "content_hash": "58171baffaf4a570",
-    "judged_at": "2026-12-17",
+    "content_hash": "cb70f0b987182dc4",
+    "judged_at": "2026-12-18",
     "model": "gemini-web-neon-chat",
     "verdict": {
-      "i": 5,
+      "i": 4,
       "clean_title": "Speed Demon II: Golden Gate Grand Prix",
       "is_it_hackathon": true,
       "reject_reason": null,
@@ -2248,6 +2248,82 @@
       "prize_type": "none",
       "format": "unknown",
       "city": null,
+      "ai_allowed": "unknown"
+    }
+  },
+  "fa.ru/university/structure/scientific-educational-departments/itabd/achievements": {
+    "content_hash": "1763fac17eff4c87",
+    "judged_at": "2026-12-18",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 7,
+      "clean_title": "Достижения студентов факультета ИТиАБД Финансового университета",
+      "is_it_hackathon": false,
+      "reject_reason": "Страница достижений студентов вуза с описанием прошлых побед на хакатонах, а не анонс мероприятия",
+      "eligibility_quote": null,
+      "reg_status": "closed",
+      "reg_deadline": null,
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "unknown",
+      "city": null,
+      "ai_allowed": "unknown"
+    }
+  },
+  "vsu.ru/ru/news/feed/2026/12/21046": {
+    "content_hash": "d1a4d3d5b5379f6c",
+    "judged_at": "2026-12-18",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 8,
+      "clean_title": "ВГУ представил модель развития студенческого технологического предпринимательства",
+      "is_it_hackathon": false,
+      "reject_reason": "Новость вуза о модели развития студенческого технологического предпринимательства, а не конкретный IT-хакатон",
+      "eligibility_quote": null,
+      "reg_status": "unknown",
+      "reg_deadline": null,
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "unknown",
+      "city": null,
+      "ai_allowed": "unknown"
+    }
+  },
+  "vsu.ru/ru/news/feed/2026/12/21024": {
+    "content_hash": "16a98be3b24d6d9e",
+    "judged_at": "2026-12-18",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 10,
+      "clean_title": "Представители факультета ПММ ВГУ побывали на суперфинале «РуКода»",
+      "is_it_hackathon": false,
+      "reject_reason": "Новость о прошедшем закрытии суперфинала «РуКода», а не анонс предстоящего хакатона",
+      "eligibility_quote": null,
+      "reg_status": "closed",
+      "reg_deadline": null,
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "offline",
+      "city": "Москва",
+      "ai_allowed": "unknown"
+    }
+  },
+  "student.sber.ru/events/ai-ml-modeli": {
+    "content_hash": "74e24849c9d6cee7",
+    "judged_at": "2026-12-18",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 0,
+      "clean_title": "AI-хакатон по переносимости ML-моделей",
+      "is_it_hackathon": false,
+      "reject_reason": "Запрет для 1 курса: участие только с 4-го курса бакалавриата, старших курсов специалитета и для магистрантов/аспирантов",
+      "eligibility_quote": "Студенты бакалавриата с 4-го курса, студенты старших курсов специалитета и магистранты любого курса.",
+      "reg_status": "closed",
+      "reg_deadline": "2026-12-16",
+      "prize_rub": null,
+      "prize_type": "gadgets",
+      "format": "hybrid",
+      "city": "Москва",
       "ai_allowed": "unknown"
     }
   }
