@@ -1174,11 +1174,11 @@
     }
   },
   "leader-id.ru/events/607588": {
-    "content_hash": "9fee43f65f6a19ce",
-    "judged_at": "2026-12-18",
+    "content_hash": "72937fe770fb4eb2",
+    "judged_at": "2026-12-19",
     "model": "gemini-web-neon-chat",
     "verdict": {
-      "i": 3,
+      "i": 5,
       "clean_title": "Геймджем «ПИКСЕЛИ»",
       "is_it_hackathon": true,
       "reject_reason": null,
@@ -2324,6 +2324,120 @@
       "prize_type": "gadgets",
       "format": "hybrid",
       "city": "Москва",
+      "ai_allowed": "unknown"
+    }
+  },
+  "cruzhacks.com/": {
+    "content_hash": "852a8a9feca72448",
+    "judged_at": "2026-12-19",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 0,
+      "clean_title": "Code for Change 2027",
+      "is_it_hackathon": false,
+      "reject_reason": "Иностранное очное мероприятие в США (University of Florida, Gainesville), не для РФ",
+      "eligibility_quote": "Newell Hall 1700 Stadium Rd Gainesville United States",
+      "reg_status": "open",
+      "reg_deadline": "2027-01-30",
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "offline",
+      "city": "Gainesville",
+      "ai_allowed": "unknown"
+    }
+  },
+  "ctftime.org/event/3540": {
+    "content_hash": "f688357ba321f22a",
+    "judged_at": "2026-12-19",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 1,
+      "clean_title": "Operacion Carbon 2026",
+      "is_it_hackathon": false,
+      "reject_reason": "Иностранное мероприятие (онлайн-CTF только для участников из Испании)",
+      "eligibility_quote": "Open to players from Spain.",
+      "reg_status": "open",
+      "reg_deadline": "2026-12-25",
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "online",
+      "city": null,
+      "ai_allowed": "unknown"
+    }
+  },
+  "cups.online/ru/contests/AI_Community_Cup": {
+    "content_hash": "60653cc0ade3aacd",
+    "judged_at": "2026-12-19",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 2,
+      "clean_title": "AI Community Cup",
+      "is_it_hackathon": true,
+      "reject_reason": null,
+      "eligibility_quote": null,
+      "reg_status": "open",
+      "reg_deadline": "2027-01-17",
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "online",
+      "city": null,
+      "ai_allowed": "unknown"
+    }
+  },
+  "ict-online.ru/news/LANIT-vystupil-industrial-nym-partnerom-IT-khakatona-Skvoznaya-avtomatizatsiya-v-R-EU-imeni-G-V-Plekhanova-337355": {
+    "content_hash": "5fff1c8f3a61a2a6",
+    "judged_at": "2026-12-19",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 9,
+      "clean_title": "ИТ-хакатон «Сквозная автоматизация» в РЭУ им. Г.В. Плеханова",
+      "is_it_hackathon": false,
+      "reject_reason": "Новостная заметка (пресс-релиз) о прошедшем мероприятии, не является страницей регистрации",
+      "eligibility_quote": null,
+      "reg_status": "closed",
+      "reg_deadline": null,
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "unknown",
+      "city": "Москва",
+      "ai_allowed": "unknown"
+    }
+  },
+  "t.me/ctfnews/1715": {
+    "content_hash": "e2279e5a7c25aeb3",
+    "judged_at": "2026-12-19",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 10,
+      "clean_title": "Истории о мерче и призах на CTF",
+      "is_it_hackathon": false,
+      "reject_reason": "Развлекательный пост со ссылкой на подборку статей о призах на CTF, не является хакатоном",
+      "eligibility_quote": null,
+      "reg_status": "closed",
+      "reg_deadline": null,
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "unknown",
+      "city": null,
+      "ai_allowed": "unknown"
+    }
+  },
+  "job.mts.ru/blog/poisk-raboty/professionalnye-navyki-v-rezyume": {
+    "content_hash": "bb469f24d7281d12",
+    "judged_at": "2026-12-19",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 12,
+      "clean_title": "Профессиональные навыки в резюме",
+      "is_it_hackathon": false,
+      "reject_reason": "Статья в блоге о составлении резюме, не является хакатоном",
+      "eligibility_quote": null,
+      "reg_status": "closed",
+      "reg_deadline": null,
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "unknown",
+      "city": null,
       "ai_allowed": "unknown"
     }
   }

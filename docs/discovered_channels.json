@@ -986,7 +986,24 @@
       "discovered_via": "forward_origin_url",
       "origin_post": "t.me/memortalism/813",
       "enabled": true
+    },
+    "cuponesmercadolibremxcom": {
+      "handle": "cuponesmercadolibremxcom",
+      "tier": 3,
+      "category": "snowball",
+      "mode": "query",
+      "queries": [
+        "хакатон",
+        "чемпионат"
+      ],
+      "poll_hours": 24,
+      "max_pages": 1,
+      "trust": 0.72,
+      "discovered_at": "2026-12-19T06:22:39Z",
+      "discovered_via": "forward_origin_chan",
+      "origin_post": "https://t.me/cuponesmercadolibremxcom/1",
+      "enabled": true
     }
   },
-  "updated_at": "2026-12-18T12:44:05Z"
+  "updated_at": "2026-12-19T06:22:46Z"
 }
