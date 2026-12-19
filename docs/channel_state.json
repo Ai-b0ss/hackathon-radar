@@ -289,23 +289,23 @@
       "last_run_hits": 6
     },
     "ozon_tech": {
-      "last_polled_at": "2026-12-17T11:01:46Z",
-      "last_hit_at": "2026-12-17T11:01:46Z",
-      "total_hits": 24,
+      "last_polled_at": "2026-12-19T12:02:40Z",
+      "last_hit_at": "2026-12-19T12:02:40Z",
+      "total_hits": 30,
       "consecutive_empty": 0,
       "last_run_hits": 6
     },
     "vtb_career": {
-      "last_polled_at": "2026-12-17T11:01:46Z",
-      "last_hit_at": "2026-12-17T11:01:46Z",
-      "total_hits": 76,
+      "last_polled_at": "2026-12-19T12:02:40Z",
+      "last_hit_at": "2026-12-19T12:02:40Z",
+      "total_hits": 95,
       "consecutive_empty": 0,
       "last_run_hits": 19
     },
     "fefudvfu": {
-      "last_polled_at": "2026-12-17T11:01:46Z",
-      "last_hit_at": "2026-12-17T11:01:46Z",
-      "total_hits": 80,
+      "last_polled_at": "2026-12-19T12:02:40Z",
+      "last_hit_at": "2026-12-19T12:02:40Z",
+      "total_hits": 100,
       "consecutive_empty": 0,
       "last_run_hits": 20
     },
@@ -611,5 +611,5 @@
       "last_run_hits": 1
     }
   },
-  "updated_at": "2026-12-19T06:22:46Z"
+  "updated_at": "2026-12-19T12:02:40Z"
 }
