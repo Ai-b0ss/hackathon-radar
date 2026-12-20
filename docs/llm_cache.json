@@ -2981,5 +2981,145 @@
       "city": "Санкт-Петербург",
       "ai_allowed": "unknown"
     }
+  },
+  "ctftime.org/event/3548": {
+    "content_hash": "abfe628e6d1b1ce5",
+    "judged_at": "2026-12-20",
+    "model": "gemini-direct-judge",
+    "verdict": {
+      "i": 0,
+      "clean_title": "BYPASS CTF 2026-27 Qualifiers",
+      "is_it_hackathon": true,
+      "reject_reason": null,
+      "eligibility_quote": null,
+      "reg_status": "open",
+      "reg_deadline": "2026-12-25",
+      "event_start": "2026-12-26",
+      "prize_rub": 280000,
+      "prize_type": "cash",
+      "format": "online",
+      "city": null,
+      "ai_allowed": "yes"
+    }
+  },
+  "ctftime.org/event/3458": {
+    "content_hash": "f859b4da666ee452",
+    "judged_at": "2026-12-20",
+    "model": "gemini-direct-judge",
+    "verdict": {
+      "i": 1,
+      "clean_title": "Black Owl / JerseyCTF VII",
+      "is_it_hackathon": false,
+      "reject_reason": "Иностранное очное CTF-соревнование (Франция, Dijon)",
+      "eligibility_quote": "onsite Jeopardy CTF organized by Polybreach",
+      "reg_status": "open",
+      "reg_deadline": "2027-03-13",
+      "event_start": "2027-01-16",
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "offline",
+      "city": "Dijon",
+      "ai_allowed": "unknown"
+    }
+  },
+  "leader-id.ru/events/625405": {
+    "content_hash": "84ab1e82041786ce",
+    "judged_at": "2026-12-20",
+    "model": "gemini-direct-judge",
+    "verdict": {
+      "i": 2,
+      "clean_title": "Хакатон «Пермь: Молодёжь и Бизнес — взгляд в будущее!»",
+      "is_it_hackathon": true,
+      "reject_reason": null,
+      "eligibility_quote": null,
+      "reg_status": "closed",
+      "reg_deadline": "2026-12-09",
+      "event_start": "2026-12-08",
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "offline",
+      "city": "Пермь",
+      "ai_allowed": "yes"
+    }
+  },
+  "leader-id.ru/events/622036": {
+    "content_hash": "43e0a626a80d5b96",
+    "judged_at": "2026-12-20",
+    "model": "gemini-direct-judge",
+    "verdict": {
+      "i": 3,
+      "clean_title": "Современные исследования в фотонике",
+      "is_it_hackathon": true,
+      "reject_reason": null,
+      "eligibility_quote": null,
+      "reg_status": "open",
+      "reg_deadline": "2026-12-28",
+      "event_start": "2026-12-28",
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "offline",
+      "city": "Пермь",
+      "ai_allowed": "yes"
+    }
+  },
+  "cups.online/ru/contests/lovetosolve_2026_eng": {
+    "content_hash": "5d29c2aed20a48d5",
+    "judged_at": "2026-12-20",
+    "model": "gemini-direct-judge",
+    "verdict": {
+      "i": 4,
+      "clean_title": "Международная часть контрольной «Выходи решать!»",
+      "is_it_hackathon": false,
+      "reject_reason": "Физико-техническая тестовая контрольная, не хакатон и не кейс-чемпионат",
+      "eligibility_quote": null,
+      "reg_status": "open",
+      "reg_deadline": "2026-12-20",
+      "event_start": "2026-11-13",
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "online",
+      "city": null,
+      "ai_allowed": "unknown"
+    }
+  },
+  "inno.hse.ru/announcements/1223021616.html": {
+    "content_hash": "af1eb62e7facb450",
+    "judged_at": "2026-12-20",
+    "model": "gemini-direct-judge",
+    "verdict": {
+      "i": 5,
+      "clean_title": "Inno Case Hack 2027 (НИУ ВШЭ)",
+      "is_it_hackathon": true,
+      "reject_reason": null,
+      "eligibility_quote": null,
+      "reg_status": "open",
+      "reg_deadline": "2027-01-27",
+      "event_start": "2027-01-27",
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "hybrid",
+      "city": "Москва",
+      "ai_allowed": "yes"
+    }
+  },
+  "sfedu.ru/press-center/news/64472": {
+    "content_hash": "38e041eaf165b97f",
+    "judged_at": "2026-12-20",
+    "model": "gemini-direct-judge",
+    "verdict": {
+      "i": 6,
+      "clean_title": "SfeduNet 3.0",
+      "is_it_hackathon": false,
+      "reject_reason": "Новость вуза без дат и ссылки на регистрацию",
+      "eligibility_quote": null,
+      "reg_status": "unknown",
+      "reg_deadline": null,
+      "event_start": null,
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "unknown",
+      "city": null,
+      "ai_allowed": "unknown"
+    }
   }
 }
