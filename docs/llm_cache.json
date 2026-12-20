@@ -108,24 +108,6 @@
       "ai_allowed": "unknown"
     }
   },
-  "leader-id.ru/events/625405": {
-    "content_hash": "48ff3a6cc65ab031",
-    "judged_at": "2026-12-09",
-    "model": "gemini-web-neon-chat",
-    "verdict": {
-      "i": 6,
-      "clean_title": "Хакатон «Пермь: Молодёжь и Бизнес - взгляд в будущее!»",
-      "is_it_hackathon": false,
-      "reject_reason": "не-IT бизнес/научно-популярный хакатон (FoodNet, HealthNet, Пермский ГАТУ)",
-      "reg_status": "open",
-      "reg_deadline": "2026-12-09",
-      "prize_rub": null,
-      "prize_type": "none",
-      "format": "offline",
-      "city": "Пермь",
-      "ai_allowed": "unknown"
-    }
-  },
   "vk.com/wall-81868406_2549": {
     "content_hash": "64f52ffab5fa9b88",
     "judged_at": "2026-12-08",
@@ -270,24 +252,6 @@
       "ai_allowed": "unknown"
     }
   },
-  "news.google.com/rss/articles/CBMimAFBVV95cUxOdHQ3V1VadThQa3gwX1VTdjRfNU5rYk9INkZwUEpUZU9NSzBKczJMbUdzaFRDanQ4S3ZURDVwMkg0Mjh6TWJIMlFEeTI5NXpuWkszamJNRGRpN1M4X3VaR3BMSTBjTzhmUXdsQzNyNTdlelRqWnR1Z2t4T2RSRjFicWkwZHJVVVZRalJWUzkzRjhyVHU3OHNtSQ": {
-    "content_hash": "60b784bb611560ab",
-    "judged_at": "2026-12-08",
-    "model": "gemini-web-neon-chat",
-    "verdict": {
-      "i": 16,
-      "clean_title": "VI Всероссийский управленческий хакатон «NEXTPROFI: наука»",
-      "is_it_hackathon": false,
-      "reject_reason": "Управленческий конкурс, не IT-хакатон",
-      "reg_status": "unknown",
-      "reg_deadline": null,
-      "prize_rub": null,
-      "prize_type": "none",
-      "format": "unknown",
-      "city": null,
-      "ai_allowed": "unknown"
-    }
-  },
   "etu.ru/ru/studentam/studencheskie-novosti/primite-uchastie-v-sbercode": {
     "content_hash": "523564706f605677",
     "judged_at": "2026-12-08",
@@ -302,24 +266,6 @@
       "prize_rub": 1000000,
       "prize_type": "cash",
       "format": "online",
-      "city": null,
-      "ai_allowed": "unknown"
-    }
-  },
-  "cu.ru/events/bachelor-casecontest": {
-    "content_hash": "77179cbc94c2c686",
-    "judged_at": "2026-12-08",
-    "model": "gemini-web-neon-chat",
-    "verdict": {
-      "i": 18,
-      "clean_title": "Кейс-чемпионат DEADLINE",
-      "is_it_hackathon": false,
-      "reject_reason": "Бизнес-кейс-чемпионат, не IT-хакатон",
-      "reg_status": "closed",
-      "reg_deadline": null,
-      "prize_rub": null,
-      "prize_type": "none",
-      "format": "unknown",
       "city": null,
       "ai_allowed": "unknown"
     }
@@ -468,24 +414,6 @@
       "ai_allowed": "unknown"
     }
   },
-  "etu.ru/ru/nauchnaya-i-innovacionnaya-deyatelnost/novosti1/inzhenernyj-impuls-v-leti-sostoitsya-chetyrehdnevnyj-hakaton-po-priborostroeniyu": {
-    "content_hash": "f0a857519567c5f3",
-    "judged_at": "2026-12-08",
-    "model": "gemini-web-neon-chat",
-    "verdict": {
-      "i": 27,
-      "clean_title": "Инженерный импульс (ЛЭТИ) — хакатон по приборостроению",
-      "is_it_hackathon": false,
-      "reject_reason": "Не-IT конкурс: соревнование по приборостроению, пайке и ремонту микросхем",
-      "reg_status": "unknown",
-      "reg_deadline": null,
-      "prize_rub": null,
-      "prize_type": "none",
-      "format": "offline",
-      "city": "Санкт-Петербург",
-      "ai_allowed": "unknown"
-    }
-  },
   "t.me/codenrock/1592": {
     "content_hash": "13614277cb315a46",
     "judged_at": "2026-12-09",
@@ -531,24 +459,6 @@
       "clean_title": "Битый пост (ошибка кодировки)",
       "is_it_hackathon": false,
       "reject_reason": "Битый пост с повреждённой кодировкой текста",
-      "reg_status": "unknown",
-      "reg_deadline": null,
-      "prize_rub": null,
-      "prize_type": "none",
-      "format": "unknown",
-      "city": null,
-      "ai_allowed": "unknown"
-    }
-  },
-  "consent.google.com/m?cm=2&continue=https%3A%2F%2Fnews.google.com%2Frss%2Farticles%2FCBMimAFBVV95cUxOdHQ3V1VadThQa3gwX1VTdjRfNU5rYk9INkZwUEpUZU9NSzBKczJMbUdzaFRDanQ4S3ZURDVwMkg0Mjh6TWJIMlFEeTI5NXpuWkszamJNRGRpN1M4X3VaR3BMSTBjTzhmUXdsQzNyNTdlelRqWnR1Z2t4T2RSRjFicWkwZHJVVVZRalJWUzkzRjhyVHU3OHNtSQ&gl=DE&hl=ru&m=0&pc=n&src=1": {
-    "content_hash": "3704f8b4b5f88023",
-    "judged_at": "2026-12-09",
-    "model": "gemini-web-neon-chat",
-    "verdict": {
-      "i": 21,
-      "clean_title": "VI Всероссийский управленческий хакатон «NEXTPROFI: наука»",
-      "is_it_hackathon": false,
-      "reject_reason": "Управленческий (не-IT) хакатон и страница-заглушка Google Consent",
       "reg_status": "unknown",
       "reg_deadline": null,
       "prize_rub": null,
@@ -1045,24 +955,6 @@
       "ai_allowed": "unknown"
     }
   },
-  "leader-id.ru/events/622036": {
-    "content_hash": "37c4dd1fd32c4b30",
-    "judged_at": "2026-12-09",
-    "model": "gemini-web-neon-chat",
-    "verdict": {
-      "i": 22,
-      "clean_title": "Современные исследования в фотонике",
-      "is_it_hackathon": false,
-      "reject_reason": "Научное мероприятие по фотонике, а не IT-хакатон",
-      "reg_status": "open",
-      "reg_deadline": "2026-12-28",
-      "prize_rub": null,
-      "prize_type": "none",
-      "format": "offline",
-      "city": "Пермь",
-      "ai_allowed": "unknown"
-    }
-  },
   "cups.online/ru/contests/demo_techcup": {
     "content_hash": "ff6d7f80b45ec0fa",
     "judged_at": "2026-12-09",
@@ -1343,24 +1235,6 @@
       "ai_allowed": "unknown"
     }
   },
-  "codenrock.com/contests/tech-arena-arts-design-2026": {
-    "content_hash": "ec972d7dbd1ae0b9",
-    "judged_at": "2026-12-09",
-    "model": "gemini-web-neon-chat",
-    "verdict": {
-      "i": 14,
-      "clean_title": "Tech Arena Arts & Design 2026",
-      "is_it_hackathon": false,
-      "reject_reason": "Не-IT конкурс (дизайн и UX-анимации), строго для студентов дизайн-вузов Москвы",
-      "reg_status": "open",
-      "reg_deadline": "2026-12-20",
-      "prize_rub": 875000,
-      "prize_type": "cash",
-      "format": "online",
-      "city": null,
-      "ai_allowed": "unknown"
-    }
-  },
   "leader-id.ru/events/626100": {
     "content_hash": "7a331d5071470ca1",
     "judged_at": "2026-12-10",
@@ -1549,25 +1423,6 @@
       "ai_allowed": "unknown"
     }
   },
-  "leader-id.ru/events/626430": {
-    "content_hash": "43e0a626a80d5b96",
-    "judged_at": "2026-12-10",
-    "model": "gemini-web-neon-chat",
-    "verdict": {
-      "i": 4,
-      "clean_title": "Межрегиональный хакатон «Экологический суверенитет и низкоуглеродное будущее России»",
-      "is_it_hackathon": false,
-      "reject_reason": "Экологический и экономико-управленческий кейс-хакатон без IT-разработки",
-      "eligibility_quote": null,
-      "reg_status": "open",
-      "reg_deadline": "2026-12-11",
-      "prize_rub": null,
-      "prize_type": "none",
-      "format": "online",
-      "city": null,
-      "ai_allowed": "unknown"
-    }
-  },
   "leader-id.ru/events/626476": {
     "content_hash": "65a8c21e0537b9ad",
     "judged_at": "2026-12-10",
@@ -1621,25 +1476,6 @@
       "prize_rub": null,
       "prize_type": "none",
       "format": "unknown",
-      "city": null,
-      "ai_allowed": "unknown"
-    }
-  },
-  "cups.online/ru/contests/lovetosolve_2026_eng": {
-    "content_hash": "868672e50d0b6232",
-    "judged_at": "2026-12-10",
-    "model": "gemini-web-neon-chat",
-    "verdict": {
-      "i": 8,
-      "clean_title": "Международная часть контрольной «Выходи решать!»",
-      "is_it_hackathon": false,
-      "reject_reason": "Физико-техническая контрольная, не IT-хакатон",
-      "eligibility_quote": null,
-      "reg_status": "open",
-      "reg_deadline": "2026-12-20",
-      "prize_rub": null,
-      "prize_type": "none",
-      "format": "online",
       "city": null,
       "ai_allowed": "unknown"
     }
@@ -1736,26 +1572,6 @@
       "prize_type": "none",
       "format": "unknown",
       "city": null,
-      "ai_allowed": "unknown"
-    }
-  },
-  "ctftime.org/event/3458": {
-    "content_hash": "f859b4da666ee452",
-    "judged_at": "2026-12-20",
-    "model": "gemini-web-neon-chat",
-    "verdict": {
-      "i": 28,
-      "clean_title": "JerseyCTF VII",
-      "is_it_hackathon": false,
-      "reject_reason": "Иностранное CTF-соревнование (США, NJIT), не IT-хакатон в РФ",
-      "eligibility_quote": null,
-      "reg_status": "announced",
-      "reg_deadline": "2027-03-13",
-      "event_start": "2027-03-13",
-      "prize_rub": null,
-      "prize_type": "cash",
-      "format": "hybrid",
-      "city": "Newark, New Jersey",
       "ai_allowed": "unknown"
     }
   },
@@ -2044,25 +1860,6 @@
       "ai_allowed": "unknown"
     }
   },
-  "inno.hse.ru/announcements/1223021616.html": {
-    "content_hash": "6ea0bcde666c97d8",
-    "judged_at": "2026-12-17",
-    "model": "gemini-web-neon-chat",
-    "verdict": {
-      "i": 19,
-      "clean_title": "Inno Case Hack 2027 (НИУ ВШЭ)",
-      "is_it_hackathon": false,
-      "reject_reason": "Управленческо-предпринимательский кейс-чемпионат Школы инноватики и предпринимательства НИУ ВШЭ, а не ИТ-хакатон",
-      "eligibility_quote": null,
-      "reg_status": "open",
-      "reg_deadline": "2027-01-27",
-      "prize_rub": null,
-      "prize_type": "none",
-      "format": "offline",
-      "city": "Москва",
-      "ai_allowed": "unknown"
-    }
-  },
   "career.t1.ru/debut/hackathon/datafusion_contest": {
     "content_hash": "a4fd102caf3eaeb9",
     "judged_at": "2026-12-17",
@@ -2097,25 +1894,6 @@
       "prize_rub": null,
       "prize_type": "none",
       "format": "hybrid",
-      "city": "Москва",
-      "ai_allowed": "unknown"
-    }
-  },
-  "mirea.ru/eventspage/ii-vserossiyskaya-konferentsiya-po-proektirovaniyu-razrabotke-materialam-i-tekhnologiyam-proizvodstv": {
-    "content_hash": "17c97beb97e960ea",
-    "judged_at": "2026-12-17",
-    "model": "gemini-web-neon-chat",
-    "verdict": {
-      "i": 22,
-      "clean_title": "II Всероссийская конференция по проектированию, разработке, материалам и технологиям производства печатных плат",
-      "is_it_hackathon": false,
-      "reject_reason": "Страница научно-практической конференции по производству печатных плат (приборостроение/электроника), а не IT-хакатон",
-      "eligibility_quote": null,
-      "reg_status": "closed",
-      "reg_deadline": null,
-      "prize_rub": null,
-      "prize_type": "none",
-      "format": "offline",
       "city": "Москва",
       "ai_allowed": "unknown"
     }
@@ -2582,26 +2360,6 @@
       "format": "online",
       "city": null,
       "ai_allowed": "yes"
-    }
-  },
-  "ctftime.org/event/3548": {
-    "content_hash": "480cb460d596da6b",
-    "judged_at": "2026-12-20",
-    "model": "gemini-web-neon-chat",
-    "verdict": {
-      "i": 0,
-      "clean_title": "BYPASS CTF 2026-27 Qualifiers",
-      "is_it_hackathon": false,
-      "reject_reason": "Иностранное CTF-соревнование (Индия, очный финал в AIT Pune с призами в INR), не IT-хакатон для РФ",
-      "eligibility_quote": null,
-      "reg_status": "open",
-      "reg_deadline": "2026-12-25",
-      "event_start": "2026-12-26",
-      "prize_rub": null,
-      "prize_type": "cash",
-      "format": "hybrid",
-      "city": "Pune",
-      "ai_allowed": "unknown"
     }
   },
   "networkly.app/event/4699": {
@@ -3175,26 +2933,6 @@
       "reject_reason": "Новость о победе магистрантов СПбГУ в прошедшем хакатоне, не страница мероприятия",
       "eligibility_quote": null,
       "reg_status": "closed",
-      "reg_deadline": null,
-      "event_start": null,
-      "prize_rub": null,
-      "prize_type": "none",
-      "format": "unknown",
-      "city": null,
-      "ai_allowed": "unknown"
-    }
-  },
-  "sfedu.ru/press-center/news/64472": {
-    "content_hash": "77a9ef56664daffd",
-    "judged_at": "2026-12-20",
-    "model": "gemini-web-neon-chat",
-    "verdict": {
-      "i": 43,
-      "clean_title": "SfeduNet 3.0",
-      "is_it_hackathon": false,
-      "reject_reason": "Новость об образовательной бизнес-программе для студентов ЮФУ, не IT-хакатон",
-      "eligibility_quote": "Студенты ЮФУ могут сделать первые шаги в бизнесе благодаря SfeduNet",
-      "reg_status": "unknown",
       "reg_deadline": null,
       "event_start": null,
       "prize_rub": null,

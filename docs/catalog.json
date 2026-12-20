@@ -15394,16 +15394,7 @@
         "warnings": []
       },
       "priority": "high",
-      "llm_verdict": {
-        "model": "gemini-web-neon-chat",
-        "judged_at": "2026-12-20",
-        "is_it_hackathon": false,
-        "reg_status": "open",
-        "ai_allowed": "unknown",
-        "reject_reason": "Иностранное CTF-соревнование (Индия, очный финал в AIT Pune с призами в INR), не IT-хакатон для РФ",
-        "eligibility_quote": null
-      },
-      "llm_rejected": true
+      "llm_rejected": false
     },
     {
       "cluster_id": "evt_9019c43c304d",
@@ -18343,16 +18334,7 @@
         ]
       },
       "priority": "high",
-      "llm_verdict": {
-        "model": "gemini-web-neon-chat",
-        "judged_at": "2026-12-20",
-        "is_it_hackathon": false,
-        "reg_status": "announced",
-        "ai_allowed": "unknown",
-        "reject_reason": "Иностранное CTF-соревнование (США, NJIT), не IT-хакатон в РФ",
-        "eligibility_quote": null
-      },
-      "llm_rejected": true
+      "llm_rejected": false
     },
     {
       "cluster_id": "evt_36877101f279",
@@ -20590,16 +20572,7 @@
         ]
       },
       "priority": "normal",
-      "llm_verdict": {
-        "model": "gemini-web-neon-chat",
-        "judged_at": "2026-12-09",
-        "is_it_hackathon": false,
-        "reg_status": "open",
-        "ai_allowed": "unknown",
-        "reject_reason": "не-IT бизнес/научно-популярный хакатон (FoodNet, HealthNet, Пермский ГАТУ)",
-        "eligibility_quote": null
-      },
-      "llm_rejected": true
+      "llm_rejected": false
     },
     {
       "cluster_id": "evt_88caa8d2de85",
@@ -21855,16 +21828,7 @@
         ]
       },
       "priority": "normal",
-      "llm_verdict": {
-        "model": "gemini-web-neon-chat",
-        "judged_at": "2026-12-09",
-        "is_it_hackathon": false,
-        "reg_status": "open",
-        "ai_allowed": "unknown",
-        "reject_reason": "Научное мероприятие по фотонике, а не IT-хакатон",
-        "eligibility_quote": null
-      },
-      "llm_rejected": true
+      "llm_rejected": false
     },
     {
       "cluster_id": "evt_11fc97c6f0c9",
@@ -23555,16 +23519,7 @@
         ]
       },
       "priority": "normal",
-      "llm_verdict": {
-        "model": "gemini-web-neon-chat",
-        "judged_at": "2026-12-10",
-        "is_it_hackathon": false,
-        "reg_status": "open",
-        "ai_allowed": "unknown",
-        "reject_reason": "Физико-техническая контрольная, не IT-хакатон",
-        "eligibility_quote": null
-      },
-      "llm_rejected": true
+      "llm_rejected": false
     },
     {
       "cluster_id": "evt_82b77f4007bf",
@@ -25195,16 +25150,7 @@
         ]
       },
       "priority": "normal",
-      "llm_verdict": {
-        "model": "gemini-web-neon-chat",
-        "judged_at": "2026-12-17",
-        "is_it_hackathon": false,
-        "reg_status": "open",
-        "ai_allowed": "unknown",
-        "reject_reason": "Управленческо-предпринимательский кейс-чемпионат Школы инноватики и предпринимательства НИУ ВШЭ, а не ИТ-хакатон",
-        "eligibility_quote": null
-      },
-      "llm_rejected": true
+      "llm_rejected": false
     },
     {
       "cluster_id": "evt_90f2e6f85a64",
@@ -28812,16 +28758,7 @@
         ]
       },
       "priority": "normal",
-      "llm_verdict": {
-        "model": "gemini-web-neon-chat",
-        "judged_at": "2026-12-20",
-        "is_it_hackathon": false,
-        "reg_status": "unknown",
-        "ai_allowed": "unknown",
-        "reject_reason": "Новость об образовательной бизнес-программе для студентов ЮФУ, не IT-хакатон",
-        "eligibility_quote": "Студенты ЮФУ могут сделать первые шаги в бизнесе благодаря SfeduNet"
-      },
-      "llm_rejected": true
+      "llm_rejected": false
     },
     {
       "cluster_id": "evt_831feb21cbd2",
@@ -36091,12 +36028,16 @@
     "model": "gemini-web-neon-chat",
     "today": "2026-12-20",
     "live_mode": true,
-    "newly_judged": 43,
-    "cache_applied": 47,
-    "rejected_to_noise": 21,
-    "rescued_from_noise": 2,
-    "borderline_noise_candidates": 13,
+    "newly_judged": 0,
+    "cache_applied": 15,
+    "rejected_to_noise": 0,
+    "rescued_from_noise": 0,
+    "borderline_noise_candidates": 7,
     "errors": [
+      "'choices'",
+      "'choices'",
+      "'choices'",
+      "'choices'",
       "'choices'"
     ]
   }
