@@ -24,13 +24,21 @@ DAILY_MAX = 4000
 FETCH_BATCH_SIZE = 5
 UNIT = Decimal("0.004")
 TOPIC = re.compile(
-    r"хакатон|hackathon|геймтон|геймджем|game\s*jam|ml\s*cup|дататон|datathon|"
+    r"хакатон|hackathon|вайбатон|vibe[- ]?a?thon|"
+    r"вайб[- ]?кодинг.{0,25}(?:хакатон|конкурс|баттл|челлендж)|"
+    r"vibe[- ]?coding.{0,25}(?:hack|contest|challenge)|"
+    r"(?:промт|промпт|ии)[- ]?хакатон|ai[- ]?hack(?:athon)?|"
+    r"геймтон|геймджем|game\s*jam|ml\s*cup|дататон|datathon|"
     r"кейс[- ]чемпионат|хак[- ]контест|киберчемпионат|кибербитв|лига\s+цтф|"
     r"(?:^|[^a-zа-яё0-9_])ctf(?:$|[^a-zа-яё0-9_])|kaggle|каггл|"
     r"соревновани.{0,30}(?:программирован|машинн|разработ|ml|ai|ии)|(?:ai|ии)[- ]челлендж",
     re.I,
 )
-SIGNAL = re.compile(r"регистрац|при[её]м заяв|дедлайн|призов|₽|рубл|участник|команд|финал|студент|register|deadline|prize", re.I)
+SIGNAL = re.compile(
+    r"регистрац|при[её]м заяв|заявк|участв|дедлайн|призов|приз|грант|₽|рубл|"
+    r"участник|команд|финал|студент|кейс|прототип|register|deadline|prize|apply|submit|upcoming",
+    re.I,
+)
 PAST = re.compile(
     r"подвели итоги|итоги хакатона|наградили победителей|хакатон (?:уже )?завершил(?:ся| работу)|"
     r"завершился хакатон|победители хакатона|названы победители|определены победители|"
@@ -67,6 +75,25 @@ def junk_url(url):
 def stale_year(text_or_url, today):
     years = [int(y) for y in re.findall(r"(?<!\d)(20(?:1\d|2\d|3\d))(?!\d)", text_or_url or "")]
     return bool(years) and max(years) < today.year
+
+def has_future_year(text, today):
+    years = [int(y) for y in re.findall(r"(?<!\d)(20(?:2\d|3\d))(?!\d)", text or "")]
+    return any(y > today.year for y in years)
+
+def target_years(today):
+    return (today.year, today.year + 1) if today.month >= 10 else (today.year,)
+
+OPEN_WEB_TEMPLATES = (
+    "хакатон {y} регистрация",
+    "ИИ хакатон {y}",
+    "вайбатон OR вайбкодинг хакатон {y}",
+    "онлайн хакатон {y} призовой фонд",
+    "студенческий хакатон {y} регистрация",
+    "AI hackathon {y} online prize",
+    "vibecoding hackathon {y}",
+    "дататон OR геймтон OR CTF {y} регистрация",
+    "ML соревнование OR AI challenge {y} призы",
+)
 QUERIES = (
     "студенческий IT-хакатон открыта регистрация",
     "хакатон по искусственному интеллекту призовой фонд",
@@ -157,16 +184,35 @@ def public_url(url):
         return False
 
 def jobs(config,today):
-    """Distinct searches across organizers, competition types and regions."""
+    """Distinct searches prioritizing open-web discovery across current/upcoming seasons."""
     recent=str(today-dt.timedelta(days=35))
-    broad=[{"query":q+" Россия "+str(today.year),"published_after":recent} for q in QUERIES]
-    broad += [{"query":q+" "+r,"published_after":recent} for r in REGIONS for q in QUERIES[:4]]
-    broad += [{"query":q,"site":site,"published_after":recent} for site in ("t.me","vk.com","hacklist.ru","codenrock.com","leader-id.ru") for q in QUERIES[:8]]
-    # Alternate recent and undated queries: many event landing pages have no
-    # known publication date. Search on each configured organizer independently.
+    years=target_years(today)
+    primary_year=years[-1]
+    # 1. Undated high-recall open-web queries first: catches standalone & evergreen
+    #    event landings (which often lack publication dates or reuse older domains).
+    open_web=[{"query":tpl.format(y=y)} for y in reversed(years) for tpl in OPEN_WEB_TEMPLATES]
+    # 2. Broad topical & regional queries, alternating undated and recent so neither
+    #    fresh posts nor evergreen landings are starved.
+    broad=[]
+    for i,q in enumerate(QUERIES):
+        for y in reversed(years):
+            job={"query":f"{q} Россия {y}"}
+            if i%2==0 and y==today.year:
+                job["published_after"]=recent
+            broad.append(job)
+    for i,r in enumerate(REGIONS):
+        for j,q in enumerate(QUERIES[:4]):
+            job={"query":f"{q} {r} {primary_year}"}
+            if (i+j)%2==0:
+                job["published_after"]=recent
+            broad.append(job)
+    broad += [{"query":q,"site":site,"published_after":recent}
+              for site in ("t.me","vk.com","hacklist.ru","codenrock.com","leader-id.ru","timepad.ru")
+              for q in QUERIES[:8]]
+    # 3. Known organizer domains (capped to top 8 queries so open-web & /fetch get budget).
     specific=[dict({"query":q,"site":d},**({"published_after":recent} if i%2==0 else {}))
-              for i,q in enumerate(QUERIES) for d in config["domains"]]
-    return broad+specific
+              for i,q in enumerate(QUERIES[:8]) for d in config["domains"]]
+    return open_web+broad+specific
 
 class Client:
     def __init__(self,key,budget):
@@ -275,7 +321,10 @@ def collect(config,today,mode,canonical,*,client_sink=None):
                 pub=str(hit.get("published_at") or "")[:10] or None
                 if pub:
                     try:
-                        if dt.date.fromisoformat(pub)<today-dt.timedelta(days=40):continue
+                        if dt.date.fromisoformat(pub)<today-dt.timedelta(days=40):
+                            # Preserve evergreen/multi-season landings that announce a future year.
+                            if not has_future_year(title+" "+context, today):
+                                continue
                     except ValueError:pub=None
                 u=canonical(url)
                 old=rows.get(u)

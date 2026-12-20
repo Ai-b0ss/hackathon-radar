@@ -21,12 +21,15 @@ DEFAULT_RADAR_STATE_DIR = Path(r"K:\AgentInfra\TelegramBridge\state_radar")
 DEFAULT_QUERIES = [
     "хакатон регистрация",
     "хакатон студенты призовой",
+    "вайбатон",
+    "вайбкодинг хакатон",
     "геймтон регистрация",
     "ml cup регистрация",
 ]
 DEFAULT_CHANNEL_SEARCH_QUERIES = [
     "хакатон",
     "hackathon",
+    "вайбатон",
     "геймтон",
     "дататон",
     "ml cup",
@@ -34,7 +37,11 @@ DEFAULT_CHANNEL_SEARCH_QUERIES = [
 ]
 
 TOPIC_RE = re.compile(
-    r"хакатон|hackathon|геймтон|геймджем|game\s*jam|ml\s*cup|дататон|кейс[- ]чемпионат|хак[- ]контест|\bctf\b",
+    r"хакатон|hackathon|вайбатон|vibe[- ]?a?thon|вайб[- ]?кодинг|vibecoding|геймтон|геймджем|game\s*jam|ml\s*cup|дататон|кейс[- ]чемпионат|хак[- ]контест|\bctf\b",
+    re.IGNORECASE,
+)
+SPAM_HANDLE_RE = re.compile(
+    r"cupon|купон|skidk|скидк|promokod|промокод|aliexpress|mercadolibre|casino|stavki|betting",
     re.IGNORECASE,
 )
 
@@ -135,6 +142,8 @@ def extract_channels_from_contacts_search(
         title = str(ch.get("title") or "")
         participants = ch.get("participants_count")
         if isinstance(participants, int) and participants < min_participants:
+            continue
+        if SPAM_HANDLE_RE.search(f"{title} {handle}"):
             continue
         if not TOPIC_RE.search(f"{title} {handle}"):
             continue

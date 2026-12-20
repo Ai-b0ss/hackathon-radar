@@ -60,3 +60,19 @@ class BudgetTest(unittest.TestCase):
         self.assertFalse(k.junk_url("https://toipkro.ru/content/editor/POLOZHENIE-HAKATON-cifr-most-2026.pdf"))
         self.assertTrue(k.stale_year("VTB API hackathon 2023", self.today))
         self.assertFalse(k.stale_year("Хакатон 2026", self.today))
+
+    def test_open_web_and_upcoming_year_discovery(self):
+        dec_today = dt.date(2026, 12, 20)
+        self.assertEqual(k.target_years(dec_today), (2026, 2027))
+        self.assertEqual(k.target_years(dt.date(2026, 5, 1)), (2026,))
+        j = k.jobs({"domains": ["misis.ru"]}, dec_today)
+        # First jobs must be undated open-web queries (no site, no published_after)
+        self.assertNotIn("site", j[0])
+        self.assertNotIn("published_after", j[0])
+        self.assertTrue(any("2027" in x["query"] and "site" not in x and "published_after" not in x for x in j[:20]))
+        # Topic/signal & evergreen future-year guard for multi-season landings
+        sample = "Вайбатон — ИИ-хакатон для бизнеса. Ближайший Вайбатон — февраль 2027. Заявка на участие"
+        self.assertTrue(bool(k.TOPIC.search(sample)))
+        self.assertTrue(bool(k.SIGNAL.search(sample)))
+        self.assertTrue(k.has_future_year(sample, dec_today))
+        self.assertFalse(k.has_future_year("Хакатон прошёл в апреле 2026", dec_today))
