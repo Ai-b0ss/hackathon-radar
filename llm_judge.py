@@ -1,4 +1,4 @@
-"""LLM-backed semantic judge and cleaner for Hackathon Radar via local GeminiTaskGateway.
+﻿"""LLM-backed semantic judge and cleaner for Hackathon Radar via local GeminiTaskGateway.
 
 - Local mode (`--live`): calls http://127.0.0.1:21476/v1/chat/completions (gemini-web-neon-chat)
   in parallel batches for uncached items and persists verdicts to docs/llm_cache.json.
@@ -34,7 +34,8 @@ SYSTEM_PROMPT = (
     "Внимательно анализируй весь текст целиком и верни объект JSON в массиве (СТРОГО JSON-массив без markdown и пояснений):\n"
     '[{{"i": int, "clean_title": str, "is_it_hackathon": bool, "reject_reason": str|null, '
     '"eligibility_quote": str|null, '
-    '"reg_status": "open"|"closed"|"selection_in_progress"|"unknown", "reg_deadline": "YYYY-MM-DD"|null, '
+    '"reg_status": "open"|"announced"|"closed"|"selection_in_progress"|"unknown", "reg_deadline": "YYYY-MM-DD"|null, '
+    '"event_start": "YYYY-MM-DD"|null, '
     '"prize_rub": int|null, "prize_type": "cash"|"gadgets"|"none", '
     '"format": "online"|"offline"|"hybrid"|"unknown", "city": str|null, '
     '"ai_allowed": "yes"|"no_proctored_cp"|"unknown"}}]\n'
@@ -42,6 +43,8 @@ SYSTEM_PROMPT = (
     "- is_it_hackathon=false для статей (Хабр), новостей конференций/недель, страниц-заглушек ('О хакатоне'), "
     "управленческих/бизнес/приборостроительных не-IT конкурсов, иностранных мероприятий не для РФ (Азербайджан и т.п.), "
     "битых постов без смысла, страниц 404/заглушек, а также олимпиад по спортивному программированию ФСП (ai_allowed='no_proctored_cp').\n"
+    "- Если на сайте реальный предстоящий IT/AI-хакатон (указана будущая дата/месяц/год, предрегистрация или набор кейсов/команд), "
+    "ставь is_it_hackathon=true, reg_status='announced' (или 'open' если регистрация участников открыта) и заполни event_start (можно 1-м числом месяца, например '2027-02-01').\n"
     "- prize_rub бери ТОЛЬКО если сумма явно подтверждена в тексте; НЕ выдумывай приз. Если приз не указан — prize_rub=null, prize_type='none'.\n"
     "- reg_status='closed' если дедлайн регистрации < {today}, или уже идёт проверка отборочных / подведение итогов, или старый архивный лендинг.\n"
     "- city указывай только реальный город очного проведения (не путай Пермь и Екатеринбург).\n"
@@ -226,7 +229,7 @@ def _apply_honest_no_prior_economics(item: dict[str, Any], verdict: dict[str, An
         item["prize_display"] = None
 
         # Cap score honestly: no confirmed prize must NEVER outrank confirmed cash/gadget hackathons
-        cap = 26.0 if reg_status == "open" else 16.0
+        cap = 26.0 if reg_status == "open" else (20.0 if reg_status == "announced" else 16.0)
         old_score = float(item.get("rank_score") or 0.0)
         new_score = round(min(old_score, cap), 2)
         item["rank_score"] = new_score
@@ -247,7 +250,7 @@ def _apply_honest_no_prior_economics(item: dict[str, Any], verdict: dict[str, An
                 ec["ev_point_rub_per_hour"] = 0.0
                 ec["ev_risk_adj_rub_per_hour"] = 0.0
             dl_note = f"дедлайн {item['deadline']}" if item.get("deadline") else "дедлайн не указан"
-            status_note = "регистрация открыта" if reg_status == "open" else "статус регистрации не подтверждён"
+            status_note = "регистрация открыта" if reg_status == "open" else ("анонсирован" if reg_status == "announced" else "статус регистрации не подтверждён")
             exp["summary_ru"] = f"Без подтверждённого приза (C): {status_note}, {dl_note}"
             warns = list(exp.get("warnings") or [])
             warns = [w for w in warns if "байесовский приор" not in w.lower()]
@@ -340,11 +343,17 @@ def _hard_reject_reason(item: dict[str, Any], verdict: dict[str, Any], today: dt
             pass
 
     # For RU items: require either a confirmed future date (deadline/event_start/event_end >= today)
-    # or an explicitly verified open registration status
+    # or an explicitly verified open/announced registration status
     if item.get("ru_payout_eligible", True) is not False:
         future_date = False
-        for k in ("deadline", "event_start", "event_end"):
-            ds = str(item.get(k) or "")[:10]
+        for ds_raw in (
+            item.get("deadline"),
+            item.get("event_start"),
+            item.get("event_end"),
+            verdict.get("reg_deadline"),
+            verdict.get("event_start"),
+        ):
+            ds = str(ds_raw or "")[:10]
             if re.fullmatch(r"\d{4}-\d{2}-\d{2}", ds):
                 try:
                     if dt.date.fromisoformat(ds) >= today:
@@ -352,9 +361,51 @@ def _hard_reject_reason(item: dict[str, Any], verdict: dict[str, Any], today: dt
                 except ValueError:
                     pass
         reg_st = str(verdict.get("reg_status") or "unknown")
-        if (not future_date) and reg_st != "open":
+        if (not future_date) and reg_st not in ("open", "announced"):
             return "undated_unverified_zombie"
     return None
+
+
+def _is_borderline_noise_candidate(item: dict[str, Any]) -> bool:
+    """Return True if a filtered_noise item is a plausible upcoming hackathon worth LLM verification."""
+    if item.get("llm_rejected"):
+        return False
+    if item.get("ru_payout_eligible", True) is False:
+        return False
+    if item.get("state") == "closed" or item.get("has_conflict_ended"):
+        return False
+    url = str(item.get("url") or "")
+    if scoring.NON_EVENT_PATH_RE.search(url):
+        return False
+    blob = f"{item.get('title') or ''} {item.get('evidence_excerpt') or ''}"
+    if SOFT_404_RE.search(blob) or CLOSED_FORM_RE.search(blob):
+        return False
+    gate = ((item.get("explanation") or {}).get("gate") or {}) if isinstance(item.get("explanation"), dict) else {}
+    p_active = gate.get("p_active")
+    p_fit = gate.get("p_fit")
+    if p_active is not None and float(p_active) < 0.35:
+        return False
+    if p_fit is not None and float(p_fit) < 0.50:
+        return False
+    return True
+
+
+def _apply_verdict_metadata(item: dict[str, Any], entry: dict[str, Any], verdict: dict[str, Any], model: str) -> None:
+    item["llm_verdict"] = {
+        "model": entry.get("model", model),
+        "judged_at": entry.get("judged_at"),
+        "is_it_hackathon": verdict.get("is_it_hackathon"),
+        "reg_status": verdict.get("reg_status"),
+        "ai_allowed": verdict.get("ai_allowed"),
+        "reject_reason": verdict.get("reject_reason"),
+        "eligibility_quote": verdict.get("eligibility_quote"),
+    }
+    if verdict.get("clean_title"):
+        item["title"] = str(verdict["clean_title"])[:220]
+    if verdict.get("reg_deadline"):
+        item["deadline"] = str(verdict["reg_deadline"])[:10]
+    if verdict.get("event_start") and not item.get("event_start"):
+        item["event_start"] = str(verdict["event_start"])[:10]
 
 
 def curate_catalog(
@@ -372,24 +423,41 @@ def curate_catalog(
     review = list(catalog.get("review") or [])
     noise = list(catalog.get("filtered_noise") or [])
 
-    # Determine which RU-eligible review items need fresh LLM judgement
+    # Determine which RU-eligible review AND borderline filtered_noise items need fresh LLM judgement
     to_judge: list[tuple[int, dict[str, Any], str, str]] = []
-    for idx, item in enumerate(review):
-        if item.get("ru_payout_eligible", True) is False:
-            continue
+    seen_judge_urls: set[str] = set()
+    next_idx = 0
+
+    def _enqueue_if_needed(item: dict[str, Any]) -> None:
+        nonlocal next_idx
         url = str(item.get("canonical_key") or item.get("url") or "")
+        if not url or url in seen_judge_urls:
+            return
         ch = content_hash(item)
         cached = cache.get(url)
         if cached and cached.get("content_hash") == ch and cached.get("verdict"):
+            return
+        seen_judge_urls.add(url)
+        to_judge.append((next_idx, item, url, ch))
+        next_idx += 1
+
+    for item in review:
+        if item.get("ru_payout_eligible", True) is False:
             continue
-        to_judge.append((idx, item, url, ch))
+        _enqueue_if_needed(item)
+
+    borderline_noise_count = 0
+    for item in noise:
+        if _is_borderline_noise_candidate(item):
+            borderline_noise_count += 1
+            _enqueue_if_needed(item)
 
     api_key = _gateway_available() if (live and to_judge) else None
     llm_called = 0
     llm_errors: list[str] = []
 
     if api_key and to_judge:
-        # Pre-fetch full page texts in parallel and pack batches under gateway 16k char limit
+        # Pre-fetch full page texts in parallel and pack batches under gateway char limit
         with cf.ThreadPoolExecutor(max_workers=6) as pex:
             full_texts = list(pex.map(lambda t: _build_full_text_for_llm(t[1], fetch_live=True), to_judge))
         for (_, item, _, _), ft in zip(to_judge, full_texts):
@@ -431,7 +499,9 @@ def curate_catalog(
         save_cache(cache, cache_path)
 
     kept_review: list[dict[str, Any]] = []
+    kept_noise: list[dict[str, Any]] = []
     rejected_count = 0
+    rescued_count = 0
     applied_count = 0
 
     for item in review:
@@ -443,19 +513,7 @@ def curate_catalog(
             continue
 
         applied_count += 1
-        item["llm_verdict"] = {
-            "model": entry.get("model", model),
-            "judged_at": entry.get("judged_at"),
-            "is_it_hackathon": verdict.get("is_it_hackathon"),
-            "reg_status": verdict.get("reg_status"),
-            "ai_allowed": verdict.get("ai_allowed"),
-            "reject_reason": verdict.get("reject_reason"),
-            "eligibility_quote": verdict.get("eligibility_quote"),
-        }
-        if verdict.get("clean_title"):
-            item["title"] = str(verdict["clean_title"])[:220]
-        if verdict.get("reg_deadline"):
-            item["deadline"] = str(verdict["reg_deadline"])[:10]
+        _apply_verdict_metadata(item, entry, verdict, model)
 
         is_it = bool(verdict.get("is_it_hackathon", True))
         reg_st = str(verdict.get("reg_status") or "unknown")
@@ -466,13 +524,51 @@ def curate_catalog(
             item["state"] = "closed" if reg_st in ("closed", "selection_in_progress") else "not_competition"
             item["tier"] = "filtered_noise"
             item["llm_rejected"] = True
-            noise.append(item)
+            kept_noise.append(item)
             rejected_count += 1
             continue
 
         _apply_format_and_city_tags(item, verdict)
         _apply_honest_no_prior_economics(item, verdict)
         kept_review.append(item)
+
+    review_keys = {str(x.get("canonical_key") or x.get("url") or "") for x in kept_review}
+    for item in noise:
+        url = str(item.get("canonical_key") or item.get("url") or "")
+        entry = cache.get(url)
+        verdict = entry.get("verdict") if isinstance(entry, dict) else None
+        if not verdict or not _is_borderline_noise_candidate(item):
+            kept_noise.append(item)
+            continue
+
+        applied_count += 1
+        _apply_verdict_metadata(item, entry, verdict, model)
+        is_it = bool(verdict.get("is_it_hackathon", False))
+        reg_st = str(verdict.get("reg_status") or "unknown")
+        hard_reason = _hard_reject_reason(item, verdict, today)
+        if is_it and reg_st not in ("closed", "selection_in_progress") and not hard_reason and url not in review_keys:
+            item["state"] = "review"
+            item["llm_rescued"] = True
+            item["llm_rejected"] = False
+            if item.get("tier") == "filtered_noise":
+                item["tier"] = "B" if (verdict.get("prize_rub") and reg_st == "open") else "C"
+            exp = item.get("explanation")
+            if isinstance(exp, dict):
+                gate = exp.get("gate")
+                if isinstance(gate, dict):
+                    gate["passed"] = True
+                warns = list(exp.get("warnings") or [])
+                exp["warnings"] = [w for w in warns if "Низкая вероятность реального конкурса" not in w]
+            _apply_format_and_city_tags(item, verdict)
+            _apply_honest_no_prior_economics(item, verdict)
+            kept_review.append(item)
+            review_keys.add(url)
+            rescued_count += 1
+        else:
+            if hard_reason and not item["llm_verdict"].get("reject_reason"):
+                item["llm_verdict"]["reject_reason"] = hard_reason
+            item["llm_rejected"] = True
+            kept_noise.append(item)
 
     kept_review.sort(
         key=lambda x: (
@@ -484,8 +580,8 @@ def curate_catalog(
 
     catalog["review"] = kept_review
     catalog["review_count"] = len(kept_review)
-    catalog["filtered_noise"] = noise
-    catalog["filtered_noise_count"] = len(noise)
+    catalog["filtered_noise"] = kept_noise
+    catalog["filtered_noise_count"] = len(kept_noise)
     catalog["llm_judge"] = {
         "model": model,
         "today": today.isoformat(),
@@ -493,10 +589,11 @@ def curate_catalog(
         "newly_judged": llm_called,
         "cache_applied": applied_count,
         "rejected_to_noise": rejected_count,
+        "rescued_from_noise": rescued_count,
+        "borderline_noise_candidates": borderline_noise_count,
         "errors": llm_errors,
     }
     return catalog
-
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="Curate docs/catalog.json via local GeminiTaskGateway")

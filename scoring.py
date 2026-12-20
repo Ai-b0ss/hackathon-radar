@@ -1,4 +1,4 @@
-"""Production Mathematical Ranking Engine for Hackathon Radar v2 (R06 Winner: HGB-LCB v2.0).
+﻿"""Production Mathematical Ranking Engine for Hackathon Radar v2 (R06 Winner: HGB-LCB v2.0).
 
 Implements the tournament-winning Hierarchical Gated Game-Bayesian LCB Engine (Model E):
   - Non-compensatory probabilistic validity gate: v_gate = p_event * p_active * p_fit
@@ -847,12 +847,28 @@ def extract_features(item: dict[str, Any], today: dt.date, config: RankingConfig
     # 5a. p_event
     is_non_event = bool(NON_EVENT_TEXT_RE.search(text) or NON_EVENT_PATH_RE.search(path))
     is_bare_home = (path in ("", "/")) and not DEDICATED_EVENT_URL_RE.search(url) and not open_cta_flag
-    if is_non_event or is_bare_home:
+    is_event_landing_home = bool(
+        is_bare_home
+        and not is_non_event
+        and (
+            deadline_obs
+            or has_reg_link
+            or inferred_dates_future
+            or re.search(
+                r"хакатон|hackathon|вайбатон|vibeathon|дататон|datathon|геймтон|gamethon|game\s*jam|makeathon|ideathon|hacks?\b|\bctf\b",
+                f"{host} {title}",
+                re.I,
+            )
+        )
+    )
+    if is_non_event or (is_bare_home and not is_event_landing_home):
         p_event = 0.06
     elif DEDICATED_EVENT_URL_RE.search(url):
         p_event = 0.96
     elif open_cta_flag or deadline_obs or has_reg_link:
-        p_event = 0.90
+        p_event = 0.90 if not is_bare_home else 0.80
+    elif is_event_landing_home:
+        p_event = 0.76 if inferred_dates_future else 0.68
     else:
         p_event = 0.72
 
