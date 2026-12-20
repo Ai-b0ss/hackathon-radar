@@ -1174,17 +1174,18 @@
     }
   },
   "leader-id.ru/events/607588": {
-    "content_hash": "72937fe770fb4eb2",
-    "judged_at": "2026-12-19",
+    "content_hash": "087db790fe1db0c2",
+    "judged_at": "2026-12-20",
     "model": "gemini-web-neon-chat",
     "verdict": {
-      "i": 5,
+      "i": 29,
       "clean_title": "Геймджем «ПИКСЕЛИ»",
       "is_it_hackathon": true,
       "reject_reason": null,
       "eligibility_quote": null,
       "reg_status": "open",
       "reg_deadline": "2027-06-02",
+      "event_start": "2027-06-02",
       "prize_rub": null,
       "prize_type": "none",
       "format": "hybrid",
@@ -1739,21 +1740,22 @@
     }
   },
   "ctftime.org/event/3458": {
-    "content_hash": "9f22fdf42c376a31",
-    "judged_at": "2026-12-17",
+    "content_hash": "f859b4da666ee452",
+    "judged_at": "2026-12-20",
     "model": "gemini-web-neon-chat",
     "verdict": {
-      "i": 8,
+      "i": 28,
       "clean_title": "JerseyCTF VII",
-      "is_it_hackathon": true,
-      "reject_reason": null,
+      "is_it_hackathon": false,
+      "reject_reason": "Иностранное CTF-соревнование (США, NJIT), не IT-хакатон в РФ",
       "eligibility_quote": null,
-      "reg_status": "open",
+      "reg_status": "announced",
       "reg_deadline": "2027-03-13",
+      "event_start": "2027-03-13",
       "prize_rub": null,
       "prize_type": "cash",
       "format": "hybrid",
-      "city": "Newark",
+      "city": "Newark, New Jersey",
       "ai_allowed": "unknown"
     }
   },
@@ -2366,17 +2368,18 @@
     }
   },
   "cups.online/ru/contests/AI_Community_Cup": {
-    "content_hash": "60653cc0ade3aacd",
-    "judged_at": "2026-12-19",
+    "content_hash": "54e873280f04abc4",
+    "judged_at": "2026-12-20",
     "model": "gemini-web-neon-chat",
     "verdict": {
-      "i": 2,
+      "i": 30,
       "clean_title": "AI Community Cup",
       "is_it_hackathon": true,
       "reject_reason": null,
       "eligibility_quote": null,
       "reg_status": "open",
       "reg_deadline": "2027-01-17",
+      "event_start": "2026-12-28",
       "prize_rub": null,
       "prize_type": "none",
       "format": "online",
@@ -2438,6 +2441,806 @@
       "prize_type": "none",
       "format": "unknown",
       "city": null,
+      "ai_allowed": "unknown"
+    }
+  },
+  "genesis.smartsng.dev/rules": {
+    "content_hash": "edd7360b83905989",
+    "judged_at": "2026-12-20",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 7,
+      "clean_title": "SMARTSNG: GENESIS WINTER 2027",
+      "is_it_hackathon": true,
+      "reject_reason": null,
+      "eligibility_quote": null,
+      "reg_status": "open",
+      "reg_deadline": "2027-01-02",
+      "event_start": "2027-01-03",
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "online",
+      "city": null,
+      "ai_allowed": "yes"
+    }
+  },
+  "theamse.org/event/GMUAIHackathon2027": {
+    "content_hash": "fe994c76cd6b8572",
+    "judged_at": "2026-12-20",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 8,
+      "clean_title": "GMU AI Hackathon 2027",
+      "is_it_hackathon": false,
+      "reject_reason": "Иностранное мероприятие не для РФ (Malta AI / GMU, призы в USD)",
+      "eligibility_quote": null,
+      "reg_status": "announced",
+      "reg_deadline": null,
+      "event_start": "2027-02-20",
+      "prize_rub": null,
+      "prize_type": "cash",
+      "format": "online",
+      "city": null,
+      "ai_allowed": "unknown"
+    }
+  },
+  "hacklytics-2027-digital-bloom.stavleak.com/ru": {
+    "content_hash": "580fd20e8ce920e9",
+    "judged_at": "2026-12-20",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 9,
+      "clean_title": "Hacklytics 2027: Digital Bloom",
+      "is_it_hackathon": false,
+      "reject_reason": "Иностранное очное мероприятие в США (Атланта, Georgia Tech), не для РФ",
+      "eligibility_quote": null,
+      "reg_status": "announced",
+      "reg_deadline": null,
+      "event_start": "2027-02-26",
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "offline",
+      "city": "Атланта",
+      "ai_allowed": "unknown"
+    }
+  },
+  "datahacks.ds3ucsd.com/": {
+    "content_hash": "0e9315a33d7b8284",
+    "judged_at": "2026-12-20",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 10,
+      "clean_title": "DataHacks 2027 (UC San Diego)",
+      "is_it_hackathon": false,
+      "reject_reason": "Иностранное очное мероприятие в США (La Jolla, California), не для РФ",
+      "eligibility_quote": null,
+      "reg_status": "unknown",
+      "reg_deadline": null,
+      "event_start": "2027-01-16",
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "offline",
+      "city": "La Jolla",
+      "ai_allowed": "unknown"
+    }
+  },
+  "ctftime.org/event/3545": {
+    "content_hash": "c1bfd6131a5765d1",
+    "judged_at": "2026-12-20",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 11,
+      "clean_title": "QUESTCON CTF 2027",
+      "is_it_hackathon": true,
+      "reject_reason": null,
+      "eligibility_quote": null,
+      "reg_status": "open",
+      "reg_deadline": "2027-01-22",
+      "event_start": "2027-01-23",
+      "prize_rub": 16000,
+      "prize_type": "cash",
+      "format": "online",
+      "city": null,
+      "ai_allowed": "unknown"
+    }
+  },
+  "boilermake.org/": {
+    "content_hash": "70dd54e48ffa3c64",
+    "judged_at": "2026-12-20",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 12,
+      "clean_title": "BoilerMake XIV",
+      "is_it_hackathon": false,
+      "reject_reason": "Иностранное очное мероприятие в США (Purdue University, West Lafayette, Indiana), не для РФ",
+      "eligibility_quote": "Format: offline. Location: West Lafayette, Indiana, US.",
+      "reg_status": "open",
+      "reg_deadline": null,
+      "event_start": "2027-01-22",
+      "prize_rub": 380000,
+      "prize_type": "cash",
+      "format": "offline",
+      "city": "West Lafayette",
+      "ai_allowed": "unknown"
+    }
+  },
+  "hackon-line.co.in/prizes": {
+    "content_hash": "5fa2e81195cf8818",
+    "judged_at": "2026-12-20",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 13,
+      "clean_title": "Hack On-Line 2027",
+      "is_it_hackathon": true,
+      "reject_reason": null,
+      "eligibility_quote": null,
+      "reg_status": "open",
+      "reg_deadline": "2027-01-30",
+      "event_start": "2027-02-27",
+      "prize_rub": 16000,
+      "prize_type": "cash",
+      "format": "online",
+      "city": null,
+      "ai_allowed": "yes"
+    }
+  },
+  "ctftime.org/event/3548": {
+    "content_hash": "480cb460d596da6b",
+    "judged_at": "2026-12-20",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 0,
+      "clean_title": "BYPASS CTF 2026-27 Qualifiers",
+      "is_it_hackathon": false,
+      "reject_reason": "Иностранное CTF-соревнование (Индия, очный финал в AIT Pune с призами в INR), не IT-хакатон для РФ",
+      "eligibility_quote": null,
+      "reg_status": "open",
+      "reg_deadline": "2026-12-25",
+      "event_start": "2026-12-26",
+      "prize_rub": null,
+      "prize_type": "cash",
+      "format": "hybrid",
+      "city": "Pune",
+      "ai_allowed": "unknown"
+    }
+  },
+  "networkly.app/event/4699": {
+    "content_hash": "570764e1e0dff210",
+    "judged_at": "2026-12-20",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 1,
+      "clean_title": "Siam ML Hack",
+      "is_it_hackathon": true,
+      "reject_reason": null,
+      "eligibility_quote": null,
+      "reg_status": "open",
+      "reg_deadline": "2027-02-27",
+      "event_start": "2027-01-22",
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "unknown",
+      "city": null,
+      "ai_allowed": "yes"
+    }
+  },
+  "ploba.app/hackathons/barcelona-build-mainloop-hackathon-2027": {
+    "content_hash": "aef0eb9f0783a679",
+    "judged_at": "2026-12-20",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 2,
+      "clean_title": "The Barcelona Build: Mainloop One-Week Hackathon",
+      "is_it_hackathon": true,
+      "reject_reason": null,
+      "eligibility_quote": null,
+      "reg_status": "open",
+      "reg_deadline": "2027-01-08",
+      "event_start": "2027-01-08",
+      "prize_rub": null,
+      "prize_type": "cash",
+      "format": "hybrid",
+      "city": "Barcelona",
+      "ai_allowed": "yes"
+    }
+  },
+  "knowunity.com/blog/knowunity-is-sponsoring-frostbyte-2027-a-free-ai-hackathon-for-students": {
+    "content_hash": "6b1a45c32cab42bc",
+    "judged_at": "2026-12-20",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 3,
+      "clean_title": "FROSTBYTE 2027",
+      "is_it_hackathon": false,
+      "reject_reason": "Битый/несовпадающий текст страницы (новость о прошедшем региональном этапе «Моя профессия — ИТ» в Самаре вместо описания хакатона)",
+      "eligibility_quote": null,
+      "reg_status": "closed",
+      "reg_deadline": null,
+      "event_start": null,
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "unknown",
+      "city": null,
+      "ai_allowed": "unknown"
+    }
+  },
+  "ctftime.org/event/3539": {
+    "content_hash": "60de4fb4eab149a8",
+    "judged_at": "2026-12-20",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 4,
+      "clean_title": "HackDay 2027 - Finale",
+      "is_it_hackathon": false,
+      "reject_reason": "Иностранный очный CTF-финал во Франции, закрытый только для прошедших отбор команд",
+      "eligibility_quote": "This event participation is restricted to prequalified teams only!",
+      "reg_status": "closed",
+      "reg_deadline": null,
+      "event_start": "2027-03-12",
+      "prize_rub": null,
+      "prize_type": "cash",
+      "format": "offline",
+      "city": "Noisy-le-Grand",
+      "ai_allowed": "unknown"
+    }
+  },
+  "internshala.com/competitions/contextcon-ai-hackathon": {
+    "content_hash": "214461f18518dcc7",
+    "judged_at": "2026-12-20",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 5,
+      "clean_title": "ContextCon: Remember Everything (AI Hackathon)",
+      "is_it_hackathon": true,
+      "reject_reason": null,
+      "eligibility_quote": null,
+      "reg_status": "open",
+      "reg_deadline": "2027-01-18",
+      "event_start": "2026-11-07",
+      "prize_rub": null,
+      "prize_type": "cash",
+      "format": "online",
+      "city": null,
+      "ai_allowed": "yes"
+    }
+  },
+  "leader-id.ru/events/620398": {
+    "content_hash": "482d14ab3a1101d9",
+    "judged_at": "2026-12-20",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 6,
+      "clean_title": "Хакатон по искусственному интеллекту «НЭТИ-НЕКСТ 2.0»",
+      "is_it_hackathon": true,
+      "reject_reason": null,
+      "eligibility_quote": null,
+      "reg_status": "closed",
+      "reg_deadline": "2026-11-22",
+      "event_start": "2026-11-20",
+      "prize_rub": null,
+      "prize_type": "gadgets",
+      "format": "offline",
+      "city": "Новосибирск",
+      "ai_allowed": "yes"
+    }
+  },
+  "techacks.tech/": {
+    "content_hash": "81a5be5b72e6e2cf",
+    "judged_at": "2026-12-20",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 14,
+      "clean_title": "TecHacks 5.0 Hackathon",
+      "is_it_hackathon": false,
+      "reject_reason": "Иностранное очное мероприятие в Индии (не для РФ)",
+      "eligibility_quote": "Location: Rajpura, Punjab, IN. One 24-hour hackathon, fully in person at Chitkara University",
+      "reg_status": "open",
+      "reg_deadline": "2027-01-10",
+      "event_start": "2027-01-15",
+      "prize_rub": null,
+      "prize_type": "cash",
+      "format": "offline",
+      "city": "Rajpura",
+      "ai_allowed": "yes"
+    }
+  },
+  "deltahacks.com/": {
+    "content_hash": "00bcd72aebf0dcfd",
+    "judged_at": "2026-12-20",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 15,
+      "clean_title": "DeltaHacks 13",
+      "is_it_hackathon": false,
+      "reject_reason": "Иностранное очное мероприятие в Канаде (не для РФ)",
+      "eligibility_quote": "Location: Hamilton, Ontario, CA. DeltaHacks 13 will be taking place fully in person this year.",
+      "reg_status": "open",
+      "reg_deadline": null,
+      "event_start": "2027-01-09",
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "offline",
+      "city": "Hamilton",
+      "ai_allowed": "unknown"
+    }
+  },
+  "diplace.app/opportunity/c9c824c8-7e35-4757-8921-b4bc13dee054?lang=ru": {
+    "content_hash": "ac64a5ca458ba097",
+    "judged_at": "2026-12-20",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 16,
+      "clean_title": "GNEC Hackathon 2027 Winter",
+      "is_it_hackathon": false,
+      "reject_reason": "Иностранное мероприятие на Devpost с санкционными ограничениями (не для РФ)",
+      "eligibility_quote": "участвовать можно из любой страны, кроме стандартных исключений Devpost (территории под санкциями)",
+      "reg_status": "open",
+      "reg_deadline": "2027-03-26",
+      "event_start": "2027-01-26",
+      "prize_rub": null,
+      "prize_type": "cash",
+      "format": "online",
+      "city": null,
+      "ai_allowed": "unknown"
+    }
+  },
+  "diplace.app/organizers/osc?lang=ru": {
+    "content_hash": "921132e709401f24",
+    "judged_at": "2026-12-20",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 17,
+      "clean_title": "Build Beyond Hackathon",
+      "is_it_hackathon": false,
+      "reject_reason": "Иностранное мероприятие на Devpost с санкционными ограничениями (не для РФ)",
+      "eligibility_quote": "участвовать можно из любой страны, кроме стандартных исключений Devpost (территории под санкциями)",
+      "reg_status": "open",
+      "reg_deadline": "2027-03-15",
+      "event_start": "2027-03-01",
+      "prize_rub": null,
+      "prize_type": "cash",
+      "format": "online",
+      "city": null,
+      "ai_allowed": "unknown"
+    }
+  },
+  "qhacks.io/": {
+    "content_hash": "4099542992a4a1e2",
+    "judged_at": "2026-12-20",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 26,
+      "clean_title": "QHacks",
+      "is_it_hackathon": false,
+      "reject_reason": "Иностранный очный хакатон (MLH), не для РФ",
+      "eligibility_quote": null,
+      "reg_status": "unknown",
+      "reg_deadline": "2027-01-29",
+      "event_start": "2027-01-29",
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "offline",
+      "city": null,
+      "ai_allowed": "unknown"
+    }
+  },
+  "diplace.app/opportunity/8b8a2be3-4e57-44ec-aaa0-2adda5906756?lang=ru": {
+    "content_hash": "c65c3958c853296b",
+    "judged_at": "2026-12-20",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 27,
+      "clean_title": "MEGA Hackathon 2027",
+      "is_it_hackathon": false,
+      "reject_reason": "Международный хакатон на Devpost с санкционными ограничениями (исключает РФ)",
+      "eligibility_quote": "участвовать можно из любой страны, кроме стандартных исключений Devpost (территории под санкциями)",
+      "reg_status": "open",
+      "reg_deadline": "2027-02-21",
+      "event_start": "2027-02-14",
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "online",
+      "city": null,
+      "ai_allowed": "unknown"
+    }
+  },
+  "lablab.build/ai-hackathons/assemblyai-voice-agent-hackathon": {
+    "content_hash": "c567b6c2cb5404fc",
+    "judged_at": "2026-12-20",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 31,
+      "clean_title": "AssemblyAI - Voice Agent Hackathon",
+      "is_it_hackathon": false,
+      "reject_reason": "Архивная страница итогов (Recap) прошедшего иностранного хакатона (сентябрь 2026)",
+      "eligibility_quote": null,
+      "reg_status": "closed",
+      "reg_deadline": "2026-09-30",
+      "event_start": "2026-09-01",
+      "prize_rub": null,
+      "prize_type": "cash",
+      "format": "online",
+      "city": null,
+      "ai_allowed": "yes"
+    }
+  },
+  "habr.com/ru/companies/night_street/articles/1118348": {
+    "content_hash": "1bd547f6820e12eb",
+    "judged_at": "2026-12-20",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 32,
+      "clean_title": "Что делать после внутреннего хакатона, чтобы прототип дошёл до пилота",
+      "is_it_hackathon": false,
+      "reject_reason": "Статья на Хабре (туториал по организации внутренних хакатонов), не мероприятие",
+      "eligibility_quote": null,
+      "reg_status": "unknown",
+      "reg_deadline": null,
+      "event_start": null,
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "unknown",
+      "city": null,
+      "ai_allowed": "unknown"
+    }
+  },
+  "t.me/boilingmephi/10011": {
+    "content_hash": "38dd68ab92e58553",
+    "judged_at": "2026-12-20",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 33,
+      "clean_title": "Хакатоны в МИФИ начали собирать 700 и более участников",
+      "is_it_hackathon": false,
+      "reject_reason": "Новостной пост об истории и масштабе хакатонов в МИФИ, без анонса конкретного мероприятия",
+      "eligibility_quote": null,
+      "reg_status": "unknown",
+      "reg_deadline": null,
+      "event_start": null,
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "unknown",
+      "city": null,
+      "ai_allowed": "unknown"
+    }
+  },
+  "aihackathon.usaii.org/about-the-hackathon": {
+    "content_hash": "1cb5722df7c46e05",
+    "judged_at": "2026-12-20",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 34,
+      "clean_title": "USAII Global AI Hackathon 2026",
+      "is_it_hackathon": true,
+      "reject_reason": null,
+      "eligibility_quote": null,
+      "reg_status": "closed",
+      "reg_deadline": null,
+      "event_start": "2026-06-14",
+      "prize_rub": null,
+      "prize_type": "cash",
+      "format": "online",
+      "city": null,
+      "ai_allowed": "yes"
+    }
+  },
+  "cai.nsu.ru/institut-intellektualnoy-robototekhniki-i-rabota-v-interesakh-industrialnykh-partnerov": {
+    "content_hash": "4537d5f0adf8c116",
+    "judged_at": "2026-12-20",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 35,
+      "clean_title": "Институт интеллектуальной робототехники и работа в интересах индустриальных партнеров",
+      "is_it_hackathon": false,
+      "reject_reason": "Информационная статья об образовательной программе ИИР НГУ, не анонс хакатона",
+      "eligibility_quote": null,
+      "reg_status": "unknown",
+      "reg_deadline": null,
+      "event_start": null,
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "unknown",
+      "city": null,
+      "ai_allowed": "unknown"
+    }
+  },
+  "vibeathon.ru/": {
+    "content_hash": "ec4011a88126ffc5",
+    "judged_at": "2026-12-20",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 36,
+      "clean_title": "Вайбатон — ИИ-хакатон для бизнеса",
+      "is_it_hackathon": true,
+      "reject_reason": null,
+      "eligibility_quote": null,
+      "reg_status": "announced",
+      "reg_deadline": null,
+      "event_start": "2027-02-01",
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "offline",
+      "city": "Москва",
+      "ai_allowed": "yes"
+    }
+  },
+  "silvermercury.ru/winners/vaybaton-vnutrenniy-hakaton-po-vaybkodingu-2026-8292": {
+    "content_hash": "a2e9a2ead47adfef",
+    "judged_at": "2026-12-20",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 37,
+      "clean_title": "Вайбатон — внутренний хакатон по вайбкодингу (SM Awards 2026)",
+      "is_it_hackathon": false,
+      "reject_reason": "Кейс премии SM Awards 2026 о прошедшем внутреннем корпоративном хакатоне только для сотрудников компании",
+      "eligibility_quote": "Аудитория - все сотрудники компании, с фокусом на нетехнических специалистов.",
+      "reg_status": "closed",
+      "reg_deadline": null,
+      "event_start": null,
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "unknown",
+      "city": null,
+      "ai_allowed": "yes"
+    }
+  },
+  "sevsu.ru/novosti/item/institut_informatsionnykh_tekhnologiy_na_oflayn_khakatone_psb_tech_hack?code=institut_informatsionnykh_tekhnologiy_na_oflayn_khakatone_psb_tech_hack&special_version=N": {
+    "content_hash": "b61641b4efcc99d5",
+    "judged_at": "2026-12-20",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 38,
+      "clean_title": "PSB TECH HACK",
+      "is_it_hackathon": false,
+      "reject_reason": "Новость о прошедшем хакатоне на сайте СевГУ",
+      "eligibility_quote": null,
+      "reg_status": "closed",
+      "reg_deadline": null,
+      "event_start": null,
+      "prize_rub": 1000000,
+      "prize_type": "cash",
+      "format": "offline",
+      "city": null,
+      "ai_allowed": "unknown"
+    }
+  },
+  "unit-ekb.ru/unithack26": {
+    "content_hash": "89b49ce489b98a4e",
+    "judged_at": "2026-12-20",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 39,
+      "clean_title": "UNIT.HACK 2026",
+      "is_it_hackathon": true,
+      "reject_reason": null,
+      "eligibility_quote": null,
+      "reg_status": "unknown",
+      "reg_deadline": null,
+      "event_start": null,
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "offline",
+      "city": "Екатеринбург",
+      "ai_allowed": "unknown"
+    }
+  },
+  "codenrock.com/contests/programma-stazhirovok-psb-drayv": {
+    "content_hash": "8c0020f5793c9f6b",
+    "judged_at": "2026-12-20",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 46,
+      "clean_title": "Программа стажировок «ПСБ Драйв»",
+      "is_it_hackathon": false,
+      "reject_reason": "Программа стажировок, не хакатон",
+      "eligibility_quote": null,
+      "reg_status": "open",
+      "reg_deadline": null,
+      "event_start": null,
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "unknown",
+      "city": null,
+      "ai_allowed": "unknown"
+    }
+  },
+  "coferos.org/events/rshackathon-2027": {
+    "content_hash": "cf605d4c8eabfded",
+    "judged_at": "2026-12-20",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 47,
+      "clean_title": "RoboScience Hackathon 2027",
+      "is_it_hackathon": true,
+      "reject_reason": null,
+      "eligibility_quote": null,
+      "reg_status": "open",
+      "reg_deadline": "2027-02-14",
+      "event_start": "2027-02-19",
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "offline",
+      "city": "Москва",
+      "ai_allowed": "yes"
+    }
+  },
+  "omgtu.ru/scientific_activities/innovative_structure/innovation_center/scientific-educational-center-in-the-field-of-information-systems-design-information-technology-deve/success-story.php": {
+    "content_hash": "b29e0e7181158393",
+    "judged_at": "2026-12-20",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 48,
+      "clean_title": "История успеха (IT CAMP)",
+      "is_it_hackathon": false,
+      "reject_reason": "Статья о прошедшем мероприятии, не хакатон",
+      "eligibility_quote": null,
+      "reg_status": "closed",
+      "reg_deadline": null,
+      "event_start": null,
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "unknown",
+      "city": null,
+      "ai_allowed": "unknown"
+    }
+  },
+  "math.spbu.ru/rus/2794-dotsent-spbgu-maksim-abramov-ne-stoit-prenebregat-khakatonami-i-konkursami.html": {
+    "content_hash": "19cd3c6c714e2ff9",
+    "judged_at": "2026-12-20",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 49,
+      "clean_title": "Доцент СПбГУ Максим Абрамов: «Не стоит пренебрегать хакатонами и конкурсами»",
+      "is_it_hackathon": false,
+      "reject_reason": "Новостная статья / интервью, не хакатон",
+      "eligibility_quote": null,
+      "reg_status": "unknown",
+      "reg_deadline": null,
+      "event_start": null,
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "unknown",
+      "city": null,
+      "ai_allowed": "unknown"
+    }
+  },
+  "rea.ru/structure/departments/upravlenie-tsifrovoy-transformatsii": {
+    "content_hash": "fa18b31aedc451dd",
+    "judged_at": "2026-12-20",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 50,
+      "clean_title": "Управление цифровой трансформации РЭУ им. Г.В. Плеханова",
+      "is_it_hackathon": false,
+      "reject_reason": "Страница подразделения вуза, не хакатон",
+      "eligibility_quote": null,
+      "reg_status": "unknown",
+      "reg_deadline": null,
+      "event_start": null,
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "unknown",
+      "city": null,
+      "ai_allowed": "unknown"
+    }
+  },
+  "obltv.ru/news/100-litseistov-so-vsey-rossii-primut-uchastie-v-khakatone-na-urale-40": {
+    "content_hash": "07f67e84270b0c9e",
+    "judged_at": "2026-12-20",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 40,
+      "clean_title": "Всероссийский хакатон «Хочу в IT»",
+      "is_it_hackathon": false,
+      "reject_reason": "Новость 2021 года о школьном хакатоне строго для лицеистов СУНЦев",
+      "eligibility_quote": "Всероссийский хакатон «Хочу в IT» среди всех СУНЦев России",
+      "reg_status": "closed",
+      "reg_deadline": null,
+      "event_start": null,
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "hybrid",
+      "city": "Екатеринбург",
+      "ai_allowed": "unknown"
+    }
+  },
+  "rea.ru/structure/hs/vyisshaya-shkola-kibertehnologiy-matematiki-i-statistiki/30476-proekt-kareliya-protiv-ii": {
+    "content_hash": "f5ceadedd53b03e9",
+    "judged_at": "2026-12-20",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 41,
+      "clean_title": "Проект «Карелия против ИИ»",
+      "is_it_hackathon": true,
+      "reject_reason": null,
+      "eligibility_quote": null,
+      "reg_status": "closed",
+      "reg_deadline": "2023-06-20",
+      "event_start": null,
+      "prize_rub": 100000,
+      "prize_type": "cash",
+      "format": "hybrid",
+      "city": null,
+      "ai_allowed": "yes"
+    }
+  },
+  "econ.spbu.ru/ru/news-events/news/ot-zashchity-investorov-do-lovushek-marketpleysov-kak-magistranty-spbgu-pobedili-na": {
+    "content_hash": "872ba06735c9578a",
+    "judged_at": "2026-12-20",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 42,
+      "clean_title": "Хакатон Банка России",
+      "is_it_hackathon": false,
+      "reject_reason": "Новость о победе магистрантов СПбГУ в прошедшем хакатоне, не страница мероприятия",
+      "eligibility_quote": null,
+      "reg_status": "closed",
+      "reg_deadline": null,
+      "event_start": null,
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "unknown",
+      "city": null,
+      "ai_allowed": "unknown"
+    }
+  },
+  "sfedu.ru/press-center/news/64472": {
+    "content_hash": "77a9ef56664daffd",
+    "judged_at": "2026-12-20",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 43,
+      "clean_title": "SfeduNet 3.0",
+      "is_it_hackathon": false,
+      "reject_reason": "Новость об образовательной бизнес-программе для студентов ЮФУ, не IT-хакатон",
+      "eligibility_quote": "Студенты ЮФУ могут сделать первые шаги в бизнесе благодаря SfeduNet",
+      "reg_status": "unknown",
+      "reg_deadline": null,
+      "event_start": null,
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "unknown",
+      "city": null,
+      "ai_allowed": "unknown"
+    }
+  },
+  "sno.mephi.ru/sciencehack": {
+    "content_hash": "26f8db35689085cd",
+    "judged_at": "2026-12-20",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 44,
+      "clean_title": "Научно-исследовательский хакатон СНО НИЯУ МИФИ 2024",
+      "is_it_hackathon": true,
+      "reject_reason": null,
+      "eligibility_quote": null,
+      "reg_status": "closed",
+      "reg_deadline": "2024-04-10",
+      "event_start": "2024-04-12",
+      "prize_rub": null,
+      "prize_type": "none",
+      "format": "hybrid",
+      "city": "Москва",
+      "ai_allowed": "unknown"
+    }
+  },
+  "hackathons.varwin.com/varwin-hackathon": {
+    "content_hash": "4ac9a786f10b9d16",
+    "judged_at": "2026-12-20",
+    "model": "gemini-web-neon-chat",
+    "verdict": {
+      "i": 45,
+      "clean_title": "Varwin Хакатон 2027",
+      "is_it_hackathon": true,
+      "reject_reason": null,
+      "eligibility_quote": null,
+      "reg_status": "announced",
+      "reg_deadline": null,
+      "event_start": "2027-01-01",
+      "prize_rub": null,
+      "prize_type": "gadgets",
+      "format": "hybrid",
+      "city": "Санкт-Петербург",
       "ai_allowed": "unknown"
     }
   }
