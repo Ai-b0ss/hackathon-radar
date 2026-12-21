@@ -2,44 +2,44 @@
   "version": 1,
   "channels": {
     "hackathonsrus": {
-      "last_polled_at": "2026-12-20T10:41:46Z",
-      "last_hit_at": "2026-12-20T10:41:46Z",
-      "total_hits": 421,
+      "last_polled_at": "2026-12-21T06:00:21Z",
+      "last_hit_at": "2026-12-21T06:00:21Z",
+      "total_hits": 465,
       "consecutive_empty": 0,
       "last_run_hits": 44
     },
     "russianhackers_channel": {
-      "last_polled_at": "2026-12-20T10:41:46Z",
-      "last_hit_at": "2026-12-20T10:41:46Z",
-      "total_hits": 380,
+      "last_polled_at": "2026-12-21T06:00:21Z",
+      "last_hit_at": "2026-12-21T06:00:21Z",
+      "total_hits": 420,
       "consecutive_empty": 0,
       "last_run_hits": 40
     },
     "ctfnews": {
-      "last_polled_at": "2026-12-20T10:41:46Z",
-      "last_hit_at": "2026-12-20T10:41:46Z",
-      "total_hits": 206,
+      "last_polled_at": "2026-12-21T06:00:21Z",
+      "last_hit_at": "2026-12-21T06:00:21Z",
+      "total_hits": 234,
       "consecutive_empty": 0,
       "last_run_hits": 28
     },
     "itatmisis": {
-      "last_polled_at": "2026-12-20T10:41:46Z",
-      "last_hit_at": "2026-12-20T10:41:46Z",
-      "total_hits": 105,
+      "last_polled_at": "2026-12-21T06:00:21Z",
+      "last_hit_at": "2026-12-21T06:00:21Z",
+      "total_hits": 118,
       "consecutive_empty": 0,
       "last_run_hits": 13
     },
     "hackathons": {
-      "last_polled_at": "2026-12-20T10:41:46Z",
-      "last_hit_at": "2026-12-20T10:41:46Z",
-      "total_hits": 64,
+      "last_polled_at": "2026-12-21T06:00:21Z",
+      "last_hit_at": "2026-12-21T06:00:21Z",
+      "total_hits": 72,
       "consecutive_empty": 0,
       "last_run_hits": 8
     },
     "changellenge": {
-      "last_polled_at": "2026-12-20T10:41:46Z",
-      "last_hit_at": "2026-12-20T10:41:46Z",
-      "total_hits": 13,
+      "last_polled_at": "2026-12-21T06:00:21Z",
+      "last_hit_at": "2026-12-21T06:00:21Z",
+      "total_hits": 15,
       "consecutive_empty": 0,
       "last_run_hits": 2
     },
@@ -51,10 +51,10 @@
       "last_run_hits": 15
     },
     "iteventsru": {
-      "last_polled_at": "2026-12-20T10:41:46Z",
+      "last_polled_at": "2026-12-21T06:00:21Z",
       "last_hit_at": "2026-12-13T21:32:44Z",
       "total_hits": 3,
-      "consecutive_empty": 5,
+      "consecutive_empty": 6,
       "last_run_hits": 0
     },
     "t_central_university": {
@@ -65,30 +65,30 @@
       "last_run_hits": 17
     },
     "codenrock": {
-      "last_polled_at": "2026-12-20T10:41:46Z",
-      "last_hit_at": "2026-12-20T10:41:46Z",
-      "total_hits": 20,
+      "last_polled_at": "2026-12-21T06:00:21Z",
+      "last_hit_at": "2026-12-21T06:00:21Z",
+      "total_hits": 23,
       "consecutive_empty": 0,
       "last_run_hits": 3
     },
     "vse_v_shad": {
-      "last_polled_at": "2026-12-20T10:41:46Z",
-      "last_hit_at": "2026-12-20T10:41:46Z",
-      "total_hits": 32,
+      "last_polled_at": "2026-12-21T06:00:21Z",
+      "last_hit_at": "2026-12-21T06:00:21Z",
+      "total_hits": 36,
       "consecutive_empty": 0,
       "last_run_hits": 4
     },
     "young_and_yandex": {
-      "last_polled_at": "2026-12-20T10:41:46Z",
-      "last_hit_at": "2026-12-20T10:41:46Z",
-      "total_hits": 181,
+      "last_polled_at": "2026-12-21T06:00:21Z",
+      "last_hit_at": "2026-12-21T06:00:21Z",
+      "total_hits": 203,
       "consecutive_empty": 0,
       "last_run_hits": 22
     },
     "tbank_education": {
-      "last_polled_at": "2026-12-20T10:41:46Z",
-      "last_hit_at": "2026-12-20T10:41:46Z",
-      "total_hits": 148,
+      "last_polled_at": "2026-12-21T06:00:21Z",
+      "last_hit_at": "2026-12-21T06:00:21Z",
+      "total_hits": 167,
       "consecutive_empty": 0,
       "last_run_hits": 19
     },
@@ -609,7 +609,14 @@
       "total_hits": 3,
       "consecutive_empty": 0,
       "last_run_hits": 1
+    },
+    "biometrichack": {
+      "last_polled_at": "2026-12-21T06:00:21Z",
+      "last_hit_at": "2026-12-21T06:00:21Z",
+      "total_hits": 20,
+      "consecutive_empty": 0,
+      "last_run_hits": 20
     }
   },
-  "updated_at": "2026-12-20T13:30:20Z"
+  "updated_at": "2026-12-21T06:00:21Z"
 }
