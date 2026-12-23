@@ -1,51 +1,50 @@
-# Hackathon Radar — Аналитический дайджест (2026-12-22)
+# Hackathon Radar — Аналитический дайджест (2026-12-23)
 
-> **Статус сбора:** частичное покрытие · **Актуальных событий:** 42 · **Золотых жил:** 3 · **Срочных дедлайнов (≤7д):** 6 · **Отфильтровано шума:** 109  
+> **Статус сбора:** частичное покрытие · **Актуальных событий:** 41 · **Золотых жил:** 6 · **Срочных дедлайнов (≤7д):** 4 · **Отфильтровано шума:** 108  
 > 📊 **[Открыть интерактивный дашборд](https://ai-b0ss.github.io/hackathon-radar/)** · Модель ранжирования: `HGB-LCB v2.0`
 
 ## 🔥 Срочные дедлайны (≤ 7 дней)
 
 | Осталось | Событие | Тир / Скор | Приз / трек | EV/час | Формат | Регистрация |
 |---:|---|---:|---:|---:|---|---|
-| `3 дн.` | [BYPASS CTF 2026-27 Qualifiers](https://ctftime.org/event/3548) | `S · 67.3` | 280 тыс. ₽ | ~604 ₽/ч | Онлайн | [Регистрация](https://unstop.com/o/Yj1aRyi) |
-| `4 дн.` | [GenHacks](https://genhacks-open.devpost.com/) | `B · 32.9` | 190 тыс. ₽ (грант) | ~4 ₽/ч | Гибрид | [Регистрация](https://devpost.com/hackathons) |
-| `4 дн.` | [idktheCTF 2026](https://ctftime.org/event/3429) | `C · 26.0` | Приор / н/д | ~0 ₽/ч | Онлайн | [Регистрация](https://ctf.idktheflag.sh/) |
-| `5 дн.` | [ForgeHacks December 2026](https://forgehacks-december-2026.devpost.com/) | `B · 32.9` | 3.1 млн ₽ | ~4 ₽/ч | Гибрид | [Регистрация](https://devpost.com/hackathons) |
-| `5 дн.` | [pothloe CTF 2026](https://ctftime.org/event/3516) | `C · 26.0` | Приор / н/д | ~0 ₽/ч | Гибрид | [Регистрация](https://pothloe.cc/) |
-| `6 дн.` | [Современные исследования в фотонике](https://leader-id.ru/events/622036) | `C · 26.0` | Приор / н/д | ~0 ₽/ч | Очно | [Источник](https://leader-id.ru/events/622036) |
+| `2 дн.` | [BYPASS CTF 2026-27 Qualifiers](https://ctftime.org/event/3548) | `S · 64.7` | 280 тыс. ₽ | ~478 ₽/ч | Онлайн | [Регистрация](https://unstop.com/o/Yj1aRyi) |
+| `3 дн.` | [idktheCTF 2026](https://ctftime.org/event/3429) | `C · 26.0` | Приор / н/д | ~0 ₽/ч | Онлайн | [Регистрация](https://ctf.idktheflag.sh/) |
+| `4 дн.` | [pothloe CTF 2026](https://ctftime.org/event/3516) | `C · 26.0` | Приор / н/д | ~0 ₽/ч | Гибрид | [Регистрация](https://pothloe.cc/) |
+| `5 дн.` | [Современные исследования в фотонике](https://leader-id.ru/events/622036) | `C · 26.0` | Приор / н/д | ~0 ₽/ч | Очно | [Источник](https://leader-id.ru/events/622036) |
 
 ## 💎 TOP-10 по риск-скорректированному ROI (HGB-LCB v2.0)
 
 | # | Событие | Тир | Скор [90% ДИ] | EV/час | Приз / трек | Конкуренция (топ-3%) | Увер. | Дедлайн | Источн. |
 |---:|---|:---:|---:|---:|---:|---:|---:|---|---:|
-| 1 | [BYPASS CTF 2026-27 Qualifiers](https://ctftime.org/event/3548) | `S` | **67.3** `[61–87]` | 604 ₽/ч | 280 тыс. ₽ | ~17 ком. (43.6%) | 84% | 2026-12-25 | 1 |
-| 2 | [QUESTCON CTF 2027](https://ctftime.org/event/3545) | `A` | **46.6** `[43–57]` | 34 ₽/ч | 16.8 тыс. ₽ | ~18 ком. (41.2%) | 87% | 2027-01-22 | 2 |
-| 3 | [DragonHacks 2027 - Fire & Ice](https://dragonhacks.xyz/) | `A` | **46.0** `[39–67]` | 84 ₽/ч | Приор | ~13 ком. (46.7%) | 78% | 2027-01-16 | 1 |
-| 4 | [Predicting Employee Attrition](https://kaggle.com/competitions/playground-series-s6e12) | `A` | **44.1** `[39–62]` | 1 ₽/ч | — | ~723 ком. (1.1%) | 80% | 2026-12-31 | 2 |
-| 5 | [Generalist Gaming Agent](https://kaggle.com/competitions/generalist-gaming-agent) | `A` | **42.4** `[37–59]` | 10 ₽/ч | — | ~1200 ком. (0.7%) | 81% | 2027-03-01 | 4 |
-| 6 | [Студенты смогут получить 200 тысяч за победу в хакатоне в Екатеринбурге](https://urbc.ru/1068149222-studenty-smogut-poluchit-200-tysjach-za-pobedu-v-hakatone-v-ekaterinburge.html) | `A` | **42.0** `[37–58]` | 339 ₽/ч | 15.1 тыс. ₽ | ~7 ком. (63.7%) | 81% | 2027-02-04 | 1 |
-| 7 | [The Pokémon Company - PTCG AI Battle Challenge Playground](https://kaggle.com/competitions/the-pokemon-company-ptcg-ai-battle-challenge-playground) | `A` | **41.1** `[36–58]` | 2 ₽/ч | — | ~377 ком. (2.1%) | 80% | 2027-01-08 | 3 |
-| 8 | [Zyrelyx Global AI Hackathon](https://zyrelyx-global-ai-hackathon.devpost.com/) | `A` | **40.2** `[35–57]` | 3 ₽/ч | — | ~142 ком. (5.4%) | 80% | 2026-12-31 | 2 |
-| 9 | [Google Quantum AI - Verifiable Quantum Circuit Compilation](https://kaggle.com/competitions/google-verifiable-quantum-circuit-compilation) | `B` | **39.6** `[34–59]` | 1 ₽/ч | — | ~1736 ком. (0.4%) | 77% | 2027-01-20 | 1 |
-| 10 | [HackTheFashion Global'26](https://slayy-hacks.devpost.com/) | `B` | **39.0** `[34–54]` | 5 ₽/ч | — | ~220 ком. (3.5%) | 80% | 2026-12-31 | 3 |
+| 1 | [BYPASS CTF 2026-27 Qualifiers](https://ctftime.org/event/3548) | `S` | **64.7** `[58–83]` | 478 ₽/ч | 280 тыс. ₽ | ~22 ком. (35.6%) | 84% | 2026-12-25 | 1 |
+| 2 | [AWS Partnerships re:Imagined - Agents and Automations Hackathon](https://t.me/russianhackers_channel/1952) | `S` | **64.3** `[58–84]` | 428 ₽/ч | 3.8 млн ₽ | ~128 ком. (6.0%) | 84% | 2027-01-20 | 1 |
+| 3 | [New Year CTF 2027](https://ctfnews.ru/news/new-year-ctf-2027-quals-registration) | `A` | **58.8** `[53–76]` | 323 ₽/ч | Приор | ~6 ком. (80.7%) | 84% | 2027-01-09 | 3 |
+| 4 | [Nebius AI Builder Hackathon](https://thestartupopportunity.com/opportunities/nebius-ai-builder-hackathon) | `A` | **51.4** `[46–68]` | 335 ₽/ч | 1.7 млн ₽ | ~76 ком. (9.8%) | 83% | 2027-03-11 | 1 |
+| 5 | [QUESTCON CTF 2027](https://ctftime.org/event/3545) | `A` | **46.6** `[43–57]` | 33 ₽/ч | 16.8 тыс. ₽ | ~19 ком. (40.1%) | 87% | 2027-01-22 | 2 |
+| 6 | [FluffyOtterCTF](https://ctftime.org/event/3561) | `A` | **46.5** `[40–68]` | 139 ₽/ч | Приор | ~17 ком. (43.3%) | 78% | 2027-02-26 | 1 |
+| 7 | [DragonHacks 2027 - Fire & Ice](https://dragonhacks.xyz/) | `A` | **46.1** `[40–68]` | 84 ₽/ч | Приор | ~13 ком. (46.7%) | 78% | 2027-01-16 | 1 |
+| 8 | [Хакатон «Молодежка. Ледовый маркетинг»](https://hacklist.ru/itevents/molodezhka-ledovyy-marketing) | `A` | **45.3** `[41–57]` | 276 ₽/ч | 78.6 тыс. ₽ | ~9 ком. (56.3%) | 86% | 2027-02-21 | 2 |
+| 9 | [Just a moment...](https://t.me/russianhackers_channel/1946) | `A` | **44.5** `[39–62]` | 3 ₽/ч | — | ~156 ком. (5.0%) | 80% | 2026-12-31 | 2 |
+| 10 | [Predicting Employee Attrition](https://kaggle.com/competitions/playground-series-s6e12) | `A` | **44.1** `[39–62]` | 1 ₽/ч | — | ~744 ком. (1.1%) | 80% | 2026-12-31 | 2 |
 
 ## 🆕 Новые и обновлённые события за сегодня (прошедшие фильтр шума)
 
-- **[A · 46.6]** [CTFtime.org / GaianSpace Perihelion CTF 2027](https://ctftime.org/event/3545) — _Сильный кандидат (A): ~34 ₽/ч (риск-скорр.), ~18 ком., шанс топ-3 ~41.2%, дедлайн через 67 дн._
-- **[A · 46.0]** [DragonHacks 2027 - Fire & Ice](https://dragonhacks.xyz/) — _Сильный кандидат (A): ~84 ₽/ч (риск-скорр.), ~13 ком., шанс топ-3 ~46.6%, дедлайн через 25 дн._
-- **[A · 42.0]** [Студенты смогут получить 200 тысяч за победу в хакатоне в Екатеринбурге](https://urbc.ru/1068149222-studenty-smogut-poluchit-200-tysjach-za-pobedu-v-hakatone-v-ekaterinburge.html) — _Сильный кандидат (A): ~339 ₽/ч (риск-скорр.), ~7 ком., шанс топ-3 ~63.7%, дедлайн через 44 дн._
+- **[S · 64.3]** [AWS Partnerships re:Imagined - Agents and Automations Hackathon](https://t.me/russianhackers_channel/1952) — _Высокий приоритет (S): ~428 ₽/ч (риск-скорр.), ~128 ком., шанс топ-3 ~6.0%, дедлайн через 28 дн._
+- **[A · 58.8]** [New Year CTF 2027](https://ctfnews.ru/news/new-year-ctf-2027-quals-registration) — _Сильный кандидат (A): ~323 ₽/ч (риск-скорр.), ~6 ком., шанс топ-3 ~80.7%, дедлайн через 17 дн._
+- **[S · 56.0]** [SMARTSNG: GENESIS - интеллектуальное соревнование для практиков цифровых профессий](https://genesis.smartsng.dev/rules) — _Без подтверждённого приза (C): регистрация открыта, дедлайн 2027-01-02_
+- **[A · 51.4]** [Nebius AI Builder Hackathon](https://thestartupopportunity.com/opportunities/nebius-ai-builder-hackathon) — _Сильный кандидат (A): ~335 ₽/ч (риск-скорр.), ~76 ком., шанс топ-3 ~9.9%, дедлайн через 78 дн._
+- **[A · 46.6]** [CTFtime.org / GaianSpace Perihelion CTF 2027](https://ctftime.org/event/3545) — _Сильный кандидат (A): ~33 ₽/ч (риск-скорр.), ~19 ком., шанс топ-3 ~40.1%, дедлайн через 66 дн._
+- **[A · 46.5]** [FluffyOtterCTF](https://ctftime.org/event/3561) — _Сильный кандидат (A): ~139 ₽/ч (риск-скорр.), ~17 ком., шанс топ-3 ~43.3%, дедлайн через 65 дн._
+- **[A · 45.3]** [Хакатон «Молодежка. Ледовый маркетинг»](https://hacklist.ru/itevents/molodezhka-ledovyy-marketing) — _Сильный кандидат (A): ~276 ₽/ч (риск-скорр.), ~9 ком., шанс топ-3 ~56.3%, дедлайн через 60 дн._
+- **[A · 44.5]** [Just a moment...](https://t.me/russianhackers_channel/1946) — _Сильный кандидат (A): ~3 ₽/ч (риск-скорр.), ~155 ком., шанс топ-3 ~5.0%, дедлайн через 8 дн._
+- **[A · 42.5]** [Generalist Gaming Agent](https://kaggle.com/competitions/generalist-gaming-agent) — _Сильный кандидат (A): ~10 ₽/ч (риск-скорр.), ~1226 ком., шанс топ-3 ~0.6%, дедлайн через 68 дн._
+- **[B · 39.6]** [Agora Edtech Sprint (HCM)](https://agora-edtech-sprint-hcm.devpost.com/) — _Перспективный вариант (B): ~61 ₽/ч (риск-скорр.), ~20 ком., шанс топ-3 ~33.0%, старт через 5 дн. (дедлайн не указан)_
 - **[B · 39.0]** [Хакатон «Пермь: Молодёжь и Бизнес - взгляд в будущее!» - Leader-ID](https://leader-id.ru/events/625405) — _Перспективный вариант (B): ~152 ₽/ч (риск-скорр.), ~18 ком., шанс топ-3 ~35.9%, дедлайн через 1 дн._
-- **[B · 38.2]** [Open Agentic Web Challenge](https://neuroai-hackathon.devpost.com/) — _Перспективный вариант (B): ~1 ₽/ч (риск-скорр.), ~688 ком., шанс топ-3 ~1.1%, дедлайн через 20 дн._
-- **[B · 38.0]** [Cloud9 x JetBrains: Sky's The Limit Hackathon 2026](https://cloud9.devpost.com/) — _Перспективный вариант (B): ~3 ₽/ч (риск-скорр.), ~705 ком., шанс топ-3 ~1.1%, дедлайн через 34 дн._
-- **[B · 35.5]** [Codegeist 2026: Build with context. Ship with confidence.](https://codegeist2026.devpost.com/) — _Перспективный вариант (B): ~1 ₽/ч (риск-скорр.), ~927 ком., шанс топ-3 ~1.0%, дедлайн через 41 дн._
-- **[B · 33.0]** [Участие в хакатоне GO ALGO с призовым фондом 1 200 000 рублей](https://tbank.ru/invest/social/profile/MOEX_Official/fdd9f174-c4e6-4d3e-8fca-3dd499a98176) — _Перспективный вариант (B): ~126 ₽/ч (риск-скорр.), ~136 ком., шанс топ-3 ~5.6%, старт через 10 дн. (дедлайн не указан)_
-- **[B · 32.9]** [ForgeHacks December 2026](https://forgehacks-december-2026.devpost.com/) — _Перспективный вариант (B): ~4 ₽/ч (риск-скорр.), ~238 ком., шанс топ-3 ~3.3%, дедлайн через 5 дн._
-- **[B · 31.7]** [Cosmo Hacks 2026](https://cosmohacks.devpost.com/) — _Перспективный вариант (B): ~2 ₽/ч (риск-скорр.), ~405 ком., шанс топ-3 ~1.9%, дедлайн через 27 дн._
-- **[B · 27.2]** [Nebius AI Builder Hackathon](https://nebiusaibuilderhackathon.devpost.com/) — _Перспективный вариант (B): ~8 ₽/ч (риск-скорр.), ~133 ком., шанс топ-3 ~5.8%, дедлайн через 79 дн._
+- **[B · 37.8]** [All Cups - соревнования и задачи для IT-сообщества](https://cups.online/ru/contests/inside_llm_bonus) — _Без подтверждённого приза (C): регистрация открыта, дедлайн 2027-05-31_
 
 ## 📡 Покрытие источников и сводка алертов
 
-- Проверено источников: `87` (ошибок: `46` — `api.keenable.ai`, `ict.moscow`, `leader-id.ru`, `mephi.ru`, `t.me`).
+- Проверено источников: `136` (ошибок: `56` — `api.keenable.ai`, `ict.moscow`, `leader-id.ru`, `mephi.ru`, `t.me`).
 - Квота Keenable: `partial` (резерв 20 000 кредитов защищён).
-- Дедупликация (EventCluster v2): `2337` записей → `1088` кластеров (−`1249` дублей, мульти-источниковых: `235`).
-- Отобрано алертов Telegram: `8` (подавлено антиспамом: `11`, ниже порога: `23`, отфильтровано как шум: `5`).
+- Дедупликация (EventCluster v2): `2399` записей → `1110` кластеров (−`1289` дублей, мульти-источниковых: `250`).
+- Отобрано алертов Telegram: `8` (подавлено антиспамом: `10`, ниже порога: `23`, отфильтровано как шум: `7`).
