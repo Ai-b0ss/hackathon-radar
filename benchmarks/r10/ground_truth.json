@@ -1,0 +1,1505 @@
+{
+  "schema_version": "1.0",
+  "benchmark_name": "Hackathon Radar R10 Ground-Truth Benchmark (N=50)",
+  "reference_date": "2026-12-08",
+  "source_catalog": "docs/catalog.json",
+  "source_catalog_date": "2026-12-08",
+  "source_catalog_review_count": 274,
+  "sampling": {
+    "total_records": 50,
+    "rng_seed": 20261208,
+    "composition": {
+      "top20_total": 20,
+      "top20_with_deadline": 5,
+      "top20_without_deadline": 15,
+      "deadline_outside_top20": 10,
+      "all_deadline_records_covered": 15,
+      "random_mid_20_to_146": 10,
+      "random_tail_147_to_273": 10
+    },
+    "overlap_note": "In docs/catalog.json (274 review items), exactly 15 items have non-null deadline, of which 5 overlap with Top-20 (ranks 1, 5, 10, 15, 20). To obtain exactly 50 unique records while preserving 100% of Top-20 and 100% of all 15 deadline items, 20 stratified random items (10 mid + 10 tail; 15 core + 5 overlap backfill) were sampled with seed=20261208."
+  },
+  "labeling_rubric": {
+    "reference_date": "2026-12-08",
+    "active_hackathon": "Real IT/AI/ML/CTF/case-championship/game-jam open to university students or adult developers with registration still open on 2026-12-08 (true_deadline >= 2026-12-08), primary canonical entry in catalog.",
+    "duplicate": "Same competition AND same season/edition as a higher-ranked record already in docs/catalog.json (URL variant, aggregator mirror, or news repost). Underlying status preserved in underlying_status.",
+    "closed_or_past": "Real competition whose registration closed before 2026-12-08, event ended, explicitly marked closed/finished, or post-event winners/results report (and not a duplicate of a higher-ranked record).",
+    "not_competition": "Not a competition listing/report at all (staff directory, admissions page, educational course marketing, corporate/tech blog article, university newspaper PDF).",
+    "restricted_school": "Active competition restricted exclusively to schoolkids or school/SPO teachers/pedagogues, excluding general university students and IT developers.",
+    "true_has_prize": "True iff event announces a monetary prize pool, cash grants, or substantial tangible/material prizes (hardware like PS5/headphones, sponsored trips, paid gift certificates/subscriptions). Diplomas, medals, certificates, merch, or fast-track alone = False.",
+    "true_deadline": "True registration closing date (YYYY-MM-DD) verified from live event/organizer page or authoritative announcement; null if no registration deadline is stated or record is not_competition / post-event report without stated registration deadline."
+  },
+  "label_counts": {
+    "active_hackathon": 4,
+    "duplicate": 6,
+    "closed_or_past": 33,
+    "restricted_school": 1,
+    "not_competition": 6
+  },
+  "records": [
+    {
+      "id": "GT-01",
+      "catalog_rank": 1,
+      "strata": [
+        "top20",
+        "deadline"
+      ],
+      "url": "https://codenrock.com/contests/avitotech-ml-cup-2026",
+      "title": "AvitoTech ML CUP 2026 Онлайн-соревнование по машинному обучению от АвитоТех. Участникам предстоит построить модель ранжирования объявлений в рекомендательной ленте, предсказывая вероятность целевого действия пользователя",
+      "baseline": {
+        "state": "review",
+        "roi_score": 55,
+        "deadline": "2026-12-08",
+        "published": null,
+        "prize_rub": 1500000,
+        "priority": "high",
+        "source_kinds": [
+          "codenrock"
+        ],
+        "registration_links": []
+      },
+      "true_label": "active_hackathon",
+      "true_has_prize": true,
+      "true_deadline": "2026-12-08",
+      "notes": "Активное онлайн ML-соревнование AvitoTech ML CUP 2026 (Codenrock). Последний день регистрации 2026-12-08, завершение 2026-12-09; призовой фонд 1 500 000 ₽ (750k/450k/300k); открыто для граждан РФ 18+. Каноническая запись.",
+      "canonical_event_id": "avito-ml-cup-2026",
+      "duplicate_of_url": null,
+      "underlying_status": "active_hackathon",
+      "verified_via": "catalog_excerpt+cross_source_live_http"
+    },
+    {
+      "id": "GT-02",
+      "catalog_rank": 2,
+      "strata": [
+        "top20"
+      ],
+      "url": "https://xn--80aa3anexr8c.xn--p1acf/tpost/nvz0vr4gg1-avito-ml-cup-2026",
+      "title": "Avito ML Cup 2026",
+      "baseline": {
+        "state": "review",
+        "roi_score": 52,
+        "deadline": null,
+        "published": "2026-12-08",
+        "prize_rub": 1500000,
+        "priority": "high",
+        "source_kinds": [
+          "keenable"
+        ],
+        "registration_links": [
+          "https://www.xn--80aa3anexr8c.xn--p1acf/"
+        ]
+      },
+      "true_label": "duplicate",
+      "true_has_prize": true,
+      "true_deadline": "2026-12-08",
+      "notes": "Дубликат записи #1 (AvitoTech ML CUP 2026) на агрегаторе хакатоны.рф (punycode xn--80aa3anexr8c.xn--p1acf). Live HTTP 200 подтверждает те же даты (регистрация до 8 декабря, финал 9 декабря 2026) и призовой фонд 1,5 млн ₽; бейзлайн не извлёк дедлайн.",
+      "canonical_event_id": "avito-ml-cup-2026",
+      "duplicate_of_url": "https://codenrock.com/contests/avitotech-ml-cup-2026",
+      "underlying_status": "active_hackathon",
+      "verified_via": "live_http_200"
+    },
+    {
+      "id": "GT-03",
+      "catalog_rank": 3,
+      "strata": [
+        "top20"
+      ],
+      "url": "https://hacklist.ru/itevents/postcode-challenge-2-0",
+      "title": "PostCode Challenge 2.0 — хакатон по ИИ от Почтатеха и Иннополиса",
+      "baseline": {
+        "state": "review",
+        "roi_score": 52,
+        "deadline": null,
+        "published": "2026-11-24",
+        "prize_rub": 1800000,
+        "priority": "high",
+        "source_kinds": [
+          "keenable"
+        ],
+        "registration_links": []
+      },
+      "true_label": "closed_or_past",
+      "true_has_prize": true,
+      "true_deadline": "2026-11-23",
+      "notes": "PostCode Challenge 2.0 (Почтатех и Иннополис, призовой фонд 1,8 млн ₽): регистрация закрылась 2026-11-23, хакатон проходил с 24 ноября по 8 декабря 2026 (очный финал 8 декабря). На 2026-12-08 регистрация давно закрыта.",
+      "canonical_event_id": "postcode-challenge-2-0-2026",
+      "duplicate_of_url": null,
+      "underlying_status": "closed_or_past",
+      "verified_via": "live_http_200+web_search"
+    },
+    {
+      "id": "GT-04",
+      "catalog_rank": 4,
+      "strata": [
+        "top20"
+      ],
+      "url": "https://sbi.tusur.ru/eticon_grandfinal",
+      "title": "Проект команды ETICON из СБИ будет реализован совместно с Россетями",
+      "baseline": {
+        "state": "review",
+        "roi_score": 52,
+        "deadline": null,
+        "published": null,
+        "prize_rub": 22500000,
+        "priority": "normal",
+        "source_kinds": [
+          "keenable"
+        ],
+        "registration_links": []
+      },
+      "true_label": "closed_or_past",
+      "true_has_prize": true,
+      "true_deadline": null,
+      "notes": "Новость от 15 декабря 2020 года (СБИ ТУСУР) об итогах гранд-финала «Цифровой прорыв 2020» (команда ETICON получила 250 тыс. ₽ из общего фонда 22,5 млн ₽). Прошедшее событие 6-летней давности; раздуло ROI=52 из-за 22,5 млн ₽.",
+      "canonical_event_id": "tsifrovoi-proryv-2020-eticon",
+      "duplicate_of_url": null,
+      "underlying_status": "closed_or_past",
+      "verified_via": "live_http_200"
+    },
+    {
+      "id": "GT-05",
+      "catalog_rank": 5,
+      "strata": [
+        "top20",
+        "deadline"
+      ],
+      "url": "https://t.me/hackathons/960",
+      "title": "Геймтон DatsEscape от DatsTeam 11-12 декабря!",
+      "baseline": {
+        "state": "review",
+        "roi_score": 50,
+        "deadline": "2026-12-12",
+        "published": "2026-12-03",
+        "prize_rub": null,
+        "priority": "normal",
+        "source_kinds": [
+          "telegram"
+        ],
+        "registration_links": [
+          "https://gamethon.datsteam.dev/datsescape/"
+        ]
+      },
+      "true_label": "active_hackathon",
+      "true_has_prize": true,
+      "true_deadline": "2026-12-11",
+      "notes": "Активный онлайн-геймтон DatsEscape (11–12 декабря 2026, 18+). На официальном лендинге gamethon.datsteam.dev/datsescape/ указано: закрытие регистрации 2026-12-11 17:00 (бейзлайн ошибочно взял дату окончания события 2026-12-12). Ценные призы каждому победителю: PS5 Slim, наушники Sony, Kindle Paperwhite, Keychron, JBL Flip 7.",
+      "canonical_event_id": "datsteam-datsescape-2026-12",
+      "duplicate_of_url": null,
+      "underlying_status": "active_hackathon",
+      "verified_via": "live_http_200+landing_http_200"
+    },
+    {
+      "id": "GT-06",
+      "catalog_rank": 6,
+      "strata": [
+        "top20"
+      ],
+      "url": "https://challenge.mgimo.ai/",
+      "title": "MGIMO AI Challenge — 2-й межвузовский промпт-хакатон",
+      "baseline": {
+        "state": "review",
+        "roi_score": 50,
+        "deadline": null,
+        "published": "2026-12-02",
+        "prize_rub": 975000,
+        "priority": "normal",
+        "source_kinds": [
+          "keenable"
+        ],
+        "registration_links": []
+      },
+      "true_label": "closed_or_past",
+      "true_has_prize": true,
+      "true_deadline": "2026-11-22",
+      "notes": "2-й межвузовский промпт-хакатон MGIMO AI Challenge (призовой фонд 975 000 ₽). Приём работ завершён 2026-11-22, итоги объявлены 2026-12-02; live-страница challenge.mgimo.ai прямо пишет «Итоги 2026. Результаты уже доступны в личных кабинетах».",
+      "canonical_event_id": "mgimo-ai-challenge-2-2026",
+      "duplicate_of_url": null,
+      "underlying_status": "closed_or_past",
+      "verified_via": "live_http_200"
+    },
+    {
+      "id": "GT-07",
+      "catalog_rank": 7,
+      "strata": [
+        "top20"
+      ],
+      "url": "https://media.kpfu.ru/anonse/171879",
+      "title": "VI хакатон «Лидеры цифровой трансформации» | Медиа портал - Казанский (Приволжский) Федеральный Университет",
+      "baseline": {
+        "state": "review",
+        "roi_score": 50,
+        "deadline": null,
+        "published": null,
+        "prize_rub": 50000000,
+        "priority": "high",
+        "source_kinds": [
+          "keenable"
+        ],
+        "registration_links": []
+      },
+      "true_label": "closed_or_past",
+      "true_has_prize": true,
+      "true_deadline": "2024-06-05",
+      "notes": "VI хакатон «Лидеры цифровой трансформации» (50 млн ₽, приём заявок до 5 июня) — это сезон 2024 года. На странице КФУ год не указан, поэтому бейзлайн пропустил архивный анонс 2,5-летней давности в топ-7.",
+      "canonical_event_id": "lct-vi-2024",
+      "duplicate_of_url": null,
+      "underlying_status": "closed_or_past",
+      "verified_via": "live_http_200+web_search"
+    },
+    {
+      "id": "GT-08",
+      "catalog_rank": 8,
+      "strata": [
+        "top20"
+      ],
+      "url": "https://education.vk.company/news/vk-education-zapuskaet-kejs-chempionat-s-prizovyim-fondom-1-mln-rublej",
+      "title": "VK Education запускает кейс-чемпионат с призовым фондом 1 млн рублей",
+      "baseline": {
+        "state": "review",
+        "roi_score": 50,
+        "deadline": null,
+        "published": null,
+        "prize_rub": 1000000,
+        "priority": "high",
+        "source_kinds": [
+          "keenable"
+        ],
+        "registration_links": [
+          "https://vk-case-champ.ru/"
+        ]
+      },
+      "true_label": "closed_or_past",
+      "true_has_prize": true,
+      "true_deadline": "2025-11-09",
+      "notes": "Анонс VK Education Case Champ 2025 года с фондом 1 млн ₽: live-страница указывает «Регистрация открыта до 9 ноября», финал 29 ноября 2025. Даже сезон 2026 года на vk-case-champ.ru (1,6 млн ₽) закрыл регистрацию 13 ноября и провёл финал 5 декабря 2026.",
+      "canonical_event_id": "vk-case-champ-2025",
+      "duplicate_of_url": null,
+      "underlying_status": "closed_or_past",
+      "verified_via": "live_http_200+web_search"
+    },
+    {
+      "id": "GT-09",
+      "catalog_rank": 9,
+      "strata": [
+        "top20"
+      ],
+      "url": "https://hacklist.ru/itevents/postcode-challenge-2-0/",
+      "title": "PostCode Challenge 2.0 — хакатон по ИИ от Почтатеха и Иннополиса",
+      "baseline": {
+        "state": "review",
+        "roi_score": 49,
+        "deadline": null,
+        "published": null,
+        "prize_rub": 1800000,
+        "priority": "high",
+        "source_kinds": [
+          "hacklist"
+        ],
+        "registration_links": []
+      },
+      "true_label": "duplicate",
+      "true_has_prize": true,
+      "true_deadline": "2026-11-23",
+      "notes": "Точный URL-дубликат записи #3 (отличается только завершающим слэшем `/` в URL: canonical() в radar.py не нормализует trailing slash). Само событие PostCode Challenge 2.0 закрыто 2026-11-23.",
+      "canonical_event_id": "postcode-challenge-2-0-2026",
+      "duplicate_of_url": "https://hacklist.ru/itevents/postcode-challenge-2-0",
+      "underlying_status": "closed_or_past",
+      "verified_via": "live_http_200"
+    },
+    {
+      "id": "GT-10",
+      "catalog_rank": 10,
+      "strata": [
+        "top20",
+        "deadline"
+      ],
+      "url": "https://student.csi.tsu.ru/node/2726",
+      "title": "Студенты приглашаются принять участие в межрегиональных спортивных соревнованиях «Оттиск» по виду спорта «спортивное программирование» в дисциплине «программирование систем информационной безопасности» (CTF).",
+      "baseline": {
+        "state": "review",
+        "roi_score": 48,
+        "deadline": "2026-12-18",
+        "published": "2026-11-25",
+        "prize_rub": null,
+        "priority": "normal",
+        "source_kinds": [
+          "keenable"
+        ],
+        "registration_links": []
+      },
+      "true_label": "active_hackathon",
+      "true_has_prize": false,
+      "true_deadline": "2026-12-18",
+      "notes": "Активные открытые межрегиональные онлайн-соревнования CTF «Оттиск» (ФСП Татарстана, caplag.ru). Регистрация открыта 16.11–18.12.2026 («До конца регистрации 10д. 2ч.»), старт 19.12.2026, открыто для граждан РФ 14+ (студенты и взрослые). По официальному регламенту (PDF) награждение — только дипломы и медали без денежного/материального фонда.",
+      "canonical_event_id": "ottisk-ctf-2026",
+      "duplicate_of_url": null,
+      "underlying_status": "active_hackathon",
+      "verified_via": "live_http_200+landing_http_200+pdf"
+    },
+    {
+      "id": "GT-11",
+      "catalog_rank": 11,
+      "strata": [
+        "top20"
+      ],
+      "url": "https://kpfu.ru/math/delimsya-vozmozhnostju-dlya-studentov-487283.html",
+      "title": "Делимся возможностью для студентов технических направлений",
+      "baseline": {
+        "state": "review",
+        "roi_score": 48,
+        "deadline": null,
+        "published": null,
+        "prize_rub": 15000000,
+        "priority": "normal",
+        "source_kinds": [
+          "keenable"
+        ],
+        "registration_links": []
+      },
+      "true_label": "closed_or_past",
+      "true_has_prize": true,
+      "true_deadline": "2026-07-11",
+      "notes": "Хакатон «Робозон» от Ozon Tech (призовой фонд 15 млн ₽). Live-страница КФУ прямо указывает дату новости 12 июня 2026, регистрацию до 11 июля 2026 и период события 02.07.2026–13.09.2026. Завершён 3 месяца назад.",
+      "canonical_event_id": "ozon-robozon-2026",
+      "duplicate_of_url": null,
+      "underlying_status": "closed_or_past",
+      "verified_via": "live_http_200"
+    },
+    {
+      "id": "GT-12",
+      "catalog_rank": 12,
+      "strata": [
+        "top20"
+      ],
+      "url": "https://ict.moscow/event/nornikel-ai-science-hack-okonchanie-registracii",
+      "title": "Норникель AI Science Hack. Окончание регистрации",
+      "baseline": {
+        "state": "review",
+        "roi_score": 48,
+        "deadline": null,
+        "published": "2026-12-08",
+        "prize_rub": 1500000,
+        "priority": "high",
+        "source_kinds": [
+          "keenable"
+        ],
+        "registration_links": []
+      },
+      "true_label": "closed_or_past",
+      "true_has_prize": true,
+      "true_deadline": "2026-06-30",
+      "notes": "Норникель AI Science Hack (призовой фонд 1,5 млн ₽). Live-страница ICT.Moscow прямо помечена бейджем «завершено» и датой `30.06.26`. Бейзлайн пропустил событие из-за фиктивной даты публикации Keenable (`2026-12-08`) и короткого формата года `26`.",
+      "canonical_event_id": "nornickel-ai-science-hack-2026",
+      "duplicate_of_url": null,
+      "underlying_status": "closed_or_past",
+      "verified_via": "live_http_200"
+    },
+    {
+      "id": "GT-13",
+      "catalog_rank": 13,
+      "strata": [
+        "top20"
+      ],
+      "url": "https://xn--80aa3anexr8c.xn--p1acf/tpost/pxgoofdbk1-uralskii-kod",
+      "title": "УРАЛЬСКИЙ-КОД",
+      "baseline": {
+        "state": "review",
+        "roi_score": 48,
+        "deadline": null,
+        "published": "2026-12-07",
+        "prize_rub": 100000,
+        "priority": "normal",
+        "source_kinds": [
+          "keenable"
+        ],
+        "registration_links": [
+          "https://www.xn--80aa3anexr8c.xn--p1acf/"
+        ]
+      },
+      "true_label": "closed_or_past",
+      "true_has_prize": true,
+      "true_deadline": "2026-12-07",
+      "notes": "Хакатон «Уральский-код» (Екатеринбург, 12–13 декабря 2026, приз 100 000 ₽ на кейс). На live-странице хакатоны.рф указано: «Регистрация до 7 декабря», 8–9 декабря — проверка отборочных заданий. На 2026-12-08 регистрация закрыта вчера.",
+      "canonical_event_id": "uralskii-kod-2026-12",
+      "duplicate_of_url": null,
+      "underlying_status": "closed_or_past",
+      "verified_via": "live_http_200"
+    },
+    {
+      "id": "GT-14",
+      "catalog_rank": 14,
+      "strata": [
+        "top20"
+      ],
+      "url": "https://networkly.app/event/5360",
+      "title": "Хакатон \"Лидеры цифровой трансформации\"",
+      "baseline": {
+        "state": "review",
+        "roi_score": 48,
+        "deadline": null,
+        "published": "2026-11-26",
+        "prize_rub": 40000000,
+        "priority": "high",
+        "source_kinds": [
+          "keenable"
+        ],
+        "registration_links": []
+      },
+      "true_label": "closed_or_past",
+      "true_has_prize": true,
+      "true_deadline": null,
+      "notes": "Осенний сезон «Лидеры цифровой трансформации» (40 млн ₽, старт 18 сентября, регистрация закрывалась в середине сентября 2025/2026). Другой сезон/выпуск относительно VI ЛЦТ (июнь 2024, #7), но также давно завершён.",
+      "canonical_event_id": "lct-autumn-40m-2025-2026",
+      "duplicate_of_url": null,
+      "underlying_status": "closed_or_past",
+      "verified_via": "catalog_excerpt+web_search"
+    },
+    {
+      "id": "GT-15",
+      "catalog_rank": 15,
+      "strata": [
+        "top20",
+        "deadline"
+      ],
+      "url": "https://toipkro.ru/content/editor/1.%20KMiTPO/RIP/POLOZHENIE-HAKATON-cifr-most-2026.pdf",
+      "title": "toipkro.ru/content/editor/1. KMiTPO/RIP/POLOZHENIE-HAKATON-cifr-most-2026.pdf",
+      "baseline": {
+        "state": "review",
+        "roi_score": 47,
+        "deadline": "2026-12-11",
+        "published": "2026-12-01",
+        "prize_rub": null,
+        "priority": "normal",
+        "source_kinds": [
+          "keenable"
+        ],
+        "registration_links": []
+      },
+      "true_label": "restricted_school",
+      "true_has_prize": false,
+      "true_deadline": "2026-12-11",
+      "notes": "Полный разбор PDF (ТОИПКРО, 6 стр.): хакатон «Цифровой мост» (14–15.12.2026, рег. до 2026-12-11) предназначен ИСКЛЮЧИТЕЛЬНО для педагогических команд школ, учреждений ДО, коррекционных школ и СПО (п. 3.1: учителя, логопеды, дефектологи). Студенты и IT-разработчики не допускаются; призов нет (только сертификаты и дипломы).",
+      "canonical_event_id": "tsifrovoi-most-tomsk-2026",
+      "duplicate_of_url": null,
+      "underlying_status": "restricted_school",
+      "verified_via": "live_http_200+pdf"
+    },
+    {
+      "id": "GT-16",
+      "catalog_rank": 16,
+      "strata": [
+        "top20"
+      ],
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE80ejh6RVpRWGd2c1FYNFVUWk1sanhfTm5iQnlFYVBvVWprZzVmcGxpaENJME9xeGVuMFpuOHJ0dDF4LTJxTm9yQl81SGcyaktUYXEyLUY3TGVyd9IBX0FVX3lxTE1LNjZUZXZSV0lKTFU0eC1IOElTcWprUlpHb2x3bDNRSlVfT3BPRmx6NVk4aS16THBadXZ4dW0yaFB6T254NzdiNHZsdkhwRkJrcktFeXE3QTR4UnR4dFZJ?oc=5",
+      "title": "Университет Иннополис и Почтатех открыли регистрацию на хакатон по ИИ с призовым фондом 1,8 млн рублей - Content-Review.com",
+      "baseline": {
+        "state": "review",
+        "roi_score": 47,
+        "deadline": null,
+        "published": "2026-11-15",
+        "prize_rub": 1800000,
+        "priority": "high",
+        "source_kinds": [
+          "google_news"
+        ],
+        "registration_links": []
+      },
+      "true_label": "duplicate",
+      "true_has_prize": true,
+      "true_deadline": "2026-11-23",
+      "notes": "Новостной дубликат (Google News RSS -> Content-Review, 2026-11-15) того же самого PostCode Challenge 2.0 (запись #3, 1,8 млн ₽, Почтатех и Иннополис). Регистрация закрыта 2026-11-23.",
+      "canonical_event_id": "postcode-challenge-2-0-2026",
+      "duplicate_of_url": "https://hacklist.ru/itevents/postcode-challenge-2-0",
+      "underlying_status": "closed_or_past",
+      "verified_via": "catalog_excerpt+web_search"
+    },
+    {
+      "id": "GT-17",
+      "catalog_rank": 17,
+      "strata": [
+        "top20"
+      ],
+      "url": "https://kommersant.ru/doc/9129448",
+      "title": "В Уфе стартовал FinTech-хакатон «Точка взлома»",
+      "baseline": {
+        "state": "review",
+        "roi_score": 45,
+        "deadline": null,
+        "published": "2026-11-24",
+        "prize_rub": 10000000,
+        "priority": "normal",
+        "source_kinds": [
+          "keenable"
+        ],
+        "registration_links": []
+      },
+      "true_label": "closed_or_past",
+      "true_has_prize": true,
+      "true_deadline": null,
+      "notes": "Новость Коммерсанта от 2026-11-24 «В Уфе стартовал FinTech-хакатон «Точка взлома»»: проходил с 20 по 27 ноября 2026 (приз — 10 млн ₽ покупательской способности на реальном биржевом счёте). Завершился 2026-11-27.",
+      "canonical_event_id": "tochka-vzloma-ufa-2026-11",
+      "duplicate_of_url": null,
+      "underlying_status": "closed_or_past",
+      "verified_via": "catalog_excerpt"
+    },
+    {
+      "id": "GT-18",
+      "catalog_rank": 18,
+      "strata": [
+        "top20"
+      ],
+      "url": "https://daily.hse.ru/post/vserossiyskiy-hakaton-dlya-molodyh-aytishnikov-sezon-iskusstvennyy-intellekt",
+      "title": "Всероссийский хакатон для молодых айтишников: сезон — искусственный интеллект - HSE Daily",
+      "baseline": {
+        "state": "review",
+        "roi_score": 45,
+        "deadline": null,
+        "published": null,
+        "prize_rub": 3000000,
+        "priority": "high",
+        "source_kinds": [
+          "keenable"
+        ],
+        "registration_links": []
+      },
+      "true_label": "closed_or_past",
+      "true_has_prize": true,
+      "true_deadline": null,
+      "notes": "Архивный анонс HSE Daily про «Цифровой прорыв. Сезон: ИИ» (25 августа в СПб, 3 млн ₽; 8 сентября в Нижнем Новгороде, 5 млн ₽) — это сезон 2023 года (более 3 лет назад). На странице не указан год.",
+      "canonical_event_id": "tsifrovoi-proryv-ai-2023-spb-nn",
+      "duplicate_of_url": null,
+      "underlying_status": "closed_or_past",
+      "verified_via": "live_http_200+web_search"
+    },
+    {
+      "id": "GT-19",
+      "catalog_rank": 19,
+      "strata": [
+        "top20"
+      ],
+      "url": "https://t.me/hackathons/948",
+      "title": "МГТС запускает студенческий кейс-чемпионат «Код города»",
+      "baseline": {
+        "state": "review",
+        "roi_score": 45,
+        "deadline": null,
+        "published": "2026-11-10",
+        "prize_rub": 600000,
+        "priority": "high",
+        "source_kinds": [
+          "telegram"
+        ],
+        "registration_links": []
+      },
+      "true_label": "closed_or_past",
+      "true_has_prize": true,
+      "true_deadline": "2026-11-15",
+      "notes": "Telegram-пост от 2026-11-10 про студенческий кейс-чемпионат МГТС «Код города» (600 000 ₽). Полный текст поста прямо указывает «Регистрируйтесь до 15 ноября» и «Финал — 26 ноября в Москве». Бейзлайн не увидел дату из-за обрезки excerpt до 450 символов.",
+      "canonical_event_id": "mgts-kod-goroda-2026-11",
+      "duplicate_of_url": null,
+      "underlying_status": "closed_or_past",
+      "verified_via": "live_http_200"
+    },
+    {
+      "id": "GT-20",
+      "catalog_rank": 20,
+      "strata": [
+        "top20",
+        "deadline"
+      ],
+      "url": "https://kemerovo-news.net/society/2026/12/02/240715.html",
+      "title": "Приглашаем школьников и студентов на Первый хакатон «Код Кузбасса»",
+      "baseline": {
+        "state": "review",
+        "roi_score": 44,
+        "deadline": "2026-12-08",
+        "published": "2026-12-02",
+        "prize_rub": null,
+        "priority": "normal",
+        "source_kinds": [
+          "keenable"
+        ],
+        "registration_links": []
+      },
+      "true_label": "active_hackathon",
+      "true_has_prize": true,
+      "true_deadline": "2026-12-10",
+      "notes": "Активный онлайн-хакатон по веб-разработке «Код Кузбасса» (10–21.12.2026). Открыт для школьников 14+ и студентов колледжей и вузов. В новости указана регистрация до 2026-12-08, на официальном лендинге academrosta.ru/pervyj-hakaton-kod-kuzbassa продлена до 2026-12-10. Материальные призы: подарочные сертификаты на онлайн-обучение, годовые подписки на облако и AI-инструменты.",
+      "canonical_event_id": "kod-kuzbassa-2026-12",
+      "duplicate_of_url": null,
+      "underlying_status": "active_hackathon",
+      "verified_via": "live_http_200+landing_http_200",
+      "source_stated_deadline": "2026-12-08"
+    },
+    {
+      "id": "GT-21",
+      "catalog_rank": 23,
+      "strata": [
+        "deadline"
+      ],
+      "url": "https://hsse.spbstu.ru/print/events/h_it_one_cup_ml_challenge_ot_it_one_i_sk_fintech_hub_fond_skolkovo.pdf",
+      "title": "Х IT_ONE Cup. ML Challenge от IT_ONE и SK FinTech Hub (Фонд «Сколково»)",
+      "baseline": {
+        "state": "review",
+        "roi_score": 42,
+        "deadline": "2027-04-11",
+        "published": "2026-12-08",
+        "prize_rub": null,
+        "priority": "normal",
+        "source_kinds": [
+          "keenable"
+        ],
+        "registration_links": []
+      },
+      "true_label": "closed_or_past",
+      "true_has_prize": true,
+      "true_deadline": "2025-04-11",
+      "notes": "PDF СПбПУ про X IT_ONE Cup. ML Challenge (12–29 апреля, рег. до 11 апреля, призовой фонд 1 500 000 ₽). Подтверждено по ICT.Moscow (#38): событие проходило в апреле 2025 года. Бейзлайн сгаллюцинировал дедлайн `2027-04-11` (+2 года!) из-за rollover-бага и даты краула Keenable `2026-12-08`, а также упустил приз 1,5 млн ₽.",
+      "canonical_event_id": "it-one-cup-ml-challenge-2025-04",
+      "duplicate_of_url": null,
+      "underlying_status": "closed_or_past",
+      "verified_via": "live_http_200+pdf+cross_source"
+    },
+    {
+      "id": "GT-22",
+      "catalog_rank": 26,
+      "strata": [
+        "deadline"
+      ],
+      "url": "https://t.me/s/arcadium_26/125",
+      "title": "Аркадиум🎮",
+      "baseline": {
+        "state": "review",
+        "roi_score": 40,
+        "deadline": "2026-12-08",
+        "published": "2026-11-27",
+        "prize_rub": null,
+        "priority": "normal",
+        "source_kinds": [
+          "keenable"
+        ],
+        "registration_links": []
+      },
+      "true_label": "closed_or_past",
+      "true_has_prize": false,
+      "true_deadline": "2026-12-02",
+      "notes": "Внутренний гейм-хакатон выставки «Аркадиум» (факультет ИТиАБД, 3–8 декабря 2026). В том же канале t.me/s/arcadium_26/134 от 2026-12-02 прямо указано: «Регистрация на хакатон продлевается до 02.12 19:00». Бейзлайн спутал дату окончания события (8 декабря) с дедлайном регистрации; денежного/материального призового фонда хакатона не заявлено.",
+      "canonical_event_id": "arcadium-26-hackathon-2026-12",
+      "duplicate_of_url": null,
+      "underlying_status": "closed_or_past",
+      "verified_via": "live_http_200"
+    },
+    {
+      "id": "GT-23",
+      "catalog_rank": 27,
+      "strata": [
+        "random_mid"
+      ],
+      "url": "https://education.vk.company/news/vk-education-i-uchiru-zapuskayut-gejmdzhem-po-sozdaniyu-veb-igr-s-prizovyim-fondom-26-mln-rublej",
+      "title": "VK Education и Учи.ру запускают геймджем по созданию веб-игр с призовым фондом 2,6 млн рублей",
+      "baseline": {
+        "state": "review",
+        "roi_score": 40,
+        "deadline": null,
+        "published": null,
+        "prize_rub": 2600000,
+        "priority": "high",
+        "source_kinds": [
+          "keenable"
+        ],
+        "registration_links": []
+      },
+      "true_label": "closed_or_past",
+      "true_has_prize": true,
+      "true_deadline": "2026-04-30",
+      "notes": "Геймджем VK Education и Учи.ру (2,6 млн ₽) проходил весной 2026 года: регистрация до 30 апреля 2026, разработка 22 апреля – 4 мая, финал 7 мая 2026. Давно завершён.",
+      "canonical_event_id": "vk-education-uchiru-gamejam-2026-04",
+      "duplicate_of_url": null,
+      "underlying_status": "closed_or_past",
+      "verified_via": "live_http_200+web_search"
+    },
+    {
+      "id": "GT-24",
+      "catalog_rank": 33,
+      "strata": [
+        "deadline"
+      ],
+      "url": "https://inc.mipt.ru/championship",
+      "title": "Физтех. Решение",
+      "baseline": {
+        "state": "review",
+        "roi_score": 37,
+        "deadline": "2026-12-14",
+        "published": null,
+        "prize_rub": null,
+        "priority": "normal",
+        "source_kinds": [
+          "keenable"
+        ],
+        "registration_links": []
+      },
+      "true_label": "closed_or_past",
+      "true_has_prize": true,
+      "true_deadline": "2026-12-07",
+      "notes": "Кейс-чемпионат «Физтех.Решение» (приз 250 000 ₽, упущен бейзлайном). Live-страница inc.mipt.ru/championship вверху прямо пишет «К сожалению, прием заявок подошел к концу»: регистрация закрылась 2026-12-07, а 2026-12-14 (которое бейзлайн принял за дедлайн регистрации) — это дедлайн сдачи решений отборочного тура для уже зарегистрированных.",
+      "canonical_event_id": "phystech-reshenie-2026-12",
+      "duplicate_of_url": null,
+      "underlying_status": "closed_or_past",
+      "verified_via": "live_http_200"
+    },
+    {
+      "id": "GT-25",
+      "catalog_rank": 34,
+      "strata": [
+        "deadline"
+      ],
+      "url": "https://cs.msu.ru/news/2637",
+      "title": "Хакатон A!Hack Summer",
+      "baseline": {
+        "state": "review",
+        "roi_score": 37,
+        "deadline": "2027-07-28",
+        "published": "2026-12-07",
+        "prize_rub": null,
+        "priority": "normal",
+        "source_kinds": [
+          "keenable"
+        ],
+        "registration_links": []
+      },
+      "true_label": "closed_or_past",
+      "true_has_prize": false,
+      "true_deadline": "2017-07-28",
+      "notes": "Архивная новость ВМК МГУ о хакатоне Альфа-банка A!Hack Summer 5–6 августа 2017 года (приём заявок до 28 июля 2017, приз не указан). Из-за rollover-бага и подмены даты публикации новостями из сайдбара (2026-12-07) событие 9-летней давности получило фантомный дедлайн `2027-07-28` (+10 лет!).",
+      "canonical_event_id": "alfa-ahack-summer-2017",
+      "duplicate_of_url": null,
+      "underlying_status": "closed_or_past",
+      "verified_via": "live_http_200"
+    },
+    {
+      "id": "GT-26",
+      "catalog_rank": 36,
+      "strata": [
+        "deadline"
+      ],
+      "url": "https://networkly.app/event/5966",
+      "title": "Dev-to-Dev: Agentic Engineering Challenge",
+      "baseline": {
+        "state": "review",
+        "roi_score": 36,
+        "deadline": "2027-02-26",
+        "published": "2026-12-03",
+        "prize_rub": null,
+        "priority": "normal",
+        "source_kinds": [
+          "keenable"
+        ],
+        "registration_links": []
+      },
+      "true_label": "closed_or_past",
+      "true_has_prize": false,
+      "true_deadline": "2026-02-26",
+      "notes": "Хакатон Dev-to-Dev: Agentic Engineering Challenge (Codenrock) завершился в марте 2026: регистрация до 2026-02-26, разработка 26.02–01.03.2026 (151 регистрация, 10 финалистов). Бейзлайн сгаллюцинировал дедлайн `2027-02-26` (+1 год). Денежного призового фонда не объявлялось (памятные награды и медиаподдержка).",
+      "canonical_event_id": "dev-to-dev-agentic-2026-02",
+      "duplicate_of_url": null,
+      "underlying_status": "closed_or_past",
+      "verified_via": "catalog_excerpt+web_search"
+    },
+    {
+      "id": "GT-27",
+      "catalog_rank": 37,
+      "strata": [
+        "deadline"
+      ],
+      "url": "https://networkly.app/event/4854",
+      "title": "Идеятон Т1.Код.Март",
+      "baseline": {
+        "state": "review",
+        "roi_score": 36,
+        "deadline": "2027-03-20",
+        "published": "2026-12-03",
+        "prize_rub": null,
+        "priority": "normal",
+        "source_kinds": [
+          "keenable"
+        ],
+        "registration_links": []
+      },
+      "true_label": "closed_or_past",
+      "true_has_prize": false,
+      "true_deadline": "2025-03-20",
+      "notes": "Идеятон «Т1.Код.Март» проходил 21–22 марта 2025 года (регистрация закрылась 2025-03-20). Бейзлайн сгаллюцинировал дедлайн `2027-03-20` (+2 года). Денежного приза нет (фаст-трек в ИТ-лагерь Т1 и мерч).",
+      "canonical_event_id": "t1-kod-mart-2025",
+      "duplicate_of_url": null,
+      "underlying_status": "closed_or_past",
+      "verified_via": "catalog_excerpt+web_search"
+    },
+    {
+      "id": "GT-28",
+      "catalog_rank": 38,
+      "strata": [
+        "deadline"
+      ],
+      "url": "https://ict.moscow/event/it-one-cup-ml-challenge-okonchanie-priema-zaiavok",
+      "title": "IT_ONE Cup. ML Challenge. Окончание регистрации",
+      "baseline": {
+        "state": "review",
+        "roi_score": 36,
+        "deadline": "2027-04-28",
+        "published": "2026-12-08",
+        "prize_rub": null,
+        "priority": "high",
+        "source_kinds": [
+          "keenable"
+        ],
+        "registration_links": []
+      },
+      "true_label": "duplicate",
+      "true_has_prize": true,
+      "true_deadline": "2025-04-12",
+      "notes": "Дубликат записи #23 (IT_ONE Cup. ML Challenge, апрель 2025, 1,5 млн ₽) на ICT.Moscow. Live-страница прямо помечена «завершено» и датой `12.04.25 | 23:59`, однако бейзлайн выставил фантомный дедлайн `2027-04-28`.",
+      "canonical_event_id": "it-one-cup-ml-challenge-2025-04",
+      "duplicate_of_url": "https://hsse.spbstu.ru/print/events/h_it_one_cup_ml_challenge_ot_it_one_i_sk_fintech_hub_fond_skolkovo.pdf",
+      "underlying_status": "closed_or_past",
+      "verified_via": "live_http_200"
+    },
+    {
+      "id": "GT-29",
+      "catalog_rank": 43,
+      "strata": [
+        "random_mid"
+      ],
+      "url": "https://inforostov.ru/economy/13170",
+      "title": "Донские школьники и студенты выиграли 225 тысяч рублей на реализацию собственных проектов",
+      "baseline": {
+        "state": "review",
+        "roi_score": 35,
+        "deadline": null,
+        "published": "2026-11-23",
+        "prize_rub": 225000,
+        "priority": "high",
+        "source_kinds": [
+          "keenable"
+        ],
+        "registration_links": []
+      },
+      "true_label": "closed_or_past",
+      "true_has_prize": true,
+      "true_deadline": null,
+      "notes": "Новость от 2026-11-23 о прошедшем областном конкурсе «Первые в деле» (выиграли гранты 225 тыс. ₽) с упоминанием прошедшего 26 октября 2026 школьно-студенческого хакатона. Постфактум-отчёт.",
+      "canonical_event_id": "pervye-v-dele-rostov-2026-11",
+      "duplicate_of_url": null,
+      "underlying_status": "closed_or_past",
+      "verified_via": "live_http_200"
+    },
+    {
+      "id": "GT-30",
+      "catalog_rank": 46,
+      "strata": [
+        "deadline"
+      ],
+      "url": "https://sfedu.ru/press-center/news/78877",
+      "title": "Южный федеральный университет | Пресс-центр: Студентов ЮФУ приглашают принять участие в Федеральном контент-хакатоне с нейросетями «Креативное Поколение»",
+      "baseline": {
+        "state": "review",
+        "roi_score": 34,
+        "deadline": "2026-12-09",
+        "published": null,
+        "prize_rub": null,
+        "priority": "normal",
+        "source_kinds": [
+          "keenable"
+        ],
+        "registration_links": []
+      },
+      "true_label": "closed_or_past",
+      "true_has_prize": false,
+      "true_deadline": "2025-12-09",
+      "notes": "Новость ЮФУ от 5 ноября 2025 г. о прошлогоднем сезоне контент-хакатона «Креативное Поколение» — в тексте прямо указано «Регистрация до 9 декабря 2025». Бейзлайн пропустил год `2025` и выставил дедлайн `2026-12-09` (+1 год!). Фиксированного денежного призового фонда нет (медиапродвижение/пилотирование).",
+      "canonical_event_id": "creative-generation-2025",
+      "duplicate_of_url": null,
+      "underlying_status": "closed_or_past",
+      "verified_via": "live_http_200_ssl_fallback"
+    },
+    {
+      "id": "GT-31",
+      "catalog_rank": 47,
+      "strata": [
+        "deadline"
+      ],
+      "url": "https://cs.msu.ru/news/4402",
+      "title": "Кейс-чемпионат «Лаборатория бизнес-решений ВТБ» «Мирный космос будущего»",
+      "baseline": {
+        "state": "review",
+        "roi_score": 34,
+        "deadline": "2027-04-27",
+        "published": "2026-11-10",
+        "prize_rub": null,
+        "priority": "normal",
+        "source_kinds": [
+          "keenable"
+        ],
+        "registration_links": []
+      },
+      "true_label": "closed_or_past",
+      "true_has_prize": true,
+      "true_deadline": "2026-03-29",
+      "notes": "Кейс-чемпионат ВТБ «Мирный космос будущего» проходил весной 2026 года: регистрация 16–29 марта 2026, финал 26 мая 2026. Бейзлайн принял дату начала второго тура (27 апреля) за дедлайн регистрации и перенёс её в `2027-04-27`! Материальные призы: поездка на космодром Восточный, визит в Хэйхэ, поездка в СПб.",
+      "canonical_event_id": "vtb-mirnyi-kosmos-2026",
+      "duplicate_of_url": null,
+      "underlying_status": "closed_or_past",
+      "verified_via": "live_http_200+web_search"
+    },
+    {
+      "id": "GT-32",
+      "catalog_rank": 51,
+      "strata": [
+        "random_mid"
+      ],
+      "url": "https://istu.edu/local/modules/doc/download/91244",
+      "title": "Иркутский Политех10.p65",
+      "baseline": {
+        "state": "review",
+        "roi_score": 34,
+        "deadline": null,
+        "published": "2026-11-27",
+        "prize_rub": null,
+        "priority": "normal",
+        "source_kinds": [
+          "keenable"
+        ],
+        "registration_links": []
+      },
+      "true_label": "not_competition",
+      "true_has_prize": false,
+      "true_deadline": null,
+      "notes": "PDF-выпуск университетской газеты ИРНИТУ (`Иркутский Политех10.p65`, вёрстка PageMaker) с обзорной заметкой о выставке проектов и планах СНО провести хакатон. Не является объявлением о соревновании.",
+      "canonical_event_id": null,
+      "duplicate_of_url": null,
+      "underlying_status": "not_competition",
+      "verified_via": "catalog_excerpt"
+    },
+    {
+      "id": "GT-33",
+      "catalog_rank": 55,
+      "strata": [
+        "deadline"
+      ],
+      "url": "https://hsse.spbstu.ru/print/events/hakaton_soc_design_challenge.pdf",
+      "title": "Хакатон SoC Design Challenge",
+      "baseline": {
+        "state": "review",
+        "roi_score": 33,
+        "deadline": "2027-04-07",
+        "published": "2026-11-24",
+        "prize_rub": null,
+        "priority": "normal",
+        "source_kinds": [
+          "keenable"
+        ],
+        "registration_links": []
+      },
+      "true_label": "closed_or_past",
+      "true_has_prize": false,
+      "true_deadline": "2023-04-07",
+      "notes": "PDF СПбПУ о хакатоне YADRO SoC Design Challenge 21–23 апреля 2023 года (регистрация до 7 апреля 2023, денежный приз не указан). Событие 3,5-летней давности получило фантомный дедлайн `2027-04-07` (+4 года!).",
+      "canonical_event_id": "yadro-soc-design-challenge-2023",
+      "duplicate_of_url": null,
+      "underlying_status": "closed_or_past",
+      "verified_via": "live_http_200+pdf"
+    },
+    {
+      "id": "GT-34",
+      "catalog_rank": 71,
+      "strata": [
+        "random_mid"
+      ],
+      "url": "https://cs.msu.ru/persons/all/%D0%BD",
+      "title": "Сотрудники | ВМК МГУ",
+      "baseline": {
+        "state": "review",
+        "roi_score": 32,
+        "deadline": null,
+        "published": "2026-11-26",
+        "prize_rub": null,
+        "priority": "normal",
+        "source_kinds": [
+          "keenable"
+        ],
+        "registration_links": []
+      },
+      "true_label": "not_competition",
+      "true_has_prize": false,
+      "true_deadline": null,
+      "notes": "Алфавитный справочник сотрудников факультета ВМК МГУ (буква «Н»). Попал в каталог исключительно из-за бокового баннера со ссылкой на новость о Космическом хакатоне.",
+      "canonical_event_id": null,
+      "duplicate_of_url": null,
+      "underlying_status": "not_competition",
+      "verified_via": "live_http_200"
+    },
+    {
+      "id": "GT-35",
+      "catalog_rank": 77,
+      "strata": [
+        "random_mid"
+      ],
+      "url": "https://sfedu.ru/press-center/news/76577",
+      "title": "Южный федеральный университет | Пресс-центр: Студенты ЮФУ стали призерами межрегионального хакатона «RinHack»",
+      "baseline": {
+        "state": "review",
+        "roi_score": 31,
+        "deadline": null,
+        "published": null,
+        "prize_rub": null,
+        "priority": "normal",
+        "source_kinds": [
+          "keenable"
+        ],
+        "registration_links": []
+      },
+      "true_label": "closed_or_past",
+      "true_has_prize": false,
+      "true_deadline": null,
+      "notes": "Новость ЮФУ от 3 декабря 2024 г. об итогах IX хакатона «RinHack» (29 ноября – 1 декабря 2024, награда — диплом II степени). Прошла фильтр PAST, т.к. регулярка ищет «стали победителями», но не «стали призерами».",
+      "canonical_event_id": "rinhack-ix-2024",
+      "duplicate_of_url": null,
+      "underlying_status": "closed_or_past",
+      "verified_via": "live_http_200_ssl_fallback"
+    },
+    {
+      "id": "GT-36",
+      "catalog_rank": 96,
+      "strata": [
+        "random_mid"
+      ],
+      "url": "https://magistrant.tusur.ru/",
+      "title": "Как поступить в вуз? ТУСУР абитуриенту",
+      "baseline": {
+        "state": "review",
+        "roi_score": 29,
+        "deadline": null,
+        "published": "2026-11-24",
+        "prize_rub": null,
+        "priority": "normal",
+        "source_kinds": [
+          "keenable"
+        ],
+        "registration_links": []
+      },
+      "true_label": "not_competition",
+      "true_has_prize": false,
+      "true_deadline": null,
+      "notes": "Главная страница приёмной кампании для абитуриентов ТУСУР (редиректит на abiturient.tusur.ru, которая также есть в каталоге на позиции #95). Слово «хакатоны» упомянуто в общем описании студенческой жизни.",
+      "canonical_event_id": null,
+      "duplicate_of_url": null,
+      "underlying_status": "not_competition",
+      "verified_via": "live_http_200"
+    },
+    {
+      "id": "GT-37",
+      "catalog_rank": 99,
+      "strata": [
+        "random_mid"
+      ],
+      "url": "https://susu.ru/ru/news/2026/11/24/studenty-prokachali-inzhenernye-navyki-kak-proshel-keys-chempionat-professionaly",
+      "title": "Студенты ЮУрГУ «прокачали» инженерные навыки: как прошел кейс-чемпионат «Профессионалы будущего Южного Урала»",
+      "baseline": {
+        "state": "review",
+        "roi_score": 29,
+        "deadline": null,
+        "published": "2026-11-24",
+        "prize_rub": null,
+        "priority": "normal",
+        "source_kinds": [
+          "keenable"
+        ],
+        "registration_links": []
+      },
+      "true_label": "closed_or_past",
+      "true_has_prize": false,
+      "true_deadline": null,
+      "notes": "Постфактум-отчёт ЮУрГУ от 24.11.2026 («как прошел кейс-чемпионат «Профессионалы будущего Южного Урала»»). Прошёл фильтр PAST, т.к. регулярка проверяет «прошёл ... хакатон», но не «прошел кейс-чемпионат». Призовой фонд не указан.",
+      "canonical_event_id": "susu-professionaly-budushchego-2026-11",
+      "duplicate_of_url": null,
+      "underlying_status": "closed_or_past",
+      "verified_via": "live_http_200"
+    },
+    {
+      "id": "GT-38",
+      "catalog_rank": 109,
+      "strata": [
+        "random_mid"
+      ],
+      "url": "https://mai.ru/press/news/detail.php?ID=190143",
+      "title": "Маёвцы стали призёрами сразу в двух кейсах Всероссийского инженерного хакатона",
+      "baseline": {
+        "state": "review",
+        "roi_score": 28,
+        "deadline": null,
+        "published": null,
+        "prize_rub": null,
+        "priority": "normal",
+        "source_kinds": [
+          "keenable"
+        ],
+        "registration_links": []
+      },
+      "true_label": "duplicate",
+      "true_has_prize": false,
+      "true_deadline": null,
+      "notes": "Новость МАИ от 7 декабря 2026 о призёрах Всероссийского инженерного хакатона по космической технике в РТУ МИРЭА (финал прошёл 1–4 декабря 2026, приз не указан). Дублирует это же прошедшее событие из записи #42 (`t.me/rtumirea_official/26982`), а также перепечатано на #195.",
+      "canonical_event_id": "mirea-space-engineering-hack-2026-12",
+      "duplicate_of_url": "https://t.me/rtumirea_official/26982",
+      "underlying_status": "closed_or_past",
+      "verified_via": "live_http_200_ssl_fallback"
+    },
+    {
+      "id": "GT-39",
+      "catalog_rank": 117,
+      "strata": [
+        "random_mid"
+      ],
+      "url": "https://student.csi.tsu.ru/en/node/1762",
+      "title": "Студенты Института прикладной математики и компьютерных наук ТГУ приняли участие в хакатоне по data science на первом всероссийском IT-фестивале «Мы на связи» в Сколково",
+      "baseline": {
+        "state": "review",
+        "roi_score": 28,
+        "deadline": null,
+        "published": null,
+        "prize_rub": null,
+        "priority": "normal",
+        "source_kinds": [
+          "keenable"
+        ],
+        "registration_links": []
+      },
+      "true_label": "closed_or_past",
+      "true_has_prize": false,
+      "true_deadline": null,
+      "notes": "Архивный постфактум-отчёт ИПМКН ТГУ («приняли участие», «заняла второе место», приглашение на стажировку в СУЭК) о прошедшем хакатоне на первом IT-фестивале «Мы на связи» в Сколково.",
+      "canonical_event_id": "my-na-svyazi-skolkovo-ds-hack",
+      "duplicate_of_url": null,
+      "underlying_status": "closed_or_past",
+      "verified_via": "live_http_200"
+    },
+    {
+      "id": "GT-40",
+      "catalog_rank": 138,
+      "strata": [
+        "random_mid"
+      ],
+      "url": "https://etu.ru/ru/studentam/studencheskie-novosti/idet-registraciya-na-hakaton-mvp-drive-finalnoe-sobytie-uchebnogo-goda-cifrovoj-kafedry",
+      "title": "Идет регистрация на хакатон «MVP Drive» – финальное событие учебного года цифровой кафедры",
+      "baseline": {
+        "state": "review",
+        "roi_score": 26,
+        "deadline": null,
+        "published": null,
+        "prize_rub": null,
+        "priority": "normal",
+        "source_kinds": [
+          "keenable"
+        ],
+        "registration_links": []
+      },
+      "true_label": "closed_or_past",
+      "true_has_prize": false,
+      "true_deadline": null,
+      "notes": "Анонс СПбГЭТУ «ЛЭТИ» от 24.04.2026 о внутреннем хакатоне цифровой кафедры «MVP Drive» (27–28 апреля 2026, создание сайта на Tilda, награда — сертификат). Завершился 7+ месяцев назад.",
+      "canonical_event_id": "etu-mvp-drive-2026-04",
+      "duplicate_of_url": null,
+      "underlying_status": "closed_or_past",
+      "verified_via": "live_http_200"
+    },
+    {
+      "id": "GT-41",
+      "catalog_rank": 177,
+      "strata": [
+        "random_tail"
+      ],
+      "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxOZXFtM0pXWnZDel8zWjY3enRReHE1a04wMWZ4dlM5bmJsaktZOXBsX0FsY0dVcUFjVUwyamdzcnV2eGo1MlZEbzktanNlR0pfUEFaWXlzX1dtb2U2U3UyYWV5alp4X2RKclZYZXY5aGl4Sm5PNmFNVzlMVVcxSVc1ekk5d3JXTjdEemFMbzFrblBmek5kTWdFZHhYTTVFZlFlQ0ZMVE9Wc2p3UG9BNVJMWWgyQ3RKdk5GanRwWElZS28tVnBOTUFvaHhHTTc3SUN6dDYzbV9QTk8wb3FQaE1lX0Zn?oc=5",
+      "title": "ИИ-Хакатон «Креативное поколение» приглашает к участию студентов ТУСУРа - Томский государственный университет систем управления и радиоэлектроники",
+      "baseline": {
+        "state": "review",
+        "roi_score": 25,
+        "deadline": null,
+        "published": "2026-11-17",
+        "prize_rub": null,
+        "priority": "normal",
+        "source_kinds": [
+          "google_news"
+        ],
+        "registration_links": []
+      },
+      "true_label": "duplicate",
+      "true_has_prize": false,
+      "true_deadline": "2026-11-20",
+      "notes": "Google News RSS-анонс ТУСУРа (2026-11-17) о 2-м сезоне ИИ-хакатона «Креативное поколение» 2026 (дедлайн заявок 2026-11-20, финал 2026-11-30, награждение 2026-12-01; без фиксированного денежного фонда). Дублирует этот же прошедший сезон из записи #93 (`computerra.ru`, а также #192, #193).",
+      "canonical_event_id": "creative-generation-2026",
+      "duplicate_of_url": "https://computerra.ru/378153/vserossijskij-ii-hakaton-sobral-10-5-tys-zayavok-iz-vseh-regionov-rossii",
+      "underlying_status": "closed_or_past",
+      "verified_via": "catalog_excerpt+web_search"
+    },
+    {
+      "id": "GT-42",
+      "catalog_rank": 181,
+      "strata": [
+        "random_tail"
+      ],
+      "url": "https://cu.ru/olympiad/kaggle",
+      "title": "Подготовка к «Kaggle» в Центральном университете",
+      "baseline": {
+        "state": "review",
+        "roi_score": 25,
+        "deadline": null,
+        "published": null,
+        "prize_rub": null,
+        "priority": "normal",
+        "source_kinds": [
+          "keenable"
+        ],
+        "registration_links": []
+      },
+      "true_label": "not_competition",
+      "true_has_prize": false,
+      "true_deadline": null,
+      "notes": "Информационно-маркетинговая страница Центрального университета об образовательной программе подготовки студентов к Kaggle и хакатонам (руководитель А. Гущин). Не является конкретным соревнованием.",
+      "canonical_event_id": null,
+      "duplicate_of_url": null,
+      "underlying_status": "not_competition",
+      "verified_via": "live_http_200"
+    },
+    {
+      "id": "GT-43",
+      "catalog_rank": 205,
+      "strata": [
+        "random_tail"
+      ],
+      "url": "https://satbayev.university/ru/news/ai-sana-30-komand-desyatki-idey-i-odin-den-chtoby-zayavit-o-sebe-",
+      "title": "AI-Sana: 30 команд, десятки идей и один день, чтобы заявить о себе! — Satbayev University",
+      "baseline": {
+        "state": "review",
+        "roi_score": 23,
+        "deadline": null,
+        "published": "2026-11-13",
+        "prize_rub": null,
+        "priority": "normal",
+        "source_kinds": [
+          "keenable"
+        ],
+        "registration_links": []
+      },
+      "true_label": "closed_or_past",
+      "true_has_prize": false,
+      "true_deadline": null,
+      "notes": "Репортаж Satbayev University (Алматы) от 13 ноября 2026 о проходящем в тот же день однодневном хакатоне AI-Sana (30 команд, отбор в акселерацию без денежного приза). Завершился почти месяц назад.",
+      "canonical_event_id": "satbayev-ai-sana-2026-11",
+      "duplicate_of_url": null,
+      "underlying_status": "closed_or_past",
+      "verified_via": "live_http_200_ssl_fallback"
+    },
+    {
+      "id": "GT-44",
+      "catalog_rank": 214,
+      "strata": [
+        "random_tail"
+      ],
+      "url": "http://secrets.tbank.ru/blogi-kompanij/ii-dlya-prototipirovaniya",
+      "title": "Как с помощью генеративного ИИ проверить решение бизнес-задачи до разработки",
+      "baseline": {
+        "state": "review",
+        "roi_score": 23,
+        "deadline": null,
+        "published": "2026-11-30",
+        "prize_rub": null,
+        "priority": "normal",
+        "source_kinds": [
+          "keenable"
+        ],
+        "registration_links": []
+      },
+      "true_label": "not_competition",
+      "true_has_prize": false,
+      "true_deadline": null,
+      "notes": "Редакционная статья в корпоративном блоге «Т-Бизнес секреты» о методологии прототипирования на генеративном ИИ (на примере прошлых «Вайбатонов» Friflex). Не является анонсом соревнования.",
+      "canonical_event_id": null,
+      "duplicate_of_url": null,
+      "underlying_status": "not_competition",
+      "verified_via": "catalog_excerpt"
+    },
+    {
+      "id": "GT-45",
+      "catalog_rank": 215,
+      "strata": [
+        "random_tail"
+      ],
+      "url": "https://engineer.yadro.com/publications/telecom-labs",
+      "title": "Какие задачи решают вузовские телеком-лаборатории?",
+      "baseline": {
+        "state": "review",
+        "roi_score": 23,
+        "deadline": null,
+        "published": "2026-11-13",
+        "prize_rub": null,
+        "priority": "normal",
+        "source_kinds": [
+          "keenable"
+        ],
+        "registration_links": []
+      },
+      "true_label": "not_competition",
+      "true_has_prize": false,
+      "true_deadline": null,
+      "notes": "Публикация в блоге YADRO Engineer о задачах вузовских телеком-лабораторий; слово «хакатонов» встречается один раз в перечне способов набора опыта студентами. Не является соревнованием.",
+      "canonical_event_id": null,
+      "duplicate_of_url": null,
+      "underlying_status": "not_competition",
+      "verified_via": "catalog_excerpt"
+    },
+    {
+      "id": "GT-46",
+      "catalog_rank": 224,
+      "strata": [
+        "random_tail"
+      ],
+      "url": "https://pg02.ru/news/21421",
+      "title": "Хакатон «Кибер-102» в Уфе собрал более 600 разработчиков со всей страны",
+      "baseline": {
+        "state": "review",
+        "roi_score": 23,
+        "deadline": null,
+        "published": "2026-11-13",
+        "prize_rub": null,
+        "priority": "normal",
+        "source_kinds": [
+          "keenable"
+        ],
+        "registration_links": []
+      },
+      "true_label": "closed_or_past",
+      "true_has_prize": false,
+      "true_deadline": null,
+      "notes": "Новость от 14 ноября 2026 о запуске трёхдневного хакатона «Кибер-102» в Уфе (618 участников, завершился ~16 ноября 2026, призовой фонд не указан). Также размножено дублями на позициях #247, #259, #274.",
+      "canonical_event_id": "kiber-102-ufa-2026-11",
+      "duplicate_of_url": null,
+      "underlying_status": "closed_or_past",
+      "verified_via": "live_http_200"
+    },
+    {
+      "id": "GT-47",
+      "catalog_rank": 227,
+      "strata": [
+        "random_tail"
+      ],
+      "url": "https://sfedu.ru/press-center/news/78666",
+      "title": "Южный федеральный университет | Пресс-центр: В ИТА ЮФУ завершился второй марафон разработки аппаратных решений Хакатон Cyber Garden Hardware",
+      "baseline": {
+        "state": "review",
+        "roi_score": 23,
+        "deadline": null,
+        "published": null,
+        "prize_rub": null,
+        "priority": "normal",
+        "source_kinds": [
+          "keenable"
+        ],
+        "registration_links": []
+      },
+      "true_label": "closed_or_past",
+      "true_has_prize": true,
+      "true_deadline": null,
+      "notes": "Новость ЮФУ от 7 октября 2025 г. о завершении 2-го Хакатона Cyber Garden Hardware (защита 5 октября 2025, призовой фонд >350 000 ₽). Прошла фильтр PAST, т.к. между словами «завершился» и «Хакатон» стояло 5 слов.",
+      "canonical_event_id": "sfedu-cyber-garden-hardware-2-2025",
+      "duplicate_of_url": null,
+      "underlying_status": "closed_or_past",
+      "verified_via": "live_http_200_ssl_fallback"
+    },
+    {
+      "id": "GT-48",
+      "catalog_rank": 230,
+      "strata": [
+        "random_tail"
+      ],
+      "url": "https://sfedu.ru/press-center/news/69656",
+      "title": "Южный федеральный университет | Пресс-центр: В ИТА ЮФУ стартовал марафон программирования «Хакатон Роспатент ЮФУ»",
+      "baseline": {
+        "state": "review",
+        "roi_score": 23,
+        "deadline": null,
+        "published": null,
+        "prize_rub": null,
+        "priority": "normal",
+        "source_kinds": [
+          "keenable"
+        ],
+        "registration_links": []
+      },
+      "true_label": "closed_or_past",
+      "true_has_prize": false,
+      "true_deadline": null,
+      "notes": "Архивная новость ЮФУ от 20 сентября 2022 г. о старте 72-часового хакатона «Роспатент ЮФУ» (19–22 сентября 2022, более 4 лет назад). Призовой фонд не указан.",
+      "canonical_event_id": "sfedu-rospatent-2022",
+      "duplicate_of_url": null,
+      "underlying_status": "closed_or_past",
+      "verified_via": "live_http_200_ssl_fallback"
+    },
+    {
+      "id": "GT-49",
+      "catalog_rank": 231,
+      "strata": [
+        "random_tail"
+      ],
+      "url": "https://sfedu.ru/press-center/news/81378",
+      "title": "Южный федеральный университет | Пресс-центр: В ЮФУ прошёл первый кейс-чемпионат «Идея на миллион»",
+      "baseline": {
+        "state": "review",
+        "roi_score": 23,
+        "deadline": null,
+        "published": null,
+        "prize_rub": null,
+        "priority": "normal",
+        "source_kinds": [
+          "keenable"
+        ],
+        "registration_links": []
+      },
+      "true_label": "closed_or_past",
+      "true_has_prize": false,
+      "true_deadline": null,
+      "notes": "Новость ЮФУ от 23 октября 2026 г. о прошедшем 15–16 октября 2026 кейс-чемпионате «Идея на миллион». Прошла фильтр PAST, т.к. регулярка проверяет «прошёл ... хакатон», но не «прошёл ... кейс-чемпионат». Призовой фонд не указан.",
+      "canonical_event_id": "sfedu-ideya-na-million-2026-10",
+      "duplicate_of_url": null,
+      "underlying_status": "closed_or_past",
+      "verified_via": "live_http_200_ssl_fallback"
+    },
+    {
+      "id": "GT-50",
+      "catalog_rank": 258,
+      "strata": [
+        "random_tail"
+      ],
+      "url": "https://xn-----6kcgbcsadl5azudand1a4ag0b9n.xn--p1ai/2026/11/%D0%B2-%D0%BA%D0%B0%D0%B7%D0%B0%D0%BD%D0%B8-%D1%81%D1%82%D0%B0%D1%80%D1%82%D0%BE%D0%B2%D0%B0%D0%BB-%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD-%D0%BF%D0%BE-%D0%BA%D1%83%D0%BB%D1%8C%D1%82%D1%83%D1%80",
+      "title": "В Казани стартовал хакатон по культуре и нейросетям",
+      "baseline": {
+        "state": "review",
+        "roi_score": 20,
+        "deadline": null,
+        "published": "2026-11-23",
+        "prize_rub": null,
+        "priority": "normal",
+        "source_kinds": [
+          "keenable"
+        ],
+        "registration_links": []
+      },
+      "true_label": "closed_or_past",
+      "true_has_prize": false,
+      "true_deadline": null,
+      "notes": "Перепечатка от 2026-11-23 на стороннем сайте о старте хакатона NeuroArt в рамках Kazan Digital Week – 2026: в тексте прямо указано «продлится до 12 сентября». Завершился 3 месяца назад; призовой фонд не указан.",
+      "canonical_event_id": "neuroart-kazan-2026-09",
+      "duplicate_of_url": null,
+      "underlying_status": "closed_or_past",
+      "verified_via": "live_http_200"
+    }
+  ]
+}
