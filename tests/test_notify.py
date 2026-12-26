@@ -746,6 +746,29 @@ class NotifyTest(unittest.TestCase):
         self.assertLess(pos_notify, pos_publish)
         self.assertLess(pos_publish, pos_pages)
 
+    def test_undated_annual_editions_do_not_collide_in_sig(self):
+        raw_2026 = make_v2_item(
+            title="DevNetwork [API + Cloud + AI] Hackathon 2026",
+            url="https://api-cloud-ai-hackathon-2026.devpost.com/",
+            cluster_id="evt_dn2026",
+            deadline=None,
+            tier="C",
+            rank_score=14.6,
+        )
+        raw_2027 = make_v2_item(
+            title="DevNetwork [API + Cloud + AI] Hackathon 2027",
+            url="https://devnetwork-api-hackathon-2027.devpost.com/",
+            cluster_id="evt_dn2027",
+            deadline=None,
+            tier="C",
+            rank_score=10.9,
+        )
+        it_2026 = notify.normalize_alert_item(raw_2026, TODAY)
+        it_2027 = notify.normalize_alert_item(raw_2027, TODAY)
+        self.assertNotEqual(it_2026["sig"], it_2027["sig"])
+        deduped = notify._dedupe_normalized_items([it_2026, it_2027])
+        self.assertEqual(len(deduped), 2)
+
 
 if __name__ == "__main__":
     unittest.main()

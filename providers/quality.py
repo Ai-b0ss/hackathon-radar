@@ -18,8 +18,15 @@ CAPTCHA_RE = re.compile(
 
 SOFT_BLOCK_RE = re.compile(
     r"\b403\s+forbidden\b|access denied|ddos-guard|just a moment|checking your browser|"
+    r"performing security verification|security service to protect against malicious bots|"
     r"enable javascript|attention required|service unavailable|"
     r"warning:\s*this page maybe not yet fully loaded",
+    re.I,
+)
+
+WAF_INTERSTITIAL_TITLE_RE = re.compile(
+    r"^(?:just\s+a\s+moment\.{0,3}|attention\s+required!?.*|checking\s+your\s+browser.*|"
+    r"performing\s+security\s+verification.*|access\s+denied|ddos-guard|403\s+forbidden)$",
     re.I,
 )
 
@@ -75,7 +82,7 @@ def validate_fetched_document(
         return doc
 
     # 2. HTTP-200 soft-block (e.g., leader-id.ru 403 via Jina, Cloudflare "Just a moment").
-    if len(cleaned) < 1500 and SOFT_BLOCK_RE.search(head):
+    if WAF_INTERSTITIAL_TITLE_RE.match(title_norm) or (len(cleaned) < 2500 and SOFT_BLOCK_RE.search(head)):
         doc.status = "soft_blocked"
         doc.retryable = True
         doc.error_class = doc.error_class or "soft_block_spa_shell"

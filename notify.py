@@ -508,10 +508,13 @@ def event_key_and_sig(item: dict[str, Any]) -> tuple[str, str]:
 
     raw_title = norm_ws(item.get("title") or "").lower()
     raw_tokens = re.findall(r"[a-zа-яё0-9]+", raw_title)
-    core_tokens = sorted({tok for tok in raw_tokens if len(tok) >= 3 and tok not in SIG_STOPWORDS})
+    dl_part = item.get("deadline") or "none"
+    # Preserve explicit edition year tokens (2025..2029) when deadline is missing so
+    # distinct undated annual editions (e.g. "Hackathon 2026" vs "Hackathon 2027") do not collide.
+    stopwords = SIG_STOPWORDS if dl_part != "none" else (SIG_STOPWORDS - {"2025", "2026", "2027", "2028", "2029"})
+    core_tokens = sorted({tok for tok in raw_tokens if len(tok) >= 3 and tok not in stopwords})
     if not core_tokens:
         core_tokens = sorted(set(raw_tokens))[:8]
-    dl_part = item.get("deadline") or "none"
     sig_payload = f"{' '.join(core_tokens[:12])}|{dl_part}"
     sig = f"sig:{hashlib.sha256(sig_payload.encode('utf-8')).hexdigest()[:16]}"
     return event_key, sig

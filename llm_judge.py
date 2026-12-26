@@ -216,6 +216,45 @@ def _call_gateway_batch(
     return parsed
 
 
+def _cap_score_with_quantiles(item: dict[str, Any], cap: float) -> float:
+    """Cap rank_score at `cap` while preserving HGB-LCB quantile monotonicity.
+
+    Guarantees 0 <= score_ci_low <= rank_score <= score_median <= score_ucb <= score_ci_high <= 100
+    and keeps `roi_breakdown["quantiles"]` + `roi_breakdown["tier"]` synchronized.
+    """
+    old_score = float(item.get("rank_score") or 0.0)
+    new_score = round(max(0.0, min(old_score, cap)), 2)
+    scale = (new_score / old_score) if (old_score > 1e-6 and new_score < old_score) else 1.0
+
+    def _scaled(key: str, default: float) -> float:
+        raw = item.get(key)
+        val = float(raw) if raw is not None else default
+        return round(max(0.0, min(100.0, val * scale)), 2)
+
+    ci_low = min(new_score, _scaled("score_ci_low", new_score))
+    median = max(new_score, _scaled("score_median", new_score))
+    ucb = max(median, _scaled("score_ucb", median))
+    ci_high = max(ucb, _scaled("score_ci_high", ucb))
+
+    item["rank_score"] = new_score
+    item["roi_score"] = int(round(new_score))
+    item["score_ci_low"] = ci_low
+    item["score_median"] = median
+    item["score_ucb"] = ucb
+    item["score_ci_high"] = ci_high
+
+    rb = item.get("roi_breakdown")
+    if isinstance(rb, dict):
+        q = rb.get("quantiles")
+        if isinstance(q, dict):
+            q["ci_low_05"] = ci_low
+            q["rank_lcb"] = new_score
+            q["median_50"] = median
+            q["ucb"] = ucb
+            q["ci_high_95"] = ci_high
+    return new_score
+
+
 def _apply_honest_no_prior_economics(item: dict[str, Any], verdict: dict[str, Any]) -> None:
     """Enforce zero phantom Bayesian prize priors when prize_rub is absent."""
     prize_rub = verdict.get("prize_rub")
@@ -231,10 +270,7 @@ def _apply_honest_no_prior_economics(item: dict[str, Any], verdict: dict[str, An
 
         # Cap score honestly: no confirmed prize must NEVER outrank confirmed cash/gadget hackathons
         cap = 26.0 if reg_status == "open" else (20.0 if reg_status == "announced" else 16.0)
-        old_score = float(item.get("rank_score") or 0.0)
-        new_score = round(min(old_score, cap), 2)
-        item["rank_score"] = new_score
-        item["roi_score"] = int(round(new_score))
+        _cap_score_with_quantiles(item, cap)
         item["profit_score"] = 0
         if item.get("tier") in ("S", "A", "B"):
             item["tier"] = "C"
@@ -262,9 +298,6 @@ def _apply_honest_no_prior_economics(item: dict[str, Any], verdict: dict[str, An
         rb = item.get("roi_breakdown")
         if isinstance(rb, dict):
             rb["tier"] = item["tier"]
-            q = rb.get("quantiles")
-            if isinstance(q, dict):
-                q["rank_lcb"] = new_score
             do = rb.get("data_origin")
             if isinstance(do, dict):
                 do["prize"] = "none_verified_by_llm"
@@ -282,10 +315,12 @@ def _apply_honest_no_prior_economics(item: dict[str, Any], verdict: dict[str, An
 
     if reg_status == "unknown" and not item.get("deadline"):
         # Downrank undated unknown-status items cleanly below confirmed open ones
-        item["rank_score"] = round(min(float(item.get("rank_score") or 0.0), 19.0), 2)
-        item["roi_score"] = int(round(item["rank_score"]))
+        _cap_score_with_quantiles(item, 19.0)
         if item.get("tier") in ("S", "A", "B"):
             item["tier"] = "C"
+        rb = item.get("roi_breakdown")
+        if isinstance(rb, dict):
+            rb["tier"] = item["tier"]
 
 
 def _apply_format_and_city_tags(item: dict[str, Any], verdict: dict[str, Any]) -> None:

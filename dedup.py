@@ -164,6 +164,20 @@ COMMON_EN_WORDS: frozenset[str] = frozenset({
     "share", "video", "photo", "image", "files", "download", "upload", "print", "email", "index",
     "tender", "hackers", "coders", "makers", "builders", "creators",
     "sberdevices", "tilda", "static", "storage", "yandexcloud", "googleusercontent", "wpcontent",
+    "organizer", "location", "dates", "status", "moment", "attention", "required",
+    "performing", "verification", "malicious", "website", "cloudflare",
+    "devpost", "kaggle", "ctftime", "zindi", "codenrock", "hacklist", "leaderid",
+    "timepad", "dorahacks", "unstop", "taikai", "allcups", "networkly",
+    "application", "applications", "applicant", "applicants", "submission", "submissions",
+    "eligibility", "details", "duration", "benefits", "credit", "credits", "finalist", "finalists",
+    "judge", "judges", "judging", "developer", "developers", "engineer", "engineers",
+    "organiser", "organisers", "ticket", "tickets", "highlights", "introduction", "overview",
+    "important", "conduct", "access", "existing", "announcement", "announcements",
+    "beginner", "beginners", "connect", "building", "inspired", "history", "schedule",
+    "mentor", "mentors", "prizes", "rules", "timeline", "criteria", "challenge", "challenges",
+    "speaker", "speakers", "workshops", "networking", "community", "resources", "support",
+    "discord", "facebook", "instagram", "linkedin", "twitter", "telegram",
+    "canada", "london", "ontario", "india", "bengaluru", "bangalore", "europe", "america",
 })
 
 # Generic tech/brand words that must NEVER act as solo Proper-Brand event anchors
@@ -233,10 +247,24 @@ GENERIC_TITLE_RE = re.compile(
     r"новости\s*-.*|"
     r"it\s+events|"
     r"telegram\s+widget|"
+    r"just\s+a\s+moment\.{0,3}|"
+    r"attention\s+required!?.*|"
+    r"checking\s+your\s+browser.*|"
+    r"performing\s+security\s+verification.*|"
+    r"access\s+denied|"
+    r"ddos-guard|"
+    r"403\s+forbidden|"
+    r"\|?\s*connect\s+with\s+us|"
     r"пост|"
     r"мероприятия|"
     r".*\.pdf"
     r")$",
+    re.I,
+)
+
+WAF_BOILERPLATE_RE = re.compile(
+    r"(?:#\s*\S+\s+)?(?:##\s*)?performing\s+security\s+verification[\s\S]{0,400}?"
+    r"(?:malicious\s+bots\.?|ray\s+id[:\s]+[a-f0-9]+|cloudflare)",
     re.I,
 )
 
@@ -753,6 +781,7 @@ def _build_nodes(records: list[dict[str, Any]], today: dt.date) -> tuple[list[_N
         has_poisoned_school = bool(HACKLIST_SCHOOL_TAG_RE.search(raw_excerpt))
         clean_title, gnews_pub = _clean_title_for_matching(rec.get("title") or "", is_gnews)
         clean_ex = repair_homoglyphs(to_nlp_text(strip_boilerplate(normalize_typography(raw_excerpt))))
+        clean_ex = WAF_BOILERPLATE_RE.sub(" ", clean_ex)
         if gnews_pub and gnews_pub in clean_ex:
             clean_ex = clean_ex.replace(gnews_pub, " ")
 
@@ -1000,17 +1029,27 @@ def _score_pair(
     if veto is not None:
         return None, 0.0, 0.0, veto
 
-    # Precompute shared structural & lexical signals
-    wo_title = _weighted_overlap(a.title_tokens, b.title_tokens, idf)
-    wj_title = _weighted_jaccard(a.title_tokens, b.title_tokens, idf)
-    c3_title = _jaccard(a.char3, b.char3)
-    if (a.title_tokens & b.title_tokens) or c3_title >= 0.25:
-        tsr_title = _token_set_ratio(a.title_tokens, b.title_tokens)
-    else:
+    # Precompute shared structural & lexical signals.
+    # Never let generic or WAF-interstitial titles ("Just a moment...", "Telegram Widget")
+    # create spurious title_sim=1.0 merges between unrelated events.
+    if a.is_generic_title or b.is_generic_title:
+        wo_title = 0.0
+        wj_title = 0.0
+        c3_title = 0.0
         tsr_title = 0.0
-    s_title = 0.40 * wj_title + 0.30 * tsr_title + 0.30 * c3_title
+        s_title = 0.0
+        shared_non_org: set[str] = set()
+    else:
+        wo_title = _weighted_overlap(a.title_tokens, b.title_tokens, idf)
+        wj_title = _weighted_jaccard(a.title_tokens, b.title_tokens, idf)
+        c3_title = _jaccard(a.char3, b.char3)
+        if (a.title_tokens & b.title_tokens) or c3_title >= 0.25:
+            tsr_title = _token_set_ratio(a.title_tokens, b.title_tokens)
+        else:
+            tsr_title = 0.0
+        s_title = 0.40 * wj_title + 0.30 * tsr_title + 0.30 * c3_title
+        shared_non_org = a.title_non_org & b.title_non_org
     wo_full = _weighted_overlap(a.full_tokens, b.full_tokens, idf)
-    shared_non_org = a.title_non_org & b.title_non_org
 
     shared_quotes = a.quoted_events & b.quoted_events
     if not shared_quotes and a.quoted_events and b.quoted_events:

@@ -15,6 +15,7 @@ import urllib.request
 from pathlib import Path
 
 import llm_judge
+import notify
 import telegram_discovery
 import tg_mtproto_radar
 
@@ -125,11 +126,46 @@ def main() -> None:
     updated = llm_judge.curate_catalog(catalog, live=True)
     cat_path.write_text(json.dumps(updated, ensure_ascii=False, indent=2), encoding="utf-8")
     meta = updated["llm_judge"]
+
+    # Keep docs/health.json counts and docs/digest.md synchronized with curated catalog
+    health_path = ROOT / "docs" / "health.json"
+    if health_path.exists():
+        try:
+            health = json.loads(health_path.read_text(encoding="utf-8"))
+            if isinstance(health, dict):
+                health["review_count"] = updated["review_count"]
+                health["filtered_noise_count"] = updated["filtered_noise_count"]
+                health["llm_judge"] = meta
+                health_path.write_text(json.dumps(health, ensure_ascii=False, indent=2), encoding="utf-8")
+        except Exception:
+            pass
+    digest_path = ROOT / "docs" / "digest.md"
+    try:
+        notify.main([
+            "--digest-only",
+            "--catalog", str(cat_path),
+            "--health", str(health_path),
+            "--digest", str(digest_path),
+        ])
+    except Exception:
+        pass
+
     print(json.dumps({"llm_judge": meta, "review_count": updated["review_count"]}, ensure_ascii=True))
 
     if args.push:
         sha = push_files_to_github(
-            [f for f in ("docs/catalog.json", "docs/llm_cache.json", "docs/channel_state.json", "docs/discovered_channels.json") if (ROOT / f).exists()],
+            [
+                f
+                for f in (
+                    "docs/catalog.json",
+                    "docs/health.json",
+                    "docs/digest.md",
+                    "docs/llm_cache.json",
+                    "docs/channel_state.json",
+                    "docs/discovered_channels.json",
+                )
+                if (ROOT / f).exists()
+            ],
             f"Local LLM curation via GeminiTaskGateway (review={updated['review_count']}, rejected={meta['rejected_to_noise']})",
         )
         print("PUSHED:", sha)

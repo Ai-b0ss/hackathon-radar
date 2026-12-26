@@ -95,6 +95,25 @@ class PipelineAuditFixesTest(unittest.TestCase):
         self.assertEqual(clusters[0]["state"], "review")
         self.assertIsNone(clusters[0].get("deadline"))
 
+    def test_generic_event_calendar_hub_filtered_as_container(self):
+        import scoring
+        import url_canon
+
+        url = "https://nikalimp.ru/events"
+        title = "Календарь IT и маркетинг-мероприятий России и СНГ"
+        self.assertTrue(url_canon.is_container_item(url, title, ""))
+        res = scoring.score_item_v2(
+            {
+                "url": url,
+                "title": title,
+                "evidence": "Апрель 2027 True Tech Hack от 1 500 000 до 3 000 000 ₽",
+                "source_kinds": ["keenable"],
+            },
+            dt.date(2026, 12, 26),
+        )
+        self.assertEqual(res["tier"], "filtered_noise")
+        self.assertEqual(res["explanation"]["gate"]["p_event"], 0.06)
+
 
 if __name__ == "__main__":
     unittest.main()

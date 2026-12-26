@@ -366,6 +366,50 @@ class DedupAndUrlCanonTests(unittest.TestCase):
         self.assertNotEqual(clusters[0]["reconciled_state"], "review")
         self.assertIsNone(clusters[0]["deadline"])
 
+    def test_19_cloudflare_interstitial_titles_never_false_merge_unrelated_events(self):
+        recs = [
+            _rec(
+                "https://cloud9.devpost.com/",
+                "Just a moment...",
+                "Devpost Hackathon (open). Organizer: Cloud9. # cloud9.devpost.com ## Performing security verification This website uses a security service to protect against malicious bots.",
+                source_kinds=["devpost_api"],
+            ),
+            _rec(
+                "https://hackrise-26.devpost.com/",
+                "Just a moment...",
+                "Devpost Hackathon (open). Organizer: Mulearn MBCCET. # hackrise-26.devpost.com ## Performing security verification This website uses a security service to protect against malicious bots.",
+                source_kinds=["devpost_api"],
+            ),
+            _rec(
+                "https://constructed-2026.devpost.com/",
+                "Just a moment...",
+                "Devpost Hackathon (open). Organizer: ConstructED. # constructed-2026.devpost.com ## Performing security verification This website uses a security service to protect against malicious bots.",
+                source_kinds=["devpost_api"],
+            ),
+        ]
+        clusters = dedup.cluster_events(recs, TODAY)
+        self.assertEqual(len(clusters), 3)
+
+    def test_20_english_heading_words_never_false_merge_unrelated_hackathons(self):
+        recs = [
+            _rec(
+                "https://shehacks.ca/",
+                "|Connect With Us",
+                "MLH Hackathon. London, Ontario, CA. Applications open for beginners.",
+                deadline="2027-01-08",
+                source_kinds=["mlh_microdata"],
+            ),
+            _rec(
+                "https://internshala.com/competitions/ai-vibecoding-hackathon",
+                "AI Vibecoding Hackathon 2027 - Win US$5,000",
+                "Applications open. Eligibility: students and developers. Details and Credits provided.",
+                deadline="2027-02-21",
+                source_kinds=["keenable"],
+            ),
+        ]
+        clusters = dedup.cluster_events(recs, TODAY)
+        self.assertEqual(len(clusters), 2)
+
 
 if __name__ == "__main__":
     unittest.main()

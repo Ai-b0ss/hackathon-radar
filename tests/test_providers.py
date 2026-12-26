@@ -356,6 +356,22 @@ class ProvidersTest(unittest.TestCase):
         c4_doc = c4.fetch_one(FetchRequest(url="https://t1.ru/hack"))
         self.assertEqual(c4_doc.status, "ok")
 
+    def test_quality_gate_rejects_cloudflare_performing_security_verification(self):
+        from providers.quality import validate_fetched_document
+        from providers.types import FetchDocument
+
+        doc = FetchDocument(
+            url="https://hackrise-26.devpost.com/",
+            final_url="https://hackrise-26.devpost.com/",
+            provider="jina_anon",
+            status="ok",
+            title="Just a moment...",
+            content="# hackrise-26.devpost.com\n## Performing security verification\nThis website uses a security service to protect against malicious bots. " * 20,
+        )
+        out = validate_fetched_document(doc)
+        self.assertEqual(out.status, "soft_blocked")
+        self.assertTrue(out.retryable)
+
 
 if __name__ == "__main__":
     unittest.main()

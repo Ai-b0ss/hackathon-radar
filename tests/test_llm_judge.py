@@ -154,6 +154,80 @@ class TestBorderlineLLMGate(unittest.TestCase):
             self.assertEqual(out["llm_judge"]["rescued_from_noise"], 0)
             self.assertTrue(out["filtered_noise"][0]["llm_rejected"])
 
+    def test_no_prior_score_cap_preserves_quantile_monotonicity(self):
+        today = dt.date(2026, 12, 26)
+        scored = scoring.score_item_v2(
+            {
+                "title": "Siam ML Hack",
+                "url": "https://siamml.example/hack",
+                "evidence": "Открыта регистрация на онлайн хакатон по AI и ML. Дедлайн 15 января 2027.",
+                "deadline": "2027-01-15",
+                "published": "2026-12-20",
+                "source_kinds": ["codenrock"],
+                "registration_links": ["https://siamml.example/reg"],
+            },
+            today,
+        )
+        item = dict(scored)
+        item.update(
+            {
+                "title": "Siam ML Hack",
+                "url": "https://siamml.example/hack",
+                "canonical_key": "siamml.example/hack",
+                "deadline": "2027-01-15",
+                "rank_score": 63.0,
+                "score_ci_low": 56.66,
+                "score_median": 71.87,
+                "score_ucb": 77.25,
+                "score_ci_high": 91.16,
+            }
+        )
+        item["roi_breakdown"]["quantiles"] = {
+            "ci_low_05": 56.66,
+            "rank_lcb": 63.0,
+            "median_50": 71.87,
+            "ucb": 77.25,
+            "ci_high_95": 91.16,
+        }
+        llm_judge._apply_honest_no_prior_economics(
+            item,
+            {"prize_rub": None, "prize_type": "none", "reg_status": "open"},
+        )
+        self.assertEqual(item["rank_score"], 26.0)
+        self.assertEqual(item["tier"], "C")
+        self.assertLessEqual(item["score_ci_low"], item["rank_score"])
+        self.assertLessEqual(item["rank_score"], item["score_median"])
+        self.assertLessEqual(item["score_median"], item["score_ucb"])
+        self.assertLessEqual(item["score_ucb"], item["score_ci_high"])
+        q = item["roi_breakdown"]["quantiles"]
+        self.assertEqual(q["ci_low_05"], item["score_ci_low"])
+        self.assertEqual(q["rank_lcb"], item["rank_score"])
+        self.assertEqual(q["median_50"], item["score_median"])
+        self.assertEqual(q["ucb"], item["score_ucb"])
+        self.assertEqual(q["ci_high_95"], item["score_ci_high"])
+
+        # Also verify undated unknown-status 19.0 cap keeps quantiles monotonic
+        item2 = dict(item)
+        item2["deadline"] = None
+        item2["rank_score"] = 48.0
+        item2["score_ci_low"] = 41.0
+        item2["score_median"] = 56.0
+        item2["score_ucb"] = 61.0
+        item2["score_ci_high"] = 74.0
+        item2["roi_breakdown"] = {"tier": "A", "quantiles": {"ci_low_05": 41.0, "rank_lcb": 48.0, "median_50": 56.0, "ucb": 61.0, "ci_high_95": 74.0}}
+        llm_judge._apply_honest_no_prior_economics(
+            item2,
+            {"prize_rub": 500_000, "prize_type": "cash", "reg_status": "unknown"},
+        )
+        self.assertEqual(item2["rank_score"], 19.0)
+        self.assertEqual(item2["tier"], "C")
+        self.assertLessEqual(item2["score_ci_low"], item2["rank_score"])
+        self.assertLessEqual(item2["rank_score"], item2["score_median"])
+        self.assertLessEqual(item2["score_median"], item2["score_ucb"])
+        self.assertLessEqual(item2["score_ucb"], item2["score_ci_high"])
+        self.assertEqual(item2["roi_breakdown"]["tier"], "C")
+        self.assertEqual(item2["roi_breakdown"]["quantiles"]["rank_lcb"], 19.0)
+
 
 if __name__ == "__main__":
     unittest.main()
