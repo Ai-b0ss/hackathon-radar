@@ -2,261 +2,261 @@
   "version": 1,
   "channels": {
     "hackathonsrus": {
-      "last_polled_at": "2026-12-25T13:44:49Z",
-      "last_hit_at": "2026-12-25T13:44:49Z",
-      "total_hits": 766,
+      "last_polled_at": "2026-12-26T13:00:33Z",
+      "last_hit_at": "2026-12-26T13:00:33Z",
+      "total_hits": 809,
       "consecutive_empty": 0,
       "last_run_hits": 43
     },
     "russianhackers_channel": {
-      "last_polled_at": "2026-12-25T13:44:49Z",
-      "last_hit_at": "2026-12-25T13:44:49Z",
-      "total_hits": 700,
+      "last_polled_at": "2026-12-26T13:00:33Z",
+      "last_hit_at": "2026-12-26T13:00:33Z",
+      "total_hits": 740,
       "consecutive_empty": 0,
       "last_run_hits": 40
     },
     "ctfnews": {
-      "last_polled_at": "2026-12-25T13:44:49Z",
-      "last_hit_at": "2026-12-25T13:44:49Z",
-      "total_hits": 349,
+      "last_polled_at": "2026-12-26T13:00:33Z",
+      "last_hit_at": "2026-12-26T13:00:33Z",
+      "total_hits": 378,
       "consecutive_empty": 0,
       "last_run_hits": 29
     },
     "itatmisis": {
-      "last_polled_at": "2026-12-25T13:44:49Z",
-      "last_hit_at": "2026-12-25T13:44:49Z",
-      "total_hits": 170,
+      "last_polled_at": "2026-12-26T13:00:33Z",
+      "last_hit_at": "2026-12-26T13:00:33Z",
+      "total_hits": 180,
       "consecutive_empty": 0,
-      "last_run_hits": 13
+      "last_run_hits": 10
     },
     "hackathons": {
-      "last_polled_at": "2026-12-25T13:44:49Z",
-      "last_hit_at": "2026-12-25T13:44:49Z",
-      "total_hits": 108,
+      "last_polled_at": "2026-12-26T13:00:33Z",
+      "last_hit_at": "2026-12-26T13:00:33Z",
+      "total_hits": 119,
       "consecutive_empty": 0,
       "last_run_hits": 11
     },
     "changellenge": {
-      "last_polled_at": "2026-12-25T13:44:49Z",
-      "last_hit_at": "2026-12-25T13:44:49Z",
-      "total_hits": 25,
+      "last_polled_at": "2026-12-26T13:00:33Z",
+      "last_hit_at": "2026-12-26T13:00:33Z",
+      "total_hits": 27,
       "consecutive_empty": 0,
-      "last_run_hits": 3
+      "last_run_hits": 2
     },
     "fcs_hse": {
-      "last_polled_at": "2026-12-24T13:51:40Z",
-      "last_hit_at": "2026-12-24T13:51:40Z",
-      "total_hits": 155,
+      "last_polled_at": "2026-12-26T13:00:33Z",
+      "last_hit_at": "2026-12-26T13:00:33Z",
+      "total_hits": 173,
       "consecutive_empty": 0,
       "last_run_hits": 18
     },
     "iteventsru": {
-      "last_polled_at": "2026-12-25T13:44:49Z",
+      "last_polled_at": "2026-12-26T13:00:33Z",
       "last_hit_at": "2026-12-13T21:32:44Z",
       "total_hits": 3,
-      "consecutive_empty": 10,
+      "consecutive_empty": 11,
       "last_run_hits": 0
     },
     "t_central_university": {
-      "last_polled_at": "2026-12-24T13:51:40Z",
-      "last_hit_at": "2026-12-24T13:51:40Z",
-      "total_hits": 167,
+      "last_polled_at": "2026-12-26T13:00:33Z",
+      "last_hit_at": "2026-12-26T13:00:33Z",
+      "total_hits": 183,
       "consecutive_empty": 0,
       "last_run_hits": 16
     },
     "codenrock": {
-      "last_polled_at": "2026-12-25T13:44:49Z",
-      "last_hit_at": "2026-12-25T13:44:49Z",
-      "total_hits": 36,
+      "last_polled_at": "2026-12-26T13:00:33Z",
+      "last_hit_at": "2026-12-26T13:00:33Z",
+      "total_hits": 39,
       "consecutive_empty": 0,
-      "last_run_hits": 4
+      "last_run_hits": 3
     },
     "vse_v_shad": {
-      "last_polled_at": "2026-12-25T13:44:49Z",
-      "last_hit_at": "2026-12-25T13:44:49Z",
-      "total_hits": 52,
+      "last_polled_at": "2026-12-26T13:00:33Z",
+      "last_hit_at": "2026-12-26T13:00:33Z",
+      "total_hits": 56,
       "consecutive_empty": 0,
       "last_run_hits": 4
     },
     "young_and_yandex": {
-      "last_polled_at": "2026-12-25T13:44:49Z",
-      "last_hit_at": "2026-12-25T13:44:49Z",
-      "total_hits": 282,
+      "last_polled_at": "2026-12-26T13:00:33Z",
+      "last_hit_at": "2026-12-26T13:00:33Z",
+      "total_hits": 300,
       "consecutive_empty": 0,
       "last_run_hits": 18
     },
     "tbank_education": {
-      "last_polled_at": "2026-12-25T13:44:49Z",
-      "last_hit_at": "2026-12-25T13:44:49Z",
-      "total_hits": 243,
+      "last_polled_at": "2026-12-26T13:00:33Z",
+      "last_hit_at": "2026-12-26T13:00:33Z",
+      "total_hits": 262,
       "consecutive_empty": 0,
       "last_run_hits": 19
     },
     "opendatascience": {
-      "last_polled_at": "2026-12-24T13:51:40Z",
+      "last_polled_at": "2026-12-26T13:00:33Z",
       "last_hit_at": "2026-12-23T06:00:33Z",
       "total_hits": 24,
-      "consecutive_empty": 1,
+      "consecutive_empty": 2,
       "last_run_hits": 0
     },
     "datafest": {
-      "last_polled_at": "2026-12-24T13:51:40Z",
-      "last_hit_at": "2026-12-24T13:51:40Z",
-      "total_hits": 18,
+      "last_polled_at": "2026-12-26T13:00:33Z",
+      "last_hit_at": "2026-12-26T13:00:33Z",
+      "total_hits": 20,
       "consecutive_empty": 0,
       "last_run_hits": 2
     },
     "education_yandex": {
-      "last_polled_at": "2026-12-24T13:51:40Z",
-      "last_hit_at": "2026-12-24T13:51:40Z",
-      "total_hits": 210,
+      "last_polled_at": "2026-12-26T13:00:33Z",
+      "last_hit_at": "2026-12-26T13:00:33Z",
+      "total_hits": 231,
       "consecutive_empty": 0,
       "last_run_hits": 21
     },
     "vkeducation_about": {
-      "last_polled_at": "2026-12-24T13:51:40Z",
-      "last_hit_at": "2026-12-24T13:51:40Z",
-      "total_hits": 182,
+      "last_polled_at": "2026-12-26T13:00:33Z",
+      "last_hit_at": "2026-12-26T13:00:33Z",
+      "total_hits": 200,
       "consecutive_empty": 0,
       "last_run_hits": 18
     },
     "school21sber": {
-      "last_polled_at": "2026-12-24T13:51:40Z",
-      "last_hit_at": "2026-12-24T13:51:40Z",
-      "total_hits": 187,
+      "last_polled_at": "2026-12-26T13:00:33Z",
+      "last_hit_at": "2026-12-26T13:00:33Z",
+      "total_hits": 205,
       "consecutive_empty": 0,
       "last_run_hits": 18
     },
     "universityinnopolis": {
-      "last_polled_at": "2026-12-24T13:51:40Z",
-      "last_hit_at": "2026-12-24T13:51:40Z",
-      "total_hits": 204,
+      "last_polled_at": "2026-12-26T13:00:33Z",
+      "last_hit_at": "2026-12-26T13:00:33Z",
+      "total_hits": 225,
       "consecutive_empty": 0,
       "last_run_hits": 21
     },
     "aitalenthubnews": {
-      "last_polled_at": "2026-12-24T13:51:40Z",
+      "last_polled_at": "2026-12-26T13:00:33Z",
       "last_hit_at": null,
       "total_hits": 0,
-      "consecutive_empty": 10,
+      "consecutive_empty": 11,
       "last_run_hits": 0
     },
     "vibecoding_tg": {
-      "last_polled_at": "2026-12-24T13:51:40Z",
+      "last_polled_at": "2026-12-26T13:00:33Z",
       "last_hit_at": "2026-12-13T21:32:44Z",
       "total_hits": 3,
-      "consecutive_empty": 7,
+      "consecutive_empty": 8,
       "last_run_hits": 0
     },
     "data_secrets": {
-      "last_polled_at": "2026-12-24T13:51:40Z",
-      "last_hit_at": "2026-12-24T13:51:40Z",
-      "total_hits": 190,
+      "last_polled_at": "2026-12-26T13:00:33Z",
+      "last_hit_at": "2026-12-26T13:00:33Z",
+      "total_hits": 209,
       "consecutive_empty": 0,
       "last_run_hits": 19
     },
     "fsprussia": {
-      "last_polled_at": "2026-12-24T13:51:40Z",
+      "last_polled_at": "2026-12-26T13:00:33Z",
       "last_hit_at": "2026-12-24T13:51:40Z",
       "total_hits": 43,
-      "consecutive_empty": 0,
-      "last_run_hits": 4
+      "consecutive_empty": 1,
+      "last_run_hits": 0
     },
     "rucodefestival": {
-      "last_polled_at": "2026-12-24T13:51:40Z",
+      "last_polled_at": "2026-12-26T13:00:33Z",
       "last_hit_at": null,
       "total_hits": 0,
-      "consecutive_empty": 10,
+      "consecutive_empty": 11,
       "last_run_hits": 0
     },
     "avitotech": {
-      "last_polled_at": "2026-12-24T13:51:40Z",
-      "last_hit_at": "2026-12-24T13:51:40Z",
-      "total_hits": 160,
+      "last_polled_at": "2026-12-26T13:00:33Z",
+      "last_hit_at": "2026-12-26T13:00:33Z",
+      "total_hits": 176,
       "consecutive_empty": 0,
       "last_run_hits": 16
     },
     "yandexcloudnews": {
-      "last_polled_at": "2026-12-24T13:51:40Z",
-      "last_hit_at": "2026-12-24T13:51:40Z",
-      "total_hits": 50,
+      "last_polled_at": "2026-12-26T13:00:33Z",
+      "last_hit_at": "2026-12-26T13:00:33Z",
+      "total_hits": 55,
       "consecutive_empty": 0,
       "last_run_hits": 5
     },
     "t_crew": {
-      "last_polled_at": "2026-12-24T13:51:40Z",
-      "last_hit_at": "2026-12-24T13:51:40Z",
-      "total_hits": 10,
+      "last_polled_at": "2026-12-26T13:00:33Z",
+      "last_hit_at": "2026-12-26T13:00:33Z",
+      "total_hits": 11,
       "consecutive_empty": 0,
       "last_run_hits": 1
     },
     "kod_zheltyi": {
-      "last_polled_at": "2026-12-24T13:51:40Z",
-      "last_hit_at": "2026-12-24T13:51:40Z",
-      "total_hits": 10,
+      "last_polled_at": "2026-12-26T13:00:33Z",
+      "last_hit_at": "2026-12-26T13:00:33Z",
+      "total_hits": 11,
       "consecutive_empty": 0,
       "last_run_hits": 1
     },
     "kasperskylab_ru": {
-      "last_polled_at": "2026-12-24T13:51:40Z",
-      "last_hit_at": "2026-12-24T13:51:40Z",
-      "total_hits": 290,
+      "last_polled_at": "2026-12-26T13:00:33Z",
+      "last_hit_at": "2026-12-26T13:00:33Z",
+      "total_hits": 319,
       "consecutive_empty": 0,
       "last_run_hits": 29
     },
     "reastudents": {
-      "last_polled_at": "2026-12-24T13:51:40Z",
-      "last_hit_at": "2026-12-24T13:51:40Z",
-      "total_hits": 30,
+      "last_polled_at": "2026-12-26T13:00:33Z",
+      "last_hit_at": "2026-12-26T13:00:33Z",
+      "total_hits": 33,
       "consecutive_empty": 0,
       "last_run_hits": 3
     },
     "asi_ru": {
-      "last_polled_at": "2026-12-24T13:51:40Z",
-      "last_hit_at": "2026-12-24T13:51:40Z",
-      "total_hits": 190,
+      "last_polled_at": "2026-12-26T13:00:33Z",
+      "last_hit_at": "2026-12-26T13:00:33Z",
+      "total_hits": 209,
       "consecutive_empty": 0,
       "last_run_hits": 19
     },
     "ya_v_dele_msk": {
-      "last_polled_at": "2026-12-24T13:51:40Z",
-      "last_hit_at": "2026-12-24T13:51:40Z",
-      "total_hits": 40,
+      "last_polled_at": "2026-12-26T13:00:33Z",
+      "last_hit_at": "2026-12-26T13:00:33Z",
+      "total_hits": 44,
       "consecutive_empty": 0,
       "last_run_hits": 4
     },
     "russiauniversities": {
-      "last_polled_at": "2026-12-24T13:51:40Z",
-      "last_hit_at": "2026-12-24T13:51:40Z",
-      "total_hits": 170,
+      "last_polled_at": "2026-12-26T13:00:33Z",
+      "last_hit_at": "2026-12-26T13:00:33Z",
+      "total_hits": 187,
       "consecutive_empty": 0,
       "last_run_hits": 17
     },
     "hsse_mipt": {
-      "last_polled_at": "2026-12-24T13:51:40Z",
-      "last_hit_at": "2026-12-24T13:51:40Z",
-      "total_hits": 30,
+      "last_polled_at": "2026-12-26T13:00:33Z",
+      "last_hit_at": "2026-12-26T13:00:33Z",
+      "total_hits": 33,
       "consecutive_empty": 0,
       "last_run_hits": 3
     },
     "boilingmephi": {
-      "last_polled_at": "2026-12-24T13:51:40Z",
-      "last_hit_at": "2026-12-24T13:51:40Z",
-      "total_hits": 180,
+      "last_polled_at": "2026-12-26T13:00:33Z",
+      "last_hit_at": "2026-12-26T13:00:33Z",
+      "total_hits": 198,
       "consecutive_empty": 0,
       "last_run_hits": 18
     },
     "dl_stories": {
-      "last_polled_at": "2026-12-24T13:51:40Z",
-      "last_hit_at": "2026-12-24T13:51:40Z",
-      "total_hits": 70,
+      "last_polled_at": "2026-12-26T13:00:33Z",
+      "last_hit_at": "2026-12-26T13:00:33Z",
+      "total_hits": 77,
       "consecutive_empty": 0,
       "last_run_hits": 7
     },
     "postypashki_old": {
-      "last_polled_at": "2026-12-24T13:51:40Z",
-      "last_hit_at": "2026-12-24T13:51:40Z",
-      "total_hits": 190,
+      "last_polled_at": "2026-12-26T13:00:33Z",
+      "last_hit_at": "2026-12-26T13:00:33Z",
+      "total_hits": 209,
       "consecutive_empty": 0,
       "last_run_hits": 19
     },
@@ -310,142 +310,142 @@
       "last_run_hits": 20
     },
     "hack_misis": {
-      "last_polled_at": "2026-12-24T13:51:40Z",
-      "last_hit_at": "2026-12-24T13:51:40Z",
-      "total_hits": 167,
+      "last_polled_at": "2026-12-26T13:00:33Z",
+      "last_hit_at": "2026-12-26T13:00:33Z",
+      "total_hits": 186,
       "consecutive_empty": 0,
       "last_run_hits": 19
     },
     "robolabmisis": {
-      "last_polled_at": "2026-12-24T13:51:40Z",
-      "last_hit_at": "2026-12-24T13:51:40Z",
-      "total_hits": 69,
+      "last_polled_at": "2026-12-26T13:00:33Z",
+      "last_hit_at": "2026-12-26T13:00:33Z",
+      "total_hits": 77,
       "consecutive_empty": 0,
       "last_run_hits": 8
     },
     "yandex": {
-      "last_polled_at": "2026-12-24T13:51:40Z",
-      "last_hit_at": "2026-12-24T13:51:40Z",
-      "total_hits": 63,
+      "last_polled_at": "2026-12-26T13:00:33Z",
+      "last_hit_at": "2026-12-26T13:00:33Z",
+      "total_hits": 70,
       "consecutive_empty": 0,
       "last_run_hits": 7
     },
     "idel_rus": {
-      "last_polled_at": "2026-12-24T13:51:40Z",
-      "last_hit_at": "2026-12-24T13:51:40Z",
-      "total_hits": 63,
+      "last_polled_at": "2026-12-26T13:00:33Z",
+      "last_hit_at": "2026-12-26T13:00:33Z",
+      "total_hits": 70,
       "consecutive_empty": 0,
       "last_run_hits": 7
     },
     "data_secrets_career": {
-      "last_polled_at": "2026-12-24T13:51:40Z",
-      "last_hit_at": "2026-12-24T13:51:40Z",
-      "total_hits": 108,
+      "last_polled_at": "2026-12-26T13:00:33Z",
+      "last_hit_at": "2026-12-26T13:00:33Z",
+      "total_hits": 120,
       "consecutive_empty": 0,
       "last_run_hits": 12
     },
     "kaspersky4media": {
-      "last_polled_at": "2026-12-24T13:51:40Z",
-      "last_hit_at": "2026-12-24T13:51:40Z",
-      "total_hits": 27,
+      "last_polled_at": "2026-12-26T13:00:33Z",
+      "last_hit_at": "2026-12-26T13:00:33Z",
+      "total_hits": 30,
       "consecutive_empty": 0,
       "last_run_hits": 3
     },
     "cybersec_atom": {
-      "last_polled_at": "2026-12-24T13:51:40Z",
-      "last_hit_at": "2026-12-24T13:51:40Z",
-      "total_hits": 144,
+      "last_polled_at": "2026-12-26T13:00:33Z",
+      "last_hit_at": "2026-12-26T13:00:33Z",
+      "total_hits": 160,
       "consecutive_empty": 0,
       "last_run_hits": 16
     },
     "nti2035ru": {
-      "last_polled_at": "2026-12-24T13:51:40Z",
-      "last_hit_at": "2026-12-24T13:51:40Z",
-      "total_hits": 216,
+      "last_polled_at": "2026-12-26T13:00:33Z",
+      "last_hit_at": "2026-12-26T13:00:33Z",
+      "total_hits": 240,
       "consecutive_empty": 0,
       "last_run_hits": 24
     },
     "chupshevasv": {
-      "last_polled_at": "2026-12-24T13:51:40Z",
-      "last_hit_at": "2026-12-24T13:51:40Z",
-      "total_hits": 9,
+      "last_polled_at": "2026-12-26T13:00:33Z",
+      "last_hit_at": "2026-12-26T13:00:33Z",
+      "total_hits": 10,
       "consecutive_empty": 0,
       "last_run_hits": 1
     },
     "bankvtb": {
-      "last_polled_at": "2026-12-24T13:51:40Z",
-      "last_hit_at": "2026-12-24T13:51:40Z",
-      "total_hits": 36,
+      "last_polled_at": "2026-12-26T13:00:33Z",
+      "last_hit_at": "2026-12-26T13:00:33Z",
+      "total_hits": 40,
       "consecutive_empty": 0,
       "last_run_hits": 4
     },
     "mash_milash_tg": {
-      "last_polled_at": "2026-12-24T13:51:40Z",
-      "last_hit_at": "2026-12-24T13:51:40Z",
-      "total_hits": 9,
+      "last_polled_at": "2026-12-26T13:00:33Z",
+      "last_hit_at": "2026-12-26T13:00:33Z",
+      "total_hits": 10,
       "consecutive_empty": 0,
       "last_run_hits": 1
     },
     "dvfu2030": {
-      "last_polled_at": "2026-12-24T13:51:40Z",
-      "last_hit_at": "2026-12-24T13:51:40Z",
-      "total_hits": 9,
+      "last_polled_at": "2026-12-26T13:00:33Z",
+      "last_hit_at": "2026-12-26T13:00:33Z",
+      "total_hits": 10,
       "consecutive_empty": 0,
       "last_run_hits": 1
     },
     "hackathonhawk": {
-      "last_polled_at": "2026-12-24T13:51:40Z",
-      "last_hit_at": "2026-12-24T13:51:40Z",
-      "total_hits": 99,
+      "last_polled_at": "2026-12-26T13:00:33Z",
+      "last_hit_at": "2026-12-26T13:00:33Z",
+      "total_hits": 110,
       "consecutive_empty": 0,
       "last_run_hits": 11
     },
     "datatoncu": {
-      "last_polled_at": "2026-12-24T13:51:40Z",
-      "last_hit_at": "2026-12-24T13:51:40Z",
-      "total_hits": 27,
+      "last_polled_at": "2026-12-26T13:00:33Z",
+      "last_hit_at": "2026-12-26T13:00:33Z",
+      "total_hits": 30,
       "consecutive_empty": 0,
       "last_run_hits": 3
     },
     "cuprtc": {
-      "last_polled_at": "2026-12-24T13:51:40Z",
-      "last_hit_at": "2026-12-24T13:51:40Z",
-      "total_hits": 189,
+      "last_polled_at": "2026-12-26T13:00:33Z",
+      "last_hit_at": "2026-12-26T13:00:33Z",
+      "total_hits": 210,
       "consecutive_empty": 0,
       "last_run_hits": 21
     },
     "msutstankin": {
-      "last_polled_at": "2026-12-24T13:51:40Z",
-      "last_hit_at": "2026-12-24T13:51:40Z",
-      "total_hits": 177,
+      "last_polled_at": "2026-12-26T13:00:33Z",
+      "last_hit_at": "2026-12-26T13:00:33Z",
+      "total_hits": 199,
       "consecutive_empty": 0,
       "last_run_hits": 22
     },
     "universityneimark": {
-      "last_polled_at": "2026-12-24T13:51:40Z",
-      "last_hit_at": "2026-12-24T13:51:40Z",
-      "total_hits": 64,
+      "last_polled_at": "2026-12-26T13:00:33Z",
+      "last_hit_at": "2026-12-26T13:00:33Z",
+      "total_hits": 72,
       "consecutive_empty": 0,
       "last_run_hits": 8
     },
     "anohin67": {
-      "last_polled_at": "2026-12-24T13:51:40Z",
-      "last_hit_at": "2026-12-24T13:51:40Z",
-      "total_hits": 112,
+      "last_polled_at": "2026-12-26T13:00:33Z",
+      "last_hit_at": "2026-12-26T13:00:33Z",
+      "total_hits": 126,
       "consecutive_empty": 0,
       "last_run_hits": 14
     },
     "pseudolabeling": {
-      "last_polled_at": "2026-12-24T13:51:40Z",
-      "last_hit_at": "2026-12-24T13:51:40Z",
-      "total_hits": 21,
+      "last_polled_at": "2026-12-26T13:00:33Z",
+      "last_hit_at": "2026-12-26T13:00:33Z",
+      "total_hits": 24,
       "consecutive_empty": 0,
       "last_run_hits": 3
     },
     "datastorieslanguages": {
-      "last_polled_at": "2026-12-24T13:51:40Z",
-      "last_hit_at": "2026-12-24T13:51:40Z",
-      "total_hits": 21,
+      "last_polled_at": "2026-12-26T13:00:33Z",
+      "last_hit_at": "2026-12-26T13:00:33Z",
+      "total_hits": 24,
       "consecutive_empty": 0,
       "last_run_hits": 3
     },
@@ -625,5 +625,5 @@
       "last_run_hits": 22
     }
   },
-  "updated_at": "2026-12-25T13:44:49Z"
+  "updated_at": "2026-12-26T13:00:33Z"
 }
