@@ -311,3 +311,41 @@ func TestExtractTelegramMinMsgID(t *testing.T) {
 		t.Fatalf("expected 0 for empty html, got %d", got)
 	}
 }
+
+func TestTelegramForecastPromoNoiseAndBulletTitle(t *testing.T) {
+	raw := []byte(`
+		<div class="tgme_widget_message" data-post="ctfnews/1733">
+			<div class="tgme_widget_message_text">Трогайте траву. Прогнозы проверим через год<br>На вопрос о будущем CTF нам предсказали и похороны, и новые форматы. Публикуем прогнозы CTF-сообщества на 2027 год.</div>
+			<time datetime="2026-12-26T10:00:00Z"></time>
+		</div>
+		<div class="tgme_widget_message" data-post="codenrock/1627">
+			<div class="tgme_widget_message_text">У нас появился ИИ-помощник для участников хакатонов!<br>Мы подключили к чатам хакатонов ИИ-помощника.</div>
+			<time datetime="2026-12-25T10:00:00Z"></time>
+		</div>
+		<div class="tgme_widget_message" data-post="changellenge/9433">
+			<div class="tgme_widget_message_text">Подписывайтесь на канал:<br>- анонсы хакатонов, олимпиад, ИТ-фестивалей</div>
+			<time datetime="2026-12-25T10:00:00Z"></time>
+		</div>
+		<div class="tgme_widget_message" data-post="fcs_hse/6253">
+			<div class="tgme_widget_message_text">Смешиваем хакатон и спортивное программирование<br>Команды двое суток создавали ИИ-агентов для поиска контртестов.</div>
+			<time datetime="2026-12-23T10:00:00Z"></time>
+		</div>
+		<div class="tgme_widget_message" data-post="RussianHackers_Channel/1951">
+			<div class="tgme_widget_message_text">Syntax Hacks 2026<br>• Описание: Онлайн-хакатон со свободной темой: месяц на проект.<br>• Призы: $9 420<br>• Регистрация: <a href="https://syntax-hacks-2026.devpost.com/">Devpost</a></div>
+			<time datetime="2026-12-24T10:00:00Z"></time>
+		</div>
+	`)
+	entries, _, err := ParseTelegramV2(raw, "text/html", TelegramOptions{})
+	if err != nil {
+		t.Fatalf("ParseTelegramV2 failed: %v", err)
+	}
+	if len(entries) != 1 {
+		t.Fatalf("expected only 1 real hackathon post (1951), got %d: %+v", len(entries), entries)
+	}
+	if entries[0].URL != "https://t.me/RussianHackers_Channel/1951" {
+		t.Fatalf("unexpected surviving URL: %s", entries[0].URL)
+	}
+	if entries[0].Title != "Syntax Hacks 2026" {
+		t.Fatalf("expected clean first-line title 'Syntax Hacks 2026', got %q", entries[0].Title)
+	}
+}

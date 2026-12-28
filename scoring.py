@@ -103,10 +103,16 @@ RU_PAYOUT_BLOCKED_RE = re.compile(
 )
 
 
-def is_ru_payout_eligible(url: str, text: str, source_kinds: list[str] | None = None) -> bool:
-    host = (urlsplit(url or "").hostname or "").lower()
-    if any(host == h or host.endswith("." + h) for h in RU_PAYOUT_BLOCKED_HOSTS):
-        return False
+def is_ru_payout_eligible(
+    url: str,
+    text: str,
+    source_kinds: list[str] | None = None,
+    registration_links: list[str] | None = None,
+) -> bool:
+    for u in [url or "", *(registration_links or [])]:
+        host = (urlsplit(str(u)).hostname or "").lower()
+        if any(host == h or host.endswith("." + h) for h in RU_PAYOUT_BLOCKED_HOSTS):
+            return False
     if source_kinds and any(str(s).lower() in RU_PAYOUT_BLOCKED_SOURCES for s in source_kinds):
         return False
     if text and RU_PAYOUT_BLOCKED_RE.search(text):
@@ -215,7 +221,7 @@ TECH_WEIGHTS: tuple[tuple[str, float, re.Pattern[str]], ...] = (
 NON_EVENT_TEXT_RE = re.compile(
     r"организация\s+хакатонов\s+под\s+ключ|идеатоны\s+и\s+хакатоны\s+для\s+сотрудников|"
     r"платформа\s+для\s+(?:проведения\s+)?хакатонов|календарь\s+хакатонов|календарь\s+[^.!?\n]{0,40}мероприят\w*|актуальный\s+список|актуальные\s+соревнования|"
-    r"вебинар\s+для\s+|как\s+я\s+судил\s+хакатон|как\s+поступить\s+в\s+вуз|история\s+успеха|"
+    r"вебинар\s+для\s+|как\s+я\s+судил\s+хакатон|как\s+поступить\s+в\s+(?:вуз|магистратуру)|история\s+успеха|"
     r"служба\s+новостей|от\s+идеи\s+до\s+победы|от\s+чертежа\s+до\s+победы|подготовка\s+к\s+«?kaggle»?|"
     r"программы\s+топ\s+ит|развитие\s+диджитал\s+центра|управление\s+цифровой\s+трансформации|"
     r"бакалаврам\s+и\s+специалистам|набор\s+на\s+(?:магистерскую\s+|образовательную\s+)?программу\b|"
@@ -223,12 +229,19 @@ NON_EVENT_TEXT_RE = re.compile(
     r"рейтинг\s+superjob|материалы\s+ректорского|материалы\s+для\s+обр|send\s+by\s+email|"
     r"какие\s+задачи\s+решают\s+вузовские|доцент\s+спбгу.*не\s+стоит\s+пренебрегать|"
     r"что\s+меняется,\s*когда\s+код\s+пишут\s+ии-?агенты|мы\s+проверили\s+этот\s+подход\s+на\s+трех\s+вайбатонах|"
-    r"чановские\s+вести|новости\s*-\s*факультет|фото\s+и\s+видео|сотрудники\s*\|\s*вмк",
+    r"чановские\s+вести|новости\s*-\s*факультет|фото\s+и\s+видео|сотрудники\s*\|\s*вмк|"
+    r"^\d{1,2}\s+(?:free|best|top|upcoming)\s+hackathons?\b|open\s+ai\s+hackathons\s+and\s+build\s+jams|\d+\s+events\s+you\s+can\s+enter|"
+    r"прогноз\w*\s+[^.!?\n]{0,40}на\s+20\d{2}\s*год|прогнозы\s+проверим\s+через\s+год|на\s+вопрос\s+о\s+будущем\s+(?:ctf|хакатон)|"
+    r"у\s+нас\s+появилс\w*\s+ии[- ]?помощник|подключили\s+к\s+чатам\s+хакатонов|^[-–—•*]\s*анонсы\s+хакатонов\b|анонсы\s+хакатонов,\s*олимпиад|"
+    r"воспитательной\s+системе|ai-?хакатон\s+для\s+оценки\s+персонала|организаторы\s+хакатонов\s+по\s+искусственному\s+интеллекту\s+выдают|"
+    r"^\s*just\s+a\s+moment\.{2,3}(?:\s|$)",
     re.I,
 )
 
 NON_EVENT_PATH_RE = re.compile(
-    r"/(?:photo|printmail|persons|bachelors/?$|masters/?$|specialists/?$|events/(?:offline|moscow|city|tags)|blog/kalendar|blog/tag|blogi-kompanij|publications|hackathons/?$)",
+    r"/(?:photo|printmail|persons|bachelors/?$|masters/?$|specialists/?$|events/(?:offline|moscow|city|tags)|"
+    r"blog/kalendar|blog/tag|blog/korporativnyj|blogi-kompanij|publications|article/download|solutions/[^/]*hackathon|journal/|hackathons/?$)|"
+    r"rpv\.\d.*\.pdf$",
     re.I,
 )
 
@@ -261,7 +274,8 @@ PAST_TENSE_RE = re.compile(
     r"список\s+победителей|список\s+лауреатов|список\s+команд,\s*приглашенных|"
     r"представили\s+\d+\s+it-проект|посетили\s+форум|в\s+финале.*вышли\s+\d|"
     r"выбрал\s+лучший\s+стартап|решения\s+вышли\s+на\s+проектную\s+мощность|создали\s+готовые\s+решения|"
-    r"работали\s+над\s+реальной\s+производст|\bstarted\s+at\b",
+    r"работали\s+над\s+реальной\s+производст|команды\s+(?:двое|трое|\d+)\s+(?:суток|дн\w+)\s+(?:создавали|решали|разрабатывали)|"
+    r"успехи\s+на\s+хакатоне|\bstarted\s+at\b",
     re.I,
 )
 
@@ -645,7 +659,9 @@ def extract_features(item: dict[str, Any], today: dt.date, config: RankingConfig
     else:
         n_tracks, tracks_inf = _parse_tracks(text, prize_raw)
 
-    ru_payout_ok = is_ru_payout_eligible(url, text, item.get("source_kinds"))
+    ru_payout_ok = is_ru_payout_eligible(
+        url, text, item.get("source_kinds"), item.get("registration_links")
+    )
     if not ru_payout_ok:
         cash_mult = 0.0
     prize_track = (prize_raw * cash_mult) / (n_tracks ** config.eta_track) if prize_raw else None

@@ -682,7 +682,8 @@ def _smart_excerpt(base: str, full_text: str, limit: int = 900) -> str:
 _GENERIC_TG_TITLE_RE = re.compile(
     r"^(?:telegram(?:\s+widget)?|telegram:\s*(?:view|contact|launch|join)\b.*|"
     r"just\s+a\s+moment\.{0,3}|attention\s+required!?.*|checking\s+your\s+browser.*|"
-    r"performing\s+security\s+verification.*|access\s+denied|ddos-guard|403\s+forbidden)$",
+    r"performing\s+security\s+verification.*|access\s+denied|ddos-guard|403\s+forbidden|"
+    r"[•▪▫▸►🔸🔹\-–—*]+\s*(?:описание|когда|локация|призы|регистрация|особенности|ссылка)\s*:.*)$",
     re.IGNORECASE,
 )
 

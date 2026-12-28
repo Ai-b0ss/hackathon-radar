@@ -766,9 +766,18 @@ def _build_nodes(records: list[dict[str, Any]], today: dt.date) -> tuple[list[_N
         segs = [s for s in path.strip("/").split("/") if s]
         leaf = segs[-1].lower() if segs else ""
         is_pdf = path.lower().endswith(".pdf")
+        _platform_catalog_segs = {
+            "contests", "competitions", "event", "events", "itevents",
+            "hackathons", "hackathon", "challenges", "opportunity", "ru", "en",
+        }
         path1_key = (
             f"{host}/{segs[0].lower()}"
-            if (len(segs) >= 1 and segs[0].lower() not in NEWS_PATH_SEGS and not is_pdf)
+            if (
+                len(segs) >= 1
+                and segs[0].lower() not in NEWS_PATH_SEGS
+                and segs[0].lower() not in _platform_catalog_segs
+                and not is_pdf
+            )
             else None
         )
 
@@ -961,6 +970,35 @@ def _generate_candidate_pairs(nodes: list[_Node], idf: dict[str, float]) -> set[
     return pairs
 
 
+_STRUCTURED_PLATFORM_EVENT_RES: tuple[tuple[str, str, re.Pattern[str]], ...] = (
+    ("codenrock", "codenrock.com", re.compile(r"^/contests/([^/]+)/?$", re.I)),
+    ("kaggle", "kaggle.com", re.compile(r"^/competitions/([^/]+)/?$", re.I)),
+    ("ctftime", "ctftime.org", re.compile(r"^/event/(\d+)/?$", re.I)),
+    ("leaderid", "leader-id.ru", re.compile(r"^/events/(\d+)/?$", re.I)),
+    ("ods", "ods.ai", re.compile(r"^/competitions/([^/]+)/?$", re.I)),
+    ("cups", "cups.online", re.compile(r"^/(?:ru/|en/)?contests/([^/]+)/?$", re.I)),
+    ("zindi", "zindi.africa", re.compile(r"^/competitions/([^/]+)/?$", re.I)),
+    ("hacklist", "hacklist.ru", re.compile(r"^/itevents/([^/]+)/?$", re.I)),
+    ("networkly", "networkly.app", re.compile(r"^/event/(\d+)/?$", re.I)),
+    ("practicuma", "practicuma.online", re.compile(r"^/events/(\d+)/?$", re.I)),
+)
+
+
+def _structured_platform_event_id(host: str, path: str) -> tuple[str, str] | None:
+    """Return (platform, event_slug_or_id) for canonical contest-directory URLs."""
+    h = (host or "").lower().removeprefix("www.")
+    if h.endswith(".devpost.com") and h != "devpost.com":
+        sub = h[: -len(".devpost.com")]
+        if sub and sub not in ("www", "info", "help", "api"):
+            return ("devpost", sub)
+    for plat, dom, pat in _STRUCTURED_PLATFORM_EVENT_RES:
+        if h == dom:
+            m = pat.match(path or "")
+            if m:
+                return (plat, m.group(1).lower())
+    return None
+
+
 def _check_hard_vetoes(a: _Node, b: _Node, allow_exact_url_bypass: bool = True) -> str | None:
     """Enforce the 4 mandatory hard vetoes from R08 §2.2."""
     if allow_exact_url_bypass and a.canon_key == b.canon_key:
@@ -1007,6 +1045,12 @@ def _check_hard_vetoes(a: _Node, b: _Node, allow_exact_url_bypass: bool = True) 
             shared_b = any(_brand_match(x, y) for x in a.proper_brands for y in b.proper_brands)
             if not shared_non_org and not shared_q and not shared_b:
                 return "veto_same_host_boilerplate"
+
+    # Veto 5: Distinct Structured Platform Event IDs (never merge two separate contests on the same platform)
+    _pa = _structured_platform_event_id(a.host, a.path)
+    _pb = _structured_platform_event_id(b.host, b.path)
+    if _pa is not None and _pb is not None and _pa[0] == _pb[0] and _pa[1] != _pb[1]:
+        return "veto_distinct_platform_event"
 
     return None
 

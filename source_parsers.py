@@ -45,13 +45,26 @@ RECAP_V2_RE = re.compile(
     r"завоевал[аи]?\s+(?:золото|серебро|бронзу|призов)|забрал[аи]?\s+(?:золото|серебро|бронзу)|"
     r"#марафон_проектов|сертификаты\s+за\s+участие|провели\s+внутренний\s+хакатон|"
     r"региональный\s+дайджест\s+федерации|(?:сегодня|завтра|прямо\s+сейчас)\s+(?:стартует\s+финал|проходят\s+защит)|"
-    r"выбирает\s+финалистов|отобрали\s+финалистов|определены\s+финалисты",
+    r"выбирает\s+финалистов|отобрали\s+финалистов|определены\s+финалисты|"
+    r"команды\s+(?:двое|трое|\d+)\s+(?:суток|дн\w+)\s+(?:создавали|решали|разрабатывали)",
     re.I,
 )
 
 WEBINAR_NOISE_RE = re.compile(
     r"приглашаем\s+на.{0,35}вебинар|вебинар\s+для\s+организаторов|программа\s+вебинара|"
     r"дайджест\s+мероприятий.{0,120}семинары:|донабор\s+на\s+онлайн[- ]курс|стипендиальный\s+конкурс",
+    re.I,
+)
+
+FORECAST_PROMO_NOISE_RE = re.compile(
+    r"прогноз\w*\s+[^.!?\n]{0,40}на\s+20\d{2}\s*год|прогнозы\s+проверим\s+через\s+год|"
+    r"на\s+вопрос\s+о\s+будущем\s+(?:ctf|хакатон)|у\s+нас\s+появилс\w*\s+ии[- ]?помощник|"
+    r"подключили\s+к\s+чатам\s+хакатонов|анонсы\s+хакатонов,\s*олимпиад",
+    re.I,
+)
+
+BULLET_META_LINE_RE = re.compile(
+    r"^[•▪▫▸►🔸🔹\-–—*]+\s*(?:описание|когда|локация|призы|регистрация|особенности|ссылка|где|формат|дедлайн|анонсы)\b",
     re.I,
 )
 
@@ -584,6 +597,8 @@ def parse_telegram_v2(raw: bytes, *, strict_ad: bool = False, strict_recap: bool
                 continue
         if WEBINAR_NOISE_RE.search(txt) and not NEW_STAGE_OVERRIDE_RE.search(txt):
             continue
+        if FORECAST_PROMO_NOISE_RE.search(txt) and not NEW_STAGE_OVERRIDE_RE.search(txt):
+            continue
         if RECAP_V2_RE.search(txt) and not NEW_STAGE_OVERRIDE_RE.search(txt):
             continue
         if strict_recap and "итоги" in txt.lower() and not NEW_STAGE_OVERRIDE_RE.search(txt):
@@ -608,7 +623,11 @@ def parse_telegram_v2(raw: bytes, *, strict_ad: bool = False, strict_recap: bool
                 if cu not in reg_urls:
                     reg_urls.append(cu)
 
-        title = next((norm_text(x) for x in (body.stripped_strings if body else []) if TOPIC_V2.search(x)), txt)[:220]
+        raw_lines = [norm_text(x) for x in (body.stripped_strings if body else []) if norm_text(x)]
+        title = next(
+            (x for x in raw_lines if not BULLET_META_LINE_RE.match(x) and TOPIC_V2.search(x)),
+            next((x for x in raw_lines if not BULLET_META_LINE_RE.match(x)), txt),
+        )[:220]
         out.append({
             "url": post_url,
             "title": title,

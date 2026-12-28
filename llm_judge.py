@@ -42,7 +42,7 @@ SYSTEM_PROMPT = (
     "Правила:\n"
     "- is_it_hackathon=false ТОЛЬКО для статей (Хабр), новостей конференций/недель, стажировок/вакансий, страниц-заглушек ('О хакатоне'), "
     "иностранных очных/санкционных мероприятий не для РФ, битых постов без смысла, страниц 404/заглушек, "
-    "а также олимпиад по спортивному программированию ФСП с запретом ИИ (ai_allowed='no_proctored_cp').\n"
+    "а также прокторинговых олимпиад по спортивному программированию с запретом ИИ (например, ФСП, CodeRun: ai_allowed='no_proctored_cp').\n"
     "- Предметная область НЕ важна: любой реальный открытый хакатон, кейс-чемпионат, дататон или конкурс (ИИ, бизнес, логистика, фотоника, полимеры, робототехника, наука и т.д.), где можно применять ИИ для решения и защиты, ОСТАВЛЯЙ (is_it_hackathon=true).\n"
     "- Если на сайте реальный предстоящий IT/AI-хакатон (указана будущая дата/месяц/год, предрегистрация или набор кейсов/команд), "
     "ставь is_it_hackathon=true, reg_status='announced' (или 'open' если регистрация участников открыта) и заполни event_start (можно 1-м числом месяца, например '2027-02-01').\n"
@@ -88,6 +88,9 @@ def save_cache(cache: dict[str, dict[str, Any]], cache_path: Path = DEFAULT_CACH
     cache_path.write_text(json.dumps(cache, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
+_LOCAL_OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+
+
 def _gateway_available(key_path: Path = DEFAULT_KEY_PATH) -> str | None:
     if not key_path.is_file():
         return None
@@ -96,7 +99,7 @@ def _gateway_available(key_path: Path = DEFAULT_KEY_PATH) -> str | None:
         if not key:
             return None
         req = urllib.request.Request("http://127.0.0.1:21476/health")
-        with urllib.request.urlopen(req, timeout=3) as r:
+        with _LOCAL_OPENER.open(req, timeout=3) as r:
             h = json.loads(r.read().decode("utf-8"))
             return key if h.get("ok") else None
     except Exception:
@@ -204,7 +207,7 @@ def _call_gateway_batch(
         },
         method="POST",
     )
-    with urllib.request.urlopen(req, timeout=150) as r:
+    with _LOCAL_OPENER.open(req, timeout=150) as r:
         resp = json.loads(r.read().decode("utf-8"))
     content = resp["choices"][0]["message"]["content"]
     m = re.search(r"\[.*\]", content, re.S)

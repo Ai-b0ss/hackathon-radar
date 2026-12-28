@@ -1,23 +1,31 @@
-r"""Optional local Telegram MTProto global discovery via isolated TelegramBridge (:39087).
+r"""Optional local Telegram MTProto global discovery via local TelegramBridge.
 
-Uses the dedicated second-account radar profile (K:\AgentInfra\TelegramBridge\state_radar)
-so the owner's primary personal Telegram account (:39085) is never used for bulk search.
-Gracefully degrades to a no-op if the radar bridge is offline or awaiting authorization.
+Prefers the dedicated second-account radar profile (:39087, state_radar) when online,
+and falls back to the live local TelegramBridge (:39085, state) in strictly read-only
+mode (status / search_live / contacts.SearchRequest) when the radar daemon is offline.
+Gracefully degrades to a no-op if no bridge is reachable or authorized.
 """
 from __future__ import annotations
 
 import datetime as dt
+import http.client
 import json
 import os
 import re
-import urllib.request
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlsplit
 
 import telegram_discovery
 
 DEFAULT_RADAR_BRIDGE_URL = "http://127.0.0.1:39087"
 DEFAULT_RADAR_STATE_DIR = Path(r"K:\AgentInfra\TelegramBridge\state_radar")
+DEFAULT_PRIMARY_BRIDGE_URL = "http://127.0.0.1:39085"
+DEFAULT_PRIMARY_STATE_DIR = Path(r"K:\AgentInfra\TelegramBridge\state")
+DEFAULT_BRIDGE_CANDIDATES: tuple[tuple[str, Path], ...] = (
+    (DEFAULT_RADAR_BRIDGE_URL, DEFAULT_RADAR_STATE_DIR),
+    (DEFAULT_PRIMARY_BRIDGE_URL, DEFAULT_PRIMARY_STATE_DIR),
+)
 DEFAULT_QUERIES = [
     "хакатон регистрация",
     "хакатон студенты призовой",
@@ -59,19 +67,32 @@ def _load_bridge_token(state_dir: Path) -> str | None:
 
 
 def _rpc(base_url: str, token: str, op: str, args: dict[str, Any] | None = None, timeout: float = 15.0) -> dict[str, Any]:
+    parsed = urlsplit(base_url.rstrip("/"))
+    host = parsed.hostname or "127.0.0.1"
+    port = parsed.port or (443 if parsed.scheme == "https" else 80)
+    path_prefix = parsed.path.rstrip("/")
     body = json.dumps({"op": op, "args": args or {}}).encode("utf-8")
-    req = urllib.request.Request(
-        f"{base_url.rstrip('/')}/rpc",
-        data=body,
-        headers={
-            "Authorization": f"Bearer {token}",
-            "Content-Type": "application/json",
-            "User-Agent": "hackathon-radar-mtproto/1.0",
-        },
-        method="POST",
-    )
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return json.loads(r.read().decode("utf-8"))
+    conn_cls = http.client.HTTPSConnection if parsed.scheme == "https" else http.client.HTTPConnection
+    conn = conn_cls(host, port, timeout=timeout)
+    try:
+        conn.request(
+            "POST",
+            f"{path_prefix}/rpc",
+            body=body,
+            headers={
+                "Authorization": f"Bearer {token}",
+                "Content-Type": "application/json",
+                "User-Agent": "hackathon-radar-mtproto/1.0",
+                "Connection": "close",
+            },
+        )
+        resp = conn.getresponse()
+        raw = resp.read().decode("utf-8")
+        if resp.status >= 400:
+            raise RuntimeError(f"HTTP {resp.status}: {raw[:160]}")
+        return json.loads(raw)
+    finally:
+        conn.close()
 
 
 def normalize_mtproto_matches(
@@ -152,6 +173,56 @@ def extract_channels_from_contacts_search(
     return handles
 
 
+def _resolve_live_bridge(
+    *,
+    bridge_url: str | None = None,
+    state_dir: Path | None = None,
+) -> tuple[str | None, str | None, dict[str, Any]]:
+    """Probe configured TelegramBridge endpoints and return (url, token, status_info)."""
+    env_url = os.environ.get("TG_RADAR_BRIDGE_URL", "").strip()
+    env_sdir = os.environ.get("TG_RADAR_STATE_DIR", "").strip()
+
+    candidates: list[tuple[str, Path]] = []
+    if bridge_url or env_url or state_dir is not None or env_sdir:
+        u = (bridge_url or env_url or DEFAULT_RADAR_BRIDGE_URL).rstrip("/")
+        if state_dir is not None:
+            sd = state_dir
+        elif env_sdir:
+            sd = Path(env_sdir)
+        elif ":39085" in u:
+            sd = DEFAULT_PRIMARY_STATE_DIR
+        else:
+            sd = DEFAULT_RADAR_STATE_DIR
+        candidates.append((u, sd))
+    else:
+        for u, sd in DEFAULT_BRIDGE_CANDIDATES:
+            candidates.append((u.rstrip("/"), sd))
+
+    attempts: list[str] = []
+    saw_token = False
+    for cand_url, cand_sdir in candidates:
+        token = _load_bridge_token(cand_sdir)
+        if not token:
+            attempts.append(f"{cand_url}:token_missing")
+            continue
+        saw_token = True
+        try:
+            st_resp = _rpc(cand_url, token, "status", {}, timeout=5.0)
+        except Exception as e:
+            attempts.append(f"{cand_url}:{type(e).__name__}:{e}")
+            continue
+        st_res = st_resp.get("result") or {}
+        if st_res.get("authorized"):
+            return cand_url, token, {"status": "ok", "bridge_url": cand_url}
+        attempts.append(f"{cand_url}:not_authorized")
+
+    if not saw_token:
+        return None, None, {"status": "skipped", "reason": "radar_bridge_token_missing", "attempts": attempts}
+    if any(a.endswith(":not_authorized") for a in attempts) and not any("Error" in a for a in attempts):
+        return None, None, {"status": "awaiting_qr_auth", "reason": "radar_account_not_authorized", "attempts": attempts}
+    return None, None, {"status": "offline", "reason": "; ".join(attempts) or "bridge_unreachable", "attempts": attempts}
+
+
 def collect_mtproto_overlay(
     output_dir: Path,
     seed_handles: set[str],
@@ -162,22 +233,17 @@ def collect_mtproto_overlay(
     channel_queries: list[str] | None = None,
     limit_per_query: int = 30,
 ) -> dict[str, Any]:
-    """Queries the isolated radar TelegramBridge (:39087) and writes ru_local_overlay.json + discovered_channels.json."""
-    url = (bridge_url or os.environ.get("TG_RADAR_BRIDGE_URL") or DEFAULT_RADAR_BRIDGE_URL).rstrip("/")
-    sdir = state_dir or Path(os.environ.get("TG_RADAR_STATE_DIR") or str(DEFAULT_RADAR_STATE_DIR))
-    token = _load_bridge_token(sdir)
-    if not token:
-        return {"status": "skipped", "reason": "radar_bridge_token_missing", "entries": 0, "new_channels": 0}
+    """Queries live local TelegramBridge (:39087 preferred, :39085 fallback) and writes overlay + discovered channels."""
+    url, token, probe = _resolve_live_bridge(bridge_url=bridge_url, state_dir=state_dir)
+    if not url or not token:
+        return {
+            "status": probe.get("status", "offline"),
+            "reason": probe.get("reason", "bridge_unreachable"),
+            "entries": 0,
+            "new_channels": 0,
+        }
 
-    try:
-        st_resp = _rpc(url, token, "status", {}, timeout=5.0)
-    except Exception as e:
-        return {"status": "offline", "reason": f"{type(e).__name__}: {e}", "entries": 0, "new_channels": 0}
-
-    st_res = st_resp.get("result") or {}
-    if not st_res.get("authorized"):
-        return {"status": "awaiting_qr_auth", "reason": "radar_account_not_authorized", "entries": 0, "new_channels": 0}
-
+    port = urlsplit(url).port or 39085
     now_iso = dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
     all_matches: list[dict[str, Any]] = []
     global_chats: list[dict[str, Any]] = []
@@ -236,7 +302,8 @@ def collect_mtproto_overlay(
     overlay_path = output_dir / "ru_local_overlay.json"
     overlay_payload = {
         "generated_at": now_iso,
-        "source": "telegram_mtproto_radar_39087",
+        "source": f"telegram_mtproto_radar_{port}",
+        "bridge_url": url,
         "entries": entries,
         "discovered_global_channels": global_handles,
     }
@@ -244,6 +311,7 @@ def collect_mtproto_overlay(
 
     return {
         "status": "ok",
+        "bridge_url": url,
         "entries": len(entries),
         "found_handles": len(found_handles),
         "global_channels": len(global_handles),

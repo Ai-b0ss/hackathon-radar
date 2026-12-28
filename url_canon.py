@@ -134,20 +134,23 @@ CONTAINER_PATH_RE = re.compile(
     r"/printmail/|/persons(?:/all)?(?:/|$)|/events/(?:tags|offline|moscow|city|calendar)(?:/|$)|"
     r"/blog/tag/|/media/foto-video/|/marketplace/|/applicants/notifications|"
     r"/(?:теги|tags?)/|/(?:novosti|news)/?$|"
-    r"/photo(?:/|$)|/blogi-kompanij/|/publications(?:/|$)|"
-    r"/(?:bachelors|masters|specialists)/?$|"
-    r"otchet.*\.pdf$|programma_razvitiya.*\.pdf$|"
+    r"/photo(?:/|$)|/blogi-kompanij/|/publications(?:/|$)|/article/download/|"
+    r"/(?:bachelors|masters|specialists)/?$|/solutions/[^/]*hackathon|"
+    r"otchet.*\.pdf$|programma_razvitiya.*\.pdf$|rpv\.\d.*\.pdf$|"
     r"/(?:hackathon|hakatony-dlya-sotrudnikov|online-platform-for-hackathons)/?$",
     re.I,
 )
 
 CONTAINER_TITLE_RE = re.compile(
     r"календарь хакатонов|календарь\s+[^.!?\n]{0,40}мероприят\w*|актуальный список.*хакатон|подборка.*хакатон|"
+    r"^\d{1,2}\s+(?:free|best|top|upcoming)\s+hackathons?\b|open\s+ai\s+hackathons\s+and\s+build\s+jams|"
     r"^хакатоны\s*\|\||бакалаврам\s+и\s+специалистам|"
     r"набор\s+на\s+(?:магистерскую\s+|образовательную\s+)?программу\b|"
     r"send by email|организация хакатонов под ключ|"
     r"идеатоны и хакатоны для сотрудников|платформа для (?:проведения )?хакатонов|"
-    r"как поступить в вуз|подготовка к «?kaggle»?|сотрудники\s*\|\s*вмк",
+    r"как поступить в (?:вуз|магистратуру)|подготовка к «?kaggle»?|сотрудники\s*\|\s*вмк|"
+    r"^[-–—•*]\s*анонсы\s+хакатонов\b|у\s+нас\s+появилс\w*\s+ии[- ]?помощник|"
+    r"на\s+вопрос\s+о\s+будущем\s+(?:ctf|хакатон)|прогнозы\s+проверим\s+через\s+год",
     re.I,
 )
 

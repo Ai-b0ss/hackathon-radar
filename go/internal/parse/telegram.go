@@ -17,6 +17,7 @@ var (
 	viewsNumRE   = regexp.MustCompile(`^(\d+(?:[.,]\d+)?)([KkMm])?$`)
 	digestHeadRE = regexp.MustCompile(`(?i)дедлайн\w*\s+ближайш|дайджест\s+(?:ноябр|декабр|январ|феврал|март|апрел|май|июн|июл|август|сентябр|октябр|недел|хакатон)|кейс[- ]чемпионат\w*\s+и\s+хакатон|подборка\s+хакатон|ближайшие\s+хакатон`)
 	digestLineRE = regexp.MustCompile(`^(?:[🔸🔹▫️▪️•▶️🔥⚡📌🏆🚀\-–—*]+\s*)(.+)$`)
+	bulletMetaRE = regexp.MustCompile(`(?i)^[•▪▫▸►🔸🔹\-–—*]+\s*(?:описание|когда|локация|призы|регистрация|особенности|ссылка|где|формат|дедлайн|анонсы)(?:\s*:|\s|$)`)
 	digestDateRE = regexp.MustCompile(`(?i)(?:до|дедлайн)\s+(\d{1,2})\.(\d{2})(?:\.(20\d{2}))?`)
 )
 
@@ -216,12 +217,23 @@ func ParseTelegramV2(raw []byte, contentType string, opts TelegramOptions) ([]sc
 			}
 		}
 
-		// Choose best first meaningful title line.
+		// Choose best first meaningful title line (never pick bullet metadata like "• Описание: ...").
 		title := ""
 		for _, ln := range rawLines {
+			if bulletMetaRE.MatchString(ln) {
+				continue
+			}
 			if TopicRE.MatchString(ln) {
 				title = ln
 				break
+			}
+		}
+		if title == "" {
+			for _, ln := range rawLines {
+				if !bulletMetaRE.MatchString(ln) {
+					title = ln
+					break
+				}
 			}
 		}
 		if title == "" && len(rawLines) > 0 {

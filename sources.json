@@ -214,7 +214,7 @@
       "site": "https://hackathons.lotva.ru/",
       "url": "https://hackathons.sabirov.tech/hackathons",
       "has_live_counters": true,
-      "disabled_reason": "R02 live audit 2026-12-08: HTTP 500 (hackathons.sabirov.tech TLS EOF); OpenAPI HackathonFull connector ready when upstream recovers"
+      "disabled_reason": "Re-checked live 2026-12-29: https://hackathons.lotva.ru/ -> HTTP 500, https://hackathons.sabirov.tech/hackathons -> SSL UNEXPECTED_EOF_WHILE_READING; OpenAPI HackathonFull connector ready when upstream recovers"
     }
   ],
   "telegram_channels": [

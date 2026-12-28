@@ -61,12 +61,19 @@ var (
 			`завоевал[аи]?\s+(?:золото|серебро|бронзу|призов)|забрал[аи]?\s+(?:золото|серебро|бронзу)|` +
 			`#марафон_проектов|сертификаты\s+за\s+участие|провели\s+внутренний\s+хакатон|` +
 			`региональный\s+дайджест\s+федерации|(?:сегодня|завтра|прямо\s+сейчас)\s+(?:стартует\s+финал|проходят\s+защит)|` +
-			`выбирает\s+финалистов|отобрали\s+финалистов|определены\s+финалисты`,
+			`выбирает\s+финалистов|отобрали\s+финалистов|определены\s+финалисты|` +
+			`команды\s+(?:двое|трое|\d+)\s+(?:суток|дн\w+)\s+(?:создавали|решали|разрабатывали)`,
 	)
 
 	WebinarNoiseRE = regexp.MustCompile(
 		`(?i)приглашаем\s+на.{0,35}вебинар|вебинар\s+для\s+организаторов|программа\s+вебинара|` +
 			`дайджест\s+мероприятий.{0,120}семинары:|донабор\s+на\s+онлайн[- ]курс|стипендиальный\s+конкурс`,
+	)
+
+	ForecastPromoNoiseRE = regexp.MustCompile(
+		`(?i)прогноз\w*\s+[^.!?\n]{0,40}на\s+20\d{2}\s*год|прогнозы\s+проверим\s+через\s+год|` +
+			`на\s+вопрос\s+о\s+будущем\s+(?:ctf|хакатон)|у\s+нас\s+появилс\w*\s+ии[- ]?помощник|` +
+			`подключили\s+к\s+чатам\s+хакатонов|анонсы\s+хакатонов,\s*олимпиад`,
 	)
 
 	PlainURLRE  = regexp.MustCompile(`https?://[^\s<>"'\)\]]+`)
@@ -434,9 +441,12 @@ func EvaluatePostFilters(text string, strictAd, strictRecap bool) (decision stri
 			return "drop_ad_spam", []string{"commercial_ad_spam"}
 		}
 	}
-	// Layer 3: Webinar/seminar noise.
+	// Layer 3: Webinar/seminar & forecast/promo noise.
 	if WebinarNoiseRE.MatchString(text) && !NewStageOverrideRE.MatchString(text) {
 		return "drop_webinar", []string{"webinar_or_seminar_noise"}
+	}
+	if ForecastPromoNoiseRE.MatchString(text) && !NewStageOverrideRE.MatchString(text) {
+		return "drop_forecast_or_promo", []string{"forecast_or_promo_noise"}
 	}
 	// Layer 3b: Recap filter with NEW_STAGE_OVERRIDE exception.
 	if RecapRE.MatchString(text) && !NewStageOverrideRE.MatchString(text) {

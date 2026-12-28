@@ -114,6 +114,156 @@ class PipelineAuditFixesTest(unittest.TestCase):
         self.assertEqual(res["tier"], "filtered_noise")
         self.assertEqual(res["explanation"]["gate"]["p_event"], 0.06)
 
+    def test_distinct_structured_platform_contests_never_merge(self):
+        today = dt.date(2026, 12, 29)
+        c1 = {
+            "url": "https://codenrock.com/contests/1c-ai-startup-challenge",
+            "title": "1C AI Startup Challenge",
+            "state": "review",
+            "deadline": "2027-01-24",
+            "prize_rub": 10_000_000,
+            "source_kinds": ["codenrock_api"],
+            "evidence": "Акселерационная программа Сколково и 1С для разработчиков с ИИ-решениями.",
+            "registration_links": ["https://1c-ai.sk.ru/"],
+        }
+        c2 = {
+            "url": "https://codenrock.com/contests/olimpiada-po-iskusstvennomu-intellektu-im-a-a-markova-2027",
+            "title": "Олимпиада по искусственному интеллекту им. А.А. Маркова",
+            "state": "review",
+            "deadline": "2027-02-18",
+            "source_kinds": ["codenrock_api"],
+            "evidence": "Школа Летово проводит олимпиаду по искусственному интеллекту для учеников 7-8 классов.",
+            "registration_links": ["https://letovo.online/olympiads/club/markov-ai-olympiada"],
+        }
+        clusters = dedup.cluster_events([c1, c2], today=today)
+        self.assertEqual(len(clusters), 2)
+        urls = {c["url"] for c in clusters}
+        self.assertIn("https://codenrock.com/contests/1c-ai-startup-challenge", urls)
+        self.assertIn("https://codenrock.com/contests/olimpiada-po-iskusstvennomu-intellektu-im-a-a-markova-2027", urls)
+
+    def test_telegram_forecast_promo_recap_filtered_and_bullet_title_clean(self):
+        import scoring
+
+        html = """
+        <div class="tgme_widget_message" data-post="ctfnews/1733">
+          <div class="tgme_widget_message_text">Трогайте траву. Прогнозы проверим через год<br>На вопрос о будущем CTF нам предсказали и похороны. Публикуем прогнозы CTF-сообщества на 2027 год.</div>
+          <time datetime="2026-12-26T10:00:00Z"></time>
+        </div>
+        <div class="tgme_widget_message" data-post="codenrock/1627">
+          <div class="tgme_widget_message_text">У нас появился ИИ-помощник для участников хакатонов!<br>Мы подключили к чатам хакатонов ИИ-помощника.</div>
+          <time datetime="2026-12-25T10:00:00Z"></time>
+        </div>
+        <div class="tgme_widget_message" data-post="changellenge/9433">
+          <div class="tgme_widget_message_text">Подписывайтесь на канал:<br>- анонсы хакатонов, олимпиад, ИТ-фестивалей</div>
+          <time datetime="2026-12-25T10:00:00Z"></time>
+        </div>
+        <div class="tgme_widget_message" data-post="fcs_hse/6253">
+          <div class="tgme_widget_message_text">Смешиваем хакатон и спортивное программирование<br>Команды двое суток создавали ИИ-агентов для поиска контртестов.</div>
+          <time datetime="2026-12-23T10:00:00Z"></time>
+        </div>
+        <div class="tgme_widget_message" data-post="RussianHackers_Channel/1951">
+          <div class="tgme_widget_message_text">Syntax Hacks 2026<br>• Описание: Онлайн-хакатон со свободной темой: месяц на проект.<br>• Призы: $9 420<br><a href="https://syntax-hacks-2026.devpost.com/">Devpost</a></div>
+          <time datetime="2026-12-24T10:00:00Z"></time>
+        </div>
+        """.encode("utf-8")
+        entries = sp.parse_telegram_v2(html)
+        self.assertEqual(len(entries), 1)
+        self.assertEqual(entries[0]["url"], "https://t.me/RussianHackers_Channel/1951")
+        self.assertEqual(entries[0]["title"], "Syntax Hacks 2026")
+
+        # Also verify scoring layer rejects cached copies of forecast/promo/listicle/admission/B2B noise
+        today = dt.date(2026, 12, 29)
+        noisy_cases = [
+            ("https://t.me/ctfnews/1733", "На вопрос о будущем CTF нам предсказали похороны", "Публикуем прогнозы CTF-сообщества на 2027 год"),
+            ("https://t.me/codenrock/1627", "У нас появился ИИ-помощник для участников хакатонов!", "Мы подключили к чатам хакатонов ИИ-помощника"),
+            ("https://t.me/changellenge/9433", "- анонсы хакатонов, олимпиад, ИТ-фестивалей", "Подписывайтесь на канал"),
+            ("https://eventnews.in/free-hackathons-in-india-2027", "18 Free Hackathons in India in 2027: No Entry Fee", "Eighteen hackathons in India"),
+            ("https://news.itmo.ru/ru/news/14648", "Как поступить в магистратуру ИТМО без экзаменов в 2027 году", "3 рабочих способа поступления"),
+            ("https://jams.shippedby.app/", "BuildJams: open AI hackathons and build jams", "100 events you can enter now or soon"),
+            ("https://provod.ai/ru/solutions/ai-hackathons", "Хакатоны по ИИ для команд | provod.ai", "На инфраструктуре provod.ai организаторы хакатонов по искусственному интеллекту выдают"),
+        ]
+        for u, t, ev in noisy_cases:
+            res = scoring.score_item_v2({"url": u, "title": t, "evidence": ev, "source_kinds": ["telegram"]}, today)
+            self.assertEqual(res["tier"], "filtered_noise", f"Expected filtered_noise for {u}, got {res['tier']}")
+
+    def test_devpost_registration_link_marks_ru_payout_ineligible(self):
+        import scoring
+
+        self.assertFalse(
+            scoring.is_ru_payout_eligible(
+                "https://t.me/russianhackers_channel/1951",
+                "Syntax Hacks 2026 prize $9,420",
+                ["telegram"],
+                ["https://syntax-hacks-2026.devpost.com/"],
+            )
+        )
+        self.assertTrue(
+            scoring.is_ru_payout_eligible(
+                "https://codenrock.com/contests/standoff-18",
+                "Standoff 18",
+                ["codenrock_api"],
+                ["https://codenrock.com/contests/standoff-18"],
+            )
+        )
+
+    def test_mtproto_bridge_fallback_39087_to_39085_and_offline(self):
+        import tempfile
+        from pathlib import Path
+        from unittest import mock
+        import tg_mtproto_radar
+
+        with tempfile.TemporaryDirectory() as td:
+            d39087 = Path(td) / "s39087"
+            d39085 = Path(td) / "s39085"
+            d39087.mkdir()
+            d39085.mkdir()
+            (d39087 / "bridge_token.txt").write_text("tok87", encoding="utf-8")
+            (d39085 / "bridge_token.txt").write_text("tok85", encoding="utf-8")
+
+            def fake_rpc(base_url, token, op, args=None, timeout=15.0):
+                if base_url.endswith(":39087"):
+                    raise TimeoutError("39087 offline")
+                return {"ok": True, "result": {"authorized": True}}
+
+            with mock.patch.object(
+                tg_mtproto_radar,
+                "DEFAULT_BRIDGE_CANDIDATES",
+                (("http://127.0.0.1:39087", d39087), ("http://127.0.0.1:39085", d39085)),
+            ), mock.patch.object(tg_mtproto_radar, "_rpc", side_effect=fake_rpc):
+                url, tok, info = tg_mtproto_radar._resolve_live_bridge()
+                self.assertEqual(url, "http://127.0.0.1:39085")
+                self.assertEqual(tok, "tok85")
+                self.assertEqual(info["status"], "ok")
+
+            with mock.patch.object(
+                tg_mtproto_radar,
+                "DEFAULT_BRIDGE_CANDIDATES",
+                (("http://127.0.0.1:39087", d39087), ("http://127.0.0.1:39085", d39085)),
+            ), mock.patch.object(tg_mtproto_radar, "_rpc", side_effect=TimeoutError("all down")):
+                rep = tg_mtproto_radar.collect_mtproto_overlay(Path(td), set())
+                self.assertEqual(rep["status"], "offline")
+                self.assertEqual(rep["entries"], 0)
+
+    def test_local_llm_runner_token_fallback_chain(self):
+        import os
+        import subprocess
+        from unittest import mock
+        import run_local_llm_radar
+
+        with mock.patch.dict(os.environ, {"GH_TOKEN": "ghp_env_test_123"}, clear=False):
+            self.assertEqual(run_local_llm_radar._resolve_github_token(), "ghp_env_test_123")
+
+        def fake_run(cmd, **kwargs):
+            if "gh" in str(cmd[0]).lower():
+                return subprocess.CompletedProcess(cmd, 1, stdout="", stderr="not logged in")
+            return subprocess.CompletedProcess(cmd, 0, stdout="protocol=https\nhost=github.com\npassword=gho_gcm_fallback\n", stderr="")
+
+        with mock.patch.dict(os.environ, {"GH_TOKEN": "", "GITHUB_TOKEN": ""}, clear=False), \
+             mock.patch.object(run_local_llm_radar.subprocess, "run", side_effect=fake_run), \
+             mock.patch.object(run_local_llm_radar.shutil, "which", side_effect=lambda b: f"C:\\fake\\{b}.exe"), \
+             mock.patch.object(run_local_llm_radar.Path, "exists", return_value=True):
+            self.assertEqual(run_local_llm_radar._resolve_github_token(), "gho_gcm_fallback")
+
 
 if __name__ == "__main__":
     unittest.main()
