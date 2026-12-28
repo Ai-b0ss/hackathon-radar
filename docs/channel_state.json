@@ -651,7 +651,35 @@
       "total_hits": 24,
       "consecutive_empty": 0,
       "last_run_hits": 24
+    },
+    "mos_sobyanin": {
+      "last_polled_at": "2026-12-28T23:50:08Z",
+      "last_hit_at": "2026-12-28T23:50:08Z",
+      "total_hits": 10,
+      "consecutive_empty": 0,
+      "last_run_hits": 10
+    },
+    "gtrk_kaliningrad": {
+      "last_polled_at": "2026-12-28T23:50:08Z",
+      "last_hit_at": "2026-12-28T23:50:08Z",
+      "total_hits": 18,
+      "consecutive_empty": 0,
+      "last_run_hits": 18
+    },
+    "stranavozmojnostey": {
+      "last_polled_at": "2026-12-28T23:50:08Z",
+      "last_hit_at": "2026-12-28T23:50:08Z",
+      "total_hits": 19,
+      "consecutive_empty": 0,
+      "last_run_hits": 19
+    },
+    "rsv_ai": {
+      "last_polled_at": "2026-12-28T23:50:08Z",
+      "last_hit_at": "2026-12-28T23:50:08Z",
+      "total_hits": 20,
+      "consecutive_empty": 0,
+      "last_run_hits": 20
     }
   },
-  "updated_at": "2026-12-28T23:36:19Z"
+  "updated_at": "2026-12-28T23:50:08Z"
 }
