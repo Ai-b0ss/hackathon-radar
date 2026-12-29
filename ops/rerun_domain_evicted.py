@@ -1,6 +1,6 @@
 import json, sys
 from pathlib import Path
-root = Path(r"K:\hackathon-radar")
+root = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(root))
 import llm_judge, run_local_llm_radar
 

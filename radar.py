@@ -1140,10 +1140,14 @@ def check_registration(
     return item
 
 
-def write_json(path: Path, obj: Any) -> None:
+def write_json(path: Path, obj: Any, *, compact: bool = False) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(".tmp")
-    tmp.write_text(json.dumps(obj, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    if compact:
+        payload = json.dumps(obj, ensure_ascii=False, separators=(",", ":"))
+    else:
+        payload = json.dumps(obj, ensure_ascii=False, indent=2)
+    tmp.write_text(payload + "\n", encoding="utf-8")
     tmp.replace(path)
 
 
@@ -1555,7 +1559,7 @@ def replay_history(
         "filtered_noise": noise,
     }
     if write_updated_history:
-        write_json(output / "history.json", updated_state)
+        write_json(output / "history.json", updated_state, compact=True)
     write_json(output / "catalog.json", report)
     # DEF-06: Always keep health.json synchronized with v2 schema, dedup_stats, and review_count
     # while preserving historical checks/keenable/telemetry metadata loaded above.
@@ -2073,7 +2077,7 @@ def run(
     }
     write_json(channel_state_path, channel_state)
     write_json(discovered_channels_path, discovered_channels)
-    write_json(history, state)
+    write_json(history, state, compact=True)
     try:
         import llm_judge as _llm_judge
         report = _llm_judge.curate_catalog(report, today=today, live=False, cache_path=output / "llm_cache.json")

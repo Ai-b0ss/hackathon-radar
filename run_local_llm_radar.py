@@ -1,6 +1,6 @@
-"""Local daily runner on WIN-2LK6007IEBP:
+"""Local daily runner:
 1. Optionally runs radar.py --profile ru-local (when --fetch is passed) or fetches latest docs/catalog.json from main.
-2. Runs llm_judge.py against local GeminiTaskGateway (http://127.0.0.1:21476, $0, cached).
+2. Runs llm_judge.py against a local OpenAI-compatible GeminiTaskGateway (GEMINI_GATEWAY_URL, $0, cached).
 3. Pushes updated docs/catalog.json and docs/llm_cache.json to Ai-b0ss/hackathon-radar main via GitHub API.
 """
 from __future__ import annotations

@@ -1,6 +1,6 @@
 ﻿"""LLM-backed semantic judge and cleaner for Hackathon Radar via local GeminiTaskGateway.
 
-- Local mode (`--live`): calls http://127.0.0.1:21476/v1/chat/completions (gemini-web-neon-chat)
+- Local mode (`--live`): calls GEMINI_GATEWAY_URL (default OpenAI-compatible local gateway, gemini-web-neon-chat)
   in parallel batches for uncached items and persists verdicts to docs/llm_cache.json.
 - Offline/CI mode (default when gateway is unavailable): replays committed docs/llm_cache.json
   deterministically ($0, zero network) so GitHub Actions never overwrites local LLM curation.
@@ -14,16 +14,40 @@ import concurrent.futures as cf
 import datetime as dt
 import hashlib
 import json
+import os
 import re
 import time
 import urllib.request
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlsplit
 
 import scoring
 
 ROOT = Path(__file__).resolve().parent
-DEFAULT_GATEWAY_URL = "http://127.0.0.1:21476/v1/chat/completions"
+
+
+def _load_dotenv_defaults() -> None:
+    env_file = ROOT / ".env"
+    if not env_file.is_file():
+        return
+    try:
+        for raw in env_file.read_text(encoding="utf-8").splitlines():
+            line = raw.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            k, v = line.split("=", 1)
+            k = k.strip()
+            v = v.strip().strip('"').strip("'")
+            if k and k not in os.environ:
+                os.environ[k] = v
+    except Exception:
+        pass
+
+
+_load_dotenv_defaults()
+
+DEFAULT_GATEWAY_URL = os.environ.get("GEMINI_GATEWAY_URL", "http://127.0.0.1:8765/v1/chat/completions").strip()
 DEFAULT_KEY_PATH = Path.home() / "Documents" / "GeminiTaskGateway" / "gateway.key"
 DEFAULT_MODEL = "gemini-web-neon-chat"
 DEFAULT_CACHE_PATH = ROOT / "docs" / "llm_cache.json"
@@ -98,7 +122,9 @@ def _gateway_available(key_path: Path = DEFAULT_KEY_PATH) -> str | None:
         key = key_path.read_text(encoding="utf-8").strip()
         if not key:
             return None
-        req = urllib.request.Request("http://127.0.0.1:21476/health")
+        parsed = urlsplit(os.environ.get("GEMINI_GATEWAY_URL", DEFAULT_GATEWAY_URL).strip() or DEFAULT_GATEWAY_URL)
+        health_url = f"{parsed.scheme or 'http'}://{parsed.netloc}/health"
+        req = urllib.request.Request(health_url)
         with _LOCAL_OPENER.open(req, timeout=3) as r:
             h = json.loads(r.read().decode("utf-8"))
             return key if h.get("ok") else None

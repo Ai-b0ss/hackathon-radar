@@ -19,9 +19,9 @@
    - Некомпенсаторный гейт валидности `v_gate = p_event * p_active * p_fit` (отсев новостей, подборок, прогнозов, B2B-страниц, архивов, школьных/узких цензов).
    - Учёт конкуренции (гибрид Tullock + Plackett-Luce + live API счётчики), CRRA/Sharpe дисконтирование, логнормальные квантили (`ci_low <= rank_score <= median <= ucb <= ci_high`) и пометка выплат в РФ (`ru_payout_eligible`).
 6. **Локальный LLM-судья и MTProto (`llm_judge.py`, `run_local_llm_radar.py`, `tg_mtproto_radar.py`):**
-   - Опциональная локальная курация через `GeminiTaskGateway` (`:21476`, `$0`, кэш в `docs/llm_cache.json`, детерминированный offline-replay в CI).
+   - Опциональная локальная курация через `GeminiTaskGateway` (`GEMINI_GATEWAY_URL`, `$0`, кэш в `docs/llm_cache.json`, детерминированный offline-replay в CI).
    - Доменно-агностичная политика отбора: допускаются любые реальные хакатоны/кейс-чемпионаты/CTF (AI, бизнес, логистика, робототехника и т.д.), где можно использовать ИИ; исключаются прокторинговые no-AI контесты (ФСП, CodeRun), не-события, прошедшие/закрытые и жёсткие цензы допуска.
-   - Опциональный локальный MTProto-поиск через `TelegramBridge` (`:39087` с автоматическим read-only фолбэком на `:39085`, graceful no-op при офлайне).
+   - Опциональный локальный MTProto-поиск через `TelegramBridge` (`TG_RADAR_BRIDGE_URL` с автоматическим read-only фолбэком на `TG_PRIMARY_BRIDGE_URL`, graceful no-op при офлайне).
 7. **Дашборд и дайджест (`docs/index.html`, `notify.py`):**
    - Автономный SPA без внешних CDN и `innerHTML`, строгий CSP, интерактивный SVG-квадрант, экспорт `.ics`, фильтры выплат в РФ и кэш-призов, адаптив под мобильные экраны (`390×844`).
    - Ежедневный дайджест `docs/digest.md` и умные алерты (`notify.py`).

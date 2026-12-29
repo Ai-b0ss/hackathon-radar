@@ -1,6 +1,9 @@
 Set WshShell = CreateObject("WScript.Shell")
 Set fso = CreateObject("Scripting.FileSystemObject")
-WshShell.CurrentDirectory = "K:\hackathon-radar"
+Dim opsDir, repoDir
+opsDir = fso.GetParentFolderName(WScript.ScriptFullName)
+repoDir = fso.GetParentFolderName(opsDir)
+WshShell.CurrentDirectory = repoDir
 
 Set env = WshShell.Environment("PROCESS")
 env("PYTHONIOENCODING") = "utf-8"
@@ -10,9 +13,12 @@ env("PROVIDER_MODE") = "disabled"
 env("ENABLE_BROWSER_WAF_FALLBACK") = "0"
 
 Dim pyw
-pyw = "K:\hackathon-radar\.venv\Scripts\pythonw.exe"
+pyw = repoDir & "\.venv\Scripts\pythonw.exe"
 If Not fso.FileExists(pyw) Then
-    pyw = "C:\Users\user\AppData\Local\Programs\Python\Python313\pythonw.exe"
+    pyw = WshShell.ExpandEnvironmentStrings("%LOCALAPPDATA%\Programs\Python\Python313\pythonw.exe")
+End If
+If Not fso.FileExists(pyw) Then
+    pyw = "pythonw.exe"
 End If
 
-WshShell.Run """" & pyw & """ ""K:\hackathon-radar\run_local_llm_radar.py"" --fetch --push --log ""K:\hackathon-radar\ops\local_llm_radar.log""", 0, False
+WshShell.Run """" & pyw & """ """ & repoDir & "\run_local_llm_radar.py"" --fetch --push --log """ & opsDir & "\local_llm_radar.log""", 0, False

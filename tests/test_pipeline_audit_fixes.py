@@ -206,39 +206,39 @@ class PipelineAuditFixesTest(unittest.TestCase):
             )
         )
 
-    def test_mtproto_bridge_fallback_39087_to_39085_and_offline(self):
+    def test_mtproto_bridge_fallback_and_offline(self):
         import tempfile
         from pathlib import Path
         from unittest import mock
         import tg_mtproto_radar
 
         with tempfile.TemporaryDirectory() as td:
-            d39087 = Path(td) / "s39087"
-            d39085 = Path(td) / "s39085"
-            d39087.mkdir()
-            d39085.mkdir()
-            (d39087 / "bridge_token.txt").write_text("tok87", encoding="utf-8")
-            (d39085 / "bridge_token.txt").write_text("tok85", encoding="utf-8")
+            d_radar = Path(td) / "s_radar"
+            d_primary = Path(td) / "s_primary"
+            d_radar.mkdir()
+            d_primary.mkdir()
+            (d_radar / "bridge_token.txt").write_text("tok_radar", encoding="utf-8")
+            (d_primary / "bridge_token.txt").write_text("tok_primary", encoding="utf-8")
 
             def fake_rpc(base_url, token, op, args=None, timeout=15.0):
-                if base_url.endswith(":39087"):
-                    raise TimeoutError("39087 offline")
+                if base_url.endswith(":18087"):
+                    raise TimeoutError("radar bridge offline")
                 return {"ok": True, "result": {"authorized": True}}
 
             with mock.patch.object(
                 tg_mtproto_radar,
                 "DEFAULT_BRIDGE_CANDIDATES",
-                (("http://127.0.0.1:39087", d39087), ("http://127.0.0.1:39085", d39085)),
+                (("http://127.0.0.1:18087", d_radar), ("http://127.0.0.1:18085", d_primary)),
             ), mock.patch.object(tg_mtproto_radar, "_rpc", side_effect=fake_rpc):
                 url, tok, info = tg_mtproto_radar._resolve_live_bridge()
-                self.assertEqual(url, "http://127.0.0.1:39085")
-                self.assertEqual(tok, "tok85")
+                self.assertEqual(url, "http://127.0.0.1:18085")
+                self.assertEqual(tok, "tok_primary")
                 self.assertEqual(info["status"], "ok")
 
             with mock.patch.object(
                 tg_mtproto_radar,
                 "DEFAULT_BRIDGE_CANDIDATES",
-                (("http://127.0.0.1:39087", d39087), ("http://127.0.0.1:39085", d39085)),
+                (("http://127.0.0.1:18087", d_radar), ("http://127.0.0.1:18085", d_primary)),
             ), mock.patch.object(tg_mtproto_radar, "_rpc", side_effect=TimeoutError("all down")):
                 rep = tg_mtproto_radar.collect_mtproto_overlay(Path(td), set())
                 self.assertEqual(rep["status"], "offline")

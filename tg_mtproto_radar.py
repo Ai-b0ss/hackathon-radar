@@ -1,7 +1,7 @@
 r"""Optional local Telegram MTProto global discovery via local TelegramBridge.
 
-Prefers the dedicated second-account radar profile (:39087, state_radar) when online,
-and falls back to the live local TelegramBridge (:39085, state) in strictly read-only
+Prefers the dedicated second-account radar profile (TG_RADAR_BRIDGE_URL / state_radar) when online,
+and falls back to the primary local TelegramBridge (TG_PRIMARY_BRIDGE_URL / state) in strictly read-only
 mode (status / search_live / contacts.SearchRequest) when the radar daemon is offline.
 Gracefully degrades to a no-op if no bridge is reachable or authorized.
 """
@@ -18,10 +18,34 @@ from urllib.parse import urlsplit
 
 import telegram_discovery
 
-DEFAULT_RADAR_BRIDGE_URL = "http://127.0.0.1:39087"
-DEFAULT_RADAR_STATE_DIR = Path(r"K:\AgentInfra\TelegramBridge\state_radar")
-DEFAULT_PRIMARY_BRIDGE_URL = "http://127.0.0.1:39085"
-DEFAULT_PRIMARY_STATE_DIR = Path(r"K:\AgentInfra\TelegramBridge\state")
+_ROOT = Path(__file__).resolve().parent
+
+
+def _load_dotenv_defaults() -> None:
+    env_file = _ROOT / ".env"
+    if not env_file.is_file():
+        return
+    try:
+        for raw in env_file.read_text(encoding="utf-8").splitlines():
+            line = raw.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            k, v = line.split("=", 1)
+            k = k.strip()
+            v = v.strip().strip('"').strip("'")
+            if k and k not in os.environ:
+                os.environ[k] = v
+    except Exception:
+        pass
+
+
+_load_dotenv_defaults()
+
+_DEFAULT_BRIDGE_ROOT = Path(os.environ.get("TG_BRIDGE_ROOT", str(Path.home() / "AgentInfra" / "TelegramBridge")))
+DEFAULT_RADAR_BRIDGE_URL = os.environ.get("TG_RADAR_BRIDGE_URL", "http://127.0.0.1:18087").strip()
+DEFAULT_RADAR_STATE_DIR = Path(os.environ.get("TG_RADAR_STATE_DIR", str(_DEFAULT_BRIDGE_ROOT / "state_radar")))
+DEFAULT_PRIMARY_BRIDGE_URL = os.environ.get("TG_PRIMARY_BRIDGE_URL", "http://127.0.0.1:18085").strip()
+DEFAULT_PRIMARY_STATE_DIR = Path(os.environ.get("TG_PRIMARY_STATE_DIR", str(_DEFAULT_BRIDGE_ROOT / "state")))
 DEFAULT_BRIDGE_CANDIDATES: tuple[tuple[str, Path], ...] = (
     (DEFAULT_RADAR_BRIDGE_URL, DEFAULT_RADAR_STATE_DIR),
     (DEFAULT_PRIMARY_BRIDGE_URL, DEFAULT_PRIMARY_STATE_DIR),
@@ -183,13 +207,13 @@ def _resolve_live_bridge(
     env_sdir = os.environ.get("TG_RADAR_STATE_DIR", "").strip()
 
     candidates: list[tuple[str, Path]] = []
-    if bridge_url or env_url or state_dir is not None or env_sdir:
+    if bridge_url or state_dir is not None:
         u = (bridge_url or env_url or DEFAULT_RADAR_BRIDGE_URL).rstrip("/")
         if state_dir is not None:
             sd = state_dir
         elif env_sdir:
             sd = Path(env_sdir)
-        elif ":39085" in u:
+        elif u == DEFAULT_PRIMARY_BRIDGE_URL.rstrip("/"):
             sd = DEFAULT_PRIMARY_STATE_DIR
         else:
             sd = DEFAULT_RADAR_STATE_DIR
@@ -233,7 +257,7 @@ def collect_mtproto_overlay(
     channel_queries: list[str] | None = None,
     limit_per_query: int = 30,
 ) -> dict[str, Any]:
-    """Queries live local TelegramBridge (:39087 preferred, :39085 fallback) and writes overlay + discovered channels."""
+    """Queries live local TelegramBridge (radar profile preferred, primary bridge fallback) and writes overlay + discovered channels."""
     url, token, probe = _resolve_live_bridge(bridge_url=bridge_url, state_dir=state_dir)
     if not url or not token:
         return {
@@ -243,7 +267,7 @@ def collect_mtproto_overlay(
             "new_channels": 0,
         }
 
-    port = urlsplit(url).port or 39085
+    port = urlsplit(url).port or 18085
     now_iso = dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
     all_matches: list[dict[str, Any]] = []
     global_chats: list[dict[str, Any]] = []
