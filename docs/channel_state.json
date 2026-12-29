@@ -2,46 +2,46 @@
   "version": 1,
   "channels": {
     "hackathonsrus": {
-      "last_polled_at": "2026-12-28T23:36:19Z",
-      "last_hit_at": "2026-12-28T23:36:19Z",
-      "total_hits": 938,
+      "last_polled_at": "2026-12-29T10:33:54Z",
+      "last_hit_at": "2026-12-29T10:33:54Z",
+      "total_hits": 980,
       "consecutive_empty": 0,
-      "last_run_hits": 43
+      "last_run_hits": 42
     },
     "russianhackers_channel": {
-      "last_polled_at": "2026-12-28T23:36:19Z",
-      "last_hit_at": "2026-12-28T23:36:19Z",
-      "total_hits": 860,
+      "last_polled_at": "2026-12-29T10:33:54Z",
+      "last_hit_at": "2026-12-29T10:33:54Z",
+      "total_hits": 900,
       "consecutive_empty": 0,
       "last_run_hits": 40
     },
     "ctfnews": {
-      "last_polled_at": "2026-12-28T16:36:42Z",
-      "last_hit_at": "2026-12-28T16:36:42Z",
-      "total_hits": 438,
+      "last_polled_at": "2026-12-29T10:33:54Z",
+      "last_hit_at": "2026-12-29T10:33:54Z",
+      "total_hits": 467,
       "consecutive_empty": 0,
-      "last_run_hits": 30
+      "last_run_hits": 29
     },
     "itatmisis": {
-      "last_polled_at": "2026-12-28T16:36:42Z",
-      "last_hit_at": "2026-12-28T16:36:42Z",
-      "total_hits": 200,
+      "last_polled_at": "2026-12-29T10:33:54Z",
+      "last_hit_at": "2026-12-29T10:33:54Z",
+      "total_hits": 210,
       "consecutive_empty": 0,
       "last_run_hits": 10
     },
     "hackathons": {
-      "last_polled_at": "2026-12-28T16:36:42Z",
-      "last_hit_at": "2026-12-28T16:36:42Z",
-      "total_hits": 140,
+      "last_polled_at": "2026-12-29T10:33:54Z",
+      "last_hit_at": "2026-12-29T10:33:54Z",
+      "total_hits": 151,
       "consecutive_empty": 0,
-      "last_run_hits": 10
+      "last_run_hits": 11
     },
     "changellenge": {
-      "last_polled_at": "2026-12-28T16:36:42Z",
-      "last_hit_at": "2026-12-28T16:36:42Z",
-      "total_hits": 31,
+      "last_polled_at": "2026-12-29T10:33:54Z",
+      "last_hit_at": "2026-12-29T10:33:54Z",
+      "total_hits": 32,
       "consecutive_empty": 0,
-      "last_run_hits": 2
+      "last_run_hits": 1
     },
     "fcs_hse": {
       "last_polled_at": "2026-12-28T16:36:42Z",
@@ -51,10 +51,10 @@
       "last_run_hits": 18
     },
     "iteventsru": {
-      "last_polled_at": "2026-12-28T16:36:42Z",
+      "last_polled_at": "2026-12-29T10:33:54Z",
       "last_hit_at": "2026-12-13T21:32:44Z",
       "total_hits": 3,
-      "consecutive_empty": 13,
+      "consecutive_empty": 14,
       "last_run_hits": 0
     },
     "t_central_university": {
@@ -65,30 +65,30 @@
       "last_run_hits": 16
     },
     "codenrock": {
-      "last_polled_at": "2026-12-28T16:36:42Z",
-      "last_hit_at": "2026-12-28T16:36:42Z",
-      "total_hits": 44,
+      "last_polled_at": "2026-12-29T10:33:54Z",
+      "last_hit_at": "2026-12-29T10:33:54Z",
+      "total_hits": 45,
       "consecutive_empty": 0,
-      "last_run_hits": 2
+      "last_run_hits": 1
     },
     "vse_v_shad": {
-      "last_polled_at": "2026-12-28T16:36:42Z",
-      "last_hit_at": "2026-12-28T16:36:42Z",
-      "total_hits": 64,
+      "last_polled_at": "2026-12-29T10:33:54Z",
+      "last_hit_at": "2026-12-29T10:33:54Z",
+      "total_hits": 68,
       "consecutive_empty": 0,
       "last_run_hits": 4
     },
     "young_and_yandex": {
-      "last_polled_at": "2026-12-28T16:36:42Z",
-      "last_hit_at": "2026-12-28T16:36:42Z",
-      "total_hits": 335,
+      "last_polled_at": "2026-12-29T10:33:54Z",
+      "last_hit_at": "2026-12-29T10:33:54Z",
+      "total_hits": 352,
       "consecutive_empty": 0,
       "last_run_hits": 17
     },
     "tbank_education": {
-      "last_polled_at": "2026-12-28T16:36:42Z",
-      "last_hit_at": "2026-12-28T16:36:42Z",
-      "total_hits": 300,
+      "last_polled_at": "2026-12-29T10:33:54Z",
+      "last_hit_at": "2026-12-29T10:33:54Z",
+      "total_hits": 319,
       "consecutive_empty": 0,
       "last_run_hits": 19
     },
@@ -681,5 +681,5 @@
       "last_run_hits": 20
     }
   },
-  "updated_at": "2026-12-28T23:50:08Z"
+  "updated_at": "2026-12-29T10:33:54Z"
 }
