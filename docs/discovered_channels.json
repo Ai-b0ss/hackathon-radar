@@ -1224,7 +1224,24 @@
       "discovered_via": "forward_origin_url",
       "origin_post": "t.me/hackathons_ai/5953",
       "enabled": true
+    },
+    "fsp_krd": {
+      "handle": "fsp_krd",
+      "tier": 3,
+      "category": "snowball",
+      "mode": "query",
+      "queries": [
+        "хакатон",
+        "чемпионат"
+      ],
+      "poll_hours": 24,
+      "max_pages": 1,
+      "trust": 0.72,
+      "discovered_at": "2026-12-30T14:18:22Z",
+      "discovered_via": "forward_origin_url",
+      "origin_post": "t.me/fsprussia/2646",
+      "enabled": true
     }
   },
-  "updated_at": "2026-12-29T15:00:04Z"
+  "updated_at": "2026-12-30T14:18:22Z"
 }
