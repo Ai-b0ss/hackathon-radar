@@ -1241,7 +1241,41 @@
       "discovered_via": "forward_origin_url",
       "origin_post": "t.me/fsprussia/2646",
       "enabled": true
+    },
+    "naddmi07": {
+      "handle": "naddmi07",
+      "tier": 3,
+      "category": "snowball",
+      "mode": "query",
+      "queries": [
+        "хакатон",
+        "чемпионат"
+      ],
+      "poll_hours": 24,
+      "max_pages": 1,
+      "trust": 0.72,
+      "discovered_at": "2026-12-31T14:30:44Z",
+      "discovered_via": "forward_origin_url",
+      "origin_post": "t.me/fsp_krd/160",
+      "enabled": true
+    },
+    "gbukkrcspivs": {
+      "handle": "GBUKKRCSPIVS",
+      "tier": 3,
+      "category": "snowball",
+      "mode": "query",
+      "queries": [
+        "хакатон",
+        "чемпионат"
+      ],
+      "poll_hours": 24,
+      "max_pages": 1,
+      "trust": 0.72,
+      "discovered_at": "2026-12-31T14:30:44Z",
+      "discovered_via": "context_link",
+      "origin_post": "t.me/fsp_krd/160",
+      "enabled": true
     }
   },
-  "updated_at": "2026-12-30T17:00:19Z"
+  "updated_at": "2026-12-31T14:30:44Z"
 }
