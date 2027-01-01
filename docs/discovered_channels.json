@@ -1275,7 +1275,24 @@
       "discovered_via": "context_link",
       "origin_post": "t.me/fsp_krd/160",
       "enabled": true
+    },
+    "ctf_cup": {
+      "handle": "ctf_cup",
+      "tier": 3,
+      "category": "snowball",
+      "mode": "query",
+      "queries": [
+        "хакатон",
+        "чемпионат"
+      ],
+      "poll_hours": 24,
+      "max_pages": 1,
+      "trust": 0.72,
+      "discovered_at": "2027-01-01T14:57:18Z",
+      "discovered_via": "forward_origin_url",
+      "origin_post": "t.me/ctfnews/1742",
+      "enabled": true
     }
   },
-  "updated_at": "2026-12-31T14:30:44Z"
+  "updated_at": "2027-01-01T14:57:18Z"
 }
